@@ -1,0 +1,11 @@
+Created Doctor: 9283c507-908f-4649-859e-06fe37d297cf
+Error: (psycopg2.errors.UndefinedColumn) column patients.user_id does not exist
+LINE 1: SELECT patients.id AS patients_id, patients.user_id AS patie...
+                                           ^
+
+[SQL: SELECT patients.id AS patients_id, patients.user_id AS patients_user_id, patients.doctor_id AS patients_doctor_id, patients.name AS patients_name, patients.age AS patients_age, patients.gender AS patients_gender, patients.phone AS patients_phone, patients.prakriti AS patients_prakriti, patients.vikriti AS patients_vikriti, patients.allergies AS patients_allergies, patients.conditions AS patients_conditions, patients.lifestyle AS patients_lifestyle, patients.agni AS patients_agni, patients.notes AS patients_notes, patients.patient_code AS patients_patient_code, patients.created_at AS patients_created_at, patients.updated_at AS patients_updated_at 
+FROM patients 
+WHERE patients.name = %(name_1)s 
+ LIMIT %(param_1)s]
+[parameters: {'name_1': 'Pitta Test Patient', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
