@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RasaCare - Ayurvedic Diet Portal
 
 ## Overview
@@ -68,3 +69,4 @@ To quickly test the application without Supabase credentials or backend connecti
 - Supabase Auth
 - FastAPI + SQLAlchemy + Alembic
 - Lucide React (Icons)
+=======
