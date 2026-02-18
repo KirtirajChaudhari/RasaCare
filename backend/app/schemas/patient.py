@@ -1,0 +1,86 @@
+from pydantic import BaseModel, Field, field_validator
+from typing import Optional, List, Dict, Any
+from uuid import UUID
+from datetime import date, datetime
+
+class PatientBase(BaseModel):
+    name: str
+    age: Optional[int] = None
+    dob: Optional[date] = None
+    gender: Optional[str] = None
+    prakriti: Optional[str] = None
+    vikriti: Optional[str] = None
+    phone: Optional[str] = None
+    allergies: List[str] = Field(default_factory=list)
+    conditions: List[str] = Field(default_factory=list)
+    lifestyle: Optional[str] = None
+    agni: Optional[str] = None
+    notes: Optional[str] = None
+    patient_code: Optional[str] = None
+
+class PatientCreate(PatientBase):
+    phone: str
+    user_id: Optional[UUID] = None
+
+class PatientUpdate(PatientBase):
+    pass
+
+class PatientInDBBase(PatientBase):
+    id: UUID
+    doctor_id: Optional[UUID] = None
+    user_id: UUID
+    patient_code: str
+    last_visit: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True
+
+class Patient(PatientInDBBase):
+    pass
+
+
+class PatientLinkRequest(BaseModel):
+    patient_code: str
+    doctor_id: Optional[UUID] = None
+
+
+class PatientSelf(BaseModel):
+    id: UUID
+    name: str
+    phone: str
+    patient_code: str
+    age: Optional[int] = None
+    dob: Optional[date] = None
+    gender: Optional[str] = None
+    doctor_id: Optional[UUID] = None
+    prakriti: Optional[str] = None
+    vikriti: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
+class PatientSelfSync(BaseModel):
+    name: str
+    phone: str
+    patient_code: str
+    age: Optional[int] = None
+    dob: Optional[date] = None
+    gender: Optional[str] = None
+
+    @field_validator("dob")
+    @classmethod
+    def validate_dob_not_future(cls, value: Optional[date]) -> Optional[date]:
+        if value and value > date.today():
+            raise ValueError("Date of birth cannot be in the future")
+        return value
+
+
+class PatientDietItem(BaseModel):
+    diet_plan_id: UUID
+    created_at: datetime
+    status: str
+    meal_plan: Optional[Dict[str, Any]] = None
+
+    class Config:
+        from_attributes = True

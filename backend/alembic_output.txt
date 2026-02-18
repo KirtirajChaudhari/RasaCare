@@ -1,0 +1,11 @@
+Python executable: D:\Engineering Masala\Sem 7\RasaCare\Dev\.venv\Scripts\python.exe
+Running revision...
+REVISION STDOUT:
+FAILED: Target database is not up to date.
+
+REVISION STDERR:
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+ERROR [alembic.util.messaging] Target database is not up to date.
+
+Revision failed.

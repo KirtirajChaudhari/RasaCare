@@ -1,0 +1,38 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# 1. Determine base directory
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+ENV_FILE_PATH = BASE_DIR / ".env"
+
+# 2. Load .env file explicitly
+load_dotenv(ENV_FILE_PATH)
+
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    PROJECT_NAME: str = "RasaCare Backend"
+    API_V1_STR: str = "/api/v1"
+    
+    # Database - Read from os.environ, fail if missing
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "")
+    
+    # Security
+    SECRET_KEY: str = os.getenv("SECRET_KEY", "unsafe-secret-key")
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    
+    # CORS
+    # CORS
+    BACKEND_CORS_ORIGINS: list[str] = [
+        "http://localhost:3000",
+        "http://localhost:8000",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:8000",
+    ]
+    
+    class Config:
+        case_sensitive = True
+
+settings = Settings()

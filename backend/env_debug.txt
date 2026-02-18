@@ -1,0 +1,5 @@
+Starting debug script...
+CWD: D:\Engineering Masala\Sem 7\RasaCare\Dev\backend
+Looking for .env at: D:\Engineering Masala\Sem 7\RasaCare\Dev\backend\.env
+File exists: True
+DATABASE_URL found: postgresql://postgre...ase.co:5432/postgres
