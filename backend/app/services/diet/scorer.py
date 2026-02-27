@@ -1,0 +1,551 @@
+"""
+scorer.py — Layer 4: Plan Confidence & Structured Warnings
+============================================================
+Computes:
+  - Per-food composite score from 5 weighted components
+  - Taste-dosha compatibility (rasa-based)
+  - Age-based & seasonal dosha weighting
+  - Plan-level confidence (0..1) with labelled tier
+  - Aggregated structured warnings (never silently discarded)
+
+Score weights (configurable via settings):
+  dosha_rule=0.30, kg=0.25, nutrient=0.20, viruddha=0.10, pathya_apathya=0.15
+"""
+
+from __future__ import annotations
+
+import csv
+import logging
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+
+from app.core.config import settings
+from app.models.food import Food
+from app.services.diet.optimizer import MealBuild
+from app.services.diet.rules import (
+    ConstraintResult,
+    DoshaRuleEngine,
+    KGRuleEngine,
+    PathyaEngine,
+    ViruddhaEngine,
+    Warning,
+)
+
+logger = logging.getLogger(__name__)
+
+# Daily caloric targets per dominant dosha
+_DAILY_CAL_TARGETS: dict[str, tuple[float, float]] = {
+    "Kapha": (1600, 2000),
+    "Pitta": (1800, 2200),
+    "Vata":  (2000, 2400),
+}
+
+# Default weights (sum to 1.0)  — taste_dosha is the new 6th component
+_DEFAULT_WEIGHTS: dict[str, float] = {
+    "dosha_rule":     0.25,
+    "taste_dosha":    0.12,
+    "kg":             0.22,
+    "nutrient":       0.18,
+    "viruddha":       0.10,
+    "pathya_apathya": 0.13,
+}
+
+
+# ---------------------------------------------------------------------------
+# Taste-Dosha Matrix (Rasa → Dosha effect)
+# ---------------------------------------------------------------------------
+# Sign convention:  -1 = pacifies (good), +1 = aggravates (bad)
+# Source: Charaka Samhita + Ojas.AI reference implementation.
+
+_TASTE_DOSHA_MATRIX: dict[str, dict[str, float]] = {
+    "Sweet":      {"Vata": -1.0, "Pitta": -1.0, "Kapha":  1.0},
+    "Sour":       {"Vata": -1.0, "Pitta":  1.0, "Kapha":  1.0},
+    "Salty":      {"Vata": -1.0, "Pitta":  1.0, "Kapha":  1.0},
+    "Pungent":    {"Vata":  1.0, "Pitta":  1.0, "Kapha": -1.0},
+    "Bitter":     {"Vata":  1.0, "Pitta": -1.0, "Kapha": -1.0},
+    "Astringent": {"Vata":  1.0, "Pitta": -1.0, "Kapha": -1.0},
+}
+
+# Ayurvedic age phases — which dosha tends to accumulate at each life stage
+_AGE_DOSHA_PHASE: list[tuple[int, str, float]] = [
+    # (upper_age_bound, dosha, weight)
+    (30,  "Kapha", 1.5),   # 0–30 : Kapha phase
+    (60,  "Pitta", 1.5),   # 30–60: Pitta phase
+    (999, "Vata",  1.5),   # 60+ :  Vata phase
+]
+
+# Seasonal dosha accumulation (Indian Ritucharya)
+# month → list of (dosha, weight) that naturally increase in that season
+_SEASON_DOSHA: dict[int, list[tuple[str, float]]] = {
+    1:  [("Vata", 1.2), ("Kapha", 1.3)],   # Shishira (late winter)
+    2:  [("Vata", 1.2), ("Kapha", 1.3)],
+    3:  [("Kapha", 1.5)],                    # Vasanta (spring)
+    4:  [("Kapha", 1.5)],
+    5:  [("Pitta", 1.5)],                    # Grishma (summer)
+    6:  [("Pitta", 1.5)],
+    7:  [("Vata", 1.2), ("Kapha", 1.3)],    # Varsha (monsoon)
+    8:  [("Vata", 1.2), ("Kapha", 1.3)],
+    9:  [("Vata", 1.5)],                     # Sharad (autumn)
+    10: [("Vata", 1.5)],
+    11: [("Vata", 1.2), ("Kapha", 1.3)],    # Hemanta (early winter)
+    12: [("Vata", 1.2), ("Kapha", 1.3)],
+}
+
+
+# ---------------------------------------------------------------------------
+# Ayurvedic properties cache  (rasa / virya / vipaka)
+# ---------------------------------------------------------------------------
+_AYURVEDIC_PROPS: dict[str, dict[str, str]] | None = None
+
+
+def _load_ayurvedic_properties() -> dict[str, dict[str, str]]:
+    """Load the enriched ayurvedic_properties.csv once."""
+    global _AYURVEDIC_PROPS
+    if _AYURVEDIC_PROPS is not None:
+        return _AYURVEDIC_PROPS
+
+    props: dict[str, dict[str, str]] = {}
+    csv_path = Path(__file__).resolve().parents[3] / "data" / "ayurvedic_properties.csv"
+    if csv_path.exists():
+        try:
+            with open(csv_path, encoding="utf-8") as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    name = (row.get("item") or "").strip().lower()
+                    if name:
+                        props[name] = {
+                            "rasa":   (row.get("rasa") or "").strip(),
+                            "virya":  (row.get("virya") or "").strip(),
+                            "vipaka": (row.get("vipaka") or "").strip(),
+                        }
+            logger.info("[Scorer] Loaded %d ayurvedic properties", len(props))
+        except Exception as exc:
+            logger.warning("[Scorer] Failed to load ayurvedic_properties.csv: %s", exc)
+    else:
+        logger.info("[Scorer] ayurvedic_properties.csv not found at %s", csv_path)
+    _AYURVEDIC_PROPS = props
+    return props
+
+
+# ---------------------------------------------------------------------------
+# Age / Season helpers
+# ---------------------------------------------------------------------------
+
+def _age_elevated_doshas(age: int | None) -> list[tuple[str, float]]:
+    """Return doshas that tend to accumulate at the patient's age."""
+    if age is None or age <= 0:
+        return []
+    for upper, dosha, weight in _AGE_DOSHA_PHASE:
+        if age <= upper:
+            return [(dosha, weight)]
+    return []
+
+
+def _season_elevated_doshas(month: int | None = None) -> list[tuple[str, float]]:
+    """Return doshas elevated by the current (or supplied) month."""
+    if month is None:
+        month = datetime.now().month
+    return _SEASON_DOSHA.get(month, [])
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _clamp(v: float, lo: float, hi: float) -> float:
+    return max(lo, min(hi, v))
+
+
+def resolve_weights() -> dict[str, float]:
+    """Load weights from settings, fall back to defaults if invalid."""
+    candidate = {
+        "dosha_rule":     float(getattr(settings, "DIET_WEIGHT_DOSHA_RULE",     _DEFAULT_WEIGHTS["dosha_rule"])),
+        "taste_dosha":    float(getattr(settings, "DIET_WEIGHT_TASTE_DOSHA",    _DEFAULT_WEIGHTS["taste_dosha"])),
+        "kg":             float(getattr(settings, "DIET_WEIGHT_KG",             _DEFAULT_WEIGHTS["kg"])),
+        "nutrient":       float(getattr(settings, "DIET_WEIGHT_NUTRIENT",       _DEFAULT_WEIGHTS["nutrient"])),
+        "viruddha":       float(getattr(settings, "DIET_WEIGHT_VIRUDDHA",       _DEFAULT_WEIGHTS["viruddha"])),
+        "pathya_apathya": float(getattr(settings, "DIET_WEIGHT_PATHYA_APATHYA", _DEFAULT_WEIGHTS["pathya_apathya"])),
+    }
+    total = sum(max(v, 0.0) for v in candidate.values())
+    if total <= 0:
+        logger.warning("Invalid DIET_WEIGHT_* values, using defaults.")
+        return dict(_DEFAULT_WEIGHTS)
+    return {k: max(v, 0.0) / total for k, v in candidate.items()}
+
+
+# ---------------------------------------------------------------------------
+# Value objects
+# ---------------------------------------------------------------------------
+
+@dataclass
+class ScoreComponents:
+    """All individual score components for one food item."""
+    composite_score: float
+    kg_score: float
+    aggravation_penalty: float
+    kg_component: float
+    rule_effect: str | None
+    rule_score: float
+    rule_component: float
+    taste_dosha_score: float         # NEW — rasa-based dosha compatibility
+    nutrient_alignment_score: float
+    viruddha_risk_penalty: float
+    pathya_apathya_class: str | None
+    pathya_apathya_reason: str | None
+    pathya_component: float
+
+
+@dataclass
+class PlanScore:
+    confidence: float      # 0..1
+    level: str             # "Low" | "Moderate" | "High"
+    composite_avg: float
+    kg_avg: float
+    viruddha_safety: float
+    cal_adequacy: float
+    balance_score: float
+
+
+# ---------------------------------------------------------------------------
+# Per-food scoring
+# ---------------------------------------------------------------------------
+
+class FoodScorer:
+    """
+    Computes ScoreComponents for a single food item.
+    All engines are called; results are weighted and summed.
+    Includes taste-dosha compatibility with age and seasonal modulation.
+    """
+
+    def __init__(
+        self,
+        dosha_engine: DoshaRuleEngine,
+        viruddha_engine: ViruddhaEngine,
+        pathya_engine: PathyaEngine,
+        kg_engine: KGRuleEngine,
+        weights: dict[str, float] | None = None,
+        patient_age: int | None = None,
+    ) -> None:
+        self._dosha = dosha_engine
+        self._viruddha = viruddha_engine
+        self._pathya = pathya_engine
+        self._kg = kg_engine
+        self._weights = weights or resolve_weights()
+        self._patient_age = patient_age
+        self._ayur_props = _load_ayurvedic_properties()
+        # Pre-compute age / season elevated doshas once per plan
+        self._age_elevated = _age_elevated_doshas(patient_age)
+        self._season_elevated = _season_elevated_doshas()
+
+    def _nutrient_alignment(self, food: Food, prakriti: str, dominant: list[str]) -> float:
+        """How well does this food's macros match prakriti-specific targets?"""
+        defaults: dict[str, dict[str, float]] = {
+            "Vata":  {"protein": 8.0, "carbs": 26.0, "fats": 6.0, "fiber": 4.0},
+            "Pitta": {"protein": 7.0, "carbs": 20.0, "fats": 5.0, "fiber": 5.0},
+            "Kapha": {"protein": 10.0, "carbs": 15.0, "fats": 3.0, "fiber": 6.0},
+        }
+        if not dominant:
+            dominant = ["Vata", "Pitta", "Kapha"]
+        targets: dict[str, float] = {}
+        for metric in ("protein", "carbs", "fats", "fiber"):
+            targets[metric] = sum(defaults[d][metric] for d in dominant) / len(dominant)
+        values = {
+            "protein": float(food.protein or 0.0),
+            "carbs":   float(food.carbs or 0.0),
+            "fats":    float(food.fats or 0.0),
+            "fiber":   float(food.fiber or 0.0),
+        }
+        per_metric = []
+        for metric, target in targets.items():
+            baseline = max(target, 1.0)
+            deviation = abs(values[metric] - target) / baseline
+            per_metric.append(max(0.0, 1.0 - min(deviation, 1.0)))
+        avg = sum(per_metric) / len(per_metric)
+        return (avg * 2.0) - 1.0  # map [0,1] → [-1, 1]
+
+    # ---------------------------------------------------------------
+    # Taste-Dosha Compatibility (Rasa → Dosha matrix + age + season)
+    # ---------------------------------------------------------------
+
+    def _resolve_rasa(self, food: Food) -> list[str]:
+        """Get rasa list from DB, falling back to ayurvedic_properties.csv."""
+        if food.rasa:
+            return list(food.rasa)
+        # Fallback: lookup by name (case-insensitive substring)
+        key = food.name.strip().lower()
+        props = self._ayur_props.get(key)
+        if props and props["rasa"]:
+            return [r.strip() for r in props["rasa"].split(",") if r.strip()]
+        # Try partial match (e.g., "Brown Rice" matches "rice")
+        for pkey, pval in self._ayur_props.items():
+            if pkey in key or key in pkey:
+                if pval["rasa"]:
+                    return [r.strip() for r in pval["rasa"].split(",") if r.strip()]
+        return []
+
+    def _taste_dosha_score(self, food: Food, dominant: list[str]) -> float:
+        """
+        Score a food based on its rasa (taste) and the patient's dominant doshas.
+
+        A food with rasa that *pacifies* the dominant dosha scores positively.
+        Age-phase and seasonal doshas contribute a secondary bonus/penalty.
+
+        Returns value in [-1.0, 1.0].
+        """
+        rasas = self._resolve_rasa(food)
+        if not rasas:
+            return 0.0  # unknown rasa → neutral
+
+        # Primary: how well does the food's taste pacify the prakriti doshas?
+        primary_sum = 0.0
+        count = 0
+        for rasa in rasas:
+            matrix_row = _TASTE_DOSHA_MATRIX.get(rasa)
+            if not matrix_row:
+                continue
+            for dosha in dominant:
+                effect = matrix_row.get(dosha, 0.0)
+                primary_sum += -effect  # invert: -1 (pacifies) → +1 (good)
+                count += 1
+
+        # Secondary: age-elevated doshas (smaller contribution)
+        age_sum = 0.0
+        for dosha, _wt in self._age_elevated:
+            if dosha in dominant:
+                continue  # already accounted in primary
+            for rasa in rasas:
+                row = _TASTE_DOSHA_MATRIX.get(rasa)
+                if row:
+                    age_sum += -row.get(dosha, 0.0) * 0.3  # 30% weight
+                    count += 1
+
+        # Tertiary: seasonal-elevated doshas (smaller contribution)
+        seasonal_sum = 0.0
+        for dosha, _wt in self._season_elevated:
+            if dosha in dominant:
+                continue  # already in primary
+            for rasa in rasas:
+                row = _TASTE_DOSHA_MATRIX.get(rasa)
+                if row:
+                    seasonal_sum += -row.get(dosha, 0.0) * 0.2  # 20% weight
+                    count += 1
+
+        if count == 0:
+            return 0.0
+
+        raw = (primary_sum + age_sum + seasonal_sum) / count
+        return _clamp(raw, -1.0, 1.0)
+
+    def score(
+        self,
+        food: Food,
+        prakriti: str,
+        dominant: list[str],
+        aggravating_set: set[str],
+    ) -> ScoreComponents:
+        w = self._weights
+
+        # --- Dosha rule component ---
+        dosha_result: ConstraintResult = self._dosha.check(food, dominant)
+        rule_effect = self._dosha.effect_for_food(food.name, dominant)
+        rule_score = dosha_result.score_delta
+        rule_component = _clamp(rule_score / 2.0, -1.0, 1.0)
+
+        # --- Taste-dosha component (NEW) ---
+        taste_dosha = self._taste_dosha_score(food, dominant)
+
+        # --- KG component ---
+        kg_score = self._kg.score_food(food.name, prakriti)
+        penalty = -1.5 if food.name.lower() in aggravating_set else 0.0
+        kg_component = _clamp((kg_score + penalty) / 3.0, -1.0, 1.0)
+
+        # --- Nutrient alignment ---
+        nutrient_score = self._nutrient_alignment(food, prakriti, dominant)
+
+        # --- Viruddha intrinsic risk ---
+        viruddha_risk = self._viruddha.intrinsic_risk_penalty(food.name)
+
+        # --- Pathya-Apathya ---
+        pathya_result: ConstraintResult = self._pathya.check(food, dominant)
+        pathya_class, pathya_reason = self._pathya.classify(food.name, dominant)
+        pa_score = pathya_result.score_delta
+        pathya_component = _clamp(pa_score * 2.5, -1.0, 1.0)
+
+        composite = (
+            w["dosha_rule"]     * rule_component
+            + w["taste_dosha"]  * taste_dosha
+            + w["kg"]           * kg_component
+            + w["nutrient"]     * nutrient_score
+            + w["viruddha"]     * viruddha_risk
+            + w["pathya_apathya"] * pathya_component
+        )
+
+        # ── Metadata-completeness discount ──
+        #   Foods with no rasa data AND no dosha rule are under-characterised.
+        #   Discount their score so fully-characterised foods are preferred.
+        has_rasa  = bool(food.rasa)
+        has_rule  = rule_effect is not None
+        has_nutri = bool(food.calories and food.protein is not None)
+        if not has_rasa and not has_rule:
+            composite *= 0.50       # heavy discount — almost unknown
+        elif not has_rasa or not has_rule:
+            composite *= 0.75       # partial discount
+        if not has_nutri:
+            composite *= 0.60       # no nutritional data at all
+
+        return ScoreComponents(
+            composite_score=composite,
+            kg_score=kg_score,
+            aggravation_penalty=penalty,
+            kg_component=kg_component,
+            rule_effect=rule_effect,
+            rule_score=rule_score,
+            rule_component=rule_component,
+            taste_dosha_score=taste_dosha,
+            nutrient_alignment_score=nutrient_score,
+            viruddha_risk_penalty=viruddha_risk,
+            pathya_apathya_class=pathya_class,
+            pathya_apathya_reason=pathya_reason,
+            pathya_component=pathya_component,
+        )
+
+
+# ---------------------------------------------------------------------------
+# Plan-level confidence
+# ---------------------------------------------------------------------------
+
+def compute_plan_confidence(
+    meal_builds: list[MealBuild],
+    prakriti: str,
+    dominant_doshas: list[str],
+) -> PlanScore:
+    """
+    Deterministic confidence score in [0, 1] using five factors:
+      - Average composite score of selected foods   (35 %)
+      - Average KG component                        (25 %)
+      - Viruddha safety (fewer violations = better) (15 %)
+      - Calorie adequacy vs dosha target            (15 %)
+      - Structural balance (PRIMARY present)        (10 %)
+    """
+    from app.services.diet.optimizer import get_category_group  # local import avoids circular
+    from app.services.diet.optimizer import ScoredEntry
+
+    all_entries: list[ScoredEntry] = [e for mb in meal_builds for e in mb.selected]
+    if not all_entries:
+        return PlanScore(confidence=0.0, level="Low", composite_avg=0.0,
+                         kg_avg=0.0, viruddha_safety=1.0, cal_adequacy=0.5, balance_score=0.0)
+
+    composite_avg = sum(e.composite_score for e in all_entries) / len(all_entries)
+    kg_avg = sum(e.kg_component for e in all_entries) / len(all_entries)
+
+    # Viruddha safety: penalise each per-entry intrinsic risk
+    viruddha_eng = ViruddhaEngine()
+    viruddha_pen_total = sum(
+        abs(min(0.0, viruddha_eng.intrinsic_risk_penalty(e.food.name)))
+        + abs(min(0.0, e.pairwise_viruddha_penalty))
+        for e in all_entries
+    )
+    viruddha_safety = _clamp(1.0 - (viruddha_pen_total / max(len(all_entries), 1)) / 2.0, 0.0, 1.0)
+
+    # Calorie adequacy
+    from app.services.diet.optimizer import _dry_cooked_factor  # local import avoids circular
+    daily_cal = sum(
+        (float(e.food.calories or 0.0)
+         * (_get_serving_grams_for(e.food.name, get_category_group(e.food.category, e.food.name)) / 100.0)
+         * _dry_cooked_factor(e.food.name))
+        for e in all_entries
+    )
+    cal_adequacy = 0.5
+    if dominant_doshas:
+        lo, hi = _DAILY_CAL_TARGETS.get(dominant_doshas[0], (1800, 2200))
+        if lo <= daily_cal <= hi:
+            cal_adequacy = 1.0
+        elif daily_cal < lo:
+            cal_adequacy = max(0.0, daily_cal / lo)
+        else:
+            overshoot = (daily_cal - hi) / hi
+            cal_adequacy = max(0.0, 1.0 - overshoot)
+
+    # Structural balance: does each meal have a PRIMARY?
+    balance_score = 0.0
+    for mb in meal_builds:
+        if mb.group_composition.get("PRIMARY", 0) >= 1:
+            balance_score += 0.33
+        if mb.group_composition.get("PROTEIN", 0) >= 1 or mb.group_composition.get("VEGETABLE", 0) >= 1:
+            balance_score += 0.17
+    balance_norm = _clamp(balance_score, 0.0, 1.0)
+
+    composite_norm = _clamp((composite_avg + 1.0) / 2.0, 0.0, 1.0)
+    kg_norm = _clamp((kg_avg + 1.0) / 2.0, 0.0, 1.0)
+
+    confidence = _clamp(
+        0.35 * composite_norm
+        + 0.25 * kg_norm
+        + 0.15 * viruddha_safety
+        + 0.15 * cal_adequacy
+        + 0.10 * balance_norm,
+        0.0, 1.0,
+    )
+    level = "High" if confidence >= 0.75 else ("Moderate" if confidence >= 0.40 else "Low")
+    logger.debug("[Scorer] confidence=%.4f level=%s", confidence, level)
+
+    return PlanScore(
+        confidence=confidence,
+        level=level,
+        composite_avg=composite_avg,
+        kg_avg=kg_avg,
+        viruddha_safety=viruddha_safety,
+        cal_adequacy=cal_adequacy,
+        balance_score=balance_norm,
+    )
+
+
+def collect_plan_warnings(
+    meal_builds: list[MealBuild],
+    kg_warnings: list[Warning],
+    plan_score: PlanScore,
+    dominant_doshas: list[str],
+) -> list[Warning]:
+    """
+    Aggregate all structured warnings from all meals + KG.
+    Adds a calorie-shortfall warning if adequacy < 0.6.
+    """
+    warnings: list[Warning] = []
+    seen: set[str] = set()
+
+    def _add(w: Warning) -> None:
+        key = f"{w.type}::{w.food or ''}::{w.message}"
+        if key not in seen:
+            seen.add(key)
+            warnings.append(w)
+
+    for mb in meal_builds:
+        for w in mb.viruddha_warnings:
+            _add(w)
+
+    for w in kg_warnings:
+        _add(w)
+
+    if plan_score.cal_adequacy < 0.6:
+        dosha_str = "/".join(dominant_doshas) if dominant_doshas else "given"
+        _add(Warning(
+            type="calorie_shortfall",
+            severity="medium",
+            message=(
+                f"Unable to fully meet calorie target for {dosha_str} constitution "
+                f"without violating pathya constraints. "
+                f"Adequacy: {plan_score.cal_adequacy:.0%}."
+            ),
+        ))
+
+    return warnings
+
+
+# ---------------------------------------------------------------------------
+# Serving helper (imported from optimizer to avoid duplication)
+# ---------------------------------------------------------------------------
+
+def _get_serving_grams_for(food_name: str, category_group: str) -> float:
+    from app.services.diet.optimizer import get_serving_grams
+    return get_serving_grams(food_name, category_group)

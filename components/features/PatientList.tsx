@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import Link from "next/link";
-import { Search, Plus, FileText, MoreHorizontal, Info } from "lucide-react";
+import { Search, Plus, UserRound, ClipboardList, Info } from "lucide-react";
 import { CreatePatientModal } from "@/components/features/CreatePatientModal";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 import { useAuth } from "@/contexts/AuthContext";
@@ -186,18 +186,19 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                                                 ) : (
                                                     <>
                                                         <Link
-                                                            href={`/doctor/patient/${patient.id}`}
+                                                            href={`/doctor/patient/${patient.id}?view=profile`}
                                                             className="p-2 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition"
                                                             title="View Profile"
                                                         >
-                                                            <FileText size={18} />
+                                                            <UserRound size={18} />
                                                         </Link>
-                                                        <button
-                                                            onClick={() => alert("More actions coming soon!")}
-                                                            className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition"
+                                                        <Link
+                                                            href={`/doctor/patient/${patient.id}?view=prakriti#prakriti-assessment`}
+                                                            className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition"
+                                                            title="Prakriti Assessment"
                                                         >
-                                                            <MoreHorizontal size={18} />
-                                                        </button>
+                                                            <ClipboardList size={18} />
+                                                        </Link>
                                                     </>
                                                 )}
                                             </div>

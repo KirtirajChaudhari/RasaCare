@@ -1,0 +1,161 @@
+# Pathya-Apathya Rules for Ayurvedic Diet Recommendations
+# Source: DOCX Critical Review on Ayurvedic Principles of Diet & Nutrition (BHU)
+#         + Base Paper + Classical Texts
+#
+# Pathya = Wholesome (bonus score)
+# Apathya = Unwholesome (penalty score)
+#
+# Format: Dosha,FoodPattern,Classification,Reason
+# FoodPattern can be exact food name, category, or partial match keyword
+
+Dosha,FoodPattern,Classification,Reason
+# ─────────────────────────────────────────────────────────────────────────────
+# VATA DOSHA
+# ─────────────────────────────────────────────────────────────────────────────
+# Pathya (Wholesome for Vata)
+Vata,rice,Pathya,Sweet and grounding
+Vata,wheat,Pathya,Sweet and nourishing
+Vata,ghee,Pathya,Lubricating and nourishing
+Vata,milk,Pathya,Sweet and calming
+Vata,mung,Pathya,Easy to digest legume
+Vata,almond,Pathya,Nourishing and grounding
+Vata,cashew,Pathya,Sweet and grounding
+Vata,walnut,Pathya,Nourishing oil-rich nut
+Vata,sesame,Pathya,Warming and lubricating
+Vata,banana,Pathya,Sweet and grounding fruit
+Vata,mango,Pathya,Sweet and nourishing
+Vata,papaya,Pathya,Digestive and sweet
+Vata,dates,Pathya,Sweet and energy-giving
+Vata,carrot,Pathya,Sweet root vegetable
+Vata,beet,Pathya,Sweet root vegetable
+Vata,sweet potato,Pathya,Sweet and grounding
+Vata,avocado,Pathya,Oily and nourishing
+Vata,egg,Pathya,Nourishing protein
+Vata,chicken,Pathya,Light and nourishing meat
+Vata,fish,Pathya,Easily digestible protein
+Vata,ginger,Pathya,Warming digestive
+Vata,cinnamon,Pathya,Warming spice
+Vata,cumin,Pathya,Digestive spice
+Vata,asafoetida,Pathya,Anti-vata spice
+# Apathya (Unwholesome for Vata)
+Vata,millet,Apathya,Light and drying
+Vata,ragi,Apathya,Light and drying
+Vata,bajra,Apathya,Light and drying
+Vata,jowar,Apathya,Light and drying
+Vata,barley,Apathya,Light and drying
+Vata,corn,Apathya,Light and drying
+Vata,raw salad,Apathya,Cold and hard to digest
+Vata,cabbage,Apathya,Gas-producing
+Vata,cauliflower,Apathya,Gas-producing
+Vata,broccoli,Apathya,Gas-producing
+Vata,bitter gourd,Apathya,Bitter increases Vata
+Vata,green peas,Apathya,Gas-producing
+Vata,beans,Apathya,Gas-producing
+Vata,chickpea,Apathya,Gas-producing
+Vata,apple,Apathya,Astringent fruit
+Vata,pomegranate,Apathya,Astringent fruit
+Vata,cranberry,Apathya,Astringent and light
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PITTA DOSHA
+# ─────────────────────────────────────────────────────────────────────────────
+# Pathya (Wholesome for Pitta)
+Pitta,rice,Pathya,Cooling and sweet
+Pitta,wheat,Pathya,Cooling grain
+Pitta,barley,Pathya,Cooling and light
+Pitta,milk,Pathya,Cooling and sweet
+Pitta,ghee,Pathya,Cooling fat
+Pitta,coconut,Pathya,Cooling and sweet
+Pitta,coconut oil,Pathya,Cooling oil
+Pitta,cucumber,Pathya,Cooling vegetable
+Pitta,lettuce,Pathya,Cooling green
+Pitta,bitter gourd,Pathya,Bitter cools Pitta
+Pitta,asparagus,Pathya,Cooling vegetable
+Pitta,zucchini,Pathya,Cooling and sweet
+Pitta,pumpkin,Pathya,Sweet and cooling
+Pitta,watermelon,Pathya,Cooling fruit
+Pitta,grape,Pathya,Sweet and cooling
+Pitta,pomegranate,Pathya,Cooling and astringent
+Pitta,apple,Pathya,Sweet and cooling
+Pitta,pear,Pathya,Sweet and cooling
+Pitta,melon,Pathya,Sweet and cooling
+Pitta,mint,Pathya,Cooling herb
+Pitta,coriander,Pathya,Cooling spice
+Pitta,fennel,Pathya,Cooling digestive
+Pitta,cardamom,Pathya,Cooling spice
+Pitta,turmeric,Pathya,Bitter and cooling
+Pitta,neem,Pathya,Bitter and cooling
+# Apathya (Unwholesome for Pitta)
+Pitta,chili,Apathya,Too heating
+Pitta,pepper,Apathya,Heating spice
+Pitta,mustard,Apathya,Heating
+Pitta,ginger,Apathya,Heating (in excess)
+Pitta,garlic,Apathya,Heating
+Pitta,onion,Apathya,Heating (raw)
+Pitta,tomato,Apathya,Sour and heating
+Pitta,citrus,Apathya,Sour
+Pitta,lemon,Apathya,Sour (in excess)
+Pitta,vinegar,Apathya,Sour and fermented
+Pitta,yogurt,Apathya,Sour and heating
+Pitta,pickle,Apathya,Sour and salty
+Pitta,alcohol,Apathya,Heating
+Pitta,fermented,Apathya,Sour
+Pitta,fried,Apathya,Oily and heating
+Pitta,sesame,Apathya,Heating oil
+Pitta,mustard oil,Apathya,Very heating
+Pitta,peanut,Apathya,Heating
+Pitta,red meat,Apathya,Heating
+
+# ─────────────────────────────────────────────────────────────────────────────
+# KAPHA DOSHA
+# ─────────────────────────────────────────────────────────────────────────────
+# Pathya (Wholesome for Kapha)
+Kapha,millet,Pathya,Light and drying
+Kapha,ragi,Pathya,Light and scraping
+Kapha,bajra,Pathya,Light with heating quality
+Kapha,jowar,Pathya,Light grain
+Kapha,barley,Pathya,Light and drying
+Kapha,buckwheat,Pathya,Light grain
+Kapha,corn,Pathya,Light and drying
+Kapha,honey,Pathya,Scraping property
+Kapha,ginger,Pathya,Heating digestive
+Kapha,pepper,Pathya,Heating and light
+Kapha,chili,Pathya,Kapha-reducing
+Kapha,turmeric,Pathya,Bitter and light
+Kapha,mustard,Pathya,Heating and light
+Kapha,garlic,Pathya,Heating
+Kapha,bitter gourd,Pathya,Bitter reduces Kapha
+Kapha,leafy greens,Pathya,Light and bitter
+Kapha,spinach,Pathya,Light green
+Kapha,cabbage,Pathya,Light vegetable
+Kapha,asparagus,Pathya,Light vegetable
+Kapha,beans,Pathya,Light protein
+Kapha,lentils,Pathya,Light protein
+Kapha,moong,Pathya,Light and easy to digest
+Kapha,apple,Pathya,Light fruit
+Kapha,pear,Pathya,Light fruit
+Kapha,pomegranate,Pathya,Astringent fruit
+Kapha,cranberry,Pathya,Light and astringent
+# Apathya (Unwholesome for Kapha)
+Kapha,rice,Apathya,Heavy and sweet
+Kapha,wheat,Apathya,Heavy grain
+Kapha,oats,Apathya,Heavy and mucus-forming
+Kapha,dairy,Apathya,Heavy and mucus-forming
+Kapha,milk,Apathya,Heavy (except goat milk)
+Kapha,cheese,Apathya,Heavy and mucus-forming
+Kapha,butter,Apathya,Heavy fat
+Kapha,ghee,Apathya,Heavy (in excess)
+Kapha,yogurt,Apathya,Heavy and mucus-forming
+Kapha,ice cream,Apathya,Cold and heavy
+Kapha,banana,Apathya,Heavy and sweet
+Kapha,mango,Apathya,Sweet and heavy
+Kapha,watermelon,Apathya,Watery and sweet
+Kapha,dates,Apathya,Sweet and heavy
+Kapha,sweet potato,Apathya,Sweet and heavy
+Kapha,avocado,Apathya,Heavy and oily
+Kapha,nut,Apathya,Heavy and oily
+Kapha,coconut,Apathya,Heavy
+Kapha,sugar,Apathya,Sweet increases Kapha
+Kapha,salt,Apathya,Retains water
+Kapha,fried,Apathya,Heavy and oily
+Kapha,cold drinks,Apathya,Cold and heavy

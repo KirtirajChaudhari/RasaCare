@@ -1,135 +1,160 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Leaf } from "lucide-react";
+import { ArrowRight, Leaf, ShieldCheck, FlaskConical, BookOpenText } from "lucide-react";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 
 const headingFont = Cormorant_Garamond({ subsets: ["latin"], weight: ["600", "700"] });
 const bodyFont = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
+// Ayurvedic herbs & spices still life — mortar, turmeric, dried botanicals
 const heroBackgroundImage =
-    "https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=2000&q=80";
+    "https://images.unsplash.com/photo-1515023115689-589c33041d3c?auto=format&fit=crop&w=2000&q=80";
+
+const features = [
+    {
+        icon: Leaf,
+        title: "Dosha Intelligence",
+        desc: "AI-driven Prakriti analysis balancing Vata, Pitta & Kapha for every patient.",
+    },
+    {
+        icon: FlaskConical,
+        title: "Nutrient Analytics",
+        desc: "Deep nutritional profiling fused with classical Ayurvedic food properties.",
+    },
+    {
+        icon: BookOpenText,
+        title: "Personalised Plans",
+        desc: "Printable, season-aware diet prescriptions tailored to individual constitutions.",
+    },
+    {
+        icon: ShieldCheck,
+        title: "Clinical-Grade Records",
+        desc: "Secure patient management, prescription logs, and audit-ready history.",
+    },
+];
 
 export default function Home() {
-    const handleDemoMode = () => {
-        localStorage.setItem("isDemo", "true");
-        window.location.href = "/login";
-    };
-
     return (
         <main
-            className={`${bodyFont.className} relative min-h-screen overflow-hidden bg-[#f2efe6] text-white`}
+            className={`${bodyFont.className} relative min-h-screen overflow-hidden bg-[#0e2d1e] text-white`}
         >
+            {/* ── Background ──────────────────────────────────────────── */}
             <div className="absolute inset-0" aria-hidden="true">
                 <div
                     className="absolute inset-0"
                     style={{
                         backgroundImage: `url(${heroBackgroundImage})`,
                         backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        filter: "saturate(1.2) contrast(1.05)",
+                        backgroundPosition: "center top",
+                        filter: "saturate(0.9) brightness(0.55)",
                     }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0c3c2e]/90 via-[#154d36]/85 to-[#f2efe6]/90" />
+                {/* Deep forest-green + warm gold gradient layer */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0a2618]/85 via-[#113626]/75 to-[#1a4a2a]/80" />
+                {/* Subtle gold accent top-right */}
                 <div
-                    className="absolute inset-0 opacity-30"
+                    className="absolute inset-0 opacity-25"
                     style={{
                         backgroundImage:
-                            "radial-gradient(circle at 15% 20%, rgba(255,255,255,0.45), transparent 45%), radial-gradient(circle at 80% 0%, rgba(226,194,118,0.35), transparent 35%)",
+                            "radial-gradient(ellipse at 85% 5%, rgba(213,175,75,0.55), transparent 45%), radial-gradient(ellipse at 10% 90%, rgba(255,255,255,0.08), transparent 40%)",
                     }}
                 />
-                <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#f2efe6] to-transparent" />
+                {/* Bottom fade into page */}
+                <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0a2618] to-transparent" />
             </div>
 
-            <div className="relative z-10 flex min-h-screen items-center justify-center px-6 py-16">
-                <div className="w-full max-w-6xl grid gap-12 lg:grid-cols-[1.15fr,0.85fr] items-center">
-                    <div className="space-y-8">
-                        <p className="text-sm uppercase tracking-[0.45em] text-amber-200/80">
-                            Ayurvedic Intelligence
-                        </p>
-                        <div className="space-y-6">
-                            <h1
-                                className={`${headingFont.className} text-4xl md:text-6xl leading-tight text-[#fff8ef] drop-shadow-lg`}
-                            >
-                                The Future of Ayurvedic Nutrition
-                            </h1>
-                            <p className="text-lg md:text-xl text-[#f6f1df] max-w-2xl">
-                                RasaCare integrates ancient wisdom with modern science to help you create personalized,
-                                dosha-balanced diet plans for your clients.
-                            </p>
-                        </div>
-
-                        <div className="rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-lg shadow-2xl max-w-3xl">
-                            <div className="flex items-start gap-4">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-200/20 text-amber-100">
-                                    <Leaf size={24} />
-                                </div>
-                                <div className="space-y-2">
-                                    <p className={`${headingFont.className} text-2xl text-amber-100`}>
-                                        A Holistic Approach to Wellness
-                                    </p>
-                                    <p className="text-sm text-[#fefcf3]">
-                                        Manage patients, analyze nutrients, and generate holistic diet plans effortlessly.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="flex flex-wrap gap-4">
-                            <Link
-                                href="/register"
-                                className="flex items-center gap-2 rounded-full bg-amber-300 px-8 py-3 font-semibold text-[#1d2b20] shadow-xl shadow-amber-900/20 transition hover:bg-amber-200"
-                            >
-                                Get Started for Free
-                                <ArrowRight size={18} />
-                            </Link>
-                            <Link
-                                href="/login"
-                                className="rounded-full border border-white/50 px-8 py-3 font-semibold text-white transition hover:bg-white/10"
-                            >
-                                Login to Portal
-                            </Link>
-                            <button
-                                onClick={handleDemoMode}
-                                className="rounded-full border border-transparent px-8 py-3 font-semibold text-amber-100 transition hover:bg-white/10"
-                            >
-                                Demo Mode
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="relative">
-                        <div className="rounded-[32px] border border-white/30 bg-[#fdf9f0]/90 p-8 text-[#1f2617] shadow-2xl">
-                            <p className={`${headingFont.className} text-3xl text-[#224d39]`}>
-                                Crafted for Ayurvedic Experts
-                            </p>
-                            <p className="mt-4 text-base text-[#4a4d3c]">
-                                Visualize dosha balance, prescribe healing herbs, and deliver printable plans enriched with
-                                nutrient intelligence and seasonal guidance.
-                            </p>
-                            <div className="mt-8 grid gap-6 md:grid-cols-2">
-                                <div className="rounded-2xl bg-white/80 p-4 shadow-md">
-                                    <p className="text-sm text-[#7c6f57]">Patient Journeys</p>
-                                    <p className="text-3xl font-semibold text-[#1f382a]">+180</p>
-                                    <span className="text-xs text-[#7c6f57]">Active holistic plans</span>
-                                </div>
-                                <div className="rounded-2xl bg-white/80 p-4 shadow-md">
-                                    <p className="text-sm text-[#7c6f57]">Herbal Insights</p>
-                                    <p className="text-3xl font-semibold text-[#1f382a]">65+</p>
-                                    <span className="text-xs text-[#7c6f57]">Curated botanicals</span>
-                                </div>
-                            </div>
-                            <div className="mt-8 rounded-2xl border border-dashed border-[#d8c8a8] p-5 text-sm text-[#4a4d3c]">
-                                Syncs seamlessly with your patient dashboards, prescription logs, and PDF plan generator.
-                            </div>
-                        </div>
-                    </div>
+            {/* ── Nav strip ───────────────────────────────────────────── */}
+            <div className="relative z-10 flex items-center justify-between px-8 py-5 max-w-7xl mx-auto">
+                <span className={`${headingFont.className} text-2xl text-amber-200 tracking-wide`}>
+                    RasaCare
+                </span>
+                <div className="flex gap-3">
+                    <Link
+                        href="/login"
+                        className="rounded-full border border-white/30 px-5 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10"
+                    >
+                        Sign In
+                    </Link>
+                    <Link
+                        href="/register"
+                        className="rounded-full bg-amber-400 px-5 py-2 text-sm font-semibold text-[#1a2e1a] shadow-lg transition hover:bg-amber-300"
+                    >
+                        Register
+                    </Link>
                 </div>
             </div>
 
-            <div className="relative z-10 pb-8 text-center text-sm text-white/70">
-                © 2026 RasaCare. All rights reserved.
+            {/* ── Hero ────────────────────────────────────────────────── */}
+            <div className="relative z-10 flex flex-col items-center justify-center px-6 pt-16 pb-24 text-center max-w-4xl mx-auto">
+                <span className="mb-5 inline-block rounded-full border border-amber-300/40 bg-amber-300/10 px-5 py-1.5 text-xs uppercase tracking-[0.4em] text-amber-200">
+                    Ayurvedic Clinical Intelligence
+                </span>
+
+                <h1 className={`${headingFont.className} text-5xl md:text-7xl leading-[1.1] text-[#fff8ef] drop-shadow-xl mb-6`}>
+                    The Future of<br />
+                    <span className="text-amber-300">Ayurvedic Nutrition</span>
+                </h1>
+
+                <p className="text-lg md:text-xl text-[#d8f0e0]/80 max-w-2xl mb-10">
+                    RasaCare fuses classical Ayurvedic wisdom with modern nutrient science — empowering practitioners to deliver precise, dosha-balanced diet care.
+                </p>
+
+                <div className="flex flex-wrap justify-center gap-4 mb-16">
+                    <Link
+                        href="/register"
+                        className="flex items-center gap-2 rounded-full bg-amber-400 px-9 py-3.5 font-semibold text-[#1a2e1a] shadow-xl shadow-amber-900/30 transition hover:bg-amber-300"
+                    >
+                        Get Started
+                        <ArrowRight size={18} />
+                    </Link>
+                    <Link
+                        href="/login"
+                        className="rounded-full border border-white/40 px-9 py-3.5 font-semibold text-white transition hover:bg-white/10"
+                    >
+                        Practitioner Login
+                    </Link>
+                </div>
+
+                {/* Feature Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-5xl text-left">
+                    {features.map(({ icon: Icon, title, desc }) => (
+                        <div
+                            key={title}
+                            className="rounded-2xl border border-white/15 bg-white/8 p-5 backdrop-blur-sm hover:bg-white/12 transition"
+                            style={{ background: "rgba(255,255,255,0.06)" }}
+                        >
+                            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-amber-300/20 text-amber-200">
+                                <Icon size={18} />
+                            </div>
+                            <p className={`${headingFont.className} text-lg text-amber-100 mb-1`}>{title}</p>
+                            <p className="text-xs text-white/60 leading-relaxed">{desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* ── Stats bar ───────────────────────────────────────────── */}
+            <div className="relative z-10 border-t border-white/10 bg-black/20 backdrop-blur-sm">
+                <div className="mx-auto max-w-4xl grid grid-cols-3 divide-x divide-white/10 py-6 text-center">
+                    {[
+                        { val: "65+", label: "Curated Botanicals" },
+                        { val: "3", label: "Dosha Profiles" },
+                        { val: "100%", label: "Evidence-Backed" },
+                    ].map(({ val, label }) => (
+                        <div key={label} className="px-6">
+                            <p className={`${headingFont.className} text-3xl text-amber-300`}>{val}</p>
+                            <p className="text-xs text-white/50 mt-1">{label}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* ── Footer ──────────────────────────────────────────────── */}
+            <div className="relative z-10 py-6 text-center text-xs text-white/30">
+                © 2026 RasaCare · All rights reserved
             </div>
         </main>
     );
 }
+

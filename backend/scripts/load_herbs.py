@@ -64,6 +64,9 @@ def parse_herb_payload(record: dict) -> dict | None:
     }
 
 
+BATCH_SIZE = 25
+
+
 async def load_herbs(json_path: Path) -> None:
     if not json_path.exists():
         raise FileNotFoundError(f"Herbs JSON file not found: {json_path}")
@@ -82,7 +85,8 @@ async def load_herbs(json_path: Path) -> None:
         existing_names_result = await session.execute(select(func.lower(Herb.name)))
         existing_names = {name for name in existing_names_result.scalars().all() if name}
 
-        seen_in_file = set()
+        seen_in_file: set[str] = set()
+        batch: list[Herb] = []
         total = len(records)
 
         for index, record in enumerate(records, start=1):
@@ -95,24 +99,36 @@ async def load_herbs(json_path: Path) -> None:
             normalized_name = payload["name"].lower()
             if normalized_name in existing_names or normalized_name in seen_in_file:
                 skipped += 1
-                if index % 50 == 0 or index == total:
-                    logger.info("[%s/%s] Progress: inserted=%s skipped=%s failed=%s", index, total, inserted, skipped, failed)
                 continue
 
-            herb = Herb(**payload)
-            session.add(herb)
+            batch.append(Herb(**payload))
+            seen_in_file.add(normalized_name)
+
+            if len(batch) >= BATCH_SIZE or index == total:
+                try:
+                    session.add_all(batch)
+                    await session.commit()
+                    inserted += len(batch)
+                    existing_names.update(h.name.lower() for h in batch)
+                except Exception as exc:
+                    await session.rollback()
+                    failed += len(batch)
+                    logger.error("Batch commit failed near record %s: %s", index, exc)
+                batch = []
+
+                logger.info("[%s/%s] Progress: inserted=%s skipped=%s failed=%s",
+                            index, total, inserted, skipped, failed)
+
+        # flush any remaining records in the last partial batch
+        if batch:
             try:
+                session.add_all(batch)
                 await session.commit()
-                inserted += 1
-                existing_names.add(normalized_name)
-                seen_in_file.add(normalized_name)
+                inserted += len(batch)
             except Exception as exc:
                 await session.rollback()
-                failed += 1
-                logger.error("[%s/%s] Failed insert for '%s': %s", index, total, payload["name"], exc)
-
-            if index % 50 == 0 or index == total:
-                logger.info("[%s/%s] Progress: inserted=%s skipped=%s failed=%s", index, total, inserted, skipped, failed)
+                failed += len(batch)
+                logger.error("Final batch commit failed: %s", exc)
 
     print("Herbs load summary")
     print(f"inserted: {inserted}")
@@ -121,7 +137,17 @@ async def load_herbs(json_path: Path) -> None:
 
 
 def default_herbs_json_path() -> Path:
-    return Path(__file__).resolve().parents[2] / "herb-database-main" / "herb.json"
+    """Prefer merged herbs dump if present, otherwise fall back to the bundled base list."""
+    root = Path(__file__).resolve().parents[2]
+    candidates = [
+        Path(__file__).resolve().parents[1] / "data" / "herbs_merged.json",
+        root / "herb-database-main" / "herb.json",
+        root / "Dataset" / "herb-database-main" / "herb-database-main" / "herb.json",
+    ]
+    for path in candidates:
+        if path.exists():
+            return path
+    return candidates[1]
 
 
 async def run() -> None:

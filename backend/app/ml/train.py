@@ -19,9 +19,11 @@ from typing import Dict
 import joblib
 import matplotlib.pyplot as plt
 import numpy as np
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import LabelEncoder
 from xgboost import XGBClassifier
 
 from app.ml.preprocessing import (
@@ -43,8 +45,15 @@ FEATURE_IMPORTANCE_PLOT = MODEL_DIR / "prakriti_feature_importance.png"
 
 
 def _build_model(random_state: int) -> Pipeline:
+    """
+    Build a calibrated XGBoost pipeline.
+
+    The base XGBoost classifier is wrapped with CalibratedClassifierCV
+    (isotonic regression, cv=3) so that predict_proba() returns
+    well-calibrated probabilities — crucial for dual-dosha detection.
+    """
     preprocessor = build_preprocessing_pipeline()
-    classifier = XGBClassifier(
+    base_classifier = XGBClassifier(
         objective="multi:softprob",
         eval_metric="mlogloss",
         num_class=len(PRAKRITI_CLASSES),
@@ -58,8 +67,15 @@ def _build_model(random_state: int) -> Pipeline:
         random_state=random_state,
         n_jobs=-1,
     )
-
-    return Pipeline(steps=[("preprocessor", preprocessor), ("classifier", classifier)])
+    # Calibrate probabilities so they reflect true likelihoods.
+    # cv=3 performs 3 internal folds; method='isotonic' is non-parametric
+    # and works well with multi-class outputs.
+    calibrated_classifier = CalibratedClassifierCV(
+        estimator=base_classifier,
+        cv=3,
+        method="isotonic",
+    )
+    return Pipeline(steps=[("preprocessor", preprocessor), ("classifier", calibrated_classifier)])
 
 
 def _persist_metrics(metrics: Dict[str, object]) -> None:
@@ -70,14 +86,27 @@ def _persist_metrics(metrics: Dict[str, object]) -> None:
 
 def _plot_feature_importance(model: Pipeline) -> None:
     try:
-        classifier: XGBClassifier = model.named_steps["classifier"]
+        classifier = model.named_steps["classifier"]
         preprocessor = model.named_steps["preprocessor"]
     except KeyError:  # pragma: no cover - only triggered if pipeline changes
         LOGGER.warning("Unable to extract feature importances: unexpected pipeline layout")
         return
 
+    # CalibratedClassifierCV wraps the real estimator — unwrap it
+    base = classifier
+    if isinstance(base, CalibratedClassifierCV):
+        base = base.estimator
+    if not hasattr(base, "feature_importances_"):
+        # After calibration the internal estimator is not fitted directly;
+        # grab from the first calibrated_classifier if possible.
+        try:
+            base = classifier.calibrated_classifiers_[0].estimator
+        except (AttributeError, IndexError):
+            LOGGER.warning("Cannot extract feature importances from calibrated model")
+            return
+
     feature_names = get_feature_names(preprocessor)
-    importances = classifier.feature_importances_
+    importances = base.feature_importances_
     if importances.size == 0:
         LOGGER.warning("Classifier did not expose feature importances")
         return
@@ -99,42 +128,45 @@ def train(random_state: int = 42, test_size: float = 0.2) -> Dict[str, object]:
     LOGGER.info("Loading Ayurvedic datasets ...")
     df = load_training_dataframe()
     X, y = split_features_labels(df)
+    label_encoder = LabelEncoder()
+    y_encoded = label_encoder.fit_transform(y)
 
     model = _build_model(random_state)
 
     LOGGER.info("Splitting dataset (test_size=%.2f, stratified)", test_size)
     X_train, X_valid, y_train, y_valid = train_test_split(
         X,
-        y,
+        y_encoded,
         test_size=test_size,
-        stratify=y,
+        stratify=y_encoded,
         random_state=random_state,
     )
 
-    LOGGER.info("Training XGBoost classifier on %d samples", len(X_train))
+    LOGGER.info("Training calibrated XGBoost classifier on %d samples", len(X_train))
     model.fit(X_train, y_train)
 
     LOGGER.info("Evaluating ...")
-    y_pred = model.predict(X_valid)
-    y_proba = model.predict_proba(X_valid)
+    y_pred_encoded = model.predict(X_valid)
+    y_pred = label_encoder.inverse_transform(y_pred_encoded)
+    y_valid_labels = label_encoder.inverse_transform(y_valid)
 
     skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state)
-    cv_scores = cross_val_score(model, X, y, cv=skf, scoring="accuracy")
+    cv_scores = cross_val_score(model, X, y_encoded, cv=skf, scoring="accuracy")
 
     metrics = {
-        "accuracy": float(accuracy_score(y_valid, y_pred)),
+        "accuracy": float(accuracy_score(y_valid_labels, y_pred)),
         "cross_val_accuracy_mean": float(np.mean(cv_scores)),
         "cross_val_accuracy_std": float(np.std(cv_scores)),
-        "classification_report": classification_report(y_valid, y_pred, output_dict=True),
-        "confusion_matrix": confusion_matrix(y_valid, y_pred, labels=PRAKRITI_CLASSES).tolist(),
-        "labels": PRAKRITI_CLASSES,
+        "classification_report": classification_report(y_valid_labels, y_pred, output_dict=True),
+        "confusion_matrix": confusion_matrix(y_valid_labels, y_pred, labels=list(label_encoder.classes_)).tolist(),
+        "labels": list(label_encoder.classes_),
     }
 
     LOGGER.info("Accuracy: %.3f | CV mean: %.3f (+/- %.3f)", metrics["accuracy"], metrics["cross_val_accuracy_mean"], metrics["cross_val_accuracy_std"])
 
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    joblib.dump(model, MODEL_PATH)
-    LOGGER.info("Persisted model to %s", MODEL_PATH)
+    joblib.dump({"model": model, "label_encoder": label_encoder, "calibrated": True}, MODEL_PATH)
+    LOGGER.info("Persisted calibrated model to %s", MODEL_PATH)
 
     _persist_metrics(metrics)
     _plot_feature_importance(model)

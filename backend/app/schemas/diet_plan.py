@@ -41,3 +41,36 @@ class DietPlanOut(DietPlanBase):
 
     class Config:
         from_attributes = True
+
+
+class WarningOverrideItem(BaseModel):
+    index: int
+    overridden: bool = False
+    reason: Optional[str] = None
+
+
+class DietEditedMeals(BaseModel):
+    breakfast: List[str] = []
+    lunch: List[str] = []
+    dinner: List[str] = []
+
+
+class DietOverridesPayload(BaseModel):
+    kg: List[WarningOverrideItem] = []
+    viruddha: List[WarningOverrideItem] = []
+
+
+class SaveEditedDietPlanRequest(BaseModel):
+    patient_id: UUID
+    original_plan_id: UUID
+    meals: DietEditedMeals
+    overrides: DietOverridesPayload
+    doctor_notes: Optional[str] = None
+
+
+class SaveEditedDietPlanResponse(BaseModel):
+    diet_plan_id: UUID
+    version_id: UUID
+    version_number: str
+    saved_at: datetime
+    meal_plan: Dict[str, Any]

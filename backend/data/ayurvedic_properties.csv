@@ -1,0 +1,1065 @@
+item,rasa,virya,vipaka
+Rice,Sweet,Cooling,Sweet
+Wheat,Sweet,Cooling,Sweet
+Barley,"Sweet, Astringent",Cooling,Sweet
+Mung Dal,"Sweet, Astringent",Cooling,Sweet
+Black Gram,Sweet,Heating,Sweet
+Kidney Beans,Sweet,Heating,Pungent
+Milk,Sweet,Cooling,Sweet
+Ghee,Sweet,Cooling,Sweet
+Butter,Sweet,Cooling,Sweet
+Honey,"Sweet, Astringent",Heating,Sweet
+Jaggery,Sweet,Heating,Sweet
+Sugarcane Juice,Sweet,Cooling,Sweet
+Apple,"Sweet, Astringent",Cooling,Sweet
+Banana,Sweet,Cooling,Sweet
+Mango,Sweet,Heating,Sweet
+Pomegranate,"Sweet, Astringent",Cooling,Sweet
+Grapes,"Sweet, Astringent",Cooling,Sweet
+Orange,"Sour, Sweet",Cooling,Sour
+Lemon,Sour,Heating,Sour
+Guava,"Sweet, Astringent",Cooling,Sweet
+Papaya,Sweet,Heating,Sweet
+Watermelon,Sweet,Cooling,Sweet
+Cucumber,Sweet,Cooling,Sweet
+Carrot,Sweet,Heating,Sweet
+Beetroot,Sweet,Cooling,Sweet
+Spinach,"Bitter, Astringent",Cooling,Pungent
+Fenugreek Leaves,Bitter,Heating,Pungent
+Mustard Greens,"Pungent, Bitter",Heating,Pungent
+Cabbage,"Sweet, Astringent",Cooling,Sweet
+Cauliflower,"Sweet, Astringent",Cooling,Sweet
+Tomato,Sour,Heating,Sour
+Onion,"Pungent, Sweet",Heating,Sweet
+Garlic,Pungent,Heating,Pungent
+Ginger,"Pungent, Sweet",Heating,Sweet
+Turmeric,"Bitter, Pungent",Heating,Pungent
+Black Pepper,Pungent,Heating,Pungent
+Cumin,"Pungent, Bitter",Heating,Pungent
+Coriander,"Sweet, Astringent",Cooling,Sweet
+Fennel,Sweet,Cooling,Sweet
+Clove,Pungent,Heating,Pungent
+Cinnamon,"Sweet, Pungent",Heating,Sweet
+Cardamom,Sweet,Cooling,Sweet
+Nutmeg,"Astringent, Bitter",Heating,Pungent
+Sesame Seeds,"Sweet, Bitter",Heating,Sweet
+Almonds,Sweet,Heating,Sweet
+Walnuts,"Bitter, Astringent",Heating,Pungent
+Cashews,Sweet,Heating,Sweet
+Pistachios,Sweet,Heating,Sweet
+Coconut,Sweet,Cooling,Sweet
+Coconut Water,Sweet,Cooling,Sweet
+Mustard Oil,Pungent,Heating,Pungent
+Olive Oil,Sweet,Cooling,Sweet
+Sunflower Oil,Sweet,Cooling,Sweet
+Coconut Oil,Sweet,Cooling,Sweet
+Neem,Bitter,Cooling,Pungent
+Tulsi,Pungent,Heating,Pungent
+Ashwagandha,"Bitter, Astringent",Heating,Sweet
+Triphala,"Astringent, Bitter, Sweet",Cooling,Sweet
+Amla,"Sour, Sweet",Cooling,Sweet
+Haritaki,Astringent,Heating,Sweet
+Bibhitaki,"Bitter, Astringent",Cooling,Sweet
+Giloy,Bitter,Heating,Sweet
+Licorice,Sweet,Cooling,Sweet
+Brahmi,Bitter,Cooling,Sweet
+Shatavari,"Sweet, Bitter",Cooling,Sweet
+Gotu Kola,Bitter,Cooling,Sweet
+Manjistha,"Bitter, Astringent",Cooling,Sweet
+Coconut Chutney,Sweet,Cooling,Sweet
+Buttermilk,Sour,Heating,Sour
+Paneer,Sweet,Cooling,Sweet
+Cheese,"Sour, Salty",Heating,Pungent
+Yogurt,Sour,Heating,Sour
+Eggs,Sweet,Heating,Sweet
+Fish,"Sweet, Salty",Heating,Sweet
+Chicken,Sweet,Heating,Sweet
+Mutton,Sweet,Heating,Sweet
+Beef,"Sweet, Salty",Heating,Sweet
+Pork,Sweet,Heating,Sweet
+Shrimp,"Salty, Sweet",Heating,Sweet
+Crab,Salty,Heating,Sweet
+Lentils,"Sweet, Astringent",Heating,Sweet
+Chickpeas,"Sweet, Astringent",Cooling,Sweet
+Peas,"Sweet, Astringent",Cooling,Sweet
+Soybeans,Sweet,Cooling,Sweet
+Tofu,Sweet,Cooling,Sweet
+Pumpkin,Sweet,Cooling,Sweet
+Bottle Gourd,Sweet,Cooling,Sweet
+Bitter Gourd,Bitter,Cooling,Pungent
+Drumstick (Moringa),"Bitter, Pungent",Heating,Pungent
+Brinjal (Eggplant),Bitter,Heating,Pungent
+Radish,Pungent,Heating,Pungent
+Turnip,"Bitter, Sweet",Heating,Sweet
+Sweet Potato,Sweet,Cooling,Sweet
+Potato,Sweet,Cooling,Sweet
+Corn,Sweet,Heating,Sweet
+Pear,"Sweet, Astringent",Cooling,Sweet
+Strawberry,"Sweet, Astringent",Cooling,Sweet
+Blueberry,"Sweet, Astringent",Cooling,Sweet
+Blackberry,Astringent,Cooling,Sweet
+Dates,Sweet,Cooling,Sweet
+Palak Paneer,"Sweet, Astringent",Heating,Sweet
+Aloo Paratha,"Sweet, Salty, Pungent",Heating,Sweet
+Gobhi Masala,"Bitter, Pungent",Heating,Pungent
+Veg Biryani,"Sweet, Salty, Astringent",Heating,Sweet
+Paneer Sandwich,"Sweet, Salty",Cooling,Sweet
+Masala Dosa,"Sweet, Sour, Salty",Heating,Sour
+Pasta Alfredo,"Sweet, Salty, Umami",Cooling,Sweet
+Veg Burger,"Sweet, Salty, Umami",Cooling,Sweet
+Rajma Chawal,"Sweet, Salty, Sour",Heating,Sour
+Chana Masala,"Pungent, Bitter, Sweet",Heating,Pungent
+Kadhi Chawal,"Sweet, Sour, Salty",Cooling,Sweet
+Baingan Bharta,"Pungent, Bitter, Sweet",Heating,Pungent
+Daal Tadka,"Sweet, Pungent, Salty",Heating,Sweet
+Mutter Paneer,"Sweet, Salty, Umami",Cooling,Sweet
+Roti and Dal,"Salty, Sweet",Cooling,Sweet
+Gajar Muli Ki Sabzi,"Sweet, Pungent",Heating,Pungent
+Chole Masala,"Pungent, Sour",Heating,Sour
+Mushroom Matar,"Sweet, Astringent",Cooling,Sweet
+Dal Tadka,"Pungent, Bitter",Heating,Pungent
+Kadhi Pakora,"Sour, Salty, Pungent",Heating,Sour
+Jeera Rice,"Salty, Earthy",Cooling,Sweet
+Matar Paneer,"Sweet, Salty",Cooling,Sweet
+Aloo Gobi,"Sweet, Pungent",Heating,Pungent
+Idli Sambar,"Savory, Sour",Cooling,Sour
+Roti with Chutney,"Salty, Sweet, Tangy",Cooling,Sweet
+Chole with Bhature,"Spicy, Salty",Heating,Pungent
+Masoor Dal,"Sweet, Bitter",Heating,Sweet
+Mushroom Khichdi,"Savory, Astringent",Cooling,Sweet
+Butter Chicken (Vegetarian Style),"Sweet, Sour",Heating,Sweet
+Tandoori Paneer,"Spicy, Sour",Heating,Pungent
+Cauliflower Tikka,"Pungent, Sweet",Heating,Pungent
+Bhindi Masala,"Sweet, Spicy",Cooling,Sweet
+Gajar Halwa,Sweet,Cooling,Sweet
+Vegetable Biryani,"Sweet, Pungent, Salty",Heating,Sweet
+Khichdi,"Sweet, Salty",Cooling,Sweet
+Rajpan Sabzi,"Sweet, Sour, Bitter",Cooling,Sour
+Steamed Dimsums with Veg Filling,"Salty, Sweet",Cooling,Sweet
+Sambar Rice,"Sour, Sweet, Bitter",Heating,Sour
+Kimchi Fried Rice,"Sour, Pungent, Salty",Heating,Sour
+Moong Dal Khichdi,"Sweet, Umami",Cooling,Sweet
+Chole Tikki,"Spicy, Sour",Heating,Pungent
+Sambar with Idli,"Sour, Sweet, Umami",Cooling,Sweet
+Rasam with Rice,"Tangy, Spicy",Heating,Pungent
+Chicken Curry (vegetarian style),"Spicy, Sweet",Heating,Pungent
+Tofu Stir-Fry with Veggies,"Sweet, Savory",Cooling,Sweet
+Mango Lassi,"Sweet, Sour",Cooling,Sweet
+Chana Chaat,"Sweet, Sour, Salty, Tangy",Cooling,Sweet
+Rasam,"Spicy, Sour",Heating,Sour
+Kadhi,"Sweet, Sour, Salty",Cooling,Sweet
+Tomato Basil Pasta,"Sweet, Sour, Umami",Cooling,Sweet
+Coconut Curry,"Sweet, Salty, Sour",Cooling,Sweet
+Pad Thai (Vegetarian),"Sweet, Sour, Salty, Umami",Heating,Sweet
+Chole Chawal,"Pungent, Sweet",Heating,Pungent
+Rajma Rice,"Sweet, Pungent",Heating,Sweet
+Mushroom Risotto,"Sweet, Umami (Salty)",Cooling,Sweet
+Tofu Stir Fry,"Salty, Sweet",Cooling,Sweet
+Paneer Tikka,"Sweet, Salty, Pungent",Heating,Pungent
+Masala Chole,"Pungent, Sweet, Sour",Heating,Sweet
+Methi Thepla,"Sweet, Salty, Bitter",Cooling,Sweet
+Tamarind Rice,"Sour, Sweet, Salty",Heating,Sour
+Coconut Rice,"Sweet, Salty, Creamy (not a listed rasa)",Cooling,Sweet
+Gobi 65,"Pungent, Salty, Sour",Heating,Pungent
+Baajre ki Roti with Saag,"Sweet, Bitter, Astringent",Cooling,Sweet
+Mango Sticky Rice,"Sweet, Sour",Cooling,Sweet
+Tomato Rice,"Sour, Sweet, Salty",Cooling,Sweet
+Mushroom Makhani,"Sweet, Sour, Rich",Cooling,Sweet
+Butter Paneer Kulcha,"Sweet, Salty, Rich",Heating,Sweet
+Sprouted Moong Chilla,"Sweet, Astringent",Cooling,Sweet
+Quinoa Tikki,"Sweet, Spicy",Heating,Pungent
+Palak Paneer with Garlic Aioli,"Sweet, Astringent",Cooling,Sweet
+Aloo Paratha with Jeera Yogurt,"Sweet, Salty, Astringent",Heating,Sweet
+Gobhi Masala with Turmeric Crunch,"Pungent, Bitter",Heating,Pungent
+Veg Biryani with Saffron Bloom,"Sweet, Pungent",Heating,Sweet
+Paneer Sandwich with Mint Chutney,"Sweet, Sour, Salty",Cooling,Sweet
+Masala Dosa with Coconut Chutney,"Sweet, Sour, Pungent",Heating,Pungent
+Rajma Chawal with Ghee Drizzle,"Sweet, Salty, Astringent",Heating,Sweet
+Chana Masala with Turmeric Rice,"Pungent, Sweet, Sour",Heating,Pungent
+Methi Thepla with Curd,"Sweet, Salty, Astringent",Cooling,Sweet
+Baingan Bharta with Lemon,"Sour, Pungent, Bitter",Heating,Pungent
+Kadhi with Coriander Rice,"Sweet, Sour, Bitter",Cooling,Sweet
+Masala Chai with Cardamom,"Sweet, Astringent, Bitter",Cooling,Sweet
+Koddi Sarao (Okra Fry),"Sweet, Pungent",Heating,Pungent
+Dudhi Halwa (Bottle Gourd Pudding),"Sweet, Mild",Cooling,Sweet
+Mughlai Paneer Roll,"Sweet, Salty, Pungent",Heating,Pungent
+Amlaki Rice with Ginger,"Sour, Pungent, Astringent",Heating,Sour
+Sabudana Khichdi with Peanuts,"Sweet, Salty, Nutty",Cooling,Sweet
+Tomato Daal with Ghee,"Sweet, Sour, Pungent",Heating,Pungent
+Quinoa Khichdi,"Sweet, Umami (savory)",Cooling,Sweet
+Kitchari,"Sweet, Astringent",Cooling,Sweet
+Chole Bhature,"Sweet, Sour, Spicy",Heating,Pungent
+Baingan Raita,"Salty, Sour, Sweet",Cooling,Sour
+Fish Curry (Ayurveda-inspired),"Spicy, Sour, Sweet",Heating,Sour
+Tofu Stir-Fry with Vegetables,"Sweet, Salty, Umami",Cooling,Sweet
+Pulao with vegetables,"Sweet, Salty",Cooling,Sweet
+Daal Bateta,"Sweet, Salty",Cooling,Sweet
+Jeera Rice with vegetables,"Smoky, Earthy",Cooling,Sweet
+Vegetable Kurma,"Sweet, Nutty",Cooling,Sweet
+Rajma Curry,"Sweet, Sour, Pungent",Heating,Pungent
+Mint-Coriander Rice,"Sweet, Fresh",Cooling,Sweet
+Lemon-Tooked Chickpeas,"Sour, Pungent, Astringent",Cooling,Sour
+Mushroom Masala,"Sweet, Umami, Pungent",Heating,Pungent
+Kutchi Dabeli,"Sweet, Sour, Spicy",Heating,Pungent
+Tomato and Cumin Lentils,"Sweet, Sour, Bitter",Cooling,Sweet
+Rajma Rice Bowl,"Sweet, Salty",Heating,Sweet
+Bhindi Do Pyaza,"Sweet, Pungent",Heating,Pungent
+Spring Vegetable Raita,"Sweet, Salty, Tart",Cooling,Sweet
+Spinach Tortellini,"Sweet, Umami, Salty",Cooling,Sweet
+Baked Tadiq (Sesame) Rice,"Nutty, Salty, Sweet",Cooling,Sweet
+Tofu Scramble with Turmeric,"Salty, Bitter, Umami",Cooling,Sweet
+Baingan Bartha,"Sweet, Sour, Smoky",Cooling,Sweet
+Bailey’s Veg Chili,"Spicy, Sour, Salty",Heating,Pungent
+Mushroom Mutter Paneer,"Sweet, Umami",Cooling,Sweet
+Sweet Potato Curry,"Sweet, Mild Spicy",Cooling,Sweet
+Cabbage Thoran,"Sweet, Bitter",Cooling,Sweet
+Beetroot Risotto,"Sweet, Earthy",Cooling,Sweet
+Pasta Alfredo (Vegetarian),"Creamy, Sweet, Salty",Cooling,Sweet
+Veg Burger with Whole Wheat Bun,"Sweet, Salty, Umami",Heating,Sweet
+Masala Chole with Bhature,"Sweet, Sour, Spicy",Heating,Pungent
+Dal Tadka with Jeera Rice,"Sweet, Bitter, Astringent",Heating,Sweet
+Ragi Mudde with Soppu,"Earthy, Slightly Sweet",Cooling,Sweet
+Muthia Sabzi,"Savory, Mild Sweet",Cooling,Sweet
+Chole-Kadhi,"Sweet, Sour, Spicy",Heating,Pungent
+Aeglici Paneer Tikka,"Savory, Spicy",Heating,Pungent
+Pesto Pasta,"Sweet, Salty, Umami",Cooling,Sweet
+Makhani Paneer,"Sweet, Rich",Heating,Sweet
+Tandoori Vegetables,"Salty, Spicy, Sour",Heating,Pungent
+Coconut Veg Curry,"Sweet, Salty, Sour",Cooling,Sweet
+Lemon Rice,"Sour, Sweet",Cooling,Sour
+Sweet Potato Kichdi,"Sweet, Mild",Cooling,Sweet
+Rajma Thali,"Sweet, Rich, Salty",Heating,Sweet
+Moringa Dal,"Earthy, Nutty",Cooling,Sweet
+Carrot Gajar Halwa,"Sweet, Rich",Heating,Sweet
+Butter Chicken (Vegetarian Alternative),"Salty, Sweet, Sour",Heating,Sweet
+Rajgira Thalipeeth,"Sweet, Nutty",Cooling,Sweet
+Rogan Josh (Vegetarian),"Spicy, Rich",Heating,Pungent
+Puri with Chole,"Salty, Sour",Heating,Sour
+Jeera Rice with Cucumber Raita,"Salty, Sweet, Astringent",Cooling,Sweet
+Mango Curry,"Sweet, Sour",Cooling,Sweet
+Cashew Pulao,"Sweet, Nutty",Heating,Sweet
+Palak Paneer with Walnut Crust,"Sweet, Salty, Astringent",Heating,Sweet
+Aloo Paratha with Mint Chutney,"Sweet, Salty",Heating,Sweet
+Gobhi Masala (Cauliflower Curry),"Sweet, Pungent, Bitter",Heating,Pungent
+Veg Biryani with Saffron,"Sweet, Pungent, Astringent",Heating,Sweet
+Mung Dal Khichdi,"Sweet, Astringent",Cooling,Sweet
+Paneer Tikka with Bell Pepper,"Sweet, Salty, Pungent",Heating,Pungent
+Chana Masala with Rice,"Sweet, Salty, Pungent",Heating,Pungent
+Khichdi with Ghee,"Sweet, Fatty",Cooling,Sweet
+Tamarind Rice (Puliyodarai),"Sour, Sweet, Salty",Cooling,Sour
+Rajma Curry with Jeera Rice,"Sweet, Pungent, Salty",Heating,Pungent
+Broccoli Makhani (Creamy),"Sweet, Sour, Salty",Heating,Sweet
+Beetroot and Quinoa Pulao,"Sweet, Astringent",Cooling,Sweet
+Cabbage and Carrot Stir-Fry,"Sweet, Pungent",Heating,Pungent
+Matar Paneer (Peas and Paneer),"Sweet, Salty, Slightly Sour",Heating,Sweet
+Ragi Mudde with Soppina Saaru,"Sweet, Umami",Cooling,Sweet
+Dal Tadka with Lauki,"Sweet, Sour, Salty",Heating,Pungent
+Tomato Rasam with Tadka,"Sour, Salty, Sweet",Heating,Sour
+Paneer Bhurji with Spinach,"Sweet, Salty, Umami",Heating,Sweet
+Veg Curry with Lentils,"Sweet, Sour",Heating,Sweet
+Chole Chawal (Chickpea & Rice),"Sweet, Sour",Heating,Sour
+Kheer (Rice Pudding),"Sweet, Rich",Cooling,Sweet
+Mung Dal Tadka,"Bitter, Pungent, Salty",Heating,Pungent
+Dhokla,"Sweet, Sour, Salty",Cooling,Sweet
+Ragi Mudde,"Earthy, Mild",Cooling,Sweet
+Sattu Lassi,"Sweet, Sour",Cooling,Sweet
+Bateta Nu Bhonu,"Salty, Sour",Heating,Sour
+Tadka Chawal,"Salty, Spicy",Heating,Pungent
+Sundal,"Nutty, Salty",Cooling,Sweet
+Palak Paneer with Nutmeg,"Sweet, Astringent",Heating,Sweet
+Gobhi Masala with Peas,"Pungent, Sweet",Heating,Pungent
+Paneer Sandwich with Whole Wheat,"Sweet, Salty",Cooling,Sweet
+Pasta Alfredo with Basil,"Sweet, Umami",Cooling,Sweet
+Veg Burger with Chickpea Patty,"Sweet, Salty, Pungent",Heating,Sweet
+Miso Ramen with Tofu,"Salty, Umami, Pungent",Heating,Sour
+Quinoa Khichdi with Turmeric,"Sweet, Astringent",Heating,Sweet
+Rajma-Chawal with Ghee,"Sweet, Salty",Heating,Sweet
+Baingan Bharta with Jeera,"Pungent, Sweet",Cooling,Pungent
+Seaweed Salad with Sesame,"Salty, Sour, Umami",Cooling,Sour
+Lentil Dahl with Mustard Seeds,"Sweet, Pungent",Heating,Sweet
+Kadhi with Rice Mix,"Sweet, Sour, Salty",Heating,Sweet
+Chole with Spinach,"Sweet, Sour, Pungent",Heating,Pungent
+Rajma Chawal (Kidney Beans with Rice),"Sweet, Salty, Pungent",Heating,Sweet
+Chickpea Tikka Wrap,"Salty, Pungent, Sweet",Heating,Pungent
+Jeera Rice with Mixed Veg,"Sweet, Nutty (Astringent)",Cooling,Sweet
+Tofu Stir-fry with Quinoa,"Salty, Sour, Umami (Pungent)",Cooling,Sour
+Mushroom Pulao,"Sweet, Salty, Pungent",Heating,Pungent
+Kaddu Sabzi (Pumpkin Stir-fry),"Sweet, Astringent",Cooling,Sweet
+Carrot Beetroot Salad with Chaat Masala,"Sweet, Sour, Salty",Cooling,Sweet
+Green Gram Idli,"Sweet, Salty",Cooling,Sweet
+Samosa Chaat,"Salty, Sour, Spicy",Heating,Pungent
+Kadai Paneer,"Pungent, Sweet",Heating,Pungent
+Quinoa Pulao,"Sweet, Sour",Cooling,Sweet
+Baileys Pasta,"Sweet, Creamy",Cooling,Sweet
+Miso Soup with Tofu,"Umami, Salty",Cooling,Sweet
+Thai Green Curry,"Sweet, Sour, Pungent",Heating,Pungent
+Bibimbap,"Sweet, Salty, Bitter",Heating,Sweet
+Quinoa Vegetable Stir-Fry,"Sweet, Salty, Astringent",Cooling,Sweet
+Lentil Soup,"Sweet, Sour",Cooling,Sweet
+Tandoori Chicken (Paneer variant),"Pungent, Salty",Heating,Pungent
+Sushi Nigiri (Avocado Veg),"Sweet, Umami",Cooling,Sweet
+Ratatouille with Quinoa,"Sweet, Sour",Cooling,Sweet
+Butter Chicken (Tofu),"Sweet, Salty, Pungent",Heating,Sweet
+Makhana Kheer,"Sweet, Astringent",Cooling,Sweet
+Tomato Basil Soup,"Sweet, Sour",Cooling,Sour
+Rajma,"Sweet, Salty",Heating,Sweet
+Spinach Lemon Rice,"Sweet, Sour",Cooling,Sour
+Lemon Rice with Beans,"Sour, Umami, Salty",Cooling,Sour
+Pakhala Bhata (Fermented Rice),"Sour, Salty",Cooling,Sour
+Corn Do-Piaza,"Sweet, Spicy, Sour",Heating,Sweet
+Tawa Frying Paneer,"Sweet, Salty, Spicy",Heating,Pungent
+Sarson Ka Saag with Makki Di Radi,"Bitter, Sweet, Astringent",Cooling,Sweet
+Tofu Stir-fry,"Sweet, Salty, Pungent",Heating,Pungent
+Kathi Roll (Veg),"Sweet, Sour, Salty",Heating,Sweet
+Baati Churma (vegetarian variant),"Sweet, Salty, Bitter",Heating,Sweet
+Coconut Dal,"Sweet, Salty",Cooling,Sweet
+Tofu Tikka Wrap,"Sweet, Salty, Pungent",Heating,Pungent
+Spinach Rice,"Sweet, Bitter",Cooling,Sweet
+Biriyani with Rich Gravy,"Sweet, Spicy, Sour",Heating,Pungent
+Moong Dal Chilla,"Sweet, Astringent",Cooling,Sweet
+Butter Chicken (Paneer variant),"Sweet, Salty, Sour",Heating,Sweet
+Tom Kha Gai (Tofu version),"Sweet, Sour, Salty",Cooling,Sour
+Mapo Tofu (vegan),"Pungent, Sour, Sweet",Heating,Pungent
+Mujadara,"Sweet, Nutty",Cooling,Sweet
+Quinoa Veg Bowl,"Sweet, Sour, Umami",Cooling,Sweet
+Ratatouille,"Sweet, Sour, Bitter",Cooling,Sweet
+Makhani Dal Tadka,"Sweet, Bitter, Pungent",Heating,Pungent
+Quinoa Kichdi,"Sweet, Astringent",Cooling,Sweet
+Tomato Rasam,"Sour, Sweet, Salty",Heating,Sour
+Seaweed Salad,"Salty, Sour",Cooling,Sour
+Aloo Paratha with Cennu Chutney,"Sweet, Salty, Pungent",Heating,Sweet
+Paneer Tikka Masala,"Sweet, Pungent, Salty",Heating,Pungent
+Rajma Stew,"Sweet, Salty, Bitter",Heating,Sweet
+Tawa Paneer,"Sweet, Salty, Pungent",Heating,Pungent
+Baati with Churma (Rajwadi style),"Sweet, Salty, Astringent",Heating,Sweet
+Corn and Pea Pulao,"Sweet, Salty, Umami",Cooling,Sweet
+Lentil Sprout Salad,"Sweet, Sour, Astringent",Cooling,Sour
+Tofu Pepper Fry,"Pungent, Salty",Heating,Pungent
+Bisi Bele Bath,"Sweet, Salty, Umami",Heating,Sweet
+Rajma Chawal with Jeera,"Sweet, Salty, Pungent",Heating,Sweet
+Miso Maple Glazed Eggplant,"Sweet, Umami, Salty",Heating,Sweet
+Pakhala Bhata with Mango Pickle,"Sweet, Sour, Salty",Cooling,Sour
+Kombu Seaweed Sushi,"Salty, Umami, Sweet",Cooling,Sweet
+Paneer Beetroot Tikki,"Sweet, Pungent, Astringent",Heating,Pungent
+Masala Zucchini Pancakes,"Sweet, Spicy (pungent)",Heating,Pungent
+Chana Masala with Brown Rice,"Sweet, Sour, Spicy",Heating,Sweet
+Coconut Lemongrass Soup,"Sweet, Sour, Salty",Cooling,Sour
+Sorghum Jowar Salad,"Sweet, Sour, Bitter",Cooling,Sweet
+Baingan Bhartha,"Bitter, Sweet, Sour",Cooling,Sweet
+Bhel Puri,"Sweet, Sour, Salty, Pungent",Cooling,Sweet
+Sabudana Khichdi,"Sweet, Salty",Cooling,Sweet
+Chole (Chickpea Curry),"Sweet, Pungent",Heating,Pungent
+Tadka Chawal (Rice with tempering),"Sweet, Salty, Pungent",Heating,Pungent
+Mango Rice,"Sweet, Sour",Cooling,Sweet
+Palak Paneer with Coconut Cream,"Sweet, Salty, Astringent",Heating,Sweet
+Aloo Paratha with Mint Yogurt Dip,"Salty, Sour, Pungent",Heating,Pungent
+Gobhi Masala with Kurkuri Toast,"Sweet, Pungent, Bitter",Heating,Pungent
+Vegetable Biryani with Saffron,"Sweet, Salty, Astringent",Heating,Sweet
+Rajma Chawal with Ginger pickle,"Sweet, Salty, Sour",Heating,Sour
+Matar Paneer with Whole Wheat Roti,"Sweet, Salty, Astringent",Cooling,Sweet
+Chana Masala with Jeera Rice,"Sweet, Sour, Spicy",Heating,Pungent
+Baingan Bharta with Whole Lentils,"Bitter, Sour, Sweet",Heating,Sour
+Methi thepla with Yogurt,"Salty, Sour, Astringent",Cooling,Sweet
+Veg Burger (Paneer-based),"Salty, Sweet, Umami",Heating,Sweet
+Sweet Potato Chaat,"Sweet, Sour, Salty",Cooling,Sweet
+Mujadara (Lentils with Rice),Earthy/Savoury (Salty),Cooling,Sweet
+Rajma with Jeera Rice,"Sweet, Salty, Pungent",Heating,Sweet
+Kadhi with Rice,"Sour, Sweet, Astringent",Cooling,Sour
+Rasgulla (Savory version),"Sweet, Salty",Cooling,Sweet
+Sesame Veggie Sushi,"Savory, Sweet, Sour",Cooling,Sweet
+Lemon Quinoa Salad with Chickpeas,"Sour, Sweet, Salty",Cooling,Sour
+Methi Thepla (Fenugreek Flatbread),"Pungent, Sweet, Salty",Heating,Pungent
+Akhrot Kebab (Walnut Kabob),"Nutty, Sweet",Cooling,Sweet
+Tofu Stir Fry with Veggies,"Savory, Sweet",Cooling,Sweet
+Palak Paneer with Quinoa,"Sweet, Salty, Astringent",Heating,Sweet
+Aloo Paratha with Fenugreek,"Sweet, Salty, Pungent",Heating,Sweet
+Gobhi Masala Stuffed Cauliflower,"Pungent, Sweet, Sour",Heating,Pungent
+Makhani Paneer Pasta,"Sweet, Salty, Fatty",Cooling,Sweet
+Veg Biryani with Lentils,"Sweet, Sour, Pungent",Heating,Pungent
+Paneer Tikka Wrap,"Sweet, Salty, Pungent",Heating,Pungent
+Masala Dosa with Potato Filling,"Sour, Sweet, Pungent",Heating,Sour
+Methi Thepla with Yogurt Dip,"Sweet, Salty, Astringent",Cooling,Sweet
+Katsu Paneer Roll,"Sweet, Salty, Umami",Heating,Sweet
+Paneer Kimchi Fried Rice,"Salty, Sour, Pungent",Heating,Pungent
+Sweet Corn Chutney Chapati,"Sweet, Astringent",Cooling,Sweet
+Murgh Makhani-Inspired Veggie Curry,"Sweet, Sour, Rich",Heating,Sweet
+Tamarind Lentil Soup (Mukkal Soup),"Sour, Sweet",Cooling,Sour
+Beetroot and Goat Cheese Salad,"Sweet, Bitter, Astringent",Cooling,Sweet
+Pumpkin Raita with Brown Rice,"Sweet, Salty, Astringent",Cooling,Sweet
+Coconut Lime Rice with Tempeh,"Sweet, Sour, Salty",Cooling,Sweet
+Spinach Chickpea Crepes,"Sweet, Salty, Bitter",Cooling,Sweet
+Vegetable Korma,"Sweet, Creamy, Nutty (Astringent)",Cooling,Sweet
+Tofu Tikka Masala,"Sweet, Sour, Spicy (Pungent)",Heating,Pungent
+Cabbage Sabzi,"Sweet, Sour, Pungent",Heating,Pungent
+Gujarati Thali,"Sweet, Sour, Salty",Heating,Sweet
+African Jollof Rice,"Sweet, Spicy",Heating,Sweet
+Palak Paneer with a Twist,"Sweet, Salty, Astringent",Cooling,Sweet
+Makhani Spaghetti,"Sweet, Salty, Umami",Cooling,Sweet
+Quinoa and Lentil Kichdi,"Sweet, Astringent",Cooling,Sweet
+Rajma Chawal with Mint,"Sweet, Sour, Salty",Heating,Sweet
+Tamarind-Glazed Tofu,"Sour, Sweet, Pungent",Heating,Sour
+Chana Masala with Spinach,"Sweet, Salty, Sour",Heating,Pungent
+Eggless Sattu Paratha,"Sweet, Salty, Astringent",Cooling,Sweet
+Tomato Coconut Rice,"Sweet, Sour, Salty",Cooling,Sour
+Bhindi Fry with Peanuts,"Bitter, Pungent, Sweet",Heating,Pungent
+Coconut Paneer Curry,"Sweet, Salty, Sour",Cooling,Sweet
+Sweet Potato and Spinach Sabzi,"Sweet, Bitter",Cooling,Sweet
+Cabbage and Carrot Stir-Fry with Urad Dal,"Sweet, Astringent, Salty",Cooling,Sweet
+Masala Paneer Sandwich,"Sweet, Salty, Pungent",Heating,Pungent
+Green Moong Dal Soup,"Sweet, Sour",Cooling,Sweet
+Mughlai Paneer,"Sweet, Salty, Pungent",Heating,Pungent
+Kathi Roll,"Sweet, Salty, Sour",Cooling,Sweet
+Tandoori Chicken (Veg version),"Sweet, Pungent",Heating,Pungent
+Samosa (Vegetarian),"Sweet, Salty, Pungent",Heating,Pungent
+Rajgira Chhol,"Sweet, Astringent",Cooling,Sweet
+Saucy Tofu Stir-Fry,"Sweet, Sour, Salty",Heating,Sour
+Curry Leaf Dal,"Sweet, Pungent",Heating,Sweet
+Baahubali Pulao,"Sweet, Spicy, Sour",Heating,Sour
+Rogan Josh (veg version),"Sweet, Spicy, Umami",Heating,Pungent
+Pulao with Lentils,"Sweet, Salty",Heating,Sweet
+Mushroom Do Pyaza,"Sweet, Sour, Pungent",Heating,Pungent
+Corn Masala,"Sweet, Salty, Pungent",Heating,Sweet
+Alo Gobi,"Pungent, Bitter",Heating,Pungent
+Saag Aloo,"Sweet, Bitter",Cooling,Sweet
+Baingan Bharta with Peas,"Sweet, Pungent",Heating,Pungent
+Matar Kofta,"Sweet, Sour",Heating,Sweet
+Aloo Gobhi Paratha,"Sweet, Sour, Salty",Heating,Sweet
+Idli with Sambar,"Sweet, Sour",Cooling,Sweet
+Aloo Tamatar,"Sweet, Sour, Salty",Heating,Sweet
+Baingan Bharta with Methi,"Bitter, Pungent",Heating,Pungent
+Paneer Makhani,"Sweet, Rich",Cooling,Sweet
+Methi Chicken (vegetarian option),"Salty, Pungent",Heating,Pungent
+Corn Chilli Fry,"Sweet, Salty, Pungent",Heating,Pungent
+Butter Paneer,"Sweet, Salty, Sour",Heating,Sweet
+Makhani Dal,"Sweet, Bitter",Heating,Sweet
+Tandoori Chicken Veg,"Pungent, Salty",Heating,Pungent
+Miso Soup with Veg,"Savory, Sweet",Cooling,Sweet
+Mayo Veg Wrap,"Sweet, Salty",Cooling,Sweet
+Spiced Lentil Soup,"Sweet, Pungent",Heating,Pungent
+Aromatic Rice Pilaf,"Sweet, Salty, Astringent",Cooling,Sweet
+Beetroot Hummus,"Sweet, Sour, Salty",Cooling,Sweet
+Eggplant Curry,"Bitter, Pungent",Heating,Pungent
+Coriander Chutney,"Sweet, Sour, Pungent",Cooling,Sweet
+Sweet Potato Fry,"Sweet, Salty",Cooling,Sweet
+Moong Dal Tadka,"Sweet, Pungent",Heating,Pungent
+Cauliflower Rice,"Sweet, Nutty",Cooling,Sweet
+Tomato Dosa,"Sour, Sweet",Heating,Sweet
+Roti with Dal,"Sweet, Salty",Cooling,Sweet
+Vegetable Samosa,"Spicy, Salty",Heating,Pungent
+Masala Chai,"Sweet, Spicy",Heating,Sweet
+Sarson Da Saag,"Bitter, Astringent, Sweet",Cooling,Sweet
+Tamatar Saar (Tomato Soup),"Sweet, Sour",Cooling,Sour
+Daal Fry,"Sweet, Warming, Nutty",Heating,Sweet
+Roti and Dal Tadka,"Sweet, Salty",Heating,Sweet
+Kathi Roll (Paneer),"Sweet, Spicy",Heating,Sweet
+Sundal (Coconut Chickpea),"Sweet, Sour, Nutty",Cooling,Sweet
+Butter Chicken,"Sweet, Salty, Sour",Heating,Sweet
+Egg Curry,"Salty, Pungent",Heating,Pungent
+Gobi Masala,"Salty, Spicy (Pungent)",Heating,Pungent
+Quinoa Salad with Chickpeas,"Sweet, Astringent, Sour",Cooling,Sour
+Tandoori Fish,"Salty, Pungent, Sour",Heating,Pungent
+Paneer Bhurji,"Sweet, Salty, Umami",Heating,Sweet
+Veggie Burger,"Salty, Sweet, Umami",Cooling,Sweet
+Garlic Naan,"Salty, Pungent",Heating,Pungent
+Rasam (Tamil Tomato Sambar),"Sour, Pungent",Heating,Sour
+Butter Chicken (Chicken Makhani),"Sweet, Salty, Umami",Heating,Sweet
+Aubergine Bharta,"Sweet, Sour, Pungent",Heating,Pungent
+Spicy Prawn Fry,"Pungent, Salty",Heating,Pungent
+Falafel Wrap,"Sweet, Salty, Sour",Cooling,Sweet
+Ratatouille with Paneer,"Sweet, Sour, Umami",Cooling,Sweet
+Pesto Pasta with Spinach,"Sweet, Salty, Umami",Cooling,Sweet
+Quinoa Veggie Bowl,"Sweet, Astringent",Cooling,Sweet
+Grilled Tofu with Veggies,"Sweet, Salty, Astringent",Cooling,Sweet
+Pani Puri,"Sweet, Sour, Salty",Cooling,Sour
+Goan Fish Curry,"Sour, Salty, Pungent",Heating,Pungent
+Rogan Josh,"Pungent, Sweet, Salty",Heating,Pungent
+Tom Yum Soup (Vegetarian variant),"Sour, Salty, Umami",Heating,Sour
+Tandoori Chicken,"Spicy, Sour",Heating,Pungent
+Agnipurti Coriander Rice,"Herbaceous, Nutty",Cooling,Sweet
+Margherita Pizza,"Sweet, Salty",Cooling,Sweet
+Spaghetti Aglio e Olio,"Pungent, Salty, Oily",Heating,Pungent
+Ghee Rice,"Sweet, Salty",Cooling,Sweet
+Rogan Josh (Lamb),"Sweet, Pungent, Bitter",Heating,Pungent
+Aloo Gobhi,"Sweet, Sour, Astringent",Heating,Sweet
+Makhani (Butter) Paneer,"Sweet, Rich, Salty",Cooling,Sweet
+Samosa,"Sweet, Salty, Pungent",Heating,Pungent
+Quinoa Salad with Veggies,"Sweet, Sour, Astringent",Cooling,Sweet
+Uttapam,"Sweet, Salty, Umami",Cooling,Sweet
+Butter Chicken (Murgh Makhani),"Sweet, Salty, Sour",Heating,Sweet
+Fish Curry,"Pungent, Sour, Salty",Heating,Pungent
+Spinach Dal,"Sweet, Bitter, Salty",Cooling,Sweet
+Dal Fry,"Sweet, Pungent",Cooling,Sweet
+Biriyani with vegetables,"Sweet, Spicy, Astringent",Heating,Sweet
+Rasam Pepper Rasam,"Pungent, Sour",Cooling,Sour
+Paneer Butter Masala,"Sweet, Salty, Rich",Heating,Sweet
+Shakshuka,"Sweet, Sour, Salty",Heating,Sweet
+Pulao with Peas,"Sweet, Salty",Cooling,Sweet
+Navratan Korma,"Sweet, Salty, Sour",Cooling,Sweet
+Rasgulla,Sweet,Cooling,Sweet
+Butter Naan,"Sweet, Salty",Heating,Sweet
+Pesto Pasta (Veg),"Sweet, Salty, Umami",Cooling,Sweet
+Rasam (Tomato Soup with Spice),"Sour, Pungent",Heating,Sour
+Pulao with Veggies,"Sweet, Salty",Cooling,Sweet
+Makhani Pasta,"Sweet, Salty, Umami",Cooling,Sweet
+Tomato Basil Soup with Cheese Toast,"Sweet, Sour, Salty",Cooling,Sweet
+Ubaliobike Varnam (South Indian Dal),"Sweet, Bitter, Astringent",Heating,Sweet
+Chole,"Sweet, Sour, Pungent",Heating,Pungent
+Rajgira Chilla,"Sweet, Astringent",Cooling,Sweet
+Malai Kofta,"Sweet, Salty, Rich",Cooling,Sweet
+Tandoori Chicken (vegetarian version),"Spicy, Smoky",Heating,Pungent
+Butter Chicken (vegetarian)**,"Sweet, Umami, Salty",Heating,Sweet
+Gulab Jamun (dessert),Sweet,Cooling,Sweet
+Ratatouille with Dal,"Sweet, Sour, Salty",Cooling,Sweet
+Quinoa Pulao with Vegetables,"Sweet, Salty",Cooling,Sweet
+Margarita Pizza,"Salty, Umami, Sweet",Cooling,Sweet
+Soba Noodle Salad,"Salty, Sour, Umami",Cooling,Sour
+Quinoa Chili,"Spicy, Sweet, Sour",Heating,Sour
+Eggplant Parmesan,"Sweet, Bitter, Umami",Cooling,Sweet
+Pasta Arrabbiata,"Pungent, Sour",Heating,Pungent
+Chole Bathure,"Sweet, Salty, Sour",Heating,Sweet
+Samosa (Vegetable),"Salty, Pungent",Heating,Pungent
+Quinoa Stir-fry,"Sweet, Salty",Cooling,Sweet
+Tandoori Salmon,"Salty, Pungent",Heating,Pungent
+Mung Bean Khichdi,"Sweet, Astringent",Cooling,Sweet
+Paneer Frankie,"Sweet, Salty, Spicy",Heating,Pungent
+Vegetable Sambar,"Sweet, Sour, Salty",Cooling,Sweet
+Chicken Biryani,"Sweet, Spicy",Heating,Sweet
+Gobi Aloo,"Sweet, Sour, Astringent",Heating,Sweet
+Quinoa Salad with Yogurt Dressing,"Sweet, Sour, Astringent",Cooling,Sweet
+Caprese Pasta,"Sweet, Sour, Umami",Cooling,Sweet
+Vegetable Stir-Fry with Tofu,"Sweet, Salty, Umami",Cooling,Sweet
+Seaweed Sushi,"Salty, Sour",Cooling,Sour
+Butter Paneer Pasta,"Sweet, Rich, Salty",Heating,Sweet
+Masoor Dal Soup,"Sweet, Sour",Cooling,Sweet
+Rajma Salad,"Sweet, Astringent",Cooling,Sweet
+Rajgira Chapati with Spinach,"Sweet, Astringent",Cooling,Sweet
+Mediterranean Quinoa Salad,"Sweet, Sour, Astringent",Cooling,Sweet
+Schezwan Noodles,"Pungent, Salty",Heating,Pungent
+Biryani (Vegetarian),"Sweet, Spicy",Heating,Sweet
+Dal Takhni,"Sweet, Sour",Heating,Sweet
+Prawn Curry,"Salty, Sour, Pungent",Heating,Pungent
+Sambar with Rice,"Sour, Sweet",Cooling,Sweet
+Ratatouille (Indianized),"Sweet, Sour, Bitter",Cooling,Sweet
+Pasta Arrabiata,"Pungent, Sour",Heating,Pungent
+Lentil Soup (Dal),"Sweet, Astringent",Cooling,Sweet
+Roti with Butter,"Sweet, Salty",Heating,Sweet
+Mutton Seekh Kebab,"Pungent, Sour",Heating,Pungent
+Chili Paneer,"Sweet, Pungent, Salty",Heating,Pungent
+Tom Yum Soup (Vegetarian),"Sour, Salty, Umami",Heating,Sour
+Quinoa and Roasted Vegetable Bowl,"Sweet, Astringent, Sour",Cooling,Sweet
+Tandoori Salmon (or Paneer),"Salty, Spicy, Sour",Heating,Pungent
+Rajma (Kidney Bean Curry),"Sweet, Salty, Pungent",Heating,Sweet
+Eggplant Bharta,"Bitter, Sour, Sweet",Cooling,Sweet
+Cauliflower Tikka Masala,"Sweet, Pungent, Sour",Heating,Pungent
+Mango Chutney,"Sweet, Sour",Cooling,Sweet
+Butter Chicken (Rajcuisine),"Sweet, Salty, Umami",Heating,Sweet
+Sushi Roll (Veg),"Salty, Umami",Cooling,Sweet
+Pav Bhaji,"Sweet, Salty, Spicy",Heating,Pungent
+Ratatouille with Basil,"Sweet, Sour, Umami",Cooling,Sweet
+Masala Chai with Ginger,"Sweet, Spicy, Astringent",Heating,Pungent
+Tom Yum Soup (Indianized),"Sour, Salty, Pungent",Heating,Pungent
+Chicken Tikka Masala,"Sweet, Sour, Spicy",Heating,Pungent
+Sautéed Tofu with Veggies,"Sweet, Salty, Bitter",Cooling,Sweet
+Moussaka (Indian version),"Sweet, Sour, Mildly Bitter",Cooling,Sweet
+Gobi Reeded Curry,"Sweet, Sour, Spicy",Heating,Pungent
+Sambar,"Sweet, Sour, Spicy",Heating,Pungent
+Ratatouille with Lentils,"Sweet, Sour",Cooling,Sweet
+Mutton Rogan Josh,"Pungent, Sweet",Heating,Pungent
+Tomato Soup,"Sour, Sweet",Cooling,Sour
+Creamy Tomato Pasta,"Sweet, Sour, Umami",Cooling,Sweet
+Aubergine Ratatouille with Indian Spices,"Sweet, Sour, Astringent",Cooling,Sweet
+Lentil Soup with Turmeric,"Sweet, Bitter, Astringent",Heating,Sweet
+Egg Fried Rice,"Salty, Sour",Heating,Sour
+Sweety Corn Soup,"Sweet, Sour",Cooling,Sweet
+Butter Paneer Naan,"Sweet, Salty",Heating,Sweet
+Quinoa Tabbouleh,"Sweet, Sour, Salty",Cooling,Sour
+Lentil Dahl,"Sweet, Astringent, Pungent",Heating,Pungent
+Spaghetti Marinara,"Sweet, Sour, Salty",Cooling,Sweet
+Tomato Basil Soup with Garlic Croutons,"Sour, Pungent, Salty",Cooling,Sour
+Paneer Tawa Masala,"Sweet, Pungent",Heating,Pungent
+Maida Puri,"Sweet, Salty, Fried",Heating,Sweet
+Fish Curry (Meen Kari)|,"Sour, Pungent",Heating,Pungent
+Mediterranean Lentil Soup,"Sweet, Sour",Cooling,Sweet
+Rava Idli,"Sweet, Mild",Cooling,Sweet
+Jeera Rice with Cumin,"Sweet, Pungent, Astringent",Cooling,Sour
+Mughlai Chicken,"Sweet, Salty, Rich",Heating,Sweet
+Samosa (Potato),"Salty, Spicy, Sour",Heating,Pungent
+Roti with Sabzi,"Sweet, Salty, Astringent",Cooling,Sweet
+Vegetable Sushi,"Sweet, Sour, Umami",Cooling,Sweet
+Masoor Dal Khichdi,"Sweet, Salty",Cooling,Sweet
+Tom Yum Soup (Indian-style),"Sour, Salty, Spicy",Heating,Pungent
+Masala Dosa with Sambar,"Sour, Spicy, Salty",Heating,Pungent
+Spaghetti Aglio e Olio (Vegetarian variant),"Salty, Pungent",Cooling,Pungent
+Masoor Dal Curry,"Sweet, Sour",Cooling,Sweet
+Aubergine Parmigiana,"Bitter, Sweet",Cooling,Sweet
+Spiced Chickpea Bowl,"Sweet, Pungent",Heating,Pungent
+Tomato Basil Bruschetta,"Sweet, Sour",Cooling,Sour
+Bircher Muesli with Yogurt,"Sweet, Sour",Cooling,Sweet
+Rasam (South Indian Tomato Soup),"Sour, Pungent",Heating,Sour
+Daala Chutney,"Pungent, Astringent",Heating,Pungent
+Green Gram Curry (Cherupayar)**,"Sweet, Pungent",Cooling,Sweet
+Cauliflower Pepper Fry,"Pungent, Salty",Heating,Pungent
+Gujarati Undhiyu,"Sweet, Sour, Salty",Cooling,Sweet
+Biryani with Vegetables,"Sweet, Salty, Astringent",Heating,Sweet
+Spicy Paneer Wrap,"Sweet, Pungent, Salty",Heating,Pungent
+Pulao,"Sweet, Salty",Cooling,Sweet
+Rajgira Khichdi,"Salty, Sweet",Cooling,Sweet
+Gobi Manchurian,"Sweet, Sour, Spicy",Heating,Pungent
+Rajgira Pancakes,"Sweet, Astringent",Cooling,Sweet
+Quinoa Salad with Roasted Vegetables,"Sweet, Sour",Cooling,Sweet
+Caprese Salad with Paneer,"Sweet, Sour, Umami",Cooling,Sweet
+Gnocchi with Sage Butter,"Sweet, Umami, Salty",Cooling,Sweet
+Rajbandar Halwa,"Sweet, Rich",Cooling,Sweet
+Paneer Paratha,"Sweet, Salty, Mild Spicy",Heating,Sweet
+Makai Roti with Saag,"Earthy, Bitter, Sweet",Cooling,Sweet
+Chole Chole,"Pungent, Bitter",Heating,Pungent
+Rajgira Pulao,"Astringent, Sweet",Cooling,Sweet
+Rasam (South Indian),"Sour, Salty",Heating,Sour
+Quinoa Veg Stir-Fry,"Sweet, Umami (savory)",Cooling,Sweet
+Jackfruit Biryani,"Sweet, Pungent",Heating,Sweet
+Cauliflower Rice Pilaf,"Salty, Nutty (umami)",Cooling,Sweet
+Gulab Jamun,"Sweet, Astringent",Heating,Sweet
+Rajgira Poori,"Salty, Slightly Sweet",Heating,Sweet
+Stir-Fried Tofu with Vegetables,"Pungent, Salty",Heating,Pungent
+Butter Paneer Naan Pizza,"Sweet, Salty, Umami",Heating,Sweet
+Tomato Bathuary,"Sour, Sweet",Cooling,Sour
+Daikon Salad with Sesame,"Astringent, Salty",Cooling,Pungent
+Saffron Rice,"Sweet, Astringent",Cooling,Sweet
+Rasam (Tamil Tamarind Soup),"Sour, Spicy",Heating,Sour
+Caprese Salad,"Sweet, Sour",Cooling,Sweet
+Sushi Platter,"Umami, Sour, Sweet",Cooling,Sweet
+Tom Yum Soup,"Sour, Salty, Pungent",Heating,Pungent
+Green Curry with Tofu,"Sweet, Salty, Sour",Cooling,Sweet
+Quinoa Veg Bowl with Tahini,"Sweet, Nutty",Cooling,Sweet
+Tomato Pasta,"Sweet, Sour",Cooling,Sour
+Spicy Green Curry,"Pungent, Sweet",Heating,Pungent
+Aubergine Curry,"Bitter, Sweet, Sour",Cooling,Sweet
+Idli with Coconut Chutney,"Sweet, Sour, Salty",Cooling,Sweet
+Quinoa Stir-fry with Vegetables,"Sweet, Salty, Umami",Cooling,Sweet
+Shakshuka with Indian spices,"Sweet, Salty, Pungent",Heating,Pungent
+Quinoa Kitchari,"Sweet, Astringent",Heating,Sweet
+Makkai ki Roti with Sarson saag,"Bitter, Astringent, Sweet",Cooling,Sweet
+Green Gram Sprout Salad,"Sweet, Astringent",Cooling,Sweet
+Makai Roti with Sabzi,"Sweet, Salty",Cooling,Sweet
+Ragi Mudde with Saru,"Sweet, Salty",Cooling,Sweet
+Quinoa Sushi,"Sweet, Umami, Sour",Cooling,Sour
+Cauliflower Wings,"Salty, Umami, Sweet",Cooling,Sweet
+Paneer00 Sizzler,"Sweet, Salty, Pungent",Heating,Pungent
+Quinoa Salad with Kale,"Bitter, Astringent, Sweet",Cooling,Sweet
+Mango Smoothie,"Sweet, Sour",Cooling,Sweet
+Grilled Salmon with Lemon,"Sour, Salty, Umami",Cooling,Sour
+Paneer Wrap,"Sweet, Salty, Astringent",Heating,Sweet
+Lentil Curry (Dal Tadka),"Sweet, Pungent, Astringent",Heating,Pungent
+Aubergine Stir-Fry,"Sweet, Salty, Astringent",Cooling,Sweet
+Butter Paneer Naan Roll,"Sweet, Salty, Pungent",Heating,Pungent
+Paneer Cheese Sandwich,"Sweet, Salty",Heating,Sweet
+Fruit Custard,Sweet,Cooling,Sweet
+Chilli Paneer,"Pungent, Sweet",Heating,Pungent
+Rajma with Rice,"Sweet, Salty",Cooling,Sweet
+Cauliflower Rice Stir-Fry,"Salty, Umami",Cooling,Sweet
+Sambhar (Tamil Lentil Stew),"Sweet, Sour, Salty",Heating,Sour
+Ratatouille with Rice,"Sweet, Sour, Astringent",Cooling,Sweet
+Quinoa Salad with Roasted Veg,"Sweet, Sour",Cooling,Sweet
+Cauliflower Curry,"Pungent, Sweet",Heating,Pungent
+Veg Curry,"Sweet, Sour, Pungent",Heating,Sweet
+Dolma,"Sweet, Sour",Heating,Sweet
+Ratatouille with Naan,"Sweet, Sour, Umami",Cooling,Sweet
+Tadka Paneer Wrap,"Sweet, Salty, Spicy",Heating,Pungent
+Green Thai Curry,"Sweet, Sour, Spicy",Heating,Pungent
+Spiced Chickpea Salad,"Sweet, Sour, Pungent",Cooling,Pungent
+Makhani Chole,"Sweet, Spicy, Sour",Heating,Pungent
+Grilled Fish with Lemon,"Sour, Salty, Umami",Cooling,Sour
+Rajgira Missi Roti,"Sweet, Astringent",Cooling,Sweet
+Gatte ki Sabzi,"Salty, Sour, Pungent",Heating,Pungent
+Butter Chicken with Naan,"Sweet, Salty, Pungent",Heating,Sweet
+Veggie Stir-Fry with Tofu,"Sweet, Salty, Bitter",Cooling,Sweet
+Makhani Paneer Pizza,"Sweet, Salty, Umami",Heating,Sweet
+Dal Tathkaal (Three Lentils),"Sweet, Sour, Spicy",Heating,Pungent
+Avial (Mixed Vegetables),"Sweet, Bitter, Astringent",Cooling,Sweet
+Quinoa Veggie Burger,"Sweet, Salty, Umami",Cooling,Sweet
+Red Lentil Dal,"Sweet, Pungent",Heating,Pungent
+Garlic Naan with Curry,"Pungent, Salty, Sweet",Heating,Pungent
+Makhani Pasta with Spinach,"Sweet, Umami, Salty",Cooling,Sweet
+Lasagna Primavera,"Sweet, Sour, Umami",Cooling,Sweet
+Ratatouille with Mochi,"Sweet, Bitter, Sour",Cooling,Sweet
+Lentil Soup with Carrots,"Sweet, Sour",Cooling,Sweet
+Caprese Salad with Burrata,"Sweet, Salty",Cooling,Sweet
+Moussaka,"Sweet, Sour",Cooling,Sweet
+Sushi (Salmon Nigiri),"Savory, Sweet",Cooling,Sweet
+Quinoa Salad with Lemon,"Sour, Sweet",Cooling,Sour
+Grilled Salmon with Herb Rice,"Salty, Umami, Sour",Cooling,Sour
+Quinoa with Stir-Fried Veg,"Sweet, Astringent, Salty",Cooling,Sweet
+Tofu Stir-Fry with Bok Choy,"Sweet, Sour, Salty",Cooling,Sweet
+Butter Chicken (Paneer version),"Sweet, Sour, Pungent",Heating,Sweet
+Mujadra,"Savory, Sour",Cooling,Sour
+Tandoori Chicken (Paneer Tikka variant),"Pungent, Sweet",Heating,Pungent
+Raita,"Sweet, Salty, Astringent",Cooling,Sweet
+Rasam (South Indian Tamarind Soup),"Sour, Spicy",Cooling,Sour
+Sushi Veg Roll,"Sweet, Umami, Sour",Cooling,Sweet
+Caprese Salad with Basil,"Sweet, Sour, Umami",Cooling,Sweet
+Lemon Garlic Salmon,"Sour, Pungent, Salty",Heating,Sour
+Pho with Vegetables,"Savory, Sweet, Sour",Cooling,Sweet
+Chickpea Chaat,"Sweet, Sour, Salty",Heating,Sour
+Shahi Paneer,"Sweet, Nutty",Cooling,Sweet
+Quinoa Salad,"Sweet, Sour",Cooling,Sweet
+Dosa with Sambar,"Sour, Spicy, Umami",Heating,Pungent
+Ratatouille (Indian-style),"Sweet, Sour",Cooling,Sweet
+Sushi Roll (Vegetarian),"Sweet, Umami",Cooling,Sweet
+Paneer Tikka Masala with Quinoa,"Sweet, Pungent, Sour",Heating,Pungent
+Cauliflower Tempura,"Salty, Bitter",Heating,Pungent
+Paneer Bhurji Wrap,"Salty, Sweet",Cooling,Sweet
+Spicy Shrimp Curry,"Pungent, Sweet",Heating,Pungent
+Miso Ramen,"Salty, Umami, Sweet",Cooling,Sweet
+Roti with Ghee,"Sweet, Salty",Cooling,Sweet
+Sushi Roll (Salmon),"Umami, Sweet, Salty",Cooling,Sweet
+Paneer Tikkas,"Salty, Pungent, Sweet",Heating,Pungent
+Biryani,"Sweet, Salty, Pungent",Heating,Pungent
+Vegetable Curry,"Sweet, Salty, Astringent",Cooling,Sweet
+Lentil Dal,"Sweet, Pungent",Heating,Pungent
+Cauliflower Rice Stir Fry,"Sweet, Salty, Umami",Cooling,Sweet
+Jollof Rice,"Sweet, Sour, Spicy",Heating,Sweet
+Makhani Paneer with Naan,"Sweet, Salty, Rich",Cooling,Sweet
+Mashed Sweet Potato with Ginger,"Sweet, Spicy",Cooling,Sweet
+Muesli with Yogurt,"Sweet, Sour",Cooling,Sweet
+Chutney Sampler,"Sweet, Sour, Astringent",Cooling,Sweet
+Ghar ka Khichdi,"Sweet, Salty",Cooling,Sweet
+Mutton Biryani,"Sweet, Spicy",Heating,Sweet
+Aged Cheddar Mac and Cheese,"Sweet, Salty, Umami",Cooling,Sweet
+Caprese Salad with Olive Oil,"Sweet, Sour, Salty",Cooling,Sour
+Butter Masala Pasta,"Sweet, Sour, Rich",Heating,Sweet
+Makhani Paneer Wrap,"Sweet, Salty, Umami",Heating,Sweet
+Soy-Glazed Salmon,"Salty, Sweet",Heating,Sweet
+Makhani Paneer Tikka,"Sweet, Spicy, Sour",Heating,Pungent
+Veg Hakka Noodles,"Salty, Pungent, Sweet",Heating,Sweet
+Rasam Pulao,"Sour, Sweet",Heating,Sour
+Chole Masala with Bhature,"Pungent, Sweet, Sour",Heating,Pungent
+Gobi Matar,"Sweet, Sour, Pungent",Cooling,Pungent
+Ratatouille with Chickpeas,"Sweet, Sour",Cooling,Sweet
+Pesto Pasta with Vegetables,"Sweet, Sour, Umami",Cooling,Sweet
+Thai Green Curry with Tofu,"Pungent, Sour, Sweet",Heating,Pungent
+Masala Chai with Biscuit,"Sweet, Spicy",Heating,Sweet
+Caprese Salad with Indian twist,"Sweet, Sour, Salty",Cooling,Sweet
+Roti with Dal Tadka,"Salty, Sweet, Pungent",Heating,Pungent
+Rice Pulao,"Sweet, Salty",Cooling,Sweet
+Quinoa Salad with Cherries,"Sweet, Sour",Cooling,Sweet
+Tamarind Chutney,"Sour, Sweet",Cooling,Sour
+Spiced Chickpea Soup,"Sweet, Pungent, Astringent",Cooling,Sweet
+Masoor Dal</Food>,"Sweet, Salty",Heating,Sweet
+Raj Kachori,"Sweet, Sour, Spicy",Heating,Sweet
+Paneer Parantha,"Sweet, Salty",Heating,Sweet
+Idli Sambhar,"Sweet, Sour, Salty",Cooling,Sweet
+Cauliflower Pakoda,"Sweet, Salty, Pungent",Heating,Pungent
+Veggie Sushi,"Salty, Sour",Cooling,Sour
+Dockside Sushi Roll,"Umami, Salty",Cooling,Sour
+Rajpuri Paneer Tikka,"Pungent, Sweet",Heating,Pungent
+Rajma (Kidney Beans) with Rice,"Sweet, Salty",Heating,Sweet
+Vegetable Spring Roll,"Sweet, Salty, Pungent",Heating,Pungent
+Paneer Paratha with Spinach,"Sweet, Salty, Astringent",Heating,Sweet
+Hakka Noodles,"Salty, Sweet, Sour",Heating,Sweet
+Rajbhog Rasgulla,Sweet,Cooling,Sweet
+Rajkishmala Khichdi,"Sweet, Astringent",Cooling,Sweet
+Agnolotti Alfredo (Vegetarian),"Sweet, Salty, Umami",Heating,Sweet
+Hasta Curry Veg,"Pungent, Sweet",Heating,Pungent
+Gnocchi Pomodoro,"Sweet, Sour, Umami",Cooling,Sweet
+Biriyani (vegetarian),"Sweet, Salty, Pungent",Heating,Sweet
+Grilled Paneer Sandwich,"Salty, Sweet, Pungent",Heating,Sweet
+Masoor Dal with Spinach,"Sweet, Pungent",Cooling,Sweet
+Cauliflower Buffalo Wings,"Salty, Pungent",Heating,Pungent
+Palak Chole,"Sweet, Pungent, Sour",Heating,Sweet
+Spicy Veg Curry,"Pungent, Sweet",Heating,Pungent
+Keema Muttu (Minced Meat),"Salty, Spicy, Sour",Heating,Pungent
+Pho-inspired Veggie Noodle Bowl,"Umami, Sweet, Sour",Cooling,Sweet
+Spicy Chickpea Wrap,"Pungent, Sweet, Astringent",Heating,Pungent
+Lemon Herb Grilled Fish,"Sour, Salty, Fresh",Cooling,Sour
+Pulao/Biryani (Vegetarian),"Sweet, Salty",Heating,Sweet
+Butter Chicken (Punjabi style),"Sweet, Salty",Heating,Sweet
+Rogan Josh (Mutton),"Pungent, Spicy",Heating,Pungent
+Tom Yum (Vegetarian),"Sour, Pungent",Cooling,Sour
+Spiced Quinoa Salad,"Sweet, Astringent, Salty",Cooling,Sweet
+Rajgira Roti with Amla chutney,"Sweet, Sour, Astringent",Cooling,Sour
+Sushi Roll,"Salty, Umami, Sweet",Cooling,Sweet
+Blue Cheese Risotto,"Creamy, Salty, Sour",Heating,Sour
+Tamarind Rice (Chitranna),"Sour, Sweet, Salty",Cooling,Sour
+Spinach Lasagna,"Sweet, Umami, Bitter",Cooling,Sweet
+Tom Yum Veg,"Sour, Spicy, Salty",Heating,Pungent
+Tiramisu (Vegetarian),Sweet,Cooling,Sweet
+Grilled Salmon with Herbs,"Salty, Umami",Cooling,Sweet
+Chili Garlic Noodles,"Pungent, Salty",Heating,Pungent
+Rasam (South Indian Tomato Curry),"Sour, Bitter",Heating,Sour
+Hydrabadi Biryani,"Sweet, Pungent, Salty",Heating,Sweet
+Quinoa Paneer Bowl,"Sweet, Salty, Sour",Cooling,Sweet
+Butter Rice,"Sweet, Rich",Cooling,Sweet
+Vegetable Stir Fry,"Sweet, Salty, Astringent",Cooling,Sweet
+Spicy Garlic Noodles,"Salty, Pungent",Heating,Pungent
+Momos (Vegetable),"Sweet, Salty, Pungent",Cooling,Sweet
+Sautéed Spinach with Garlic,"Bitter, Astringent, Salty",Cooling,Pungent
+Jalfrezi,"Spicy, Sour",Heating,Pungent
+Ragi Dosa,"Bitter, Astringent",Cooling,Sour
+Lemon Hummus with Pita,"Sour, Salty, Umami",Cooling,Sour
+Butter Chicken (Makhani),"Sweet, Sour, Salty",Heating,Sweet
+Dd Bakery Chocolate Cake,"Sweet, Fatty",Heating,Sweet
+Tadka Dal,"Sweet, Pungent",Heating,Pungent
+Paneer Tawa,"Sweet, Salty, Pungent",Heating,Pungent
+Rice Pulao with Vegetables,"Sweet, Salty",Cooling,Sweet
+Quinoa Bowl with Roasted Veg,"Sweet, Umami",Cooling,Sweet
+Aloo Gajjar Sabzi,"Sweet, Sour",Cooling,Sweet
+Tomato Hummus Toast,"Sour, Salty, Umami",Cooling,Sour
+Green Smoothie Bowl,"Sweet, Bitter",Cooling,Sweet
+Pulao (Veg Biryani variant),"Sweet, Salty",Heating,Sweet
+Lentil Soup (Dal Tadka),"Sweet, Pungent, Astringent",Heating,Pungent
+Aloo Gajar Matar,"Sweet, Salty, Pungent",Heating,Sweet
+Rajma Masala,"Sweet, Sour, Pungent",Heating,Pungent
+Kung Pao Paneer,"Pungent, Sweet, Sour",Heating,Pungent
+Quinoa Bhel,"Sweet, Sour, Salty",Cooling,Sweet
+Rasam (Tomato Lentil)**,"Sour, Spicy",Heating,Pungent
+Masala Omelette,"Salty, Pungent",Heating,Pungent
+Tom Yum Pasta (Thai-Indian fusion),"Sour, Spicy (Pungent), Salty",Heating,Pungent
+Green Coconut Chutney,"Sweet, Sour, Salty",Cooling,Sour
+Beetroot Roti,"Sweet, Earthy (Astringent)",Cooling,Sweet
+Mango Pickle Rice,"Sweet, Sour, Pungent, Salty",Heating,Pungent
+Rasmalai,Sweet,Cooling,Sweet
+Quinoa Kadi,"Bitter, Sour",Cooling,Sour
+Mysore Masala Dosa,"Salty, Spicy",Heating,Pungent
+Butter Garlic Naan,"Salty, Pungent",Heating,Pungent
+Mahi-Mahi Tikka,"Pungent, Salty",Heating,Pungent
+Gujarati Dhokla,"Sour, Sweet",Cooling,Sweet
+Vegetable Stir Fry with Tofu,"Sweet, Umami",Cooling,Sweet
+Biriyani with Chicken,"Sweet, Pungent, Salty",Heating,Pungent
+Ratatouille with Moong Dal,"Sweet, Sour, Astringent",Cooling,Sour
+Pasta Alfredo with Vegetables,"Creamy, Salty, Sweet",Cooling,Sweet
+Butter Chicken (Light),"Sweet, Sour, Salty",Heating,Sweet
+Paneer Butter Masala with Peas,"Sweet, Salty, Sour",Heating,Sweet
+Lemon Rice with Cumin,"Sour, Sweet, Pungent",Cooling,Sour
+Ratatouille (Indian style),"Sweet, Sour, Umami",Cooling,Sweet
+Gheeya Bhaat (Bottle Gourd Rice),"Sweet, Mild",Cooling,Sweet
+Green Gram Curry (Cherupayar Pulissery),"Sweet, Sour, Astringent",Cooling,Sour
+Margarita Pizza (Vegetarian),"Sweet, Salty",Heating,Sweet
+Channa Masala,"Sweet, Sour, Pungent",Heating,Pungent
+Tom Yum Pasta,"Salty, Sour, Pungent",Heating,Pungent
+Paneer Pakora,"Sweet, Salty, Astringent",Heating,Pungent
+Chicken Tikka,"Pungent, Sweet",Heating,Pungent
+Beetroot Salad,"Sweet, Sour, Astringent",Cooling,Sweet
+Shrimp Scampi,"Sour, Salty, Umami",Cooling,Sour
+Kung Pao Tofu,"Sweet, Sour, Salty",Heating,Sour
+Falafel with Tahini,"Salty, Nutty",Cooling,Sweet
+ChiliPaneer,"Pungent, Sweet",Heating,Pungent
+Spinach and Chickpea Curry,"Sweet, Pungent, Astringent",Heating,Pungent
+Fermented Dosa Batter Idli,"Mild, Sour",Cooling,Sour
+Garam Masala Potatoes,"Pungent, Sweet, Salty",Heating,Pungent
+Quinoa Veg Pilaf,"Sweet, Nutty",Cooling,Sweet
+Vegan Biryani,"Sweet, Pungent, Astringent",Heating,Pungent
+Rasam (Tomato-Temonade Soup),"Sour, Pungent",Heating,Sour
+Mutton Korma,"Sweet, Sour, Astringent",Heating,Sweet
+Sushi Platter (Salmon Nigiri),"Umami, Salty",Cooling,Sweet
+Pad Thai,"Sweet, Sour, Salty, Pungent",Heating,Sour
+Makhani Paneer with Spinach,"Sweet, Salty",Heating,Sweet
+Aloo Gosta (Aloo with Peas),"Sweet, Salty, Sour",Cooling,Sweet
+Pulao (Vegetable Rice),"Sweet, Salty",Cooling,Sweet
+Rajma Chili,"Sweet, Pungent, Astringent",Heating,Pungent
+Miso Soup,"Salty, Umami, Astringent",Cooling,Sweet
+Spicy Black Bean Tacos,"Pungent, Sweet, Salty",Heating,Pungent
+Paneer Tikka Skewers,"Sweet, Pungent, Salty",Heating,Pungent
+Green Moong Dal,"Sweet, Astringent",Cooling,Sweet
+Quinoa Veg Pulao,"Sweet, Salty",Cooling,Sweet
+Pasta Alfredo with Peas,"Creamy, Sweet, Salty",Cooling,Sweet
+Chili Con Carne (Vegetarian Style),"Spicy, Sour, Savory",Heating,Pungent
+Aloo Gajar,"Sweet, Sour",Cooling,Sweet
+Gyro Wrap,"Salty, Sour, Pungent",Heating,Pungent
+Falafel Pita,"Sweet, Salty, Sour",Cooling,Sweet
+Chili Paneer Stir-Fry,"Sweet, Pungent, Salty",Heating,Pungent
+Grilled Fish with Lemongrass,"Sour, Salty",Cooling,Sour
+Tandoori Shrimp,"Salty, Pungent",Heating,Pungent
+Caprese Salad with Mozzarella,"Sweet, Sour, Salty",Cooling,Sweet
+Paneer Butter Masala Pizza,"Sweet, Salty, Umami",Heating,Sweet
+Quinoa Lentil Salad,"Sweet, Astringent, Sour",Cooling,Sour
+Green Curry Tofu,"Salty, Sweet, Pungent",Heating,Pungent
+Rajgira Chapati,"Sweet, Astringent",Cooling,Sweet
+Steamed Dumplings,"Sweet, Neutral",Cooling,Sweet
+Rajma Tawa Fry (With minimal oil),"Sweet, Salty, Spicy",Heating,Sweet
+Rajma (Red Kidney Beans),"Sweet, Earthy",Cooling,Sweet
+Tandoori Paneer Wrap,"Salty, Pungent",Heating,Pungent
+Spicy Chickpea Bowl,"Pungent, Salty",Heating,Pungent
+Pulao with Nuts,"Sweet, Astringent",Cooling,Sweet
+Pho-inspired Veg Noodle,"Salty, Sour, Sweet",Cooling,Sweet
+Grilled Tandoori Vegetables,"Salty, Sour",Heating,Sour
+Jeera Rice with Lentils,"Sweet, Aromatic",Cooling,Sweet
+Rajbhog Rasgulla (Savory Variation),"Sweet, Salty",Cooling,Sweet
+Baked Falafel with Tahini,"Salty, Bitter",Cooling,Pungent
+Chole Chana,"Sweet, Sour, Pungent",Heating,Pungent
+Lentil Daal,"Sweet, Astringent",Heating,Sweet
+Ghee Roast Coffee Cake,"Sweet, Bitter",Heating,Sweet
+Pulao with Saffron,"Sweet, Astringent",Cooling,Sweet
+Phoed Rice with Vegetables,"Sweet, Salty, Umami",Cooling,Sweet
+Quinoa Salad with Herbs,"Sweet, Sour, Astringent",Cooling,Sweet
+Ratatouille with Chaat Salt,"Sweet, Sour, Umami",Cooling,Sweet
+Penne Arrabbiata,"Pungent, Sour",Heating,Pungent
+Quinoa Kofta Curry,"Sweet, Pungent",Heating,Pungent
+Vegetable Paella,"Sweet, Salty, Sour",Cooling,Sweet
+Quinoa Salad with Mango,"Sweet, Sour, Astringent",Cooling,Sweet
+Caprese Pasta with Basil,"Sweet, Sour, Umami",Cooling,Sweet
+Sushi Nigiri,"Sweet, Umami",Cooling,Sweet
+Butter Chicken (Indian-style),"Sweet, Salty, Sour",Heating,Sweet
+Spicy Shrimp Tacos,"Pungent, Sour, Salty",Heating,Pungent
+Mango Chutney with Rice,"Sweet, Sour, Astringent",Heating,Sweet
+Seb Tikki (Vegetable Cutlets),"Sweet, Sour, Salty",Cooling,Sweet
+Shrimp Curry,"Sweet, Spicy, Sour",Heating,Pungent
+Tandoori Roti,"Salty, Toasted",Heating,Sweet
+Rajma (Kidney Beans),"Sweet, Salty, Pungent",Heating,Pungent
+Quinoa Veg Stir Fry,"Sweet, Salty, Umami",Cooling,Sweet
+Mushroom Alfredo with Spinach,"Umami, Salty, Sweet",Cooling,Sweet
+Rasam (South Indian Tangy SouP),"Sour, Pungent",Heating,Pungent
+Kofta Curry,"Sweet, Sour, Salty",Heating,Sweet
+Pesto Pasta (Vegetarian),"Sweet, Sour, Umami",Cooling,Sweet
+Sushi Rice Bowl with Avocado,"Sweet, Sour, Umami",Cooling,Sweet
+Black Pepper Pasta,"Pungent, Salty",Heating,Pungent
+Koorma (Korma),"Sweet, Nutty",Cooling,Sweet
+Rajgira Thepla,"Sweet, Astringent",Cooling,Sweet
+Jowar Bajra Roti,"Sweet, Salty",Cooling,Sweet
+Methi Malai Murg,"Sweet, Bitter",Cooling,Sweet
+Zucchini Pasta with Garlic,"Sweet, Pungent",Cooling,Pungent
+Chili Lime Tacos,"Salty, Sour, Pungent",Heating,Pungent
+Butter Chicken (Chicken Masala),"Sweet, Salty, Sour",Heating,Sweet
+Fajitas with Peppers,"Savoury, Sour",Heating,Sour
+Lemon Chickpea Salad,"Sour, Sweet",Cooling,Sour
+Butter Masala Paneer Wrap,"Sweet, Salty, Pungent",Heating,Pungent
+Grilled Halloumi with Herbs,"Salty, Sour, Umami",Cooling,Sweet
+Butter Chicken (Chicken Curry),"Sweet, Pungent",Heating,Pungent
+Rajma Tawa,"Sweet, Sour",Heating,Sweet
+Gobi Paratha,"Sweet, Pungent",Heating,Pungent
+Cauliflower Sabzi,"Sweet, Astringent, Bitter",Cooling,Sweet
+Fish Tikka,"Pungent, Sour",Heating,Pungent
+Paneer Spinach Roll,"Sweet, Salty",Cooling,Sweet
+Rajgaro Kofta,"Sweet, Astringent",Cooling,Sweet
+Spicy Lentil Soup,"Pungent, Bitter",Heating,Pungent
+Kichdi,"Sweet, Salty, Astringent",Cooling,Sweet
+Makhani Dosa,"Sweet, Umami",Heating,Sweet
+Pasta Alfredo with Paneer,"Creamy, Salty",Cooling,Sweet
+Rajgira Kichdi,"Salty, Astringent",Cooling,Sweet
+Palak Chana,"Sweet, Sour",Cooling,Sweet
+Mushroom Jeera,"Salty, Pungent",Cooling,Pungent
+Soyful Curry with Veggies,"Sweet, Sour, Spicy",Heating,Sour
+Daali Chawal (Rice with Lentils),"Sweet, Sour, Salty",Heating,Sour
+Quinoa Salad with Beans,"Sweet, Sour",Cooling,Sweet
+Ghee Roast Chicken,"Salty, Umami, Sweet",Heating,Sweet
+Mutton Curry,"Spicy (Pungent), Salty, Sour",Heating,Pungent
+Ratatouille with Chilli,"Sweet, Sour, Bitter",Cooling,Sweet
+Butter Lettuce Wraps,"Sweet, Salty, Astringent",Cooling,Sweet
+Chole with Rice,"Sweet, Sour, Pungent",Heating,Pungent
+Sushi,"Umami, Salty",Cooling,Sweet
+Paneer Burji,"Salty, Sweet",Cooling,Sweet
+Pho Soup (Vietnamese),"Sweet, Umami, Salty",Cooling,Sweet
+Green Gram Dosa,"Sweet, Astringent, Pungent",Heating,Pungent
+Dal Bukhara,"Sweet, Bitter",Cooling,Sweet
+Smoked Salmon Sushi,"Salty, Sour, Umami",Cooling,Sour
+Spicy Tofu Stir-fry,"Pungent, Sweet",Heating,Pungent
+Ghevar with Milk,"Sweet, Rich",Cooling,Sweet
+Butter Paneer Naan Burger,"Sweet, Salty, Astringent",Heating,Sweet
+Dal Tajine,"Sweet, Sour, Salty",Heating,Sour
+Roti with Guacamole,"Salty, Sour, Sweet",Cooling,Sweet
+Rajma Chowder,"Sweet, Salty",Cooling,Sweet
+Tandoori Chicken (Marinated),"Pungent, Salty, Sour",Heating,Pungent
+Pasta Aglio e Olio,"Salty, Pungent",Heating,Pungent
+Butter Paneer Masala Pasta,"Sweet, Salty, Rich",Heating,Sweet
+Vindaloo Curry,"Pungent, Sour",Heating,Sour
+Ghee Rice with Nuts,"Sweet, Rich",Cooling,Sweet
+Spinach Chole,"Sweet, Salty, Bitter",Cooling,Sweet
+Thai Green Curry (Vegetarian),"Spicy, Sour, Sweet",Heating,Pungent
+Ratatouille with Yogurt,"Sweet, Sour, Umami",Cooling,Sweet
+Paneer Butter Masala Burger,"Sweet, Salty, Umami",Heating,Sweet
+Mulligatawny Soup,"Sweet, Sour, Pungent",Heating,Pungent
+Dosa with Coconut Chutney,"Coconut sweetness, Spicy",Cooling,Sweet
+Rasam (Tomato Rasam),"Sour, Pungent",Heating,Sour
+Pasta Alfredo (Creamy),"Sweet, Fatty",Cooling,Sweet
+Poha,"Sweet, Salty",Cooling,Sweet
+Sushi Roll with Avocado,"Sweet, Umami",Cooling,Sweet
+Spinach Quiche,"Sweet, Salty",Cooling,Sweet
+Pulao with Mixed Veg,"Sweet, Salty, Astringent",Heating,Sweet
+Roti with Garlic Chutney,"Pungent, Salty",Heating,Pungent
+Spinach Quinoa Bowl,"Sweet, Astringent",Cooling,Sweet
+Grilled Fish Tikka,"Salty, Pungent",Heating,Pungent
+Tofu Stir-Fry with Veg,"Sweet, Salty, Sour",Cooling,Sweet
+Chili Lemon Rice,"Sour, Spicy, Salty",Heating,Pungent
+Paneer Kofta,"Sweet, Astringent",Cooling,Sweet
+Tom Yum Noodle Soup,"Sour, Spicy (Pungent)",Heating,Sour
+Grilled Lemon Garlic Shrimp,"Sour, Salty, Astringent",Cooling,Sour
+Saag Aloo with Tempeh,"Sweet, Bitter, Astringent",Cooling,Sweet
+Biriyani with Raita,"Sweet, Sour, Spicy",Heating,Sweet
+Garam Masala Paneer Wrap,"Sweet, Salty, Spicy",Heating,Pungent
+Kale Pulao with Chickpeas,"Salty, Sour, Sweet",Cooling,Sweet
+Lentil Dal with Turmeric,"Sweet, Bitter, Astringent",Heating,Sweet
+Spicy Chickpea Curry,"Sweet, Sour, Spicy",Heating,Pungent
+Greek Salad with Feta,"Salty, Sour, Astringent",Cooling,Sour
+Green Gram Salad,"Astringent, Bitter",Cooling,Sour
+Tomato Basil Soup with Grilled Cheese,"Sweet, Sour, Salty",Cooling,Sour
+Paneer Butter Masala with Naan,"Sweet, Salty, Pungent",Heating,Pungent
+Shakshuka (Eggs with Tomato Pepper sauce),"Sweet, Sour",Heating,Sour
+Baingan Bharta (Smoked Eggplant Mash),"Sweet, Pungent, Bitter",Cooling,Pungent
+Quinoa Kathi Roll,"Sweet, Sour, Salty",Cooling,Sweet
+Seafood Paella,"Salty, Umami",Heating,Sweet
+Quinoa Pilaf with Vegetables,"Sweet, Astringent",Cooling,Sweet
+Mushroom Risotto (Indian style),"Creamy, Umami, Salty",Cooling,Sweet
+Butter Garlic Pasta,"Sweet, Pungent",Cooling,Pungent
+Garam Masala Chai,"Sweet, Astringent",Heating,Sweet
+Murmura Bhaji,"Salty, Sweet",Heating,Sweet
+Roti with Lentil Curry,"Salty, Sweet",Cooling,Sweet
+Rajpaneer Wrap,"Sweet, Salty",Cooling,Sweet
+Cauliflower Rice Bowl,"Sweet, Nutty",Cooling,Sweet
+Paneer Fried Rice,"Sweet, Salty, Umami",Heating,Sweet
+Rasam (Tomato Sambhar),"Sour, Salty, Pungent",Heating,Sour
+Quinoa Pulses Salad,"Sweet, Sour, Astringent",Cooling,Sweet
+Spicy Szechuan Noodles,"Sweet, Pungent, Salty",Heating,Pungent
+Sea Bass with Herb Rub,"Salty, Sour",Cooling,Sour
+Prawn Biryani,"Sweet, Spicy, Salty",Heating,Sweet
+Tandoori Chicken (Tofu-based),"Pungent, Salty",Heating,Pungent
+Lentil Dahl (Dal Fry),"Sweet, Pungent, Astringent",Heating,Pungent
+Caprese Salad (Indian twist with Paneer),"Sweet, Sour, Bitter",Cooling,Sweet
+Rajgira Dosa,"Sour, Pungent",Heating,Pungent
+Cauliflower Gratin,"Salty, Sweet, Sour",Heating,Sweet
+Grilled Paneer Wrap,"Salty, Sweet, Astringent",Heating,Sweet
+Raj Patha Biryani,"Sweet, Pungent, Astringent",Heating,Pungent
+Shakshuka with Indian Twist,"Sweet, Sour, Salty",Cooling,Sweet
+Cauliflower Bhindi,"Sweet, Sour, Astringent",Cooling,Sweet
+Tandoori Chicken Paneer Wrap,"Spicy, Salty, Sour",Heating,Pungent
+Aubergine Biryani,"Sweet, Spicy, Astringent",Heating,Pungent
+Spicy Szechuan Tofu,"Pungent, Sour",Heating,Pungent
+Mizo Chicken Curry,"Pungent, Sour",Heating,Pungent
+Creamy Pasta Alfredo,"Sweet, Salty",Cooling,Sweet
+Keema Pulao,"Salty, Umami, Pungent",Heating,Pungent
+Tandoori Chicken (tofu variant),"Spicy, Salty",Heating,Pungent
+Roti with Curry Vegetables,"Sweet, Salty",Cooling,Sweet
+Mango Chaat,"Sweet, Sour, Salty",Cooling,Sweet
+Aloo Tikki,"Sweet, Sour, Spicy",Heating,Pungent
+Cucumber Raita,"Sweet, Salty, Bitter",Cooling,Sweet
+Sev Puri,"Salty, Sour, Sweet",Heating,Sweet
+Fried Rice,"Salty, Umami, Pungent",Heating,Pungent
+Vegetable Spring Rolls,"Sweet, Sour, Salty",Cooling,Sweet
+Masala Gobhi,"Pungent, Sweet",Heating,Pungent
+Corn Soup,"Sweet, Salty",Cooling,Sweet
+Gujarati Thali Snack Mix,"Sweet, Salty, Spicy",Heating,Pungent
+Idiyappam with Coconut,"Sweet, Creamy",Cooling,Sweet
+Aloo Gojju,"Sweet, Sour, Spicy",Heating,Pungent
+Curry Leaves Dosa,"Umami, Spicy",Heating,Pungent
+Paneer Do Pyaza,"Sweet, Sour, Spicy",Heating,Pungent
+Hazelnut Pulao,"Sweet, Nutty",Cooling,Sweet
+Fennel Spice Rice,"Sweet, Aromatic",Cooling,Sweet
+Curry Laksa,"Spicy, Sour, Umami",Heating,Pungent
+Paneer Pulao,"Sweet, Salty, Umami",Cooling,Sweet
+Tom Kha Soup,"Sweet, Sour, Spicy",Cooling,Sour
+Raita with Cucumber,"Sweet, Salty",Cooling,Sweet
+Aish Fula Dal,"Sweet, Nutty",Cooling,Sweet
+Coconut Rice Pudding,"Sweet, Creamy",Cooling,Sweet
+Garam Masala Chana,"Sweet, Sour, Spicy",Heating,Pungent
+Paneer Kulcha,"Sweet, Salty",Heating,Sweet
+Mango Rice with Pepper,"Sweet, Spicy",Heating,Sweet
+Carrot Halwa,"Sweet, Rich",Cooling,Sweet
+Paneer Bhuna,"Sweet, Spicy",Heating,Pungent
+Sundal (South Indian Chickpeas),"Sweet, Nutty",Cooling,Sweet
+Herbed Couscous,"Sweet, Umami",Cooling,Sweet
+Paneer Shahi Korma,"Sweet, Rich, Nutty",Cooling,Sweet
+Lentil Salad,"Sweet, Sour, Fresh",Cooling,Sweet
+Tomato Soup with Basil,"Sweet, Sour, Fresh",Cooling,Sweet
+Spiced Pineapple Rice,"Sweet, Sour, Spicy",Heating,Sweet
+Beetroot Poriyal,"Sweet, Nutty",Cooling,Sweet
+Mushroom Bruschetta,"Umami, Sweet, Silky",Cooling,Sweet
+Saffron Milk,"Sweet, Floral",Cooling,Sweet
+Spinach Tofu Bhurji,"Sweet, Salty, Umami",Cooling,Sweet

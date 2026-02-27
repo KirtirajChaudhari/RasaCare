@@ -1,7 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import logging
 from app.core.config import settings
-from app.routers import auth, users, patients, foods, diet, herbs, ml
+from app.routers import auth, users, patients, foods, diet, herbs, ml, kg, recipes, audit, adherence
+from app.services.diet.scorer import resolve_weights
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -24,12 +28,22 @@ app.include_router(users.router, prefix=f"{settings.API_V1_STR}/users", tags=["u
 app.include_router(patients.router, prefix=f"{settings.API_V1_STR}/patients", tags=["patients"])
 app.include_router(foods.router, prefix=f"{settings.API_V1_STR}/foods", tags=["foods"])
 app.include_router(herbs.router, prefix=f"{settings.API_V1_STR}/herbs", tags=["herbs"])
+app.include_router(recipes.router, prefix=f"{settings.API_V1_STR}/recipes", tags=["recipes"])
 app.include_router(diet.router, prefix=f"{settings.API_V1_STR}/diet", tags=["diet"])
 app.include_router(ml.router, prefix=f"{settings.API_V1_STR}/ml", tags=["ml"])
+app.include_router(kg.router, prefix=f"{settings.API_V1_STR}/kg", tags=["kg"])
+app.include_router(audit.router, prefix=f"{settings.API_V1_STR}/audit", tags=["audit"])
+app.include_router(adherence.router, prefix=f"{settings.API_V1_STR}/adherence", tags=["adherence"])
 
 # Doctor Profiles
 from app.routers import doctor_profile
 app.include_router(doctor_profile.router, prefix=f"{settings.API_V1_STR}/doctor", tags=["doctor"])
+
+
+@app.on_event("startup")
+def log_diet_ranking_weights() -> None:
+    weights = resolve_weights()
+    logger.info("Diet ranking active normalized weights: %s", weights)
 
 @app.get("/")
 def read_root():

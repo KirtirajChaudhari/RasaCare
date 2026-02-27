@@ -18,6 +18,7 @@ from app.schemas.patient import (
 )
 from app.database import get_db
 from app.services.patient_code import generate_unique_patient_code
+from app.services.audit_service import log_action
 
 router = APIRouter()
 
@@ -209,6 +210,10 @@ def link_patient_by_code(
     db.add(patient)
     db.commit()
     db.refresh(patient)
+    log_action(db, user_id=current_user.id, action="patient_linked", details={
+        "patient_id": str(patient.id),
+        "patient_code": code,
+    })
     return patient
 
 

@@ -8,9 +8,9 @@ export default function PatientLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="flex bg-gray-50 min-h-screen">
+        <div className="flex bg-gray-50 h-screen overflow-hidden">
             <PatientSidebar />
-            <main className="flex-1 p-8 overflow-auto">
+            <main className="flex-1 p-8 overflow-y-auto md:ml-64">
                 {children}
             </main>
         </div>
