@@ -90,4 +90,7 @@ class PrakritiModel:
                 "confidence": confidence,
                 "probabilities": probabilities,
                 "mode": "heuristic",
+                "secondary_prakriti": None,
+                "combined_prakriti": label,
+                "is_dual_constitution": False,
             }

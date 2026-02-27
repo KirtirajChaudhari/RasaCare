@@ -4,12 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-import { ClipboardList, User, HelpCircle, LogOut, Menu, X } from "lucide-react";
+import { ClipboardList, User, HelpCircle, LogOut, Menu, X, CalendarCheck, FileEdit } from "lucide-react";
 import { clsx } from "clsx";
 
 const navItems = [
     { name: "Prescribed Diets", href: "/patient/dashboard", icon: ClipboardList },
     { name: "My Prescriptions", href: "/patient/prescriptions", icon: ClipboardList },
+    { name: "Daily Plan", href: "/patient/daily-plan", icon: CalendarCheck },
+    { name: "Log Adherence", href: "/patient/log", icon: FileEdit },
     { name: "Profile", href: "/patient/profile", icon: User },
     { name: "Help", href: "/contact", icon: HelpCircle },
 ];
@@ -39,7 +41,7 @@ export function PatientSidebar() {
 
             {/* Sidebar Container */}
             <div className={clsx(
-                "fixed inset-y-0 left-0 z-40 w-64 bg-white border-r transform transition-transform duration-200 ease-in-out md:translate-x-0 md:static md:flex md:flex-col md:h-screen",
+                "fixed inset-y-0 left-0 z-40 w-64 bg-white border-r transform transition-transform duration-200 ease-in-out md:translate-x-0 md:fixed md:flex md:flex-col md:h-screen",
                 isOpen ? "translate-x-0" : "-translate-x-full"
             )}>
                 <div className="p-6 border-b flex justify-between items-center md:block">

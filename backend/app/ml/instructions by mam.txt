@@ -1,0 +1,4 @@
+for flowchart:-
+
+1. from loading to end all steps, (loading, feature extraction, classification, ETL, preprocessing, etc) and for each step mention the method / algorithm used.
+

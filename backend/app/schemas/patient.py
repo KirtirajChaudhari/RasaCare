@@ -22,8 +22,20 @@ class PatientCreate(PatientBase):
     phone: str
     user_id: Optional[UUID] = None
 
-class PatientUpdate(PatientBase):
-    pass
+class PatientUpdate(BaseModel):
+    name: Optional[str] = None
+    age: Optional[int] = None
+    dob: Optional[date] = None
+    gender: Optional[str] = None
+    prakriti: Optional[str] = None
+    vikriti: Optional[str] = None
+    phone: Optional[str] = None
+    allergies: Optional[List[str]] = None
+    conditions: Optional[List[str]] = None
+    lifestyle: Optional[str] = None
+    agni: Optional[str] = None
+    notes: Optional[str] = None
+    patient_code: Optional[str] = None
 
 class PatientInDBBase(PatientBase):
     id: UUID

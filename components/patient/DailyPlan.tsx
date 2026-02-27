@@ -1,20 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CheckCircle, Circle, Coffee, Sun } from "lucide-react";
 import { clsx } from "clsx";
+import { api, DailyPlanMeal } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
+import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
-type Meal = {
-    id: number;
-    text: string;
-    time: string;
-    type: string;
-    done: boolean;
-    tags: string[];
-};
+type Meal = DailyPlanMeal & { done: boolean };
 
 export function DailyPlan() {
     const [meals, setMeals] = useState<Meal[]>([]);
+    const [loading, setLoading] = useState(true);
+    const { loading: authLoading, hasBackendToken, role } = useAuth();
+
+    useEffect(() => {
+        if (authLoading || !hasBackendToken || role !== "patient") return;
+
+        const load = async () => {
+            try {
+                setLoading(true);
+                const data = await api.getDailyPlan();
+                setMeals(data.meals.map(m => ({ ...m, done: false })));
+            } catch {
+                setMeals([]);
+            } finally {
+                setLoading(false);
+            }
+        };
+        load();
+    }, [authLoading, hasBackendToken, role]);
+
+    if (!authLoading && role === "patient" && !hasBackendToken) {
+        return <BackendReconnectCard role="patient" className="max-w-2xl" />;
+    }
 
     const toggleMeal = (id: number) => {
         setMeals(meals.map(m => m.id === id ? { ...m, done: !m.done } : m));
@@ -29,7 +48,7 @@ export function DailyPlan() {
         <div className="space-y-6">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900">Today's Plan</h1>
+                    <h1 className="text-2xl font-bold text-gray-900">Today&apos;s Plan</h1>
                     <p className="text-gray-500">{today}</p>
                 </div>
                 <div className="text-right">
@@ -47,7 +66,9 @@ export function DailyPlan() {
                     </div>
                 </div>
 
-                {hasPlan ? (
+                {loading ? (
+                    <div className="p-6 text-center text-gray-500">Loading your daily plan...</div>
+                ) : hasPlan ? (
                     <div className="divide-y divide-gray-100">
                         {meals.map((meal) => (
                             <div key={meal.id} className="p-4 flex items-center gap-4 hover:bg-gray-50 transition">

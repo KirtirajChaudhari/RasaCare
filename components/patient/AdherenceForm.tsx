@@ -1,9 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Save } from "lucide-react";
+import { Save, CheckCircle } from "lucide-react";
+import { api } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
+import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
 export function AdherenceForm() {
+    const { loading: authLoading, hasBackendToken, role } = useAuth();
+    const [saved, setSaved] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState<string | null>(null);
     const [form, setForm] = useState({
         date: new Date().toISOString().split("T")[0],
         waterIntake: "2",
@@ -13,14 +20,47 @@ export function AdherenceForm() {
         notes: "",
     });
 
-    const handleSubmit = (e: React.FormEvent) => {
+    if (!authLoading && role === "patient" && !hasBackendToken) {
+        return <BackendReconnectCard role="patient" className="max-w-2xl" />;
+    }
+
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        alert("Adherence Log Saved!");
+        setSaving(true);
+        setError(null);
+        setSaved(false);
+        try {
+            await api.createAdherenceLog({
+                date: form.date,
+                water_intake: parseFloat(form.waterIntake) || 0,
+                bowel_movement: form.bowelMovement,
+                mood: form.mood,
+                sleep_quality: parseInt(form.sleepQuality) || 7,
+                notes: form.notes || undefined,
+            });
+            setSaved(true);
+        } catch (err: any) {
+            setError(err.message || "Failed to save log");
+        } finally {
+            setSaving(false);
+        }
     };
 
     return (
         <div className="space-y-6">
             <h1 className="text-2xl font-bold text-gray-900">Log Adherence</h1>
+
+            {saved && (
+                <div className="flex items-center gap-2 p-3 bg-green-50 text-green-700 rounded-lg border border-green-200">
+                    <CheckCircle size={18} />
+                    Adherence log saved successfully!
+                </div>
+            )}
+            {error && (
+                <div className="p-3 bg-red-50 text-red-700 rounded-lg border border-red-200">
+                    {error}
+                </div>
+            )}
 
             <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -97,10 +137,11 @@ export function AdherenceForm() {
 
                     <button
                         type="submit"
-                        className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+                        disabled={saving}
+                        className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50"
                     >
                         <Save size={20} className="mr-2" />
-                        Save Daily Log
+                        {saving ? "Saving..." : "Save Daily Log"}
                     </button>
                 </form>
             </div>

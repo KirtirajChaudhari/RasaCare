@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { AdherenceForm } from "@/components/patient/AdherenceForm";
 
 export default function LogPage() {
-    redirect("/patient/prescriptions");
+    return <AdherenceForm />;
 }

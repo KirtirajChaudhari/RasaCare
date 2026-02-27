@@ -99,6 +99,169 @@ export interface Herb {
     created_at: string;
 }
 
+export interface Food {
+    id: string;
+    name: string;
+    category?: string | null;
+    calories?: number | null;
+    protein?: number | null;
+    carbs?: number | null;
+    fats?: number | null;
+    fiber?: number | null;
+    glycemic_index?: number | null;
+    rasa: string[];
+    guna: string[];
+    virya?: string | null;
+    vipaka?: string | null;
+    dosha_effect: Record<string, string>;
+    contraindications: string[];
+}
+
+export interface Recipe {
+    id: string;
+    name: string;
+    recipe_type?: string | null;
+    dosha_indicated: string[];
+    herbs_used: string[];
+    ingredients: string[];
+    method?: string | null;
+    benefits?: string | null;
+    prep_time?: string | null;
+    serves?: string | null;
+    source?: string | null;
+    disease_context: string[];
+    rasa?: string | null;
+    virya?: string | null;
+    vipaka?: string | null;
+    region?: string | null;
+    calories?: number | null;
+    created_at: string;
+}
+
+export interface PrakritiQuestionnaireQuestion {
+    key: string;
+    title: string;
+    options: Array<{ value: number; label: string }>;
+}
+
+export interface AuditLogEntry {
+    id: string;
+    user_id: string | null;
+    action: string;
+    timestamp: string;
+    details: Record<string, any> | null;
+}
+
+export interface AdherencePayload {
+    date: string;
+    water_intake: number;
+    bowel_movement: string;
+    mood: string;
+    sleep_quality: number;
+    notes?: string;
+}
+
+export interface AdherenceLogEntry {
+    id: string;
+    patient_id: string;
+    date: string;
+    water_intake: number;
+    bowel_movement: string;
+    mood: string;
+    sleep_quality: number;
+    notes: string | null;
+    created_at: string;
+}
+
+export interface DailyPlanMeal {
+    id: number;
+    text: string;
+    time: string;
+    type: string;
+    tags: string[];
+}
+
+export interface DailyPlanResponse {
+    meals: DailyPlanMeal[];
+    plan_date: string;
+}
+
+export interface DoctorPrescriptionItem {
+    diet_plan_id: string;
+    patient_id: string;
+    patient_name: string;
+    created_at: string;
+    status: string;
+    meal_plan: any;
+}
+
+export interface AuditLogEntry {
+    id: string;
+    user_id: string | null;
+    action: string;
+    timestamp: string;
+    details: Record<string, any> | null;
+}
+
+export interface AdherencePayload {
+    date: string;
+    water_intake: number;
+    bowel_movement: string;
+    mood: string;
+    sleep_quality: number;
+    notes?: string;
+}
+
+export interface AdherenceLogEntry {
+    id: string;
+    patient_id: string;
+    date: string;
+    water_intake: number;
+    bowel_movement: string;
+    mood: string;
+    sleep_quality: number;
+    notes: string | null;
+    created_at: string;
+}
+
+export interface DailyPlanMeal {
+    id: number;
+    text: string;
+    time: string;
+    type: string;
+    tags: string[];
+}
+
+export interface DailyPlanResponse {
+    meals: DailyPlanMeal[];
+    plan_date: string;
+}
+
+export interface DoctorPrescriptionItem {
+    diet_plan_id: string;
+    patient_id: string;
+    patient_name: string;
+    created_at: string;
+    status: string;
+    meal_plan: any;
+}
+
+export interface PrakritiQuestionnairePredictionResponse {
+    predicted_prakriti: string;
+    confidence_score: number;
+    probabilities: Record<string, number>;
+    inference_mode: "ml" | "heuristic";
+    dosha_scores: { Vata: number; Pitta: number; Kapha: number };
+    dominant_doshas: Array<"Vata" | "Pitta" | "Kapha">;
+    score_profile: string;
+    mapped_features: Record<string, string | null>;
+    rule_based_profile?: string;
+    ensemble_warning?: string | null;
+    secondary_prakriti?: string | null;
+    combined_prakriti?: string | null;
+    is_dual_constitution?: boolean;
+}
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
     const headers = new Headers(options?.headers ?? {});
     headers.set("Accept", "application/json");
@@ -127,7 +290,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
                 let message = "Request failed";
                 try {
                     const errorBody = await response.json();
-                    message = errorBody?.detail || errorBody?.message || message;
+                    message = extractErrorMessage(errorBody);
                 } catch {
                     // ignore non-json bodies
                 }
@@ -160,6 +323,33 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     throw new Error("Unable to reach backend server");
 }
 
+const extractErrorMessage = (errorBody: any): string => {
+    const detail = errorBody?.detail;
+    if (typeof detail === "string") {
+        return detail;
+    }
+
+    if (Array.isArray(detail)) {
+        const parsed = detail
+            .map((item) => {
+                if (typeof item === "string") return item;
+                const location = Array.isArray(item?.loc) ? item.loc.join(".") : "field";
+                const message = item?.msg || "Invalid value";
+                return `${location}: ${message}`;
+            })
+            .filter(Boolean);
+        if (parsed.length > 0) {
+            return parsed.join("; ");
+        }
+    }
+
+    if (typeof errorBody?.message === "string") {
+        return errorBody.message;
+    }
+
+    return "Request failed";
+};
+
 export const api = {
     getPatients: async () => {
         if (getIsDemo()) {
@@ -181,6 +371,14 @@ export const api = {
     },
     getPatientDiet: async (id: string): Promise<PatientDietItem[]> => {
         return request(`/patients/${id}/diet`);
+    },
+    getDietPlanVersions: async (planId: string) => {
+        return request(`/diet/versions/${planId}`);
+    },
+    compareDietPlanVersions: async (planId: string, versionA: string, versionB: string) => {
+        const a = encodeURIComponent(versionA);
+        const b = encodeURIComponent(versionB);
+        return request(`/diet/compare/${planId}?version_a=${a}&version_b=${b}`);
     },
     getMyProfile: async (): Promise<PatientSelfProfile> => {
         if (getIsDemo()) {
@@ -218,6 +416,21 @@ export const api = {
         }
         return request(`/diet/generate/${patientId}`, {
             method: "POST",
+        });
+    },
+    saveEditedDietPlan: async (payload: {
+        patient_id: string;
+        original_plan_id: string;
+        meals: { breakfast: string[]; lunch: string[]; dinner: string[] };
+        overrides: {
+            kg: Array<{ index: number; overridden: boolean; reason?: string }>;
+            viruddha: Array<{ index: number; overridden: boolean; reason?: string }>;
+        };
+        doctor_notes?: string;
+    }) => {
+        return request("/diet/save-edited", {
+            method: "POST",
+            body: JSON.stringify(payload),
         });
     },
     generateDietPDF: async (dietPlan: any) => {
@@ -273,6 +486,15 @@ export const api = {
             body: JSON.stringify(payload),
         });
     },
+    getPrakritiQuestionnaire: async (): Promise<PrakritiQuestionnaireQuestion[]> => {
+        return request("/ml/prakriti-questionnaire");
+    },
+    predictPrakritiQuestionnaire: async (payload: Record<string, number>): Promise<PrakritiQuestionnairePredictionResponse> => {
+        return request("/ml/prakriti-predict-questionnaire", {
+            method: "POST",
+            body: JSON.stringify(payload),
+        });
+    },
     getHerbs: async (): Promise<Herb[]> => {
         if (getIsDemo()) {
             return Promise.resolve([]);
@@ -292,9 +514,81 @@ export const api = {
         }
         return request(`/herbs/${id}`);
     },
+    getRecipes: async (filters?: {
+        recipe_type?: string;
+        dosha?: string;
+        source?: string;
+        limit?: number;
+    }): Promise<Recipe[]> => {
+        if (getIsDemo()) return Promise.resolve([]);
+        const params = new URLSearchParams();
+        if (filters?.recipe_type) params.set("recipe_type", filters.recipe_type);
+        if (filters?.dosha) params.set("dosha", filters.dosha);
+        if (filters?.source) params.set("source", filters.source);
+        if (filters?.limit != null) params.set("limit", String(filters.limit));
+        const qs = params.toString();
+        return request(`/recipes${qs ? `?${qs}` : ""}`);
+    },
+    searchRecipes: async (query: string): Promise<Recipe[]> => {
+        if (getIsDemo()) return Promise.resolve([]);
+        const q = encodeURIComponent(query);
+        return request(`/recipes/search?q=${q}`);
+    },
+    getRecipeTypes: async (): Promise<string[]> => {
+        if (getIsDemo()) return Promise.resolve([]);
+        return request("/recipes/types");
+    },
+    getRecipe: async (id: string): Promise<Recipe> => {
+        if (getIsDemo()) throw new Error("Recipe details unavailable in demo mode");
+        return request(`/recipes/${id}`);
+    },
+    getFoods: async (opts?: { q?: string; limit?: number; skip?: number }): Promise<Food[]> => {
+        if (getIsDemo()) return Promise.resolve([]);
+        const params = new URLSearchParams();
+        if (opts?.q) params.set("q", opts.q);
+        if (opts?.limit != null) params.set("limit", String(opts.limit));
+        if (opts?.skip != null) params.set("skip", String(opts.skip));
+        const qs = params.toString();
+        return request(`/foods${qs ? `?${qs}` : ""}`);
+    },
     setToken: (token: string | null) => {
         setApiAuthToken(token);
-    }
+    },
+    // Audit Logs
+    getAuditLogs: async (opts?: { action?: string; limit?: number; offset?: number }): Promise<AuditLogEntry[]> => {
+        if (getIsDemo()) return Promise.resolve([]);
+        const params = new URLSearchParams();
+        if (opts?.action) params.set("action", opts.action);
+        if (opts?.limit != null) params.set("limit", String(opts.limit));
+        if (opts?.offset != null) params.set("offset", String(opts.offset));
+        const qs = params.toString();
+        return request(`/audit/logs${qs ? `?${qs}` : ""}`);
+    },
+    // Adherence Logs
+    createAdherenceLog: async (payload: AdherencePayload): Promise<AdherenceLogEntry> => {
+        return request("/adherence", {
+            method: "POST",
+            body: JSON.stringify(payload),
+        });
+    },
+    getAdherenceLogs: async (opts?: { limit?: number; offset?: number }): Promise<AdherenceLogEntry[]> => {
+        if (getIsDemo()) return Promise.resolve([]);
+        const params = new URLSearchParams();
+        if (opts?.limit != null) params.set("limit", String(opts.limit));
+        if (opts?.offset != null) params.set("offset", String(opts.offset));
+        const qs = params.toString();
+        return request(`/adherence${qs ? `?${qs}` : ""}`);
+    },
+    // Daily Plan — returns latest diet plan formatted as checklist
+    getDailyPlan: async (): Promise<DailyPlanResponse> => {
+        if (getIsDemo()) return Promise.resolve({ meals: [], plan_date: new Date().toISOString() });
+        return request("/adherence/daily-plan");
+    },
+    // Doctor: get all diet plans across patients
+    getDoctorPrescriptions: async (): Promise<DoctorPrescriptionItem[]> => {
+        if (getIsDemo()) return Promise.resolve([]);
+        return request("/diet/prescriptions");
+    },
 };
 
 export const backendAuth = {

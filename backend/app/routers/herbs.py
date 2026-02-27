@@ -13,8 +13,8 @@ router = APIRouter()
 
 @router.get("/", response_model=list[HerbResponse])
 async def read_herbs(
-    skip: int = 0,
-    limit: int = 200,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(1000, ge=1, le=2000),
     db: AsyncSession = Depends(get_async_db),
 ):
     stmt = select(Herb).order_by(Herb.name.asc()).offset(skip).limit(limit)
@@ -25,8 +25,8 @@ async def read_herbs(
 @router.get("/search", response_model=list[HerbResponse])
 async def search_herbs(
     q: str = Query(..., min_length=1),
-    skip: int = 0,
-    limit: int = 200,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(1000, ge=1, le=2000),
     db: AsyncSession = Depends(get_async_db),
 ):
     stmt = (
