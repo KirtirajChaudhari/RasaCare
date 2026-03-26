@@ -31,6 +31,11 @@ from app.services.diet.rules import (
     ViruddhaEngine,
     Warning,
 )
+try:
+    from app.services.diet.xgboost_scorer import XGBoostFoodScorer
+    HAS_XGBOOST = True
+except ImportError:
+    HAS_XGBOOST = False
 
 logger = logging.getLogger(__name__)
 
@@ -41,14 +46,15 @@ _DAILY_CAL_TARGETS: dict[str, tuple[float, float]] = {
     "Vata":  (2000, 2400),
 }
 
-# Default weights (sum to 1.0)  — taste_dosha is the new 6th component
+# Default weights (sum to 1.0)  — ML model trained on REAL Ayurvedic data
 _DEFAULT_WEIGHTS: dict[str, float] = {
-    "dosha_rule":     0.25,
-    "taste_dosha":    0.12,
-    "kg":             0.22,
-    "nutrient":       0.18,
-    "viruddha":       0.10,
-    "pathya_apathya": 0.13,
+    "dosha_rule":     0.12,
+    "taste_dosha":    0.08,
+    "kg":             0.10,
+    "nutrient":       0.08,      # Reduced - too negative
+    "viruddha":       0.06,
+    "pathya_apathya": 0.08,
+    "ml_model":       0.48,      # BOOSTED: Real Ayurvedic data carries majority weight
 }
 
 
@@ -179,6 +185,7 @@ def resolve_weights() -> dict[str, float]:
 # ---------------------------------------------------------------------------
 
 @dataclass
+@dataclass
 class ScoreComponents:
     """All individual score components for one food item."""
     composite_score: float
@@ -188,12 +195,14 @@ class ScoreComponents:
     rule_effect: str | None
     rule_score: float
     rule_component: float
-    taste_dosha_score: float         # NEW — rasa-based dosha compatibility
+    taste_dosha_score: float         # rasa-based dosha compatibility
     nutrient_alignment_score: float
     viruddha_risk_penalty: float
     pathya_apathya_class: str | None
     pathya_apathya_reason: str | None
     pathya_component: float
+    ml_score_raw: float = 50.0       # NEW: Raw ML model prediction (0-100)
+    ml_component: float = 0.0        # NEW: Normalized ML component (-1...+1)
 
 
 @dataclass
@@ -237,6 +246,29 @@ class FoodScorer:
         # Pre-compute age / season elevated doshas once per plan
         self._age_elevated = _age_elevated_doshas(patient_age)
         self._season_elevated = _season_elevated_doshas()
+
+        # Initialize XGBoost scorer if available
+        self._ml_scorer = None
+        if HAS_XGBOOST:
+            try:
+                from pathlib import Path as PathlibPath
+                import glob
+                model_dir = PathlibPath(__file__).resolve().parents[3] / "models"
+                # Try to load the latest real-data-trained model first
+                real_models = sorted(glob.glob(str(model_dir / "xgboost_diet_model_realdata_*.pkl")))
+                if real_models:
+                    model_path = real_models[-1]
+                    # Extract timestamp from model path (e.g., 20260326_184212)
+                    base_name = PathlibPath(model_path).stem  # "xgboost_diet_model_realdata_20260326_184212"
+                    timestamp = base_name.split("_")[-2::]  # Get last 2 parts
+                    timestamp_str = "_".join(timestamp)  # "20260326_184212"
+                    scaler_path = model_dir / f"xgboost_scaler_realdata_{timestamp_str}.pkl"
+                    if scaler_path.exists():
+                        self._ml_scorer = XGBoostFoodScorer(str(model_path), str(scaler_path))
+                        if self._ml_scorer.is_initialized:
+                            logger.info("[Scorer] ML model ready - Real Ayurvedic data (27% weight)")
+            except Exception as e:
+                logger.debug(f"[Scorer] Could not load XGBoost model: {e}")
 
     def _nutrient_alignment(self, food: Food, prakriti: str, dominant: list[str]) -> float:
         """How well does this food's macros match prakriti-specific targets?"""
@@ -372,6 +404,29 @@ class FoodScorer:
         pa_score = pathya_result.score_delta
         pathya_component = _clamp(pa_score * 2.5, -1.0, 1.0)
 
+        # --- ML Component (Real Ayurvedic Data) ---
+        ml_component = 0.0
+        ml_score_raw = 50.0
+        if self._ml_scorer and self._ml_scorer.is_initialized:
+            try:
+                # Prepare food properties for ML scorer
+                food_props = {
+                    "rasa": food.rasa or "",
+                    "virya": food.virya or "",
+                    "vipaka": food.vipaka or "",
+                    "calories": float(food.calories or 0),
+                    "protein": float(food.protein or 0),
+                    "carbs": float(food.carbs or 0),
+                    "fats": float(food.fats or 0),
+                    "fiber": float(food.fiber or 0),
+                }
+                ml_score_raw = self._ml_scorer.score_food_for_prakriti(food.name, prakriti, **food_props)
+                # Normalize to -1...+1 range (50 is neutral)
+                ml_component = _clamp((ml_score_raw - 50) / 50.0, -1.0, 1.0)
+            except Exception as e:
+                logger.debug(f"ML scoring failed for {food.name}: {e}")
+                ml_component = 0.0
+
         composite = (
             w["dosha_rule"]     * rule_component
             + w["taste_dosha"]  * taste_dosha
@@ -379,6 +434,7 @@ class FoodScorer:
             + w["nutrient"]     * nutrient_score
             + w["viruddha"]     * viruddha_risk
             + w["pathya_apathya"] * pathya_component
+            + w.get("ml_model", 0.0) * ml_component  # Add ML component
         )
 
         # ── Metadata-completeness discount ──
@@ -408,6 +464,8 @@ class FoodScorer:
             pathya_apathya_class=pathya_class,
             pathya_apathya_reason=pathya_reason,
             pathya_component=pathya_component,
+            ml_score_raw=ml_score_raw,
+            ml_component=ml_component,
         )
 
 

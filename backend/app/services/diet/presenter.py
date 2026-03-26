@@ -407,6 +407,16 @@ def build_plan_response(
         # Confidence
         "diet_confidence": round(plan_score.confidence, 4),
         "confidence_level": plan_score.level,
+        # Plan score details for evaluation
+        "plan_score": {
+            "confidence": plan_score.confidence,
+            "level": plan_score.level,
+            "composite_avg": round(plan_score.composite_avg, 4),
+            "kg_avg": round(plan_score.kg_avg, 4),
+            "viruddha_safety": round(plan_score.viruddha_safety, 4),
+            "cal_adequacy": round(plan_score.cal_adequacy, 4),
+            "balance_score": round(plan_score.balance_score, 4),
+        },
         # Stored in DietPlanVersion columns
         "nutritional_summary": nutritional_summary,
         "ayurvedic_analysis": ayurvedic_analysis,
