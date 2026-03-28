@@ -1,0 +1,82 @@
+{
+  "prakriti_targets": {
+    "Vata": {
+      "protein": 10.0,
+      "carbs": 28.0,
+      "fats": 8.0,
+      "fiber": 4.5,
+      "rationale": "Heavy, warm, oily foods"
+    },
+    "Pitta": {
+      "protein": 8.0,
+      "carbs": 24.0,
+      "fats": 5.0,
+      "fiber": 5.5,
+      "rationale": "Cool, light, non-heating foods"
+    },
+    "Kapha": {
+      "protein": 12.0,
+      "carbs": 16.0,
+      "fats": 3.0,
+      "fiber": 6.5,
+      "rationale": "Light, heating, stimulating foods"
+    }
+  },
+  "disease_targets": {
+    "Diabetes": {
+      "protein": 11.0,
+      "carbs": 18.0,
+      "fats": 4.0,
+      "fiber": 7.0,
+      "rationale": "Low carb, high fiber, anti-inflammatory"
+    },
+    "Skin_Diseases": {
+      "protein": 9.0,
+      "carbs": 22.0,
+      "fats": 6.5,
+      "fiber": 5.0,
+      "rationale": "Omega-rich, detoxifying, easy to digest"
+    },
+    "Joint_Pain": {
+      "protein": 10.5,
+      "carbs": 26.0,
+      "fats": 7.5,
+      "fiber": 4.0,
+      "rationale": "Heavy, oily, warming - supports Vata balance"
+    },
+    "Respiratory": {
+      "protein": 8.5,
+      "carbs": 20.0,
+      "fats": 5.0,
+      "fiber": 5.5,
+      "rationale": "Light, warm, stimulating, spiced"
+    },
+    "Womens_Health": {
+      "protein": 9.5,
+      "carbs": 25.0,
+      "fats": 6.5,
+      "fiber": 5.0,
+      "rationale": "Iron-rich, warming, hormone-supportive"
+    },
+    "Digestive": {
+      "protein": 8.0,
+      "carbs": 24.0,
+      "fats": 5.5,
+      "fiber": 6.0,
+      "rationale": "Easily digestible, warming, spiced"
+    }
+  },
+  "indb_baselines": {},
+  "data_sources": {
+    "indb_foods": 0,
+    "dr_joshi_pdfs": 16,
+    "recommendations_categories": [
+      "Diabetes",
+      "Skin_Diseases",
+      "Joint_Pain",
+      "Respiratory",
+      "Womens_Health",
+      "Digestive"
+    ]
+  }
+}

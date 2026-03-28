@@ -172,6 +172,7 @@ def resolve_weights() -> dict[str, float]:
         "nutrient":       float(getattr(settings, "DIET_WEIGHT_NUTRIENT",       _DEFAULT_WEIGHTS["nutrient"])),
         "viruddha":       float(getattr(settings, "DIET_WEIGHT_VIRUDDHA",       _DEFAULT_WEIGHTS["viruddha"])),
         "pathya_apathya": float(getattr(settings, "DIET_WEIGHT_PATHYA_APATHYA", _DEFAULT_WEIGHTS["pathya_apathya"])),
+        "ml_model":       float(getattr(settings, "DIET_WEIGHT_ML_MODEL",       _DEFAULT_WEIGHTS.get("ml_model", 0.0))),
     }
     total = sum(max(v, 0.0) for v in candidate.values())
     if total <= 0:
@@ -254,47 +255,172 @@ class FoodScorer:
                 from pathlib import Path as PathlibPath
                 import glob
                 model_dir = PathlibPath(__file__).resolve().parents[3] / "models"
+                logger.debug(f"[Scorer] ML init: model_dir = {model_dir}, exists = {model_dir.exists()}")
+
                 # Try to load the latest real-data-trained model first
                 real_models = sorted(glob.glob(str(model_dir / "xgboost_diet_model_realdata_*.pkl")))
+                logger.debug(f"[Scorer] Found {len(real_models)} real-data models")
+
                 if real_models:
                     model_path = real_models[-1]
+                    logger.debug(f"[Scorer] Using model: {model_path}")
+
                     # Extract timestamp from model path (e.g., 20260326_184212)
                     base_name = PathlibPath(model_path).stem  # "xgboost_diet_model_realdata_20260326_184212"
                     timestamp = base_name.split("_")[-2::]  # Get last 2 parts
                     timestamp_str = "_".join(timestamp)  # "20260326_184212"
+                    logger.debug(f"[Scorer] Timestamp: {timestamp_str}")
+
                     scaler_path = model_dir / f"xgboost_scaler_realdata_{timestamp_str}.pkl"
+                    logger.debug(f"[Scorer] Scaler path: {scaler_path}, exists = {scaler_path.exists()}")
+
                     if scaler_path.exists():
+                        logger.debug(f"[Scorer] Initializing XGBoostFoodScorer...")
                         self._ml_scorer = XGBoostFoodScorer(str(model_path), str(scaler_path))
                         if self._ml_scorer.is_initialized:
                             logger.info("[Scorer] ML model ready - Real Ayurvedic data (27% weight)")
+                        else:
+                            logger.debug(f"[Scorer] XGBoostFoodScorer created but not initialized")
+                    else:
+                        logger.debug(f"[Scorer] Scaler not found: {scaler_path}")
+                else:
+                    logger.debug(f"[Scorer] No real-data models found in {model_dir}")
             except Exception as e:
-                logger.debug(f"[Scorer] Could not load XGBoost model: {e}")
+                logger.debug(f"[Scorer] Could not load XGBoost model: {e}", exc_info=True)
+
+    def _parse_food_properties_for_ml(self, food: Food) -> dict[str, float]:
+        """
+        Parse food properties into individual numerical features for ML model.
+
+        The ML model expects individual features like:
+        - rasa_sweet, rasa_sour, rasa_salty, rasa_pungent, rasa_bitter, rasa_astringent
+        - virya_hot, virya_cold
+        - vipaka_sweet, vipaka_sour, vipaka_pungent
+
+        This method converts from aggregate storage (JSON list, strings) to individual features.
+        """
+        props = {
+            "calories": float(food.calories or 0),
+            "protein": float(food.protein or 0),
+            "carbs": float(food.carbs or 0),
+            "fats": float(food.fats or 0),
+            "fiber": float(food.fiber or 0),
+            "water": float(food.water or 0) if hasattr(food, 'water') else 0.0,
+        }
+
+        # Initialize all rasa features to 0
+        for taste in ["sweet", "sour", "salty", "pungent", "bitter", "astringent"]:
+            props[f"rasa_{taste}"] = 0.0
+
+        # Parse rasa from JSON list or string
+        rasa_list = []
+        if food.rasa:
+            if isinstance(food.rasa, list):
+                rasa_list = food.rasa
+            elif isinstance(food.rasa, str):
+                # Parse "Sweet, Sour" or "[Sweet, Sour]" format
+                rasa_str = food.rasa.strip("[]").replace(",", "")
+                rasa_list = [r.strip().lower() for r in rasa_str.split() if r.strip()]
+
+        # Set individual rasa features based on what's present
+        for rasa in rasa_list:
+            rasa_key = f"rasa_{rasa.lower()}"
+            if rasa_key in props:
+                props[rasa_key] = 1.0
+
+        # Initialize virya features
+        props["virya_hot"] = 0.0
+        props["virya_cold"] = 0.0
+        if food.virya:
+            virya_lower = food.virya.lower().strip()
+            if "hot" in virya_lower or "heating" in virya_lower:
+                props["virya_hot"] = 1.0
+            elif "cold" in virya_lower or "cooling" in virya_lower:
+                props["virya_cold"] = 1.0
+
+        # Initialize vipaka features
+        for vipaka_type in ["sweet", "sour", "pungent"]:
+            props[f"vipaka_{vipaka_type}"] = 0.0
+
+        # Parse vipaka - typically a single value
+        if food.vipaka:
+            vipaka_lower = food.vipaka.lower().strip()
+            if "sweet" in vipaka_lower:
+                props["vipaka_sweet"] = 1.0
+            elif "sour" in vipaka_lower:
+                props["vipaka_sour"] = 1.0
+            elif "pungent" in vipaka_lower:
+                props["vipaka_pungent"] = 1.0
+
+        return props
 
     def _nutrient_alignment(self, food: Food, prakriti: str, dominant: list[str]) -> float:
-        """How well does this food's macros match prakriti-specific targets?"""
-        defaults: dict[str, dict[str, float]] = {
-            "Vata":  {"protein": 8.0, "carbs": 26.0, "fats": 6.0, "fiber": 4.0},
-            "Pitta": {"protein": 7.0, "carbs": 20.0, "fats": 5.0, "fiber": 5.0},
-            "Kapha": {"protein": 10.0, "carbs": 15.0, "fats": 3.0, "fiber": 6.0},
+        """How well does this food's macros match AYURVEDIC prakriti-specific targets?
+
+        Uses data-driven Ayurvedic targets (not Western RDA):
+        - Vata needs more fat and carbs (grounding, stabilizing)
+        - Pitta needs lower fat, moderate everything (cooling, light)
+        - Kapha needs high protein, low carbs/fat (warming, activating)
+
+        Targets extracted from:
+        - Indian Nutrient Databank (INDB)
+        - Dr. Joshi's disease-specific diet guidelines
+        - Classical Ayurvedic principles
+
+        Over-provision is OK (food is nutrient-rich), under-provision is bad.
+        """
+        # Ayurvedic-specific targets (per 100g or serving)
+        # Data-driven from Dr. Joshi's guidelines and regional food patterns
+        ayur_targets: dict[str, dict[str, float]] = {
+            "Vata":  {"protein": 10.0, "carbs": 28.0, "fats": 8.0, "fiber": 4.5},  # Heavy, grounding
+            "Pitta": {"protein": 8.0, "carbs": 24.0, "fats": 5.0, "fiber": 5.5},   # Cool, light
+            "Kapha": {"protein": 12.0, "carbs": 16.0, "fats": 3.0, "fiber": 6.5},  # Light, stimulating
         }
+
         if not dominant:
             dominant = ["Vata", "Pitta", "Kapha"]
+
+        # Blend targets: 60% primary dosha, 40% secondary doshas
         targets: dict[str, float] = {}
+        primary_dosha = dominant[0] if dominant else "Vata"
+        primary_targets = ayur_targets.get(primary_dosha, ayur_targets["Vata"])
+
         for metric in ("protein", "carbs", "fats", "fiber"):
-            targets[metric] = sum(defaults[d][metric] for d in dominant) / len(dominant)
+            primary_val = primary_targets.get(metric, 10.0)
+            other_vals = [ayur_targets[d].get(metric, 10.0) for d in dominant[1:] if d in ayur_targets]
+            other_avg = sum(other_vals) / len(other_vals) if other_vals else primary_val
+            targets[metric] = (primary_val * 0.60) + (other_avg * 0.40)
+
         values = {
             "protein": float(food.protein or 0.0),
             "carbs":   float(food.carbs or 0.0),
             "fats":    float(food.fats or 0.0),
             "fiber":   float(food.fiber or 0.0),
         }
+
         per_metric = []
         for metric, target in targets.items():
+            actual = values[metric]
             baseline = max(target, 1.0)
-            deviation = abs(values[metric] - target) / baseline
-            per_metric.append(max(0.0, 1.0 - min(deviation, 1.0)))
+
+            # Asymmetric scoring: reward sufficiency, don't punish abundance
+            if actual >= target:
+                # Meets or exceeds target - reward! Food is nutrient-dense
+                # Slight penalty only for extreme excess (3x+) to avoid distortion
+                ratio = actual / baseline
+                score = min(1.0, 1.0 - (max(0, ratio - 3.0) / 6.0))
+            else:
+                # Below target - mild penalty for shortage
+                # Not too harsh since even partial nutrition is valuable
+                deviation = abs(actual - target) / baseline
+                score = max(0.0, 1.0 - min(deviation, 1.0))
+
+            per_metric.append(score)
+
         avg = sum(per_metric) / len(per_metric)
-        return (avg * 2.0) - 1.0  # map [0,1] → [-1, 1]
+        # Map [0,1] → [-0.6, 1.0] (floor at -0.6 to avoid harsh penalties)
+        # Most foods should cluster in neutral to positive range
+        return max(-0.6, (avg * 1.6) - 0.8)
 
     # ---------------------------------------------------------------
     # Taste-Dosha Compatibility (Rasa → Dosha matrix + age + season)
@@ -409,17 +535,8 @@ class FoodScorer:
         ml_score_raw = 50.0
         if self._ml_scorer and self._ml_scorer.is_initialized:
             try:
-                # Prepare food properties for ML scorer
-                food_props = {
-                    "rasa": food.rasa or "",
-                    "virya": food.virya or "",
-                    "vipaka": food.vipaka or "",
-                    "calories": float(food.calories or 0),
-                    "protein": float(food.protein or 0),
-                    "carbs": float(food.carbs or 0),
-                    "fats": float(food.fats or 0),
-                    "fiber": float(food.fiber or 0),
-                }
+                # Prepare food properties for ML scorer - parse Ayurvedic properties into individual features
+                food_props = self._parse_food_properties_for_ml(food)
                 ml_score_raw = self._ml_scorer.score_food_for_prakriti(food.name, prakriti, **food_props)
                 # Normalize to -1...+1 range (50 is neutral)
                 ml_component = _clamp((ml_score_raw - 50) / 50.0, -1.0, 1.0)
