@@ -61,7 +61,7 @@ class DietGenerator:
 
     def __init__(self, db: Session) -> None:
         self._db = db
-        self._dosha_engine = DoshaRuleEngine()
+        self._dosha_engine = DoshaRuleEngine(db_session=db)
         self._viruddha_engine = ViruddhaEngine()
         self._pathya_engine = PathyaEngine()
         self._kg_engine = KGRuleEngine()
@@ -126,6 +126,8 @@ class DietGenerator:
                 pathya_apathya_class=sc.pathya_apathya_class,
                 pathya_apathya_reason=sc.pathya_apathya_reason,
                 pathya_component=sc.pathya_component,
+                ml_score_raw=sc.ml_score_raw,
+                ml_component=sc.ml_component,
             ))
 
         # Rank descending: composite → kg_component → food name (stable tie-break)

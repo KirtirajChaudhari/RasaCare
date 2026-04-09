@@ -11,7 +11,7 @@ from app.schemas.herb import HerbResponse
 router = APIRouter()
 
 
-@router.get("/", response_model=list[HerbResponse])
+@router.get("", response_model=list[HerbResponse])
 async def read_herbs(
     skip: int = Query(0, ge=0),
     limit: int = Query(1000, ge=1, le=2000),

@@ -9,7 +9,7 @@ from app.database import get_db
 
 router = APIRouter()
 
-@router.get("/", response_model=List[FoodSchema])
+@router.get("", response_model=List[FoodSchema])
 def read_foods(
     db: Session = Depends(get_db),
     skip: int = 0,
@@ -26,7 +26,7 @@ def read_foods(
     foods = query.offset(skip).limit(limit).all()
     return foods
 
-@router.post("/", response_model=FoodSchema)
+@router.post("", response_model=FoodSchema)
 def create_food(
     *,
     db: Session = Depends(get_db),

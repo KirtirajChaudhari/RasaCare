@@ -10,7 +10,7 @@ from app.database import get_db
 
 router = APIRouter()
 
-@router.get("/", response_model=List[UserSchema])
+@router.get("", response_model=List[UserSchema])
 def read_users(
     db: Session = Depends(get_db),
     skip: int = 0,
@@ -23,7 +23,7 @@ def read_users(
     users = db.query(UserModel).offset(skip).limit(limit).all()
     return users
 
-@router.post("/", response_model=UserSchema)
+@router.post("", response_model=UserSchema)
 def create_user(
     *,
     db: Session = Depends(get_db),

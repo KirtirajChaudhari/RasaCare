@@ -366,6 +366,8 @@ class ScoredEntry:
     pathya_apathya_class: str | None
     pathya_apathya_reason: str | None
     pathya_component: float
+    ml_score_raw: float = 50.0        # ML model prediction (0-100)
+    ml_component: float = 0.0         # ML component (-1...+1)
 
     # Filled during pick
     pairwise_viruddha_penalty: float = 0.0

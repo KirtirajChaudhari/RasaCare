@@ -22,7 +22,7 @@ from app.services.audit_service import log_action
 
 router = APIRouter()
 
-@router.get("/", response_model=List[PatientSchema])
+@router.get("", response_model=List[PatientSchema])
 def read_patients(
     db: Session = Depends(get_db),
     skip: int = 0,
@@ -38,7 +38,7 @@ def read_patients(
         patients = db.query(Patient).filter(Patient.doctor_id == current_user.id).offset(skip).limit(limit).all()
     return patients
 
-@router.post("/", response_model=PatientSchema)
+@router.post("", response_model=PatientSchema)
 def create_patient(
     *,
     db: Session = Depends(get_db),

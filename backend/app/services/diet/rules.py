@@ -58,7 +58,7 @@ class ConstraintResult:
 
 class DoshaRuleEngine:
     """
-    Wraps DoshaRulesEngine (CSV-backed).
+    Wraps DoshaRulesEngine (CSV-backed + Database).
     Returns effect strings AND ConstraintResult for composable scoring.
     """
 
@@ -69,8 +69,8 @@ class DoshaRuleEngine:
         "Aggravates": -2.0,
     }
 
-    def __init__(self) -> None:
-        self._engine = DoshaRulesEngine()
+    def __init__(self, db_session=None) -> None:
+        self._engine = DoshaRulesEngine(db_session=db_session)
 
     def effect_for_food(self, food_name: str, doshas: list[str]) -> str | None:
         return self._engine.effect_for_food(food_name, doshas)

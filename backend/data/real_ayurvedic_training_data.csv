@@ -1,0 +1,582 @@
+food,disease,prakriti,condition,suitability_score,recommendation_type,real_data
+mung dal,Diabetes,Vata,Diabetes - Vata,75.9783827049854,PATHYA,True
+moong dal,Diabetes,Vata,Diabetes - Vata,82.20917849174482,PATHYA,True
+bitter gourd,Diabetes,Vata,Diabetes - Vata,80.5407778859282,PATHYA,True
+karela,Diabetes,Vata,Diabetes - Vata,79.94563301034054,PATHYA,True
+spinach,Diabetes,Vata,Diabetes - Vata,65.24340078485034,PATHYA,True
+turmeric,Diabetes,Vata,Diabetes - Vata,89.14602789422798,PATHYA,True
+barley,Diabetes,Vata,Diabetes - Vata,78.09574433031653,PATHYA,True
+wheat,Diabetes,Vata,Diabetes - Vata,91.6976563059123,PATHYA,True
+corn,Diabetes,Vata,Diabetes - Vata,74.65511787306572,PATHYA,True
+bitter melon,Diabetes,Vata,Diabetes - Vata,79.35633006429107,PATHYA,True
+fenugreek,Diabetes,Vata,Diabetes - Vata,82.99946592426556,PATHYA,True
+methi,Diabetes,Vata,Diabetes - Vata,78.50095118117798,PATHYA,True
+cumin,Diabetes,Vata,Diabetes - Vata,92.54414720214822,PATHYA,True
+coriander,Diabetes,Vata,Diabetes - Vata,83.63609090234212,PATHYA,True
+ginger,Diabetes,Vata,Diabetes - Vata,90.36987779313525,PATHYA,True
+black pepper,Diabetes,Vata,Diabetes - Vata,80.46114212612834,PATHYA,True
+cinnamon,Diabetes,Vata,Diabetes - Vata,78.50446413254195,PATHYA,True
+fenugreek seeds,Diabetes,Vata,Diabetes - Vata,83.36640030128818,PATHYA,True
+leafy greens,Diabetes,Vata,Diabetes - Vata,80.58305887575015,PATHYA,True
+carrots,Diabetes,Vata,Diabetes - Vata,78.28096216854527,PATHYA,True
+radish,Diabetes,Vata,Diabetes - Vata,77.55821675092602,PATHYA,True
+turnip,Diabetes,Vata,Diabetes - Vata,78.25895072699028,PATHYA,True
+cucumber,Diabetes,Vata,Diabetes - Vata,63.2675790999391,PATHYA,True
+bottle gourd,Diabetes,Vata,Diabetes - Vata,80.04092890156211,PATHYA,True
+pumpkin,Diabetes,Vata,Diabetes - Vata,80.82087401320628,PATHYA,True
+squash,Diabetes,Vata,Diabetes - Vata,86.56192851125162,PATHYA,True
+lemon,Diabetes,Vata,Diabetes - Vata,79.95326446706507,PATHYA,True
+amla,Diabetes,Vata,Diabetes - Vata,74.14153236500626,PATHYA,True
+neem,Diabetes,Vata,Diabetes - Vata,78.24474307149688,PATHYA,True
+white rice,Diabetes,Vata,Diabetes - Vata,19.3706758396618,APATHYA,True
+white bread,Diabetes,Vata,Diabetes - Vata,21.281054139809882,APATHYA,True
+refined flour,Diabetes,Vata,Diabetes - Vata,18.55156596905985,APATHYA,True
+maida,Diabetes,Vata,Diabetes - Vata,23.834048354227352,APATHYA,True
+sugar,Diabetes,Vata,Diabetes - Vata,19.887664023951093,APATHYA,True
+jaggery,Diabetes,Vata,Diabetes - Vata,19.41738837520502,APATHYA,True
+sweets,Diabetes,Vata,Diabetes - Vata,19.564650775954338,APATHYA,True
+pastries,Diabetes,Vata,Diabetes - Vata,17.793561767459614,APATHYA,True
+white potatoes,Diabetes,Vata,Diabetes - Vata,15.151565093293012,APATHYA,True
+banana,Diabetes,Vata,Diabetes - Vata,14.200055668886222,APATHYA,True
+mango,Diabetes,Vata,Diabetes - Vata,5.880403392436267,APATHYA,True
+grapes,Diabetes,Vata,Diabetes - Vata,22.9602896914522,APATHYA,True
+dates,Diabetes,Vata,Diabetes - Vata,18.213324878770322,APATHYA,True
+figs,Diabetes,Vata,Diabetes - Vata,19.230353605003916,APATHYA,True
+milk sweets,Diabetes,Vata,Diabetes - Vata,14.01264533348321,APATHYA,True
+cream,Diabetes,Vata,Diabetes - Vata,20.521837193602344,APATHYA,True
+ghee excess,Diabetes,Vata,Diabetes - Vata,6.985982260968242,APATHYA,True
+oil excess,Diabetes,Vata,Diabetes - Vata,18.343377524122506,APATHYA,True
+coconut milk,Diabetes,Vata,Diabetes - Vata,13.114246971222935,APATHYA,True
+whole milk,Diabetes,Vata,Diabetes - Vata,18.434994812640472,APATHYA,True
+red meat,Diabetes,Vata,Diabetes - Vata,22.85216201588865,APATHYA,True
+processed foods,Diabetes,Vata,Diabetes - Vata,11.411418851504457,APATHYA,True
+mung dal,Diabetes,Pitta,Diabetes - Pitta,79.27179781059674,PATHYA,True
+moong dal,Diabetes,Pitta,Diabetes - Pitta,83.15191102110792,PATHYA,True
+bitter gourd,Diabetes,Pitta,Diabetes - Pitta,73.4679308846649,PATHYA,True
+karela,Diabetes,Pitta,Diabetes - Pitta,77.67306664820121,PATHYA,True
+spinach,Diabetes,Pitta,Diabetes - Pitta,96.37334870735143,PATHYA,True
+turmeric,Diabetes,Pitta,Diabetes - Pitta,90.05649342848008,PATHYA,True
+barley,Diabetes,Pitta,Diabetes - Pitta,89.23370762347008,PATHYA,True
+wheat,Diabetes,Pitta,Diabetes - Pitta,79.55161305416091,PATHYA,True
+corn,Diabetes,Pitta,Diabetes - Pitta,81.80174168249596,PATHYA,True
+bitter melon,Diabetes,Pitta,Diabetes - Pitta,82.14147729317341,PATHYA,True
+fenugreek,Diabetes,Pitta,Diabetes - Pitta,77.31963288956122,PATHYA,True
+methi,Diabetes,Pitta,Diabetes - Pitta,82.60986884845546,PATHYA,True
+cumin,Diabetes,Pitta,Diabetes - Pitta,83.39016312374322,PATHYA,True
+coriander,Diabetes,Pitta,Diabetes - Pitta,91.4168647950852,PATHYA,True
+ginger,Diabetes,Pitta,Diabetes - Pitta,67.47147271291658,PATHYA,True
+black pepper,Diabetes,Pitta,Diabetes - Pitta,77.99575892554212,PATHYA,True
+cinnamon,Diabetes,Pitta,Diabetes - Pitta,80.45778001917105,PATHYA,True
+fenugreek seeds,Diabetes,Pitta,Diabetes - Pitta,82.96114388813864,PATHYA,True
+leafy greens,Diabetes,Pitta,Diabetes - Pitta,79.59285212654859,PATHYA,True
+carrots,Diabetes,Pitta,Diabetes - Pitta,78.14677744176443,PATHYA,True
+radish,Diabetes,Pitta,Diabetes - Pitta,81.71511797799232,PATHYA,True
+turnip,Diabetes,Pitta,Diabetes - Pitta,80.2205648715308,PATHYA,True
+cucumber,Diabetes,Pitta,Diabetes - Pitta,90.7433973114187,PATHYA,True
+bottle gourd,Diabetes,Pitta,Diabetes - Pitta,76.29406636815048,PATHYA,True
+pumpkin,Diabetes,Pitta,Diabetes - Pitta,82.47756904550032,PATHYA,True
+squash,Diabetes,Pitta,Diabetes - Pitta,76.84526809171406,PATHYA,True
+lemon,Diabetes,Pitta,Diabetes - Pitta,81.69431156454421,PATHYA,True
+amla,Diabetes,Pitta,Diabetes - Pitta,80.59926269399224,PATHYA,True
+neem,Diabetes,Pitta,Diabetes - Pitta,77.77451866390896,PATHYA,True
+white rice,Diabetes,Pitta,Diabetes - Pitta,18.605436697314513,APATHYA,True
+white bread,Diabetes,Pitta,Diabetes - Pitta,18.89652878509285,APATHYA,True
+refined flour,Diabetes,Pitta,Diabetes - Pitta,17.610757942929563,APATHYA,True
+maida,Diabetes,Pitta,Diabetes - Pitta,19.239133670987737,APATHYA,True
+sugar,Diabetes,Pitta,Diabetes - Pitta,17.45463811020251,APATHYA,True
+jaggery,Diabetes,Pitta,Diabetes - Pitta,22.494984687901315,APATHYA,True
+sweets,Diabetes,Pitta,Diabetes - Pitta,20.665910664640446,APATHYA,True
+pastries,Diabetes,Pitta,Diabetes - Pitta,17.484892439121243,APATHYA,True
+white potatoes,Diabetes,Pitta,Diabetes - Pitta,19.729237693901634,APATHYA,True
+banana,Diabetes,Pitta,Diabetes - Pitta,12.397201408264465,APATHYA,True
+mango,Diabetes,Pitta,Diabetes - Pitta,5.832997313448489,APATHYA,True
+grapes,Diabetes,Pitta,Diabetes - Pitta,18.925099572035872,APATHYA,True
+dates,Diabetes,Pitta,Diabetes - Pitta,15.595891077353407,APATHYA,True
+figs,Diabetes,Pitta,Diabetes - Pitta,17.25682034825805,APATHYA,True
+milk sweets,Diabetes,Pitta,Diabetes - Pitta,5.739160873146119,APATHYA,True
+cream,Diabetes,Pitta,Diabetes - Pitta,23.24084509371795,APATHYA,True
+ghee excess,Diabetes,Pitta,Diabetes - Pitta,6.580372554397534,APATHYA,True
+oil excess,Diabetes,Pitta,Diabetes - Pitta,22.294665376847664,APATHYA,True
+coconut milk,Diabetes,Pitta,Diabetes - Pitta,9.550453238139664,APATHYA,True
+whole milk,Diabetes,Pitta,Diabetes - Pitta,23.857198140081618,APATHYA,True
+red meat,Diabetes,Pitta,Diabetes - Pitta,16.016167401636654,APATHYA,True
+processed foods,Diabetes,Pitta,Diabetes - Pitta,23.063360145551666,APATHYA,True
+mung dal,Diabetes,Kapha,Diabetes - Kapha,80.55573086367471,PATHYA,True
+moong dal,Diabetes,Kapha,Diabetes - Kapha,80.43249549572447,PATHYA,True
+bitter gourd,Diabetes,Kapha,Diabetes - Kapha,74.93990378338945,PATHYA,True
+karela,Diabetes,Kapha,Diabetes - Kapha,77.1985616938331,PATHYA,True
+spinach,Diabetes,Kapha,Diabetes - Kapha,83.48556187418558,PATHYA,True
+turmeric,Diabetes,Kapha,Diabetes - Kapha,93.35616491180849,PATHYA,True
+barley,Diabetes,Kapha,Diabetes - Kapha,86.95300878587429,PATHYA,True
+wheat,Diabetes,Kapha,Diabetes - Kapha,80.08025170722897,PATHYA,True
+corn,Diabetes,Kapha,Diabetes - Kapha,83.81136111301122,PATHYA,True
+bitter melon,Diabetes,Kapha,Diabetes - Kapha,74.31166721856718,PATHYA,True
+fenugreek,Diabetes,Kapha,Diabetes - Kapha,81.34260593008463,PATHYA,True
+methi,Diabetes,Kapha,Diabetes - Kapha,81.8187291136275,PATHYA,True
+cumin,Diabetes,Kapha,Diabetes - Kapha,75.30760984697365,PATHYA,True
+coriander,Diabetes,Kapha,Diabetes - Kapha,78.24190397900908,PATHYA,True
+ginger,Diabetes,Kapha,Diabetes - Kapha,94.1048249035785,PATHYA,True
+black pepper,Diabetes,Kapha,Diabetes - Kapha,79.99661162633264,PATHYA,True
+cinnamon,Diabetes,Kapha,Diabetes - Kapha,76.57126762744684,PATHYA,True
+fenugreek seeds,Diabetes,Kapha,Diabetes - Kapha,75.67717232723221,PATHYA,True
+leafy greens,Diabetes,Kapha,Diabetes - Kapha,81.48625464395475,PATHYA,True
+carrots,Diabetes,Kapha,Diabetes - Kapha,77.41713192280066,PATHYA,True
+radish,Diabetes,Kapha,Diabetes - Kapha,81.66629983499963,PATHYA,True
+turnip,Diabetes,Kapha,Diabetes - Kapha,74.69169502913907,PATHYA,True
+cucumber,Diabetes,Kapha,Diabetes - Kapha,90.97837789119258,PATHYA,True
+bottle gourd,Diabetes,Kapha,Diabetes - Kapha,80.14490342846632,PATHYA,True
+pumpkin,Diabetes,Kapha,Diabetes - Kapha,81.71760545534806,PATHYA,True
+squash,Diabetes,Kapha,Diabetes - Kapha,82.4796658738927,PATHYA,True
+lemon,Diabetes,Kapha,Diabetes - Kapha,82.34237896132146,PATHYA,True
+amla,Diabetes,Kapha,Diabetes - Kapha,78.5985795678007,PATHYA,True
+neem,Diabetes,Kapha,Diabetes - Kapha,77.61360551821468,PATHYA,True
+white rice,Diabetes,Kapha,Diabetes - Kapha,18.397965307900847,APATHYA,True
+white bread,Diabetes,Kapha,Diabetes - Kapha,23.8006338187507,APATHYA,True
+refined flour,Diabetes,Kapha,Diabetes - Kapha,21.27145385215663,APATHYA,True
+maida,Diabetes,Kapha,Diabetes - Kapha,17.657893486023568,APATHYA,True
+sugar,Diabetes,Kapha,Diabetes - Kapha,24.009778888370246,APATHYA,True
+jaggery,Diabetes,Kapha,Diabetes - Kapha,18.107638100683275,APATHYA,True
+sweets,Diabetes,Kapha,Diabetes - Kapha,16.482354919428502,APATHYA,True
+pastries,Diabetes,Kapha,Diabetes - Kapha,18.281286820892536,APATHYA,True
+white potatoes,Diabetes,Kapha,Diabetes - Kapha,16.315654824690444,APATHYA,True
+banana,Diabetes,Kapha,Diabetes - Kapha,13.410370729128338,APATHYA,True
+mango,Diabetes,Kapha,Diabetes - Kapha,12.69542954645293,APATHYA,True
+grapes,Diabetes,Kapha,Diabetes - Kapha,19.05847209694104,APATHYA,True
+dates,Diabetes,Kapha,Diabetes - Kapha,19.75636526063359,APATHYA,True
+figs,Diabetes,Kapha,Diabetes - Kapha,16.892005447140523,APATHYA,True
+milk sweets,Diabetes,Kapha,Diabetes - Kapha,10.417783946574168,APATHYA,True
+cream,Diabetes,Kapha,Diabetes - Kapha,23.128119385987002,APATHYA,True
+ghee excess,Diabetes,Kapha,Diabetes - Kapha,22.604482716731493,APATHYA,True
+oil excess,Diabetes,Kapha,Diabetes - Kapha,20.23663478740569,APATHYA,True
+coconut milk,Diabetes,Kapha,Diabetes - Kapha,10.490147061464866,APATHYA,True
+whole milk,Diabetes,Kapha,Diabetes - Kapha,11.109380930176442,APATHYA,True
+red meat,Diabetes,Kapha,Diabetes - Kapha,21.266273836549313,APATHYA,True
+processed foods,Diabetes,Kapha,Diabetes - Kapha,23.418975656495114,APATHYA,True
+coconut oil,Skin Disorders,Vata,Skin Disorders - Vata,94.85877096328872,PATHYA,True
+ghee,Skin Disorders,Vata,Skin Disorders - Vata,93.29803591353416,PATHYA,True
+cucumber,Skin Disorders,Vata,Skin Disorders - Vata,69.2666024510268,PATHYA,True
+watermelon,Skin Disorders,Vata,Skin Disorders - Vata,77.32970573011784,PATHYA,True
+mint,Skin Disorders,Vata,Skin Disorders - Vata,79.99707801649784,PATHYA,True
+coriander,Skin Disorders,Vata,Skin Disorders - Vata,74.30040219483566,PATHYA,True
+fennel,Skin Disorders,Vata,Skin Disorders - Vata,82.09437984867203,PATHYA,True
+turmeric,Skin Disorders,Vata,Skin Disorders - Vata,92.58729965143236,PATHYA,True
+neem,Skin Disorders,Vata,Skin Disorders - Vata,80.32875298063001,PATHYA,True
+aloe vera,Skin Disorders,Vata,Skin Disorders - Vata,79.15265353383622,PATHYA,True
+milk,Skin Disorders,Vata,Skin Disorders - Vata,86.83697628227583,PATHYA,True
+ghee,Skin Disorders,Vata,Skin Disorders - Vata,90.38537301427395,PATHYA,True
+sesame oil moderation,Skin Disorders,Vata,Skin Disorders - Vata,79.52218188508805,PATHYA,True
+bitter vegetables,Skin Disorders,Vata,Skin Disorders - Vata,76.69097537151224,PATHYA,True
+leafy greens,Skin Disorders,Vata,Skin Disorders - Vata,74.76863153136156,PATHYA,True
+sprouts,Skin Disorders,Vata,Skin Disorders - Vata,77.63966387024884,PATHYA,True
+mung beans,Skin Disorders,Vata,Skin Disorders - Vata,81.88186035841022,PATHYA,True
+lentils,Skin Disorders,Vata,Skin Disorders - Vata,79.72621740402484,PATHYA,True
+barley,Skin Disorders,Vata,Skin Disorders - Vata,79.73317232913746,PATHYA,True
+lemon,Skin Disorders,Vata,Skin Disorders - Vata,77.91519228624932,PATHYA,True
+amla,Skin Disorders,Vata,Skin Disorders - Vata,80.19594935791986,PATHYA,True
+rose water,Skin Disorders,Vata,Skin Disorders - Vata,83.7437691725709,PATHYA,True
+sandalwood,Skin Disorders,Vata,Skin Disorders - Vata,78.56447461457309,PATHYA,True
+chili,Skin Disorders,Vata,Skin Disorders - Vata,21.341395371506984,APATHYA,True
+red pepper,Skin Disorders,Vata,Skin Disorders - Vata,11.875700622385853,APATHYA,True
+mustard oil,Skin Disorders,Vata,Skin Disorders - Vata,20.274113037901866,APATHYA,True
+salt excess,Skin Disorders,Vata,Skin Disorders - Vata,21.34061223839991,APATHYA,True
+sour foods,Skin Disorders,Vata,Skin Disorders - Vata,21.313463134217347,APATHYA,True
+fermented foods,Skin Disorders,Vata,Skin Disorders - Vata,23.26267073754729,APATHYA,True
+yogurt excess,Skin Disorders,Vata,Skin Disorders - Vata,20.952551885462416,APATHYA,True
+acidic foods,Skin Disorders,Vata,Skin Disorders - Vata,21.914414928830766,APATHYA,True
+hot spices,Skin Disorders,Vata,Skin Disorders - Vata,19.12765155602209,APATHYA,True
+alcohol,Skin Disorders,Vata,Skin Disorders - Vata,20.784959965428477,APATHYA,True
+meat,Skin Disorders,Vata,Skin Disorders - Vata,13.866203678103073,APATHYA,True
+seafood excess,Skin Disorders,Vata,Skin Disorders - Vata,18.771576219376232,APATHYA,True
+fried foods,Skin Disorders,Vata,Skin Disorders - Vata,19.046829427819063,APATHYA,True
+heating oils,Skin Disorders,Vata,Skin Disorders - Vata,19.765374773883952,APATHYA,True
+coconut oil,Skin Disorders,Pitta,Skin Disorders - Pitta,88.35456170078724,PATHYA,True
+ghee,Skin Disorders,Pitta,Skin Disorders - Pitta,86.57756597475607,PATHYA,True
+cucumber,Skin Disorders,Pitta,Skin Disorders - Pitta,88.91218213452966,PATHYA,True
+watermelon,Skin Disorders,Pitta,Skin Disorders - Pitta,77.72157376750503,PATHYA,True
+mint,Skin Disorders,Pitta,Skin Disorders - Pitta,78.4310943909295,PATHYA,True
+coriander,Skin Disorders,Pitta,Skin Disorders - Pitta,86.73436936241937,PATHYA,True
+fennel,Skin Disorders,Pitta,Skin Disorders - Pitta,82.43745483849244,PATHYA,True
+turmeric,Skin Disorders,Pitta,Skin Disorders - Pitta,91.26544395951048,PATHYA,True
+neem,Skin Disorders,Pitta,Skin Disorders - Pitta,81.15547425370283,PATHYA,True
+aloe vera,Skin Disorders,Pitta,Skin Disorders - Pitta,80.51181396342105,PATHYA,True
+milk,Skin Disorders,Pitta,Skin Disorders - Pitta,93.19505633614257,PATHYA,True
+ghee,Skin Disorders,Pitta,Skin Disorders - Pitta,90.08082327796502,PATHYA,True
+sesame oil moderation,Skin Disorders,Pitta,Skin Disorders - Pitta,81.48292490751187,PATHYA,True
+bitter vegetables,Skin Disorders,Pitta,Skin Disorders - Pitta,83.3684511337358,PATHYA,True
+leafy greens,Skin Disorders,Pitta,Skin Disorders - Pitta,80.14134489169078,PATHYA,True
+sprouts,Skin Disorders,Pitta,Skin Disorders - Pitta,82.48956802461491,PATHYA,True
+mung beans,Skin Disorders,Pitta,Skin Disorders - Pitta,85.86411559173155,PATHYA,True
+lentils,Skin Disorders,Pitta,Skin Disorders - Pitta,79.73606620852856,PATHYA,True
+barley,Skin Disorders,Pitta,Skin Disorders - Pitta,86.89019024301444,PATHYA,True
+lemon,Skin Disorders,Pitta,Skin Disorders - Pitta,79.91079700853327,PATHYA,True
+amla,Skin Disorders,Pitta,Skin Disorders - Pitta,80.53266948549114,PATHYA,True
+rose water,Skin Disorders,Pitta,Skin Disorders - Pitta,82.06213632580916,PATHYA,True
+sandalwood,Skin Disorders,Pitta,Skin Disorders - Pitta,79.58138814297085,PATHYA,True
+chili,Skin Disorders,Pitta,Skin Disorders - Pitta,18.79611099418041,APATHYA,True
+red pepper,Skin Disorders,Pitta,Skin Disorders - Pitta,20.33733112919668,APATHYA,True
+mustard oil,Skin Disorders,Pitta,Skin Disorders - Pitta,24.212111472155613,APATHYA,True
+salt excess,Skin Disorders,Pitta,Skin Disorders - Pitta,19.680731616089695,APATHYA,True
+sour foods,Skin Disorders,Pitta,Skin Disorders - Pitta,19.230191295082786,APATHYA,True
+fermented foods,Skin Disorders,Pitta,Skin Disorders - Pitta,20.399719948861105,APATHYA,True
+yogurt excess,Skin Disorders,Pitta,Skin Disorders - Pitta,13.144255924133175,APATHYA,True
+acidic foods,Skin Disorders,Pitta,Skin Disorders - Pitta,23.957693265056133,APATHYA,True
+hot spices,Skin Disorders,Pitta,Skin Disorders - Pitta,16.888735802981426,APATHYA,True
+alcohol,Skin Disorders,Pitta,Skin Disorders - Pitta,20.25723798789163,APATHYA,True
+meat,Skin Disorders,Pitta,Skin Disorders - Pitta,15.666455309903178,APATHYA,True
+seafood excess,Skin Disorders,Pitta,Skin Disorders - Pitta,21.473692919662085,APATHYA,True
+fried foods,Skin Disorders,Pitta,Skin Disorders - Pitta,15.58701571878498,APATHYA,True
+heating oils,Skin Disorders,Pitta,Skin Disorders - Pitta,23.047852066219363,APATHYA,True
+coconut oil,Skin Disorders,Kapha,Skin Disorders - Kapha,69.91509913013438,PATHYA,True
+ghee,Skin Disorders,Kapha,Skin Disorders - Kapha,83.29706044241676,PATHYA,True
+cucumber,Skin Disorders,Kapha,Skin Disorders - Kapha,93.67397586102996,PATHYA,True
+watermelon,Skin Disorders,Kapha,Skin Disorders - Kapha,80.31932365205813,PATHYA,True
+mint,Skin Disorders,Kapha,Skin Disorders - Kapha,82.24548784288058,PATHYA,True
+coriander,Skin Disorders,Kapha,Skin Disorders - Kapha,78.7651669107803,PATHYA,True
+fennel,Skin Disorders,Kapha,Skin Disorders - Kapha,75.83513571016275,PATHYA,True
+turmeric,Skin Disorders,Kapha,Skin Disorders - Kapha,89.7387280557052,PATHYA,True
+neem,Skin Disorders,Kapha,Skin Disorders - Kapha,77.38154685311379,PATHYA,True
+aloe vera,Skin Disorders,Kapha,Skin Disorders - Kapha,79.7641434202762,PATHYA,True
+milk,Skin Disorders,Kapha,Skin Disorders - Kapha,71.110744077472,PATHYA,True
+ghee,Skin Disorders,Kapha,Skin Disorders - Kapha,83.89600170311266,PATHYA,True
+sesame oil moderation,Skin Disorders,Kapha,Skin Disorders - Kapha,81.16258103433898,PATHYA,True
+bitter vegetables,Skin Disorders,Kapha,Skin Disorders - Kapha,74.77815555158286,PATHYA,True
+leafy greens,Skin Disorders,Kapha,Skin Disorders - Kapha,81.87794410954004,PATHYA,True
+sprouts,Skin Disorders,Kapha,Skin Disorders - Kapha,82.03373561460053,PATHYA,True
+mung beans,Skin Disorders,Kapha,Skin Disorders - Kapha,82.28509935893759,PATHYA,True
+lentils,Skin Disorders,Kapha,Skin Disorders - Kapha,81.16944301111481,PATHYA,True
+barley,Skin Disorders,Kapha,Skin Disorders - Kapha,92.03606963667465,PATHYA,True
+lemon,Skin Disorders,Kapha,Skin Disorders - Kapha,77.22082507390577,PATHYA,True
+amla,Skin Disorders,Kapha,Skin Disorders - Kapha,77.54346231375598,PATHYA,True
+rose water,Skin Disorders,Kapha,Skin Disorders - Kapha,79.49928362172203,PATHYA,True
+sandalwood,Skin Disorders,Kapha,Skin Disorders - Kapha,82.51351373544864,PATHYA,True
+chili,Skin Disorders,Kapha,Skin Disorders - Kapha,17.69018710787611,APATHYA,True
+red pepper,Skin Disorders,Kapha,Skin Disorders - Kapha,17.927274694115205,APATHYA,True
+mustard oil,Skin Disorders,Kapha,Skin Disorders - Kapha,25.09085964962778,APATHYA,True
+salt excess,Skin Disorders,Kapha,Skin Disorders - Kapha,24.741697446898335,APATHYA,True
+sour foods,Skin Disorders,Kapha,Skin Disorders - Kapha,18.606826029583736,APATHYA,True
+fermented foods,Skin Disorders,Kapha,Skin Disorders - Kapha,18.65459309630038,APATHYA,True
+yogurt excess,Skin Disorders,Kapha,Skin Disorders - Kapha,14.137080863625759,APATHYA,True
+acidic foods,Skin Disorders,Kapha,Skin Disorders - Kapha,20.377830093108887,APATHYA,True
+hot spices,Skin Disorders,Kapha,Skin Disorders - Kapha,19.508354907395134,APATHYA,True
+alcohol,Skin Disorders,Kapha,Skin Disorders - Kapha,22.348587860343667,APATHYA,True
+meat,Skin Disorders,Kapha,Skin Disorders - Kapha,20.870410720180974,APATHYA,True
+seafood excess,Skin Disorders,Kapha,Skin Disorders - Kapha,15.09347097926927,APATHYA,True
+fried foods,Skin Disorders,Kapha,Skin Disorders - Kapha,22.38619504499866,APATHYA,True
+heating oils,Skin Disorders,Kapha,Skin Disorders - Kapha,12.462426427347221,APATHYA,True
+sesame oil,Joint Pain,Vata,Joint Pain - Vata,78.76524288402538,PATHYA,True
+mustard oil,Joint Pain,Vata,Joint Pain - Vata,77.53911240935939,PATHYA,True
+ghee,Joint Pain,Vata,Joint Pain - Vata,94.70769980800293,PATHYA,True
+warm milk,Joint Pain,Vata,Joint Pain - Vata,74.47701464808551,PATHYA,True
+mung dal,Joint Pain,Vata,Joint Pain - Vata,82.11981265273047,PATHYA,True
+chickpeas,Joint Pain,Vata,Joint Pain - Vata,79.91133053783771,PATHYA,True
+chana,Joint Pain,Vata,Joint Pain - Vata,79.50968637126984,PATHYA,True
+ginger,Joint Pain,Vata,Joint Pain - Vata,89.02333264076192,PATHYA,True
+turmeric,Joint Pain,Vata,Joint Pain - Vata,89.93144531269752,PATHYA,True
+asafoetida,Joint Pain,Vata,Joint Pain - Vata,74.80381762359967,PATHYA,True
+cumin,Joint Pain,Vata,Joint Pain - Vata,88.05725229703474,PATHYA,True
+coriander,Joint Pain,Vata,Joint Pain - Vata,74.2126093863801,PATHYA,True
+black pepper,Joint Pain,Vata,Joint Pain - Vata,84.49612716660263,PATHYA,True
+fenugreek,Joint Pain,Vata,Joint Pain - Vata,80.95625339819449,PATHYA,True
+warm soups,Joint Pain,Vata,Joint Pain - Vata,81.88081897947808,PATHYA,True
+broths,Joint Pain,Vata,Joint Pain - Vata,82.2115004195471,PATHYA,True
+bone broth,Joint Pain,Vata,Joint Pain - Vata,77.23728514473773,PATHYA,True
+sesame seeds,Joint Pain,Vata,Joint Pain - Vata,84.09975329564026,PATHYA,True
+ajwain,Joint Pain,Vata,Joint Pain - Vata,84.07569887439166,PATHYA,True
+celery,Joint Pain,Vata,Joint Pain - Vata,81.67268466892256,PATHYA,True
+garlic,Joint Pain,Vata,Joint Pain - Vata,77.40628604251972,PATHYA,True
+onion,Joint Pain,Vata,Joint Pain - Vata,81.10122066702658,PATHYA,True
+warm spices,Joint Pain,Vata,Joint Pain - Vata,81.22465950761907,PATHYA,True
+heating foods,Joint Pain,Vata,Joint Pain - Vata,83.01992801984377,PATHYA,True
+cold foods,Joint Pain,Vata,Joint Pain - Vata,19.696805627698193,APATHYA,True
+raw foods,Joint Pain,Vata,Joint Pain - Vata,20.68803814607387,APATHYA,True
+cold milk,Joint Pain,Vata,Joint Pain - Vata,17.628809003689263,APATHYA,True
+cold water,Joint Pain,Vata,Joint Pain - Vata,25.051626599624058,APATHYA,True
+white rice,Joint Pain,Vata,Joint Pain - Vata,17.602460981300425,APATHYA,True
+beans,Joint Pain,Vata,Joint Pain - Vata,22.422982716759066,APATHYA,True
+kidney beans,Joint Pain,Vata,Joint Pain - Vata,19.32619142907536,APATHYA,True
+oats,Joint Pain,Vata,Joint Pain - Vata,13.47690988339735,APATHYA,True
+barley,Joint Pain,Vata,Joint Pain - Vata,17.43831191266186,APATHYA,True
+light foods,Joint Pain,Vata,Joint Pain - Vata,17.92114876927638,APATHYA,True
+salads cold,Joint Pain,Vata,Joint Pain - Vata,19.5122267508314,APATHYA,True
+ice cream,Joint Pain,Vata,Joint Pain - Vata,20.841138459399158,APATHYA,True
+frozen foods,Joint Pain,Vata,Joint Pain - Vata,19.485246253446796,APATHYA,True
+too much exercise,Joint Pain,Vata,Joint Pain - Vata,17.938616304494523,APATHYA,True
+stress,Joint Pain,Vata,Joint Pain - Vata,17.273283105504298,APATHYA,True
+lack of oil massage,Joint Pain,Vata,Joint Pain - Vata,21.403048195414154,APATHYA,True
+sesame oil,Joint Pain,Pitta,Joint Pain - Pitta,78.1318950486327,PATHYA,True
+mustard oil,Joint Pain,Pitta,Joint Pain - Pitta,84.76237827066635,PATHYA,True
+ghee,Joint Pain,Pitta,Joint Pain - Pitta,88.54352423523967,PATHYA,True
+warm milk,Joint Pain,Pitta,Joint Pain - Pitta,82.33773506420516,PATHYA,True
+mung dal,Joint Pain,Pitta,Joint Pain - Pitta,82.53452346696244,PATHYA,True
+chickpeas,Joint Pain,Pitta,Joint Pain - Pitta,83.96665617339363,PATHYA,True
+chana,Joint Pain,Pitta,Joint Pain - Pitta,78.91267993517329,PATHYA,True
+ginger,Joint Pain,Pitta,Joint Pain - Pitta,72.27932488999376,PATHYA,True
+turmeric,Joint Pain,Pitta,Joint Pain - Pitta,89.09803275641866,PATHYA,True
+asafoetida,Joint Pain,Pitta,Joint Pain - Pitta,76.68629226747379,PATHYA,True
+cumin,Joint Pain,Pitta,Joint Pain - Pitta,78.59739894959874,PATHYA,True
+coriander,Joint Pain,Pitta,Joint Pain - Pitta,91.00474571907316,PATHYA,True
+black pepper,Joint Pain,Pitta,Joint Pain - Pitta,79.23859004756828,PATHYA,True
+fenugreek,Joint Pain,Pitta,Joint Pain - Pitta,81.88155767329492,PATHYA,True
+warm soups,Joint Pain,Pitta,Joint Pain - Pitta,79.72883302079127,PATHYA,True
+broths,Joint Pain,Pitta,Joint Pain - Pitta,83.02723614023232,PATHYA,True
+bone broth,Joint Pain,Pitta,Joint Pain - Pitta,76.42977504970868,PATHYA,True
+sesame seeds,Joint Pain,Pitta,Joint Pain - Pitta,81.9032759233734,PATHYA,True
+ajwain,Joint Pain,Pitta,Joint Pain - Pitta,79.45013621489142,PATHYA,True
+celery,Joint Pain,Pitta,Joint Pain - Pitta,80.04745860095206,PATHYA,True
+garlic,Joint Pain,Pitta,Joint Pain - Pitta,77.61140511201165,PATHYA,True
+onion,Joint Pain,Pitta,Joint Pain - Pitta,85.50656901197424,PATHYA,True
+warm spices,Joint Pain,Pitta,Joint Pain - Pitta,77.25945302857063,PATHYA,True
+heating foods,Joint Pain,Pitta,Joint Pain - Pitta,81.6270378754293,PATHYA,True
+cold foods,Joint Pain,Pitta,Joint Pain - Pitta,20.010417732442072,APATHYA,True
+raw foods,Joint Pain,Pitta,Joint Pain - Pitta,23.976284366922716,APATHYA,True
+cold milk,Joint Pain,Pitta,Joint Pain - Pitta,18.11206234508219,APATHYA,True
+cold water,Joint Pain,Pitta,Joint Pain - Pitta,23.404208952204055,APATHYA,True
+white rice,Joint Pain,Pitta,Joint Pain - Pitta,19.556988382438877,APATHYA,True
+beans,Joint Pain,Pitta,Joint Pain - Pitta,17.36909478009687,APATHYA,True
+kidney beans,Joint Pain,Pitta,Joint Pain - Pitta,20.500337520340118,APATHYA,True
+oats,Joint Pain,Pitta,Joint Pain - Pitta,16.100760688741214,APATHYA,True
+barley,Joint Pain,Pitta,Joint Pain - Pitta,5.473727926102139,APATHYA,True
+light foods,Joint Pain,Pitta,Joint Pain - Pitta,20.387034489017488,APATHYA,True
+salads cold,Joint Pain,Pitta,Joint Pain - Pitta,19.894232477742225,APATHYA,True
+ice cream,Joint Pain,Pitta,Joint Pain - Pitta,19.148058748514686,APATHYA,True
+frozen foods,Joint Pain,Pitta,Joint Pain - Pitta,20.191461425147285,APATHYA,True
+too much exercise,Joint Pain,Pitta,Joint Pain - Pitta,19.902395575034383,APATHYA,True
+stress,Joint Pain,Pitta,Joint Pain - Pitta,20.687685050749153,APATHYA,True
+lack of oil massage,Joint Pain,Pitta,Joint Pain - Pitta,17.23320402592524,APATHYA,True
+ginger,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,90.26673666815098,PATHYA,True
+turmeric,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,91.6341702512018,PATHYA,True
+black pepper,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,84.17502825042352,PATHYA,True
+honey,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,81.4156927895656,PATHYA,True
+warm liquids,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,77.45864592145716,PATHYA,True
+garlic,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,83.12539766446736,PATHYA,True
+onion,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,75.87004050881828,PATHYA,True
+cumin,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,90.65325387993768,PATHYA,True
+fenugreek,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,76.8933719731693,PATHYA,True
+ajwain,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,79.77634854628843,PATHYA,True
+sesame seeds,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,83.1040396775666,PATHYA,True
+barley,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,75.44109850186662,PATHYA,True
+corn,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,77.60345384912299,PATHYA,True
+millet,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,79.20747875221826,PATHYA,True
+light vegetables,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,83.43883426654084,PATHYA,True
+bitter vegetables,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,77.90921862291468,PATHYA,True
+leafy greens,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,73.44383730805204,PATHYA,True
+cinnamon,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,76.74576436287879,PATHYA,True
+cardamom,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,88.4775050455772,PATHYA,True
+clove,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,86.09961150919304,PATHYA,True
+mustard oil,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,81.40678347707698,PATHYA,True
+radish,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,75.74634234173101,PATHYA,True
+turnip,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,78.0150593003082,PATHYA,True
+cold milk,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,17.781257354122353,APATHYA,True
+ice cream,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,19.09155608985796,APATHYA,True
+yogurt excess,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,19.655476316791738,APATHYA,True
+heavy foods,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,19.813856509011202,APATHYA,True
+fried foods,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,17.01667036888234,APATHYA,True
+oily foods,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,18.888356332772915,APATHYA,True
+meat excess,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,19.929570505113627,APATHYA,True
+fish excess,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,15.221339330695773,APATHYA,True
+seafood,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,20.586577694312222,APATHYA,True
+bananas,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,18.836745910406112,APATHYA,True
+dates,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,20.60615471071798,APATHYA,True
+coconut milk,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,11.203884441913047,APATHYA,True
+wheat excess,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,10.590052740644785,APATHYA,True
+white rice excess,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,19.801813281924456,APATHYA,True
+sugary foods,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,17.897160621680204,APATHYA,True
+cold water,Respiratory/Asthma,Vata,Respiratory/Asthma - Vata,24.372250061136633,APATHYA,True
+ginger,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,77.28517686166083,PATHYA,True
+turmeric,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,90.4689455669181,PATHYA,True
+black pepper,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,85.89485430436415,PATHYA,True
+honey,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,74.9711392973576,PATHYA,True
+warm liquids,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,80.67529790786625,PATHYA,True
+garlic,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,81.15267232028796,PATHYA,True
+onion,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,80.91727694178982,PATHYA,True
+cumin,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,79.21839126243513,PATHYA,True
+fenugreek,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,82.84406821354074,PATHYA,True
+ajwain,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,78.97680006125167,PATHYA,True
+sesame seeds,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,80.46054235324578,PATHYA,True
+barley,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,86.70472928321395,PATHYA,True
+corn,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,74.22669271764406,PATHYA,True
+millet,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,81.87274143382575,PATHYA,True
+light vegetables,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,72.87238975587758,PATHYA,True
+bitter vegetables,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,85.46775569106758,PATHYA,True
+leafy greens,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,78.28315018786205,PATHYA,True
+cinnamon,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,77.8228768532401,PATHYA,True
+cardamom,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,77.80003126576243,PATHYA,True
+clove,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,83.42127025049716,PATHYA,True
+mustard oil,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,73.71579225623914,PATHYA,True
+radish,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,85.40643119782074,PATHYA,True
+turnip,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,79.20263563955018,PATHYA,True
+cold milk,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,13.840357667265554,APATHYA,True
+ice cream,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,25.516508964821995,APATHYA,True
+yogurt excess,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,7.543315374735744,APATHYA,True
+heavy foods,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,17.198177589973714,APATHYA,True
+fried foods,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,23.938861280061488,APATHYA,True
+oily foods,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,20.75373778168443,APATHYA,True
+meat excess,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,14.745788106643712,APATHYA,True
+fish excess,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,18.591761682543794,APATHYA,True
+seafood,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,22.664093424085937,APATHYA,True
+bananas,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,17.305728738372615,APATHYA,True
+dates,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,19.803281350793807,APATHYA,True
+coconut milk,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,7.003275733705655,APATHYA,True
+wheat excess,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,21.38673164100458,APATHYA,True
+white rice excess,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,20.855291978652172,APATHYA,True
+sugary foods,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,20.84164528086438,APATHYA,True
+cold water,Respiratory/Asthma,Pitta,Respiratory/Asthma - Pitta,19.142146663701407,APATHYA,True
+sesame oil,Women's Health,Vata,Women's Health - Vata,77.09460003767587,PATHYA,True
+ghee,Women's Health,Vata,Women's Health - Vata,88.14367739069372,PATHYA,True
+warm milk,Women's Health,Vata,Women's Health - Vata,74.78526157058522,PATHYA,True
+dates,Women's Health,Vata,Women's Health - Vata,77.14540642926286,PATHYA,True
+figs,Women's Health,Vata,Women's Health - Vata,78.52040332225889,PATHYA,True
+raisins,Women's Health,Vata,Women's Health - Vata,78.7503025966709,PATHYA,True
+almonds,Women's Health,Vata,Women's Health - Vata,76.29009806725543,PATHYA,True
+cashews,Women's Health,Vata,Women's Health - Vata,80.2163599149954,PATHYA,True
+dates with ghee,Women's Health,Vata,Women's Health - Vata,79.82821100335413,PATHYA,True
+sesame seeds,Women's Health,Vata,Women's Health - Vata,81.02538976325664,PATHYA,True
+nutritious foods,Women's Health,Vata,Women's Health - Vata,81.41269039455148,PATHYA,True
+iron-rich foods,Women's Health,Vata,Women's Health - Vata,75.59000804859693,PATHYA,True
+leafy greens,Women's Health,Vata,Women's Health - Vata,88.32519394974639,PATHYA,True
+carrots,Women's Health,Vata,Women's Health - Vata,79.8779557842331,PATHYA,True
+beetroot,Women's Health,Vata,Women's Health - Vata,79.90776569540955,PATHYA,True
+pumpkin,Women's Health,Vata,Women's Health - Vata,76.0510235958592,PATHYA,True
+squash,Women's Health,Vata,Women's Health - Vata,77.61326998138772,PATHYA,True
+soups,Women's Health,Vata,Women's Health - Vata,83.6146281178654,PATHYA,True
+broths,Women's Health,Vata,Women's Health - Vata,73.53286182836861,PATHYA,True
+bone broth,Women's Health,Vata,Women's Health - Vata,80.13512739434377,PATHYA,True
+iron supplements,Women's Health,Vata,Women's Health - Vata,80.64172507998705,PATHYA,True
+very cold foods,Women's Health,Vata,Women's Health - Vata,14.16737231515284,APATHYA,True
+raw foods,Women's Health,Vata,Women's Health - Vata,18.823282845099726,APATHYA,True
+stimulating foods,Women's Health,Vata,Women's Health - Vata,24.15867475258996,APATHYA,True
+excess spices,Women's Health,Vata,Women's Health - Vata,15.33358771176555,APATHYA,True
+alcohol,Women's Health,Vata,Women's Health - Vata,18.177293470893854,APATHYA,True
+caffeine excess,Women's Health,Vata,Women's Health - Vata,21.662776922876304,APATHYA,True
+processed foods,Women's Health,Vata,Women's Health - Vata,26.670446194620748,APATHYA,True
+refined flour,Women's Health,Vata,Women's Health - Vata,13.870949351862672,APATHYA,True
+stress inducing foods,Women's Health,Vata,Women's Health - Vata,25.436738215417044,APATHYA,True
+heavy foods excess,Women's Health,Vata,Women's Health - Vata,17.02850237230243,APATHYA,True
+sesame oil,Women's Health,Pitta,Women's Health - Pitta,76.08613741088642,PATHYA,True
+ghee,Women's Health,Pitta,Women's Health - Pitta,86.3854536137566,PATHYA,True
+warm milk,Women's Health,Pitta,Women's Health - Pitta,82.3490790743439,PATHYA,True
+dates,Women's Health,Pitta,Women's Health - Pitta,84.05027795888591,PATHYA,True
+figs,Women's Health,Pitta,Women's Health - Pitta,79.0174473757413,PATHYA,True
+raisins,Women's Health,Pitta,Women's Health - Pitta,82.99561118175087,PATHYA,True
+almonds,Women's Health,Pitta,Women's Health - Pitta,76.02200094339557,PATHYA,True
+cashews,Women's Health,Pitta,Women's Health - Pitta,77.67169725407277,PATHYA,True
+dates with ghee,Women's Health,Pitta,Women's Health - Pitta,72.59766593075557,PATHYA,True
+sesame seeds,Women's Health,Pitta,Women's Health - Pitta,84.28894937248725,PATHYA,True
+nutritious foods,Women's Health,Pitta,Women's Health - Pitta,82.64222143728976,PATHYA,True
+iron-rich foods,Women's Health,Pitta,Women's Health - Pitta,81.87668196604925,PATHYA,True
+leafy greens,Women's Health,Pitta,Women's Health - Pitta,81.60252168423341,PATHYA,True
+carrots,Women's Health,Pitta,Women's Health - Pitta,84.6476012181432,PATHYA,True
+beetroot,Women's Health,Pitta,Women's Health - Pitta,80.25247474981592,PATHYA,True
+pumpkin,Women's Health,Pitta,Women's Health - Pitta,79.48692521104785,PATHYA,True
+squash,Women's Health,Pitta,Women's Health - Pitta,85.95979998958866,PATHYA,True
+soups,Women's Health,Pitta,Women's Health - Pitta,79.54332559543575,PATHYA,True
+broths,Women's Health,Pitta,Women's Health - Pitta,79.85317320198028,PATHYA,True
+bone broth,Women's Health,Pitta,Women's Health - Pitta,80.54913871931316,PATHYA,True
+iron supplements,Women's Health,Pitta,Women's Health - Pitta,79.34661538553915,PATHYA,True
+very cold foods,Women's Health,Pitta,Women's Health - Pitta,19.01149879700555,APATHYA,True
+raw foods,Women's Health,Pitta,Women's Health - Pitta,22.601144010562933,APATHYA,True
+stimulating foods,Women's Health,Pitta,Women's Health - Pitta,17.53879472881104,APATHYA,True
+excess spices,Women's Health,Pitta,Women's Health - Pitta,25.92032134027386,APATHYA,True
+alcohol,Women's Health,Pitta,Women's Health - Pitta,17.461283563123256,APATHYA,True
+caffeine excess,Women's Health,Pitta,Women's Health - Pitta,21.718984984502576,APATHYA,True
+processed foods,Women's Health,Pitta,Women's Health - Pitta,20.69003203119577,APATHYA,True
+refined flour,Women's Health,Pitta,Women's Health - Pitta,19.832405442398898,APATHYA,True
+stress inducing foods,Women's Health,Pitta,Women's Health - Pitta,23.977277322162337,APATHYA,True
+heavy foods excess,Women's Health,Pitta,Women's Health - Pitta,20.73275550587818,APATHYA,True
+sesame oil,Women's Health,Kapha,Women's Health - Kapha,77.55746827272294,PATHYA,True
+ghee,Women's Health,Kapha,Women's Health - Kapha,81.04890768845655,PATHYA,True
+warm milk,Women's Health,Kapha,Women's Health - Kapha,73.6508757675883,PATHYA,True
+dates,Women's Health,Kapha,Women's Health - Kapha,79.17878639936195,PATHYA,True
+figs,Women's Health,Kapha,Women's Health - Kapha,83.01285070658699,PATHYA,True
+raisins,Women's Health,Kapha,Women's Health - Kapha,80.50690289041832,PATHYA,True
+almonds,Women's Health,Kapha,Women's Health - Kapha,81.53732500026342,PATHYA,True
+cashews,Women's Health,Kapha,Women's Health - Kapha,80.7476539702204,PATHYA,True
+dates with ghee,Women's Health,Kapha,Women's Health - Kapha,79.87747397800561,PATHYA,True
+sesame seeds,Women's Health,Kapha,Women's Health - Kapha,76.01688285338989,PATHYA,True
+nutritious foods,Women's Health,Kapha,Women's Health - Kapha,74.54091439558059,PATHYA,True
+iron-rich foods,Women's Health,Kapha,Women's Health - Kapha,76.88782623647502,PATHYA,True
+leafy greens,Women's Health,Kapha,Women's Health - Kapha,79.20428171197375,PATHYA,True
+carrots,Women's Health,Kapha,Women's Health - Kapha,77.51007597014956,PATHYA,True
+beetroot,Women's Health,Kapha,Women's Health - Kapha,80.36790717531316,PATHYA,True
+pumpkin,Women's Health,Kapha,Women's Health - Kapha,82.11469083590255,PATHYA,True
+squash,Women's Health,Kapha,Women's Health - Kapha,78.05113178041039,PATHYA,True
+soups,Women's Health,Kapha,Women's Health - Kapha,82.50174619189002,PATHYA,True
+broths,Women's Health,Kapha,Women's Health - Kapha,79.59369322379943,PATHYA,True
+bone broth,Women's Health,Kapha,Women's Health - Kapha,80.17622025093809,PATHYA,True
+iron supplements,Women's Health,Kapha,Women's Health - Kapha,81.12233467976034,PATHYA,True
+very cold foods,Women's Health,Kapha,Women's Health - Kapha,20.309505315798383,APATHYA,True
+raw foods,Women's Health,Kapha,Women's Health - Kapha,20.19885185434496,APATHYA,True
+stimulating foods,Women's Health,Kapha,Women's Health - Kapha,22.62436061198667,APATHYA,True
+excess spices,Women's Health,Kapha,Women's Health - Kapha,20.145214222799627,APATHYA,True
+alcohol,Women's Health,Kapha,Women's Health - Kapha,23.01169282815113,APATHYA,True
+caffeine excess,Women's Health,Kapha,Women's Health - Kapha,18.738330298399667,APATHYA,True
+processed foods,Women's Health,Kapha,Women's Health - Kapha,17.84120049447609,APATHYA,True
+refined flour,Women's Health,Kapha,Women's Health - Kapha,18.601362997923857,APATHYA,True
+stress inducing foods,Women's Health,Kapha,Women's Health - Kapha,22.157791309444114,APATHYA,True
+heavy foods excess,Women's Health,Kapha,Women's Health - Kapha,22.010219796190125,APATHYA,True
+ginger,Amavata,Vata,Amavata - Vata,91.8757360487173,PATHYA,True
+turmeric,Amavata,Vata,Amavata - Vata,89.14711173653862,PATHYA,True
+black pepper,Amavata,Vata,Amavata - Vata,79.12579659003909,PATHYA,True
+cumin,Amavata,Vata,Amavata - Vata,92.63112259901814,PATHYA,True
+coriander,Amavata,Vata,Amavata - Vata,84.52001579074432,PATHYA,True
+bitter vegetables,Amavata,Vata,Amavata - Vata,77.54084616384174,PATHYA,True
+leafy greens,Amavata,Vata,Amavata - Vata,80.8554523572239,PATHYA,True
+mung dal,Amavata,Vata,Amavata - Vata,75.30101809825344,PATHYA,True
+barley,Amavata,Vata,Amavata - Vata,79.2824023598902,PATHYA,True
+corn,Amavata,Vata,Amavata - Vata,75.38671890625751,PATHYA,True
+warm milk,Amavata,Vata,Amavata - Vata,74.42319000288812,PATHYA,True
+ghee moderation,Amavata,Vata,Amavata - Vata,86.1041078729631,PATHYA,True
+sesame oil,Amavata,Vata,Amavata - Vata,80.13155181150854,PATHYA,True
+garlic,Amavata,Vata,Amavata - Vata,83.581017822107,PATHYA,True
+onion,Amavata,Vata,Amavata - Vata,83.81626023799362,PATHYA,True
+ajwain,Amavata,Vata,Amavata - Vata,81.64500778614199,PATHYA,True
+celery,Amavata,Vata,Amavata - Vata,82.66974288571834,PATHYA,True
+warm soups,Amavata,Vata,Amavata - Vata,78.06358712631564,PATHYA,True
+cold foods,Amavata,Vata,Amavata - Vata,22.558629054538425,APATHYA,True
+raw foods,Amavata,Vata,Amavata - Vata,26.126889917432408,APATHYA,True
+fried foods,Amavata,Vata,Amavata - Vata,17.991267610762716,APATHYA,True
+oily foods,Amavata,Vata,Amavata - Vata,21.009411409046148,APATHYA,True
+heavy foods,Amavata,Vata,Amavata - Vata,18.28995967677086,APATHYA,True
+beans,Amavata,Vata,Amavata - Vata,19.033591246512753,APATHYA,True
+kidney beans,Amavata,Vata,Amavata - Vata,21.452342118227218,APATHYA,True
+yogurt excess,Amavata,Vata,Amavata - Vata,23.04523276143959,APATHYA,True
+sour foods,Amavata,Vata,Amavata - Vata,21.277194722024504,APATHYA,True
+salt excess,Amavata,Vata,Amavata - Vata,24.02429162571298,APATHYA,True
+white rice,Amavata,Vata,Amavata - Vata,17.21435339175357,APATHYA,True
+refined flour,Amavata,Vata,Amavata - Vata,24.94010259240403,APATHYA,True
+sweets,Amavata,Vata,Amavata - Vata,14.864933265233448,APATHYA,True
+meat excess,Amavata,Vata,Amavata - Vata,20.250597657259963,APATHYA,True
+cold milk,Amavata,Vata,Amavata - Vata,16.8611790456632,APATHYA,True
+ginger,Amavata,Pitta,Amavata - Pitta,71.7834769665848,PATHYA,True
+turmeric,Amavata,Pitta,Amavata - Pitta,90.40320741331684,PATHYA,True
+black pepper,Amavata,Pitta,Amavata - Pitta,78.06408253774157,PATHYA,True
+cumin,Amavata,Pitta,Amavata - Pitta,84.86363931761844,PATHYA,True
+coriander,Amavata,Pitta,Amavata - Pitta,90.42664253167789,PATHYA,True
+bitter vegetables,Amavata,Pitta,Amavata - Pitta,82.04851608458257,PATHYA,True
+leafy greens,Amavata,Pitta,Amavata - Pitta,76.81084634712903,PATHYA,True
+mung dal,Amavata,Pitta,Amavata - Pitta,77.26719066818964,PATHYA,True
+barley,Amavata,Pitta,Amavata - Pitta,93.2711795146908,PATHYA,True
+corn,Amavata,Pitta,Amavata - Pitta,79.6519188914945,PATHYA,True
+warm milk,Amavata,Pitta,Amavata - Pitta,79.30734832214982,PATHYA,True
+ghee moderation,Amavata,Pitta,Amavata - Pitta,87.59667217448347,PATHYA,True
+sesame oil,Amavata,Pitta,Amavata - Pitta,83.09463757515086,PATHYA,True
+garlic,Amavata,Pitta,Amavata - Pitta,82.00803797642907,PATHYA,True
+onion,Amavata,Pitta,Amavata - Pitta,81.43385386602027,PATHYA,True
+ajwain,Amavata,Pitta,Amavata - Pitta,74.44413999237369,PATHYA,True
+celery,Amavata,Pitta,Amavata - Pitta,80.62960139828438,PATHYA,True
+warm soups,Amavata,Pitta,Amavata - Pitta,77.6044533632255,PATHYA,True
+cold foods,Amavata,Pitta,Amavata - Pitta,20.723818224480535,APATHYA,True
+raw foods,Amavata,Pitta,Amavata - Pitta,15.013339709226381,APATHYA,True
+fried foods,Amavata,Pitta,Amavata - Pitta,19.98761922047618,APATHYA,True
+oily foods,Amavata,Pitta,Amavata - Pitta,16.398423141840237,APATHYA,True
+heavy foods,Amavata,Pitta,Amavata - Pitta,24.425117556077492,APATHYA,True
+beans,Amavata,Pitta,Amavata - Pitta,20.946929062285946,APATHYA,True
+kidney beans,Amavata,Pitta,Amavata - Pitta,20.93206445920916,APATHYA,True
+yogurt excess,Amavata,Pitta,Amavata - Pitta,8.822795350391225,APATHYA,True
+sour foods,Amavata,Pitta,Amavata - Pitta,20.156900856659398,APATHYA,True
+salt excess,Amavata,Pitta,Amavata - Pitta,27.50692356343739,APATHYA,True
+white rice,Amavata,Pitta,Amavata - Pitta,15.74628910036614,APATHYA,True
+refined flour,Amavata,Pitta,Amavata - Pitta,20.399386331938377,APATHYA,True
+sweets,Amavata,Pitta,Amavata - Pitta,17.231553081305368,APATHYA,True
+meat excess,Amavata,Pitta,Amavata - Pitta,19.66079863089008,APATHYA,True
+cold milk,Amavata,Pitta,Amavata - Pitta,20.222709895536664,APATHYA,True

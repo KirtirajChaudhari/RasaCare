@@ -15,6 +15,11 @@ class Food(Base):
     fats = Column(Float)
     fiber = Column(Float)
     glycemic_index = Column(Float, nullable=True)
+    sodium_mg = Column(Float, nullable=True)
+    potassium_mg = Column(Float, nullable=True)
+    phosphorus_mg = Column(Float, nullable=True)
+    calcium_mg = Column(Float, nullable=True)
+    iron_mg = Column(Float, nullable=True)
 
     # Ayurvedic attributes
     rasa = Column(JSON, default=[])  # Sweet, Sour, etc.
@@ -23,3 +28,5 @@ class Food(Base):
     vipaka = Column(String, nullable=True)  # Post-digestive effect
     dosha_effect = Column(JSON, default={})  # { "Vata": "decrease", "Pitta": "increase" }
     contraindications = Column(JSON, default=[])
+    pathya_for = Column(JSON, default=[])    # condition codes where food is Pathya
+    apathya_for = Column(JSON, default=[])   # condition codes where food is Apathya

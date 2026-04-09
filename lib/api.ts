@@ -195,57 +195,6 @@ export interface DoctorPrescriptionItem {
     meal_plan: any;
 }
 
-export interface AuditLogEntry {
-    id: string;
-    user_id: string | null;
-    action: string;
-    timestamp: string;
-    details: Record<string, any> | null;
-}
-
-export interface AdherencePayload {
-    date: string;
-    water_intake: number;
-    bowel_movement: string;
-    mood: string;
-    sleep_quality: number;
-    notes?: string;
-}
-
-export interface AdherenceLogEntry {
-    id: string;
-    patient_id: string;
-    date: string;
-    water_intake: number;
-    bowel_movement: string;
-    mood: string;
-    sleep_quality: number;
-    notes: string | null;
-    created_at: string;
-}
-
-export interface DailyPlanMeal {
-    id: number;
-    text: string;
-    time: string;
-    type: string;
-    tags: string[];
-}
-
-export interface DailyPlanResponse {
-    meals: DailyPlanMeal[];
-    plan_date: string;
-}
-
-export interface DoctorPrescriptionItem {
-    diet_plan_id: string;
-    patient_id: string;
-    patient_name: string;
-    created_at: string;
-    status: string;
-    meal_plan: any;
-}
-
 export interface PrakritiQuestionnairePredictionResponse {
     predicted_prakriti: string;
     confidence_score: number;

@@ -256,11 +256,14 @@ def _build_item_score_dict(
         "nutrient_alignment_score": round(entry.nutrient_alignment_score, 4),
         "viruddha_risk_penalty": round(entry.viruddha_risk_penalty, 4),
         "pairwise_viruddha_penalty": round(entry.pairwise_viruddha_penalty, 4),
+        "ml_score_raw": round(entry.ml_score_raw, 4),
+        "ml_component": round(entry.ml_component, 4),
         "dosha_effect": kg_engine.explain_food_dosha(food.name, prakriti),
         "viruddha_flags": viruddha_flags.get(food.name.lower(), []),
         # Clinical context
         "pathya_class": entry.pathya_apathya_class,
         "pathya_reason": entry.pathya_apathya_reason,
+        "pathya_component": round(entry.pathya_component, 4),
         "explanation": explanation,
     }
 

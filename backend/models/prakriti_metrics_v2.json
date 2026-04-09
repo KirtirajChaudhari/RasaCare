@@ -1,0 +1,23 @@
+{
+  "classes": [
+    "Kapha",
+    "Kapha-Pitta",
+    "Kapha-Vata",
+    "Pitta",
+    "Pitta-Vata",
+    "Vata"
+  ],
+  "cv_accuracy": 0.8432692307692307,
+  "cv_f1_macro": 0.5656020988897016,
+  "cv_f1_weighted": 0.8320635388778961,
+  "vata_f1": 1.0,
+  "per_class_f1": {
+    "Kapha": 1.0,
+    "Kapha-Pitta": 1.0,
+    "Kapha-Vata": 1.0,
+    "Pitta": 1.0,
+    "Pitta-Vata": 1.0,
+    "Vata": 1.0
+  },
+  "training_samples": 5200
+}

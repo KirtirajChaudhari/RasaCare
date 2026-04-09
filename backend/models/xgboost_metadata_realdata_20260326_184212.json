@@ -1,0 +1,35 @@
+{
+  "timestamp": "20260326_184212",
+  "training_type": "real_ayurvedic_data",
+  "feature_names": [
+    "disease_encoded",
+    "prakriti_encoded",
+    "nutrient_calories",
+    "nutrient_protein",
+    "nutrient_carbohydrates",
+    "nutrient_fat",
+    "nutrient_fiber",
+    "nutrient_water",
+    "ayur_rasa_sweet",
+    "ayur_rasa_sour",
+    "ayur_rasa_salty",
+    "ayur_rasa_pungent",
+    "ayur_rasa_bitter",
+    "ayur_rasa_astringent",
+    "ayur_virya_hot",
+    "ayur_virya_cold",
+    "ayur_vipaka_sweet",
+    "ayur_vipaka_sour",
+    "ayur_vipaka_pungent",
+    "digestibility"
+  ],
+  "num_features": 20,
+  "training_records": 581,
+  "model_params": {
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  }
+}

@@ -403,12 +403,18 @@ class FoodScorer:
             actual = values[metric]
             baseline = max(target, 1.0)
 
+            # Handle missing data (0 value when DB field is null)
+            # Don't penalize for missing data - just neutral
+            if actual == 0.0 and metric in ("protein", "fiber") and food.calories and food.calories > 0:
+                # Likely missing data, not truly absent - neutral
+                score = 0.5
             # Asymmetric scoring: reward sufficiency, don't punish abundance
-            if actual >= target:
+            elif actual >= target:
                 # Meets or exceeds target - reward! Food is nutrient-dense
                 # Slight penalty only for extreme excess (3x+) to avoid distortion
                 ratio = actual / baseline
-                score = min(1.0, 1.0 - (max(0, ratio - 3.0) / 6.0))
+                # FIXED: Cap minimum at 0.0 to avoid negative penalties for abundance
+                score = max(0.0, min(1.0, 1.0 - (max(0, ratio - 3.0) / 6.0)))
             else:
                 # Below target - mild penalty for shortage
                 # Not too harsh since even partial nutrition is valuable
@@ -418,18 +424,46 @@ class FoodScorer:
             per_metric.append(score)
 
         avg = sum(per_metric) / len(per_metric)
-        # Map [0,1] → [-0.6, 1.0] (floor at -0.6 to avoid harsh penalties)
-        # Most foods should cluster in neutral to positive range
-        return max(-0.6, (avg * 1.6) - 0.8)
+        # Map [0,1] → [-0.2, 1.0] (softer floor to reflect data gaps)
+        # Most foods should cluster in positive range with good baseline data
+        return (avg * 1.2) - 0.2
 
     # ---------------------------------------------------------------
     # Taste-Dosha Compatibility (Rasa → Dosha matrix + age + season)
     # ---------------------------------------------------------------
 
+    # Sanskrit → English rasa mapping for DB normalization
+    _RASA_NORMALIZE: dict[str, str] = {
+        "madhura": "Sweet", "sweet": "Sweet",
+        "amla": "Sour",    "sour": "Sour",
+        "lavana": "Salty", "salty": "Salty",
+        "katu": "Pungent", "pungent": "Pungent",
+        "tikta": "Bitter", "bitter": "Bitter",
+        "kashaya": "Astringent", "astringent": "Astringent",
+        # common non-standard
+        "savory": "Salty", "spicy": "Pungent", "umami": "Salty",
+        "herbaceous": "Bitter", "nutty": "Sweet",
+    }
+
+    def _normalize_rasa(self, rasa_val: str) -> str | None:
+        """Normalize a single rasa token to English; returns None if unrecognized."""
+        key = rasa_val.strip().lower()
+        return self._RASA_NORMALIZE.get(key)
+
     def _resolve_rasa(self, food: Food) -> list[str]:
         """Get rasa list from DB, falling back to ayurvedic_properties.csv."""
         if food.rasa:
-            return list(food.rasa)
+            raw = list(food.rasa)
+            # Normalize Sanskrit → English; drop unrecognized tokens
+            normalized = []
+            for token in raw:
+                parts = [p.strip() for p in str(token).replace(",", " ").split()]
+                for p in parts:
+                    eng = self._normalize_rasa(p)
+                    if eng and eng not in normalized:
+                        normalized.append(eng)
+            if normalized:
+                return normalized
         # Fallback: lookup by name (case-insensitive substring)
         key = food.name.strip().lower()
         props = self._ayur_props.get(key)
@@ -554,18 +588,26 @@ class FoodScorer:
             + w.get("ml_model", 0.0) * ml_component  # Add ML component
         )
 
-        # ── Metadata-completeness discount ──
-        #   Foods with no rasa data AND no dosha rule are under-characterised.
-        #   Discount their score so fully-characterised foods are preferred.
+        # ── Metadata-completeness soft adjustment ──
+        #   Foods with missing data are less preferred, but not brutally penalized.
+        #   The component scores (NUTRIENT, ML, TASTE_DOSHA) are the main signal;
+        #   metadata gaps should cause only minor downweighting.
         has_rasa  = bool(food.rasa)
         has_rule  = rule_effect is not None
         has_nutri = bool(food.calories and food.protein is not None)
-        if not has_rasa and not has_rule:
-            composite *= 0.50       # heavy discount — almost unknown
-        elif not has_rasa or not has_rule:
-            composite *= 0.75       # partial discount
+
+        # Soft penalties: -5% to -15% based on missing metadata
+        # Don't stack multiplicatively anymore - use additive penalty
+        penalty_factor = 1.0
         if not has_nutri:
-            composite *= 0.60       # no nutritional data at all
+            penalty_factor -= 0.05  # -5% for missing nutrition (we use defaults anyway)
+        if not has_rasa and not has_rule:
+            penalty_factor -= 0.15  # -15% max if both rasa and rule missing
+        elif not has_rasa or not has_rule:
+            penalty_factor -= 0.08  # -8% if only one missing
+
+        # Apply soft penalty (floor at 0.75 so even poorly-characterized foods aren't destroyed)
+        composite *= max(0.75, penalty_factor)
 
         return ScoreComponents(
             composite_score=composite,

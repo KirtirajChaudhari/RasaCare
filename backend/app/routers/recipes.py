@@ -13,7 +13,7 @@ from app.schemas.recipe import RecipeResponse
 router = APIRouter()
 
 
-@router.get("/", response_model=list[RecipeResponse])
+@router.get("", response_model=list[RecipeResponse])
 async def read_recipes(
     skip: int = 0,
     limit: int = 500,

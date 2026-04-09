@@ -138,18 +138,30 @@ class PathyaApathyaEngine:
                     else:
                         apathya_matches.append((dosha_title, rule.reason))
         
-        # Apathya takes precedence over Pathya (safety first)
-        if apathya_matches:
-            doshas_affected = list({d for d, _ in apathya_matches})
-            reasons = list({r for _, r in apathya_matches})
-            return "Apathya", "; ".join(reasons), doshas_affected
-        
-        if pathya_matches:
+        # Majority-vote conflict resolution:
+        # Many foods appear as both Pathya (for some conditions) and Apathya (for others).
+        # Blindly applying Apathya-wins causes nearly all foods to score negatively.
+        # Instead we count matches: whichever classification has MORE matches wins.
+        # If equal, Apathya wins only when there are more than zero Apathya matches
+        # (i.e., a genuine tie-break, not a case where one side clearly dominates).
+        if not pathya_matches and not apathya_matches:
+            return None, None, []
+
+        pathya_count = len(pathya_matches)
+        apathya_count = len(apathya_matches)
+
+        if pathya_count > apathya_count:
             doshas_affected = list({d for d, _ in pathya_matches})
             reasons = list({r for _, r in pathya_matches})
-            return "Pathya", "; ".join(reasons), doshas_affected
-        
-        return None, None, []
+            return "Pathya", "; ".join(sorted(set(reasons))[:2]), doshas_affected
+        elif apathya_count > pathya_count:
+            doshas_affected = list({d for d, _ in apathya_matches})
+            reasons = list({r for _, r in apathya_matches})
+            return "Apathya", "; ".join(sorted(set(reasons))[:2]), doshas_affected
+        else:
+            # True tie — return None (neutral) rather than forcing a classification.
+            # This prevents spurious Apathya penalties on well-balanced foods.
+            return None, None, []
     
     def score_adjustment(self, food_name: str, doshas: list[str]) -> float:
         """

@@ -28,11 +28,14 @@ class Settings(BaseSettings):
     NEO4J_USER: str = os.getenv("NEO4J_USER", "neo4j")
     NEO4J_PASSWORD: str = os.getenv("NEO4J_PASSWORD", "password")
 
-    # Diet ranking weights (Score -> Rank -> Compose)
-    DIET_WEIGHT_DOSHA_RULE: float = float(os.getenv("DIET_WEIGHT_DOSHA_RULE", "0.35"))
-    DIET_WEIGHT_KG: float = float(os.getenv("DIET_WEIGHT_KG", "0.30"))
-    DIET_WEIGHT_NUTRIENT: float = float(os.getenv("DIET_WEIGHT_NUTRIENT", "0.25"))
-    DIET_WEIGHT_VIRUDDHA: float = float(os.getenv("DIET_WEIGHT_VIRUDDHA", "0.10"))
+    # Diet ranking weights (Score -> Rank -> Compose) — 7 components (sum to 1.0)
+    DIET_WEIGHT_DOSHA_RULE: float = float(os.getenv("DIET_WEIGHT_DOSHA_RULE", "0.12"))
+    DIET_WEIGHT_TASTE_DOSHA: float = float(os.getenv("DIET_WEIGHT_TASTE_DOSHA", "0.08"))
+    DIET_WEIGHT_KG: float = float(os.getenv("DIET_WEIGHT_KG", "0.10"))
+    DIET_WEIGHT_NUTRIENT: float = float(os.getenv("DIET_WEIGHT_NUTRIENT", "0.08"))
+    DIET_WEIGHT_VIRUDDHA: float = float(os.getenv("DIET_WEIGHT_VIRUDDHA", "0.06"))
+    DIET_WEIGHT_PATHYA_APATHYA: float = float(os.getenv("DIET_WEIGHT_PATHYA_APATHYA", "0.08"))
+    DIET_WEIGHT_ML_MODEL: float = float(os.getenv("DIET_WEIGHT_ML_MODEL", "0.48"))
     
     # CORS
     # CORS
