@@ -11,13 +11,13 @@ Since credentials were exposed in git history, **rotate them immediately** in th
 
 ### 1. **Supabase** (Database)
 - Go to https://app.supabase.com
-- Project: ldndwwxvosazvejqiufw
+- Project: <SUPABASE_PROJECT_REF>
 - **Settings → Database → Reset password**
 - Save the new password
 
 ### 2. **Neo4j**
 - Access your Neo4j instance
-- Change password from `rasacare` to a strong password
+- Change password from the old default to a strong password
 - Update `backend/.env` with new password
 
 ### 3. **Generate New SECRET_KEY**
@@ -31,7 +31,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 DATABASE_URL=postgresql://postgres.YOUR_NEW_PASSWORD@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres
 SECRET_KEY=YOUR_NEW_SECRET_KEY
-SUPABASE_URL=https://ldndwwxvosazvejqiufw.supabase.co
+SUPABASE_URL=https://<SUPABASE_PROJECT_REF>.supabase.co
 SUPABASE_KEY=YOUR_NEW_ANON_KEY
 NEO4J_URI=bolt://localhost:7687
 NEO4J_USER=neo4j

@@ -28,6 +28,15 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# secrets — never commit real env files
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# logs often capture secrets via tracebacks or config dumps
+*.log
+
 # vercel
 .vercel
 
