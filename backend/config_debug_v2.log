@@ -1,5 +1,0 @@
-BASE_DIR: D:\Engineering Masala\Sem 7\RasaCare\Dev\backend
-ENV_FILE_PATH: D:\Engineering Masala\Sem 7\RasaCare\Dev\backend\.env
-Exists: True
-load_dotenv result: True
-DATABASE_URL in os.environ: postgresql://postgres:%40kirtiRAJ_106@db.ldndwwxvosazvejqiufw.supabase.co:5432/postgres
