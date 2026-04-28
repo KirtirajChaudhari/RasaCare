@@ -1,0 +1,58 @@
+Patient prakriti: Kapha
+
+BREAKFAST:
+  Pav Bhaji                      group=PRIMARY      score=0.1180
+  Sesame Seeds                   group=PROTEIN      score=-0.0450
+  cumin                          group=CONDIMENT    score=0.2460
+  Composition: {'PRIMARY': 1, 'PROTEIN': 1, 'CONDIMENT': 1}
+
+LUNCH:
+  Dal Makhani                    group=PRIMARY      score=0.1050
+  Dal Bati Churma                group=PRIMARY      score=0.0710
+  Composition: {'PRIMARY': 2}
+
+DINNER:
+  radish                         group=VEGETABLE    score=0.2193
+  Eggplant (Brinjal)             group=VEGETABLE    score=0.0270
+  Tandoori Chicken               group=PROTEIN      score=0.1500
+  cinnamon                       group=CONDIMENT    score=0.1500
+  Composition: {'VEGETABLE': 2, 'PROTEIN': 1, 'CONDIMENT': 1}
+
+
+TOTAL PRIMARY FOODS IN DB: 66
+Dominant doshas: ['Kapha']
+PRIMARY foods NOT aggravating: 34
+  Samai (Little Millet)          effect=Pacifies
+  Bajra (Pearl Millet)           effect=Pacifies
+  Varagu (Kodo Millet)           effect=Pacifies
+  Foxtail Millet (Kangni)        effect=Pacifies
+  Barnyard Millet (Sanwa)        effect=Pacifies
+  Proso Millet (Barri)           effect=Pacifies
+  Amaranth (Rajgira)             effect=None
+  Ragi (Finger Millet)           effect=Pacifies
+  Vada                           effect=None
+  rye                            effect=None
+  Farro                          effect=None
+  Khichdi (Mixed)                effect=Pacifies
+  Pani Puri                      effect=Pacifies
+  Appam                          effect=Pacifies
+  Puri Bhaji                     effect=None
+  Couscous                       effect=Neutral
+  Bhel Puri                      effect=Pacifies
+  Vindaloo                       effect=Pacifies
+  Dahi Puri                      effect=None
+  Fafda                          effect=None
+  Jowar (Sorghum)                effect=None
+  Chana Dal                      effect=None
+  Kashmiri Pulao                 effect=Pacifies
+  Handvo                         effect=None
+  Misal Pav                      effect=None
+  barley                         effect=Pacifies
+  Dhokla                         effect=Pacifies
+  Chaas                          effect=None
+  Thepla                         effect=Pacifies
+  Palak Dal                      effect=None
+  Chhole Bhature                 effect=None
+  Dal Makhani                    effect=None
+  Pav Bhaji                      effect=Pacifies
+  Dal Bati Churma                effect=None

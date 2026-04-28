@@ -1,0 +1,86 @@
+{
+  "Vatarakta": {
+    "found": false
+  },
+  "Sthoulya": {
+    "found": false,
+    "error": "HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=15)"
+  },
+  "Amlapitta": {
+    "found": false
+  },
+  "Mutrakrichra": {
+    "found": false
+  },
+  "Ashmari_Chikitsa": {
+    "found": false
+  },
+  "Kamala": {
+    "found": true,
+    "timestamp": "20221005155830",
+    "wayback_url": "https://web.archive.org/web/20221005155830/https://carakasamhitaonline.com/index.php/Kamala",
+    "size": "7405"
+  },
+  "Raktagata_Vata": {
+    "found": false,
+    "error": "HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=15)"
+  },
+  "Sandhigata_Vata": {
+    "found": false
+  },
+  "Vatarakta_Chikitsa": {
+    "found": true,
+    "timestamp": "20221005151753",
+    "wayback_url": "https://web.archive.org/web/20221005151753/https://carakasamhitaonline.com/index.php/Vatarakta_Chikitsa",
+    "size": "64955"
+  },
+  "Sthoulya_Chikitsa": {
+    "found": false
+  },
+  "Medoroga": {
+    "found": false
+  },
+  "Amlapitta_Chikitsa": {
+    "found": false
+  },
+  "Mutrakrichra_Chikitsa": {
+    "found": false
+  },
+  "Ashmari": {
+    "found": false
+  },
+  "Kamala_Chikitsa": {
+    "found": false
+  },
+  "Yakritodara": {
+    "found": false
+  },
+  "Sandhigata_Vata_Chikitsa": {
+    "found": false
+  },
+  "Sandhigatavata": {
+    "found": false
+  },
+  "Raktagata_Vata_Chikitsa": {
+    "found": false
+  },
+  "Raktavata": {
+    "found": false
+  },
+  "Prameha": {
+    "found": false,
+    "error": "HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /cdx/search/cdx?url=https%3A%2F%2Fcarakasamhitaonline.com%2Findex.php%2FPrameha&output=json&limit=3&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Clength (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000001E31760E710>, 'Connection to web.archive.org timed out. (connect timeout=15)'))"
+  },
+  "Amavata_Chikitsa": {
+    "found": false,
+    "error": "HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /cdx/search/cdx?url=https%3A%2F%2Fcarakasamhitaonline.com%2Findex.php%2FAmavata_Chikitsa&output=json&limit=3&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Clength (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000001E31760DD10>, 'Connection to web.archive.org timed out. (connect timeout=15)'))"
+  },
+  "Vata_Vyadhi": {
+    "found": false,
+    "error": "HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /cdx/search/cdx?url=https%3A%2F%2Fcarakasamhitaonline.com%2Findex.php%2FVata_Vyadhi&output=json&limit=3&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Clength (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000001E31760FD90>, 'Connection to web.archive.org timed out. (connect timeout=15)'))"
+  },
+  "Pathya_Apathya": {
+    "found": false,
+    "error": "HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /cdx/search/cdx?url=https%3A%2F%2Fcarakasamhitaonline.com%2Findex.php%2FPathya_Apathya&output=json&limit=3&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Clength (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000001E31760F9D0>, 'Connection to web.archive.org timed out. (connect timeout=15)'))"
+  }
+}

@@ -1,0 +1,919 @@
+{
+  "timestamp": "2026-03-26T18:42:25.670179",
+  "evaluation_data": [
+    {
+      "patient_id": "e3b8db92-c201-4baa-9fd9-055fd2f123a8",
+      "patient_name": "Vata Patient - Young",
+      "prakriti": "Vata",
+      "age": 25,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.1085,
+        "kg_avg": 0.0256,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 0.7761,
+        "balance_score": 1.0
+      },
+      "confidence": 0.6886,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.1667,
+        "kg": 0.025638461538461537,
+        "nutrient": -0.30945384615384613,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 13,
+        "total_foods": 13
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 1,
+            "PROTEIN": 1,
+            "CONDIMENT": 2
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 1
+    },
+    {
+      "patient_id": "130e5c2c-00bd-4cee-a507-e2e643dc8829",
+      "patient_name": "Vata Patient - Middle Aged",
+      "prakriti": "Vata",
+      "age": 45,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.1256,
+        "kg_avg": 0.0256,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 0.7761,
+        "balance_score": 1.0
+      },
+      "confidence": 0.6916,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.32054615384615387,
+        "kg": 0.025638461538461537,
+        "nutrient": -0.30945384615384613,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 13,
+        "total_foods": 13
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 1,
+            "PROTEIN": 1,
+            "CONDIMENT": 2
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 1
+    },
+    {
+      "patient_id": "1470b6d3-ddd3-4e20-bce7-f9c8e046b956",
+      "patient_name": "Vata Patient - Senior",
+      "prakriti": "Vata",
+      "age": 65,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.1344,
+        "kg_avg": 0.0256,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 0.7761,
+        "balance_score": 1.0
+      },
+      "confidence": 0.6931,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.4,
+        "kg": 0.025638461538461537,
+        "nutrient": -0.30945384615384613,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 13,
+        "total_foods": 13
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 1,
+            "PROTEIN": 1,
+            "CONDIMENT": 2
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 1
+    },
+    {
+      "patient_id": "f7c04382-1665-4cb8-a1b2-861f24dd55ef",
+      "patient_name": "Pitta Patient - Young",
+      "prakriti": "Pitta",
+      "age": 28,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.1088,
+        "kg_avg": 0.0556,
+        "viruddha_safety": 0.9861,
+        "cal_adequacy": 0.8796,
+        "balance_score": 1.0
+      },
+      "confidence": 0.7058,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.3889,
+        "kg": 0.055549999999999995,
+        "nutrient": -0.27758333333333335,
+        "viruddha": -0.027774999999999998,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 12,
+        "total_foods": 12
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 3,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 2
+    },
+    {
+      "patient_id": "31b7a600-4439-4d02-92bc-597a4349a035",
+      "patient_name": "Pitta Patient - Middle Aged",
+      "prakriti": "Pitta",
+      "age": 42,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.1236,
+        "kg_avg": 0.0556,
+        "viruddha_safety": 0.9861,
+        "cal_adequacy": 0.8796,
+        "balance_score": 1.0
+      },
+      "confidence": 0.7084,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.5333333333333333,
+        "kg": 0.055549999999999995,
+        "nutrient": -0.27758333333333335,
+        "viruddha": -0.027774999999999998,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 12,
+        "total_foods": 12
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 3,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 2
+    },
+    {
+      "patient_id": "aae5aad0-079a-49cb-a704-0bd134f6b150",
+      "patient_name": "Pitta Patient - Senior",
+      "prakriti": "Pitta",
+      "age": 68,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.1008,
+        "kg_avg": 0.0556,
+        "viruddha_safety": 0.9861,
+        "cal_adequacy": 0.8796,
+        "balance_score": 1.0
+      },
+      "confidence": 0.7044,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.3222333333333333,
+        "kg": 0.055549999999999995,
+        "nutrient": -0.27758333333333335,
+        "viruddha": -0.027774999999999998,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 12,
+        "total_foods": 12
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 3,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 2
+    },
+    {
+      "patient_id": "13978753-9260-4bc1-aa64-bed6e6ec095d",
+      "patient_name": "Kapha Patient - Young",
+      "prakriti": "Kapha",
+      "age": 30,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.1292,
+        "kg_avg": 0.0,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 1.0,
+        "balance_score": 1.0
+      },
+      "confidence": 0.7226,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 1.0,
+        "kg": 0.0,
+        "nutrient": -0.19054166666666666,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 12,
+        "total_foods": 12
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 1,
+            "PROTEIN": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 0
+    },
+    {
+      "patient_id": "f909ab6f-2bf3-45f4-a188-4a2c97771ca8",
+      "patient_name": "Kapha Patient - Middle Aged",
+      "prakriti": "Kapha",
+      "age": 50,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.0874,
+        "kg_avg": 0.0,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 1.0,
+        "balance_score": 1.0
+      },
+      "confidence": 0.7153,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.6,
+        "kg": 0.0,
+        "nutrient": -0.20198333333333332,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 12,
+        "total_foods": 12
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 1,
+            "PROTEIN": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 0
+    },
+    {
+      "patient_id": "c6aa3d3c-972c-4237-b3c7-5e2969487dbd",
+      "patient_name": "Kapha Patient - Senior",
+      "prakriti": "Kapha",
+      "age": 70,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.0642,
+        "kg_avg": 0.0,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 1.0,
+        "balance_score": 1.0
+      },
+      "confidence": 0.7112,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.35,
+        "kg": 0.0,
+        "nutrient": -0.19054166666666666,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 12,
+        "total_foods": 12
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 1,
+            "PROTEIN": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 0
+    },
+    {
+      "patient_id": "727f7746-c2a6-4ca1-b4bf-cfd711836e59",
+      "patient_name": "Vata-Pitta",
+      "prakriti": "Vata-Pitta",
+      "age": 35,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.1866,
+        "kg_avg": 0.1667,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 0.6851,
+        "balance_score": 1.0
+      },
+      "confidence": 0.7063,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.15553333333333333,
+        "kg": 0.16666666666666666,
+        "nutrient": -0.30245833333333333,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 12,
+        "total_foods": 12
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 3,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 3
+    },
+    {
+      "patient_id": "84518e8b-1615-42c7-86d5-70cc473b227d",
+      "patient_name": "Pitta-Kapha",
+      "prakriti": "Pitta-Kapha",
+      "age": 40,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.0737,
+        "kg_avg": 0.0,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 0.8006,
+        "balance_score": 1.0
+      },
+      "confidence": 0.683,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.8333333333333334,
+        "kg": 0.0,
+        "nutrient": -0.40015,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 10,
+        "total_foods": 12
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 3,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "PROTEIN": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 0
+    },
+    {
+      "patient_id": "7f65ca6a-ff1b-42dc-b315-32ced7c38645",
+      "patient_name": "Vata-Kapha",
+      "prakriti": "Vata-Kapha",
+      "age": 38,
+      "success": true,
+      "error": null,
+      "plan_metrics": {
+        "composite_avg": 0.0399,
+        "kg_avg": 0.0256,
+        "viruddha_safety": 1.0,
+        "cal_adequacy": 0.6226,
+        "balance_score": 1.0
+      },
+      "confidence": 0.6536,
+      "confidence_level": "Moderate",
+      "component_scores": {
+        "dosha_rule": 0.0,
+        "taste_dosha": 0.05384615384615385,
+        "kg": 0.025638461538461537,
+        "nutrient": -0.24003846153846153,
+        "viruddha": 0.0,
+        "pathya_apathya": 0.0
+      },
+      "food_selection_accuracy": {
+        "foods_with_positive_score": 0,
+        "foods_with_negative_score": 0,
+        "pathya_foods": 0,
+        "apathya_foods": 0,
+        "proper_rasa_match": 13,
+        "total_foods": 13
+      },
+      "meal_analysis": {
+        "breakfast": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "PROTEIN": 1,
+            "FRUIT": 1,
+            "CONDIMENT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "lunch": {
+          "item_count": 5,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 1,
+            "PROTEIN": 1,
+            "CONDIMENT": 1,
+            "FRUIT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        },
+        "dinner": {
+          "item_count": 4,
+          "groups": {
+            "PRIMARY": 1,
+            "VEGETABLE": 2,
+            "FRUIT": 1
+          },
+          "avg_composite_score": 0.0,
+          "has_primary": true
+        }
+      },
+      "warnings_count": 1
+    }
+  ],
+  "summary_metrics": {
+    "total_evaluations": 12,
+    "successful_plans": 12,
+    "success_rate": 1.0,
+    "confidence": {
+      "mean": 0.6986583333333334,
+      "min": 0.6536,
+      "max": 0.7226,
+      "stdev": 0.018345247506114677
+    },
+    "confidence_levels": {
+      "Moderate": "100.0%"
+    },
+    "average_component_scores": {
+      "dosha_rule": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0
+      },
+      "taste_dosha": {
+        "mean": 0.4270354700854701,
+        "min": 0.05384615384615385,
+        "max": 1.0,
+        "stdev": 0.2772894221950551
+      },
+      "kg": {
+        "mean": 0.036322542735042734,
+        "min": 0.0,
+        "max": 0.16666666666666666,
+        "stdev": 0.0465467338851712
+      },
+      "nutrient": {
+        "mean": -0.2739020833333333,
+        "min": -0.40015,
+        "max": -0.19054166666666666,
+        "stdev": 0.06090484666239683
+      },
+      "viruddha": {
+        "mean": -0.006943749999999999,
+        "min": -0.027774999999999998,
+        "max": 0.0,
+        "stdev": 0.012561716393471076
+      },
+      "pathya_apathya": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0
+      }
+    },
+    "average_plan_metrics": {
+      "composite_avg": 0.10689166666666666,
+      "kg_avg": 0.054487499999999994,
+      "viruddha_safety": 0.996525,
+      "cal_adequacy": 0.8396166666666667,
+      "balance_score": 1.0
+    },
+    "food_selection_accuracy": {
+      "positive_score_ratio": 0.0,
+      "pathya_ratio": 0.0,
+      "rasa_match_ratio": 0.9864864864864865
+    },
+    "meal_structure": {
+      "breakfast": {
+        "has_items_ratio": 1.0,
+        "has_primary_ratio": 1.0
+      },
+      "lunch": {
+        "has_items_ratio": 1.0,
+        "has_primary_ratio": 1.0
+      },
+      "dinner": {
+        "has_items_ratio": 1.0,
+        "has_primary_ratio": 1.0
+      }
+    },
+    "warnings": {
+      "average": 1.0833333333333333,
+      "total": 13,
+      "max": 3
+    }
+  },
+  "detailed_analysis": {},
+  "overall_accuracy": {
+    "component_accuracies": {
+      "success_rate": 100.0,
+      "confidence": 69.86583333333334,
+      "plan_quality": 50.0,
+      "food_selection": 0.0,
+      "meal_structure": 100.0
+    },
+    "weights": {
+      "success_rate": 0.2,
+      "confidence": 0.25,
+      "plan_quality": 0.3,
+      "food_selection": 0.15,
+      "meal_structure": 0.1
+    },
+    "overall_accuracy_score": 0.6246645833333333,
+    "overall_accuracy_percentage": 0.6246645833333333
+  }
+}

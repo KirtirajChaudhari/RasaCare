@@ -1,0 +1,528 @@
+{
+  "patient_name": "Pitta Test Patient",
+  "prakriti": "Pitta",
+  "dominant_doshas": [
+    "Pitta"
+  ],
+  "meals": {
+    "breakfast": {
+      "type": "Breakfast",
+      "items": [
+        "Rice",
+        "oats",
+        "Milk",
+        "pomegranate"
+      ],
+      "item_scores": [
+        {
+          "name": "Rice",
+          "category": "Cereal",
+          "category_group": "PRIMARY",
+          "serving_grams": 200,
+          "effective_calories": 260.0,
+          "effective_macros": {
+            "protein": 5.4,
+            "carbs": 56.0,
+            "fats": 0.6,
+            "fiber": 5.6
+          },
+          "total_score": 0.3471,
+          "base_composite_score": 0.2671,
+          "template_bonus": 0.08,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Pacifies",
+          "dosha_rule_score": 1.5,
+          "dosha_rule_component": 0.75,
+          "nutrient_alignment_score": -0.1961,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": 0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": "Pathya",
+          "pathya_reason": "Cooling and sweet",
+          "explanation": "Rice: pacifies Pitta; wholesome (Pathya); provides foundational carbohydrates"
+        },
+        {
+          "name": "oats",
+          "category": "Grain",
+          "category_group": "PRIMARY",
+          "serving_grams": 200,
+          "effective_calories": 778.0,
+          "effective_macros": {
+            "protein": 33.8,
+            "carbs": 132.6,
+            "fats": 13.8,
+            "fiber": 0.0
+          },
+          "total_score": 0.1583,
+          "base_composite_score": 0.0783,
+          "template_bonus": 0.08,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Pacifies",
+          "dosha_rule_score": 1.5,
+          "dosha_rule_component": 0.75,
+          "nutrient_alignment_score": -0.69,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": null,
+          "pathya_reason": null,
+          "explanation": "oats: pacifies Pitta; provides foundational carbohydrates"
+        },
+        {
+          "name": "Milk",
+          "category": "Dairy",
+          "category_group": "PROTEIN",
+          "serving_grams": 200,
+          "effective_calories": 84.0,
+          "effective_macros": {
+            "protein": 6.4,
+            "carbs": 10.0,
+            "fats": 7.0,
+            "fiber": 0.0
+          },
+          "total_score": 0.2384,
+          "base_composite_score": 0.1584,
+          "template_bonus": 0.08,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Pacifies",
+          "dosha_rule_score": 1.5,
+          "dosha_rule_component": 0.75,
+          "nutrient_alignment_score": -0.2964,
+          "viruddha_risk_penalty": -1.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": "Pathya",
+          "pathya_reason": "Cooling and sweet",
+          "explanation": "Milk: pacifies Pitta; wholesome (Pathya); supports tissue building (Dhatu)"
+        },
+        {
+          "name": "pomegranate",
+          "category": "Fruit",
+          "category_group": "FRUIT",
+          "serving_grams": 150,
+          "effective_calories": 124.5,
+          "effective_macros": {
+            "protein": 2.5,
+            "carbs": 28.5,
+            "fats": 1.8,
+            "fiber": 0.0
+          },
+          "total_score": 0.2481,
+          "base_composite_score": 0.2481,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Pacifies",
+          "dosha_rule_score": 1.5,
+          "dosha_rule_component": 0.75,
+          "nutrient_alignment_score": -0.2836,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": "Pathya",
+          "pathya_reason": "Cooling and astringent",
+          "explanation": "pomegranate: pacifies Pitta; wholesome (Pathya); provides natural sweetness and vitamins"
+        }
+      ],
+      "group_composition": {
+        "PRIMARY": 2,
+        "PROTEIN": 1,
+        "FRUIT": 1
+      },
+      "calories": 644.0,
+      "macros": {
+        "protein": 24.5,
+        "carbs": 118.3,
+        "fats": 11.9
+      },
+      "effective_calories": 1246.5,
+      "effective_macros": {
+        "protein": 48.1,
+        "carbs": 227.1,
+        "fats": 23.2,
+        "fiber": 5.6
+      },
+      "why_this_meal": "Breakfast for Pitta constitution:\n\u2022 Composition: 2 grain(s), 1 protein(s)\n\u2022 Favors: cooling, sweet, coconut\n\u2022 Minimizes: spicy, chilli, hot"
+    },
+    "lunch": {
+      "type": "Lunch",
+      "items": [
+        "Handvo",
+        "Biryani",
+        "cucumber",
+        "Moong Dal (Split)",
+        "cardamom"
+      ],
+      "item_scores": [
+        {
+          "name": "Handvo",
+          "category": "West Indian",
+          "category_group": "PRIMARY",
+          "serving_grams": 120,
+          "effective_calories": 216.0,
+          "effective_macros": {
+            "protein": 6.6,
+            "carbs": 30.0,
+            "fats": 7.8,
+            "fiber": 3.0
+          },
+          "total_score": 0.08,
+          "base_composite_score": 0.08,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Neutral",
+          "dosha_rule_score": 0.0,
+          "dosha_rule_component": 0.0,
+          "nutrient_alignment_score": 0.3679,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": 0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": null,
+          "pathya_reason": null,
+          "explanation": "Handvo: provides foundational carbohydrates"
+        },
+        {
+          "name": "Biryani",
+          "category": "South Indian",
+          "category_group": "PRIMARY",
+          "serving_grams": 250,
+          "effective_calories": 500.0,
+          "effective_macros": {
+            "protein": 16.2,
+            "carbs": 70.0,
+            "fats": 17.5,
+            "fiber": 3.8
+          },
+          "total_score": 0.0466,
+          "base_composite_score": 0.0466,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Neutral",
+          "dosha_rule_score": 0.0,
+          "dosha_rule_component": 0.0,
+          "nutrient_alignment_score": 0.2143,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": null,
+          "pathya_reason": null,
+          "explanation": "Biryani: provides foundational carbohydrates"
+        },
+        {
+          "name": "cucumber",
+          "category": "Vegetable",
+          "category_group": "VEGETABLE",
+          "serving_grams": 100,
+          "effective_calories": 16.0,
+          "effective_macros": {
+            "protein": 0.7,
+            "carbs": 3.6,
+            "fats": 0.1,
+            "fiber": 0.0
+          },
+          "total_score": 0.205,
+          "base_composite_score": 0.125,
+          "template_bonus": 0.08,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Pacifies",
+          "dosha_rule_score": 1.5,
+          "dosha_rule_component": 0.75,
+          "nutrient_alignment_score": -0.85,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": "Pathya",
+          "pathya_reason": "Cooling vegetable",
+          "explanation": "cucumber: pacifies Pitta; wholesome (Pathya); adds fiber and micronutrients"
+        },
+        {
+          "name": "Moong Dal (Split)",
+          "category": "Pulse",
+          "category_group": "PROTEIN",
+          "serving_grams": 150,
+          "effective_calories": 157.5,
+          "effective_macros": {
+            "protein": 10.5,
+            "carbs": 28.5,
+            "fats": 1.8,
+            "fiber": 0.0
+          },
+          "total_score": 0.0207,
+          "base_composite_score": 0.0207,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Neutral",
+          "dosha_rule_score": 0.0,
+          "dosha_rule_component": 0.0,
+          "nutrient_alignment_score": 0.095,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": null,
+          "pathya_reason": null,
+          "explanation": "Moong Dal (Split): supports tissue building (Dhatu)"
+        },
+        {
+          "name": "cardamom",
+          "category": "Spice",
+          "category_group": "CONDIMENT",
+          "serving_grams": 10,
+          "effective_calories": 31.1,
+          "effective_macros": {
+            "protein": 1.1,
+            "carbs": 6.9,
+            "fats": 0.7,
+            "fiber": 0.0
+          },
+          "total_score": 0.2138,
+          "base_composite_score": 0.2138,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Pacifies",
+          "dosha_rule_score": 1.5,
+          "dosha_rule_component": 0.75,
+          "nutrient_alignment_score": -0.4414,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": "Pathya",
+          "pathya_reason": "Cooling spice",
+          "explanation": "cardamom: pacifies Pitta; wholesome (Pathya); enhances digestion (Agni)"
+        }
+      ],
+      "group_composition": {
+        "PRIMARY": 2,
+        "VEGETABLE": 1,
+        "PROTEIN": 1,
+        "CONDIMENT": 1
+      },
+      "calories": 812.0,
+      "macros": {
+        "protein": 30.5,
+        "carbs": 144.1,
+        "fats": 21.5
+      },
+      "effective_calories": 920.6,
+      "effective_macros": {
+        "protein": 35.1,
+        "carbs": 139.0,
+        "fats": 27.9,
+        "fiber": 6.8
+      },
+      "why_this_meal": "Lunch for Pitta constitution:\n\u2022 Composition: 2 grain(s), 1 protein(s), 1 vegetable(s)\n\u2022 Favors: cool, sweet, bitter\n\u2022 Minimizes: spicy, chilli, hot"
+    },
+    "dinner": {
+      "type": "Dinner",
+      "items": [
+        "Pongal",
+        "zucchini",
+        "Dal Makhani",
+        "broccoli"
+      ],
+      "item_scores": [
+        {
+          "name": "Pongal",
+          "category": "East Indian",
+          "category_group": "PRIMARY",
+          "serving_grams": 200,
+          "effective_calories": 350.0,
+          "effective_macros": {
+            "protein": 9.0,
+            "carbs": 48.0,
+            "fats": 13.0,
+            "fiber": 2.4
+          },
+          "total_score": 0.0416,
+          "base_composite_score": 0.0416,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Neutral",
+          "dosha_rule_score": 0.0,
+          "dosha_rule_component": 0.0,
+          "nutrient_alignment_score": 0.1914,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": 0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": null,
+          "pathya_reason": null,
+          "explanation": "Pongal: provides foundational carbohydrates"
+        },
+        {
+          "name": "zucchini",
+          "category": "Vegetable",
+          "category_group": "VEGETABLE",
+          "serving_grams": 150,
+          "effective_calories": 25.5,
+          "effective_macros": {
+            "protein": 1.8,
+            "carbs": 4.7,
+            "fats": 0.4,
+            "fiber": 0.0
+          },
+          "total_score": 0.1344,
+          "base_composite_score": 0.1344,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Pacifies",
+          "dosha_rule_score": 1.5,
+          "dosha_rule_component": 0.75,
+          "nutrient_alignment_score": -0.8068,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": "Pathya",
+          "pathya_reason": "Cooling and sweet",
+          "explanation": "zucchini: pacifies Pitta; wholesome (Pathya); adds fiber and micronutrients"
+        },
+        {
+          "name": "Dal Makhani",
+          "category": "North Indian",
+          "category_group": "PRIMARY",
+          "serving_grams": 200,
+          "effective_calories": 286.0,
+          "effective_macros": {
+            "protein": 12.0,
+            "carbs": 21.0,
+            "fats": 17.0,
+            "fiber": 6.0
+          },
+          "total_score": 0.0307,
+          "base_composite_score": 0.0307,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Neutral",
+          "dosha_rule_score": 0.0,
+          "dosha_rule_component": 0.0,
+          "nutrient_alignment_score": 0.1411,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": null,
+          "pathya_reason": null,
+          "explanation": "Dal Makhani: provides foundational carbohydrates"
+        },
+        {
+          "name": "broccoli",
+          "category": "Vegetable",
+          "category_group": "VEGETABLE",
+          "serving_grams": 150,
+          "effective_calories": 51.0,
+          "effective_macros": {
+            "protein": 4.2,
+            "carbs": 10.0,
+            "fats": 0.6,
+            "fiber": 0.0
+          },
+          "total_score": 0.0988,
+          "base_composite_score": 0.0988,
+          "template_bonus": 0.0,
+          "kg_score": 0.0,
+          "aggravation_penalty": 0.0,
+          "kg_component": 0.0,
+          "dosha_rule_effect": "Pacifies",
+          "dosha_rule_score": 1.5,
+          "dosha_rule_component": 0.75,
+          "nutrient_alignment_score": -0.5956,
+          "viruddha_risk_penalty": -0.0,
+          "pairwise_viruddha_penalty": -0.0,
+          "dosha_effect": {},
+          "viruddha_flags": [],
+          "pathya_class": null,
+          "pathya_reason": null,
+          "explanation": "broccoli: pacifies Pitta; adds fiber and micronutrients"
+        }
+      ],
+      "group_composition": {
+        "PRIMARY": 2,
+        "VEGETABLE": 2
+      },
+      "calories": 369.0,
+      "macros": {
+        "protein": 14.52,
+        "carbs": 44.24,
+        "fats": 15.67
+      },
+      "effective_calories": 712.5,
+      "effective_macros": {
+        "protein": 27.0,
+        "carbs": 83.7,
+        "fats": 31.0,
+        "fiber": 8.4
+      },
+      "why_this_meal": "Dinner for Pitta constitution:\n\u2022 Composition: 2 grain(s), 2 vegetable(s)\n\u2022 Favors: cooling, light, sweet\n\u2022 Minimizes: spicy, chilli, hot"
+    }
+  },
+  "viruddha_warnings": [],
+  "kg_warnings": [],
+  "structured_warnings": [],
+  "diet_confidence": 0.6687,
+  "confidence_level": "Moderate",
+  "nutritional_summary": {
+    "total_daily_calories": 2879.6,
+    "total_macros": {
+      "protein": 110.2,
+      "carbs": 449.8,
+      "fats": 82.1,
+      "fiber": 20.8
+    }
+  },
+  "ayurvedic_analysis": {
+    "prakriti": "Pitta",
+    "dominant_doshas": [
+      "Pitta"
+    ],
+    "confidence": 0.6687,
+    "confidence_level": "Moderate",
+    "score_breakdown": {
+      "composite_avg": 0.1187,
+      "kg_avg": 0.0,
+      "viruddha_safety": 0.9615,
+      "calorie_adequacy": 0.6911,
+      "balance_score": 1.0
+    },
+    "warning_summary": {
+      "apathya_items": 0,
+      "viruddha_violations": 0,
+      "kg_conflicts": 0,
+      "total": 0
+    }
+  },
+  "diet_plan_id": "f38204a5-be8f-403d-af0f-3f837bebc283",
+  "version_id": "f8302321-f3c6-47a0-8b73-6260d2d4521e",
+  "version_number": "v1"
+}

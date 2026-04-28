@@ -1,0 +1,679 @@
+Read the full project directory structure first, then read 
+these specific files before writing any code:
+
+  backend/app/services/diet/generator.py
+  backend/app/services/diet/scorer.py
+  backend/app/services/pathya_apathya.py
+  backend/app/services/dosha_rules.py
+  backend/data/pathya_apathya_rules.csv
+  backend/data/dosha_food_rules.csv
+  backend/data/ayurvedic_properties.csv
+  backend/scripts/enrich_ayurvedic_properties.py
+
+I am giving you a comprehensive knowledge-base expansion task.
+The goal is to use ALL available datasets to fix the 14.2% 
+Pathya score and the 0.000 DOSHA_RULE + PATHYA_APATHYA means.
+
+Do each step completely before starting the next.
+Report results at the end of each step.
+
+════════════════════════════════════════════════════════
+STEP 1: Investigate unknown datasets
+════════════════════════════════════════════════════════
+
+Run these commands and report outputs:
+
+# Check the large Ayurvedic food dishes dataset
+python -c "
+import pandas as pd
+df = pd.read_csv(r'D:\Engineering Masala\Sem 7\RasaCare\Dev\Dataset\ayurvedic_food_dishes_dataset_large.csv', encoding='utf-8', errors='replace')
+print('Shape:', df.shape)
+print('Columns:', list(df.columns))
+print('Sample:')
+print(df.head(3).to_string())
+"
+
+# Check my_project_2042_updated.csv
+python -c "
+import pandas as pd
+df = pd.read_csv(r'D:\Engineering Masala\Sem 7\RasaCare\Dev\Dataset\my_project_2042_updated.csv', encoding='utf-8', errors='replace')
+print('Shape:', df.shape)
+print('Columns:', list(df.columns))
+print('Sample:')
+print(df.head(3).to_string())
+"
+
+# Check TASTEset.csv
+python -c "
+import pandas as pd
+df = pd.read_csv(r'D:\Engineering Masala\Sem 7\RasaCare\Dev\Dataset\TASTEset.csv', encoding='utf-8', errors='replace')
+print('Shape:', df.shape)
+print('Columns:', list(df.columns))
+print('Sample:')
+print(df.head(3).to_string())
+"
+
+# Check Herb 2.0
+python -c "
+import json
+h = json.load(open(r'D:\Engineering Masala\Sem 7\RasaCare\Dev\Dataset\herb-database-main\herb-database-main\herb.json', encoding='utf-8'))
+print('Type:', type(h))
+if isinstance(h, list):
+    print('Count:', len(h))
+    print('Sample keys:', list(h[0].keys()) if h else 'empty')
+    print('Sample item:', h[0])
+elif isinstance(h, dict):
+    print('Keys:', list(h.keys())[:10])
+"
+
+# Check smtg from kaggle folder
+import os
+for f in os.listdir(r'D:\Engineering Masala\Sem 7\RasaCare\Dev\Dataset\smtg from kaggle'):
+    print(f)
+
+# Check byt5-purvashraya folder contents
+for f in os.listdir(r'D:\Engineering Masala\Sem 7\RasaCare\Dev\Dataset\byt5-purvashraya'):
+    print(f)
+
+Report the outputs before proceeding.
+
+════════════════════════════════════════════════════════
+STEP 2: Extract and load ayurvedic_food_dishes_dataset_large.csv
+════════════════════════════════════════════════════════
+
+After inspecting it in Step 1, if this dataset has dosha 
+or Rasa/Guna information for Indian food dishes, write
+a script backend/scripts/load_large_food_dataset.py that:
+
+1. Reads the CSV
+2. For each food item, maps columns to your foods table:
+   - food name → match against existing foods (fuzzy)
+   - dosha effect → update dosha_food_rules.csv 
+   - rasa/guna/virya → update ayurvedic_properties.csv
+   - pathya/apathya info → update pathya_apathya_rules.csv
+   
+3. For foods NOT in your DB that are Indian foods with 
+   complete nutrition data, INSERT them into the foods 
+   table via SQLAlchemy
+
+4. Log: X foods matched, Y foods inserted, Z foods skipped
+
+Run it: python backend/scripts/load_large_food_dataset.py
+
+════════════════════════════════════════════════════════
+STEP 3: Expand pathya_apathya_rules.csv from ALL sources
+════════════════════════════════════════════════════════
+
+Write backend/scripts/build_pathya_rules_master.py that 
+consolidates rules from ALL sources into pathya_apathya_rules.csv.
+
+Source 1 — Dr. Joshi's PDFs (already analyzed):
+  Files at: Dataset/by Dr. Joshi Sir/
+  Conditions covered: Madhumeha, CKD/Ashmari, Yakritodara,
+  Amavata, Vatavyadhi, Shwasaroga, Tvcharoga, Arsha,
+  Artavadosha, Kaphaj Prakriti, Vataj Prakriti
+  
+  For each condition, add these rules (already extracted 
+  from PDF analysis — use this structured data directly):
+  
+  PRAMEHA (condition_code='PRAMEHA', ayurvedic='Madhumeha'):
+    Pathya:
+      barley->Barley, old rice->Rice, jowar->Jowar (Sorghum),
+      bajra->Bajra (Pearl Millet), ragi->Ragi (Finger Millet),
+      horse gram->Horse Gram, moong dal->Moong Dal (Split),
+      masur->Masur Dal, bitter gourd->Bitter Gourd,
+      fenugreek leaves->Methi (Fenugreek Leaves),
+      snake gourd->Snake Gourd, bottle gourd->Bottle Gourd,
+      turmeric->Turmeric, ginger->Ginger, garlic->Garlic,
+      coriander->Coriander, cumin->Cumin, ajwain->Ajwain,
+      amla->Amla (Indian Gooseberry), pomegranate->Pomegranate,
+      jamun->Jamun, guava->Guava
+      Reason: laghu-ruksha-tikta — reduces Kapha-Meda,
+              improves Agni, diuretic, antidiabetic
+    
+    Apathya:
+      new rice->Rice (new), maida->White Flour, 
+      urad->Urad Dal, rajma->Kidney Beans,
+      banana->Banana, mango->Mango, chiku->Sapota,
+      potato->Potato, sweet potato->Sweet Potato,
+      cold drinks, jaggery->Jaggery, sugar->Sugar
+      Reason: guru-madhura-snigdha — increases Kapha-Meda,
+              Abhishyandi, raises blood glucose
+
+  CKD (condition_code='CKD_3', ayurvedic='Mutrakrichra'):
+    Pathya:
+      old rice->Rice, jowar->Jowar (Sorghum), 
+      barley->Barley, moong dal->Moong Dal (Split),
+      bottle gourd->Bottle Gourd, snake gourd->Snake Gourd,
+      ridge gourd->Ridge Gourd, ash gourd->Ash Gourd,
+      cucumber->Cucumber, carrot->Carrot, cabbage->Cabbage,
+      cauliflower->Cauliflower, pomegranate->Pomegranate,
+      fig->Fig, papaya->Papaya, guava->Guava, peru->Guava,
+      ghee->Ghee (small amount), warm water
+      Reason: Srotoshodhan — clears urinary channels,
+              low protein, low potassium, diuretic
+
+    Apathya:
+      excess salt, maida->White Flour, papad->Papad,
+      urad->Urad Dal, harbhara->Chickpeas, 
+      rajma->Kidney Beans, soybean->Soybeans,
+      cold drinks, packaged juice, alcohol,
+      red meat, excess dairy, high protein foods
+      Reason: Vikshepak — damages Mutravahasrotas,
+              high potassium, high phosphorus, acid-forming
+
+  KIDNEY_STONE (condition_code='ASHMARI',
+                ayurvedic='Ashmari'):
+    Pathya: same as CKD with emphasis on:
+      barley water, coriander water, horse gram kadha,
+      coconut water, gokhru herbal drink
+    Apathya: tomato->Tomato, spinach->Spinach,
+      beet->Beetroot, chocolate, nuts (high oxalate),
+      excess dairy (high calcium/phosphate stones)
+
+  NAFLD (condition_code='NAFLD', ayurvedic='Yakritodara'):
+    Pathya:
+      jowar->Jowar (Sorghum), bajra->Bajra (Pearl Millet),
+      ragi->Ragi (Finger Millet), sattu->Sattu,
+      barley->Barley, old rice->Rice, moong dal->Moong Dal,
+      masur->Masur Dal, horse gram->Horse Gram (kadhan),
+      bottle gourd->Bottle Gourd, pumpkin->Pumpkin,
+      ridge gourd->Ridge Gourd, fenugreek->Methi (Fenugreek),
+      spinach->Spinach, coriander->Coriander, 
+      drumstick->Drumstick, amla->Amla, 
+      pomegranate->Pomegranate, mosambi->Sweet Lime,
+      papaya->Papaya, safarchand->Apple, ghee (1-2 tsp),
+      olive oil (small), coffee (sugar-free — 2 cups/day)
+      Reason: Yakrit-shodhan — liver detox, reduces Meda,
+              anti-inflammatory, improves bile flow
+
+    Apathya:
+      fried food, farsan, lassie->Lassi, dahi->Yogurt,
+      ice cream->Ice Cream, fridge food, red meat, alcohol,
+      sugar, maida->White Flour, fast food, cold drinks,
+      energy drinks, excess coffee with sugar
+      Reason: Yakrit-vikari — causes hepatocyte damage,
+              increases Meda, blocks Rakta-vahini
+
+  RA (condition_code='AMAVATA', ayurvedic='Amavata'):
+    Pathya:
+      warm food (always), old rice->Rice, 
+      jowar->Jowar (Sorghum), bajra->Bajra,
+      ragi->Ragi (Finger Millet), sattu->Sattu,
+      moong dal->Moong Dal (Split), toor->Toor Dal,
+      masur->Masur Dal, horse gram->Horse Gram (kadhan),
+      bottle gourd->Bottle Gourd, snake gourd->Snake Gourd,
+      ridge gourd->Ridge Gourd, cluster beans->Cluster Beans,
+      drumstick->Drumstick, pumpkin->Pumpkin, cucumber->Cucumber,
+      amla->Amla, pomegranate->Pomegranate, papaya->Papaya,
+      fenugreek seeds (soaked), ginger->Ginger, 
+      garlic->Garlic, turmeric->Turmeric, 
+      hing->Asafoetida (Hing), ajwain->Ajwain
+      Reason: Ama-pachana + Vata-anulomana — digests Ama,
+              reduces joint inflammation
+
+    Apathya:
+      fridge/cold food, cold drinks, ice cream, 
+      yogurt->Yogurt, urad->Urad Dal, chickpeas->Chickpeas,
+      rajma->Kidney Beans, chawli->Black Eyed Peas,
+      new rice, tomato->Tomato, eggplant->Eggplant,
+      potato->Potato, potato->Potato (Nightshades — all),
+      fried items, bakery, packaged food
+      Reason: Ama-kara + Vata-Kapha-vardhak — increases 
+              Ama and joint inflammation
+
+  GOUT (condition_code='VATARAKTA', ayurvedic='Vatarakta'):
+    Pathya:
+      barley->Barley, old rice->Rice, 
+      moong dal->Moong Dal (Split), bottle gourd->Bottle Gourd,
+      bitter gourd->Bitter Gourd, snake gourd->Snake Gourd,
+      cucumber->Cucumber, amla->Amla, pomegranate->Pomegranate,
+      coconut water, buttermilk (chaas), ghee->Ghee,
+      ginger->Ginger, turmeric->Turmeric, coriander->Coriander
+      Reason: Rakta-shodhak — purifies blood, reduces uric acid,
+              Laghu-Sheeta-Madhura reduces Pitta-Vata
+
+    Apathya:
+      urad->Urad Dal, rajma->Kidney Beans, 
+      peas->Green Peas, masoor->Masur Dal,
+      red meat, fish (sea), alcohol, 
+      sour foods, jaggery->Jaggery, new rice,
+      fried foods, very spicy food
+      Reason: Purina-yukta + Amla-Katu — increases uric acid,
+              aggravates Rakta and Pitta
+
+  HTN (condition_code='HTN', ayurvedic='Raktagata Vata'):
+    Pathya:
+      barley->Barley, oats->Oats, old rice->Rice,
+      moong dal->Moong Dal (Split), bottle gourd->Bottle Gourd,
+      cucumber->Cucumber, carrot->Carrot, spinach->Spinach,
+      coriander->Coriander, garlic->Garlic, 
+      amla->Amla, pomegranate->Pomegranate,
+      banana->Banana (potassium), watermelon->Watermelon,
+      flaxseed->Flaxseed, ghee (small)
+      Reason: Rakta-prasadana — reduces Vata, calms Pitta,
+              low sodium, high potassium
+
+    Apathya:
+      excess salt->Salt, pickles->Pickles, papad->Papad,
+      fried food, red meat, excess dairy, 
+      cold drinks, alcohol, smoking, caffeine excess
+      Reason: Vata-Pitta-vardhak — raises blood pressure,
+              constricts Rakta-vahini
+
+  DYSLIPIDEMIA (condition_code='DYSLIPIDEMIA',
+                ayurvedic='Medoroga'):
+    Pathya:
+      barley->Barley, ragi->Ragi (Finger Millet),
+      jowar->Jowar (Sorghum), oats->Oats,
+      moong dal->Moong Dal (Split), horse gram->Horse Gram,
+      fenugreek seeds->Fenugreek Seeds, garlic->Garlic,
+      onion->Onion, bitter gourd->Bitter Gourd,
+      bottle gourd->Bottle Gourd, amla->Amla,
+      pomegranate->Pomegranate, guava->Guava,
+      flaxseed->Flaxseed, chia seeds
+      Reason: Lekhan (scraping) — reduces Meda, 
+              improves Agni, reduces LDL
+
+    Apathya:
+      maida->White Flour, new rice, potato->Potato,
+      sweet potato->Sweet Potato, banana->Banana,
+      mango->Mango, fried food, red meat, 
+      butter, cheese, full cream dairy,
+      jaggery->Jaggery, sugar->Sugar, honey (excess)
+      Reason: Medo-vardhak — increases body fat,
+              Abhishyandi, increases LDL
+
+  HYPOTHYROID (condition_code='HYPOTHYROID',
+               ayurvedic='Galaganda'):
+    Pathya:
+      barley->Barley, rice->Rice, oats->Oats,
+      moong dal->Moong Dal (Split), fish (freshwater),
+      iodized salt (moderate), dairy (moderate)
+    Apathya (goitrogens):
+      raw cabbage->Cabbage (raw), raw cauliflower,
+      raw broccoli->Broccoli, soy->Soybeans,
+      peanuts->Peanuts, millet->Millet (in excess)
+      Reason: Goitrogen — suppresses thyroid function
+              when consumed raw in large amounts
+
+  IBS (condition_code='IBS', ayurvedic='Grahani'):
+    Pathya:
+      old rice->Rice, moong dal->Moong Dal (Split),
+      buttermilk->Buttermilk (Takra), pomegranate->Pomegranate,
+      banana->Banana (ripe), boiled vegetables, 
+      ginger->Ginger, hing->Asafoetida, ajwain->Ajwain,
+      jeera water, bel fruit->Wood Apple
+      Reason: Grahanidosha-hara — heals intestinal mucosa,
+              easy to digest, Pachana
+
+    Apathya:
+      raw food, cold food, fried food, 
+      urad->Urad Dal, rajma->Kidney Beans, 
+      cabbage->Cabbage, onion->Onion (raw),
+      alcohol, cold drinks, spicy food excess
+      Reason: Agni-nashaka — damages digestive fire,
+              causes fermentation and gas
+
+  OBESITY (condition_code='OBESITY', ayurvedic='Sthoulya'):
+    Pathya:
+      barley->Barley, ragi->Ragi, jowar->Jowar,
+      horse gram->Horse Gram, bitter gourd->Bitter Gourd,
+      bottle gourd->Bottle Gourd, drumstick->Drumstick,
+      fenugreek->Methi (Fenugreek), garlic->Garlic,
+      ginger->Ginger, turmeric->Turmeric,
+      amla->Amla, guava->Guava, pomegranate->Pomegranate
+      Reason: Lekhan-Deepana — scraping fat, improving 
+              metabolism, reducing Kapha-Meda
+
+    Apathya:
+      rice->Rice (excess), wheat->Wheat (excess),
+      potato->Potato, sweet potato, banana->Banana,
+      mango->Mango, jaggery->Jaggery, sugar->Sugar,
+      fried food, bakery, dairy excess, alcohol
+      Reason: Medo-vardhak — promotes fat accumulation,
+              increases Kapha
+
+Source 2 — Vasant Lad food guidelines (from PDF already 
+analyzed, see previous instruction for full Favor/Avoid lists)
+  Add as dosha-level Pathya/Apathya rules
+
+Source 3 — ayurvedic_food_dishes_dataset_large.csv
+  (use results from Step 1 to determine schema)
+
+Source 4 — Ministry of AYUSH Ayurvedic Pharmacopoeia PDF
+  Path: Dataset/Ministry of AYUSH – Ayurvedic Pharmacopoeia 
+  of India.pdf
+  Use PyMuPDF to extract any food/herb Pathya-Apathya tables
+  If extraction fails (image PDF), skip this source
+
+For each rule added:
+  - Map food names to your DB using this normalization:
+    dudhi/bottle gourd → Bottle Gourd
+    jowar/sorghum → Jowar (Sorghum)  
+    bajra/pearl millet → Bajra (Pearl Millet)
+    ragi/nachni/finger millet → Ragi (Finger Millet)
+    moong dal → Moong Dal (Split)
+    toor/arhar dal → Toor Dal
+    masur/red lentil → Masur Dal
+    harbhara/chana → Chickpeas
+    rajma → Kidney Beans
+    urad → Urad Dal
+    karela → Bitter Gourd
+    padval/snake gourd → Snake Gourd
+    dodka/ridge gourd → Ridge Gourd
+    lauki/ghia → Bottle Gourd
+    methi saag → Fenugreek Leaves
+    palak → Spinach
+    amla → Amla (Indian Gooseberry)
+    dalimb/anar → Pomegranate
+    safarchand/seb → Apple
+    papaya/papai → Papaya
+    peru/amrud → Guava
+    jamun → Jamun
+    coconut water → Coconut Water
+    chaas/takra → Buttermilk
+    ghee → Ghee
+    
+  - Use fuzzy matching (difflib.SequenceMatcher ratio > 0.8)
+    for names not in the exact mapping above
+
+Write all rules to pathya_apathya_rules.csv
+Target: >600 total rows
+
+Verify: python -c "import csv; rows=list(csv.DictReader(
+open('backend/data/pathya_apathya_rules.csv'))); 
+conds=set(r['condition'] for r in rows);
+print(f'Total rules: {len(rows)}');
+print(f'Conditions covered: {len(conds)}');
+print(conds)"
+
+════════════════════════════════════════════════════════
+STEP 4: INDB Nutrient Enrichment
+════════════════════════════════════════════════════════
+
+Write backend/scripts/enrich_indb_nutrition.py that:
+
+1. Reads Dataset/Indian-Nutrient-Databank-INDB--main/INDB.xlsx
+   Sheet: "Nutrient Data" (1,014 rows)
+   Key columns: food_name, energy_kcal, carb_g, protein_g,
+   fat_g, fibre_g, sodium_mg, potassium_mg, phosphorus_mg,
+   calcium_mg, iron_mg
+   
+2. Also reads INDB recipes.xlsx for recipe-level nutrients
+
+3. For each INDB food, fuzzy-match against foods.name in DB
+   (use rapidfuzz if available, else difflib)
+   Threshold: similarity >= 0.75
+
+4. For matched foods, UPDATE via SQLAlchemy:
+   - fiber column (if currently null or 0)
+   - Also add to a new JSON column or separate table:
+     sodium_mg, potassium_mg, phosphorus_mg, calcium_mg, 
+     iron_mg
+   
+   CHECK first if columns exist: run
+   SELECT column_name FROM information_schema.columns 
+   WHERE table_name='foods' AND column_name='sodium_mg'
+   
+   If sodium_mg column doesn't exist, create Alembic migration:
+   python alembic revision --autogenerate -m "add_clinical_nutrients"
+   python alembic upgrade head
+   
+   Then update the matched foods with INDB values
+
+5. Log: X foods matched and enriched, Y foods not found
+
+Run it: python backend/scripts/enrich_indb_nutrition.py
+Report how many foods got nutrient data
+
+════════════════════════════════════════════════════════
+STEP 5: Load ALL data into PostgreSQL
+════════════════════════════════════════════════════════
+
+Now sync all the expanded CSV files into the database.
+
+5a. Sync dosha rules:
+Write/run backend/scripts/sync_dosha_rules_v2.py:
+  - Read dosha_food_rules.csv
+  - For each food_name, find food in DB (fuzzy match)
+  - Update food.dosha_effect JSON
+  - Update food.rasa, guna, virya, vipaka from 
+    ayurvedic_properties.csv
+  - Report: X foods updated
+
+5b. Sync pathya-apathya:
+Write/run backend/scripts/sync_pathya_v2.py:
+  - Read pathya_apathya_rules.csv (now 600+ rows)
+  - For each row, find food in DB
+  - For Pathya rules: add condition_code to food.pathya_for[]
+  - For Apathya rules: add condition_code to food.apathya_for[]
+  - Also update PathyaApathyaEngine's internal CSV
+  - Report: X food-condition mappings updated
+
+5c. Verify enrichment:
+python -c "
+import sys; sys.path.insert(0, '.')
+from app.database import SessionLocal
+from app.models.food import Food
+
+db = SessionLocal()
+foods = db.query(Food).all()
+total = len(foods)
+with_rasa = sum(1 for f in foods if f.rasa)
+with_pathya = sum(1 for f in foods if f.pathya_for)
+with_apathya = sum(1 for f in foods if f.apathya_for)
+with_nutrients = sum(1 for f in foods if f.fiber and f.fiber > 0)
+
+print(f'Total foods: {total}')
+print(f'With Rasa data: {with_rasa} ({with_rasa*100//total}%)')
+print(f'With Pathya rules: {with_pathya} ({with_pathya*100//total}%)')
+print(f'With Apathya rules: {with_apathya} ({with_apathya*100//total}%)')
+print(f'With fiber data: {with_nutrients} ({with_nutrients*100//total}%)')
+db.close()
+"
+
+Target after sync:
+  With Rasa data: >80% (was 55%)
+  With Pathya rules: >60% (was ~10%)
+  With Apathya rules: >40% (was ~5%)
+
+════════════════════════════════════════════════════════
+STEP 6: Retrain Prakriti model with Prakriti200
+════════════════════════════════════════════════════════
+
+Write backend/scripts/retrain_prakriti_model.py:
+
+1. Load existing training data:
+   Dataset/Doshas for Vata Pitta and Kapha/
+   Doshas for Vata Pitta and Kapha.csv (5002 rows)
+
+2. Load Prakriti200:
+   Dataset/Prakriti200.csv (200 rows, 32 columns)
+   Columns include Q1-Q24 + Vata_Score + Pitta_Score + 
+   Kapha_Score + Dominant_Dosha
+
+3. Align column schemas between datasets
+   Both should have questionnaire responses + dosha label
+   Map Prakriti200 Q1-Q24 answers to the same encoding
+   used in the existing 5002-row dataset
+
+4. Combine datasets:
+   - From existing 5002 rows: Vata, Pitta, Kapha labels
+   - From Prakriti200: Vata, Pitta, Kapha, Kapha-Pitta, 
+     Pitta-Vata, Kapha-Vata labels (6-class)
+   
+   For the existing 5002 rows that only have 3 classes,
+   keep them as-is. The 200 Prakriti200 rows add 
+   dual-dosha samples.
+
+5. Apply SMOTENC oversampling for minority dual-dosha classes
+   (Kapha-Vata: 4 samples → need ~50 minimum)
+   pip install imbalanced-learn --break-system-packages
+   from imblearn.over_sampling import SMOTENC
+
+6. Train XGBoost 6-class model:
+   objective='multi:softprob', num_class=6
+   
+7. Evaluate with stratified 5-fold CV
+   Report per-class F1 for all 6 classes
+
+8. If Vata F1 > 0.65 (was 0.620), save new model:
+   backend/models/prakriti_xgb_v2.pkl
+   backend/models/prakriti_metrics_v2.json
+   
+9. Update backend/app/ml/inference.py to load v2 model
+   Keep v1 as fallback if v2 file not found
+
+Run: python backend/scripts/retrain_prakriti_model.py
+Report F1 scores for all 6 classes.
+
+════════════════════════════════════════════════════════
+STEP 7: Load AyurKOSH into Neo4j (if Docker available)
+════════════════════════════════════════════════════════
+
+Check: docker --version
+Check: docker-compose ps (is neo4j running?)
+
+If Neo4j is NOT running:
+  docker-compose up -d neo4j
+  Start-Sleep 30
+
+Verify connectivity:
+  python -c "
+  from neo4j import GraphDatabase
+  try:
+    d = GraphDatabase.driver('bolt://localhost:7687', 
+        auth=('neo4j', 'password'))
+    d.verify_connectivity()
+    print('Neo4j ONLINE')
+    d.close()
+  except Exception as e:
+    print('Neo4j OFFLINE:', e)
+  "
+
+If Neo4j is online, write backend/scripts/load_ayurkosh_neo4j.py:
+
+import pandas as pd
+from neo4j import GraphDatabase
+
+XLSX = r'D:\Engineering Masala\Sem 7\RasaCare\Dev\Dataset\AyurKOSH Dataset_ A Machine-Readable Ayurvedic Knowledge Resource for Knowledge Graph and Computational Intelligence.xlsx'
+
+driver = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', 'password'))
+
+def load_disease_herb_symptom(df, session):
+    # Clear existing AyurKOSH data to avoid duplicates
+    session.run("MATCH (n:Disease) DETACH DELETE n")
+    session.run("MATCH (n:Herb) WHERE n.source='AyurKOSH' DETACH DELETE n")
+    
+    herbs = df[df['Category of Entity (ओषधिः OR लक्षण)'] == 'Herbs']
+    
+    for _, row in herbs.iterrows():
+        disease = str(row['Disease (व्याधी)']).strip()
+        herb = str(row['ओषधिः-लक्षण Entity']).strip()
+        ref = str(row.get('Reference (संदर्भ) Granth_name/chapter/subchapter', '')).strip()
+        
+        session.run("""
+            MERGE (d:Disease {name: $disease})
+            MERGE (h:Herb {name: $herb, source: 'AyurKOSH'})
+            MERGE (d)-[:TREATED_BY {reference: $ref}]->(h)
+        """, disease=disease, herb=herb, ref=ref)
+
+def load_herb_qualities(df, session):
+    for _, row in df.iterrows():
+        herb = str(row['Herb (ओषधिः)']).strip()
+        quality = str(row['Quality (गुण)']).strip()
+        session.run("""
+            MERGE (h:Herb {name: $herb})
+            SET h.guna = coalesce(h.guna, []) + [$quality],
+                h.source = 'AyurKOSH'
+        """, herb=herb, quality=quality)
+
+def load_herb_groups(df, session):
+    for _, row in df.iterrows():
+        herb = str(row['Herb (ओषधिः)']).strip()
+        latin = str(row.get('Latin Name (लॅटिन नाम )', '')).strip()
+        gana = str(row.get('Group (गण)', '')).strip()
+        session.run("""
+            MERGE (h:Herb {name: $herb})
+            SET h.latin_name = $latin, h.gana = $gana,
+                h.source = 'AyurKOSH'
+        """, herb=herb, latin=latin, gana=gana)
+
+def load_food_dosha_from_csv(session):
+    import csv
+    with open('backend/data/dosha_food_rules.csv') as f:
+        for row in csv.DictReader(f):
+            food = row.get('food_name', '').strip()
+            dosha = row.get('dosha', '').strip()
+            effect = row.get('effect', '').strip()
+            if food and dosha and effect:
+                rel = 'PACIFIES' if effect == 'Pacifies' else 'AGGRAVATES'
+                session.run(f"""
+                    MERGE (f:Food {{name: $food}})
+                    MERGE (d:Dosha {{name: $dosha}})
+                    MERGE (f)-[:{rel}]->(d)
+                """, food=food, dosha=dosha)
+
+xls = pd.ExcelFile(XLSX)
+with driver.session() as session:
+    print('Loading Disease-Herb-Symptom...')
+    df1 = pd.read_excel(xls, sheet_name='Disease-Herb-Symptom')
+    load_disease_herb_symptom(df1, session)
+    print(f'  Loaded {len(df1)} rows')
+    
+    print('Loading Herb-Quality...')
+    df4 = pd.read_excel(xls, sheet_name='Herb-Quality relationship')
+    load_herb_qualities(df4, session)
+    
+    print('Loading Herb-Group...')
+    df2 = pd.read_excel(xls, sheet_name='Herb-Group relationship')
+    load_herb_groups(df2, session)
+    
+    print('Loading Food-Dosha rules from CSV...')
+    load_food_dosha_from_csv(session)
+    
+    # Verify
+    result = session.run("""
+        MATCH (n) RETURN labels(n)[0] as type, count(n) as c
+        ORDER BY c DESC
+    """)
+    print('\nNode counts:')
+    for r in result:
+        print(f"  {r['type']}: {r['c']}")
+    
+    result2 = session.run("""
+        MATCH ()-[r]->() RETURN type(r) as rel, count(r) as c
+        ORDER BY c DESC
+    """)
+    print('\nRelationship counts:')
+    for r in result2:
+        print(f"  {r['rel']}: {r['c']}")
+
+driver.close()
+
+Run: python backend/scripts/load_ayurkosh_neo4j.py
+
+════════════════════════════════════════════════════════
+STEP 8: Final evaluation
+════════════════════════════════════════════════════════
+
+Run: python backend/evaluate_diet_model.py
+
+Report ONLY these lines from the output:
+  Foods with Positive Score: X%
+  Pathya (Wholesome) Foods: X%
+  Proper Rasa Match: X%
+  DOSHA_RULE Mean: X
+  PATHYA_APATHYA Mean: X
+  KG Mean: X (if Neo4j online)
+  OVERALL ACCURACY: X%
+
+Also run the observe script:
+  python backend/scripts/observe_diet_metrics.py
+
+Report the full meal composition for the test patient:
+  Breakfast: [foods]
+  Lunch: [foods]
+  Dinner: [foods]
+  Confidence: X

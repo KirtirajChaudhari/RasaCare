@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     DIET_WEIGHT_PATHYA_APATHYA: float = float(os.getenv("DIET_WEIGHT_PATHYA_APATHYA", "0.08"))
     DIET_WEIGHT_ML_MODEL: float = float(os.getenv("DIET_WEIGHT_ML_MODEL", "0.48"))
     
+    # Supabase (for OAuth token verification)
+    SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
+    SUPABASE_JWT_AUD: str = os.getenv("SUPABASE_JWT_AUD", "authenticated")
+
     # CORS
     # CORS
     BACKEND_CORS_ORIGINS: list[str] = [

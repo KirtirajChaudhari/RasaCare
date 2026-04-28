@@ -1,0 +1,11 @@
+Food: turmeric
+  dosha_effect: {'Vata': 'decrease', 'Pitta': 'decrease', 'Kapha': 'decrease'}
+  rasa: ['Bitter']
+  virya: Hot
+  vipaka: Pungent
+  category: Spice
+
+KG error: 'KGService' object has no attribute 'get_dosha_effect'
+Dosha rule for turmeric + Vata: Pacifies
+Dosha rule for turmeric + Pitta: Pacifies
+Dosha rule for turmeric + Kapha: Pacifies

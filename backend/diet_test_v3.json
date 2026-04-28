@@ -1,0 +1,606 @@
+﻿{
+    "patient_name":  "Pitta Test Patient",
+    "prakriti":  "Pitta",
+    "dominant_doshas":  [
+                            "Pitta"
+                        ],
+    "meals":  {
+                  "breakfast":  {
+                                    "type":  "Breakfast",
+                                    "items":  [
+                                                  "Pongal",
+                                                  "Milk",
+                                                  "pomegranate",
+                                                  "Neem (Leaves)"
+                                              ],
+                                    "item_scores":  [
+                                                        {
+                                                            "name":  "Pongal",
+                                                            "category":  "East Indian",
+                                                            "category_group":  "PRIMARY",
+                                                            "serving_grams":  150,
+                                                            "effective_calories":  262.5,
+                                                            "effective_macros":  {
+                                                                                     "protein":  6.8,
+                                                                                     "carbs":  36.0,
+                                                                                     "fats":  9.8,
+                                                                                     "fiber":  1.8
+                                                                                 },
+                                                            "total_score":  0.2795,
+                                                            "base_composite_score":  0.2795,
+                                                            "template_bonus":  0.0,
+                                                            "kg_score":  0.0,
+                                                            "aggravation_penalty":  0.0,
+                                                            "kg_component":  0.0,
+                                                            "dosha_rule_effect":  "Pacifies",
+                                                            "dosha_rule_score":  1.5,
+                                                            "dosha_rule_component":  0.75,
+                                                            "taste_dosha_score":  0.325,
+                                                            "nutrient_alignment_score":  0.1914,
+                                                            "viruddha_risk_penalty":  0.0,
+                                                            "pairwise_viruddha_penalty":  0.0,
+                                                            "dosha_effect":  {
+
+                                                                             },
+                                                            "viruddha_flags":  [
+
+                                                                               ],
+                                                            "pathya_class":  null,
+                                                            "pathya_reason":  null,
+                                                            "explanation":  "Pongal: pacifies Pitta; provides foundational carbohydrates"
+                                                        },
+                                                        {
+                                                            "name":  "Milk",
+                                                            "category":  "Dairy",
+                                                            "category_group":  "PROTEIN",
+                                                            "serving_grams":  200,
+                                                            "effective_calories":  84.0,
+                                                            "effective_macros":  {
+                                                                                     "protein":  6.4,
+                                                                                     "carbs":  10.0,
+                                                                                     "fats":  7.0,
+                                                                                     "fiber":  0.0
+                                                                                 },
+                                                            "total_score":  0.2725,
+                                                            "base_composite_score":  0.1525,
+                                                            "template_bonus":  0.12,
+                                                            "kg_score":  0.0,
+                                                            "aggravation_penalty":  0.0,
+                                                            "kg_component":  0.0,
+                                                            "dosha_rule_effect":  "Pacifies",
+                                                            "dosha_rule_score":  1.5,
+                                                            "dosha_rule_component":  0.75,
+                                                            "taste_dosha_score":  0.175,
+                                                            "nutrient_alignment_score":  -0.2964,
+                                                            "viruddha_risk_penalty":  -1.0,
+                                                            "pairwise_viruddha_penalty":  0.0,
+                                                            "dosha_effect":  {
+
+                                                                             },
+                                                            "viruddha_flags":  [
+
+                                                                               ],
+                                                            "pathya_class":  "Pathya",
+                                                            "pathya_reason":  "Cooling and sweet",
+                                                            "explanation":  "Milk: pacifies Pitta; wholesome (Pathya); supports tissue building (Dhatu)"
+                                                        },
+                                                        {
+                                                            "name":  "pomegranate",
+                                                            "category":  "Fruit",
+                                                            "category_group":  "FRUIT",
+                                                            "serving_grams":  150,
+                                                            "effective_calories":  124.5,
+                                                            "effective_macros":  {
+                                                                                     "protein":  2.5,
+                                                                                     "carbs":  28.5,
+                                                                                     "fats":  1.8,
+                                                                                     "fiber":  0.0
+                                                                                 },
+                                                            "total_score":  0.2111,
+                                                            "base_composite_score":  0.2111,
+                                                            "template_bonus":  0.0,
+                                                            "kg_score":  0.0,
+                                                            "aggravation_penalty":  0.0,
+                                                            "kg_component":  0.0,
+                                                            "dosha_rule_effect":  "Pacifies",
+                                                            "dosha_rule_score":  1.5,
+                                                            "dosha_rule_component":  0.75,
+                                                            "taste_dosha_score":  -0.075,
+                                                            "nutrient_alignment_score":  -0.2836,
+                                                            "viruddha_risk_penalty":  0.0,
+                                                            "pairwise_viruddha_penalty":  0.0,
+                                                            "dosha_effect":  {
+
+                                                                             },
+                                                            "viruddha_flags":  [
+
+                                                                               ],
+                                                            "pathya_class":  "Pathya",
+                                                            "pathya_reason":  "Cooling and astringent",
+                                                            "explanation":  "pomegranate: pacifies Pitta; wholesome (Pathya); provides natural sweetness and vitamins"
+                                                        },
+                                                        {
+                                                            "name":  "Neem (Leaves)",
+                                                            "category":  "Herb",
+                                                            "category_group":  "CONDIMENT",
+                                                            "serving_grams":  10,
+                                                            "effective_calories":  10.5,
+                                                            "effective_macros":  {
+                                                                                     "protein":  0.8,
+                                                                                     "carbs":  1.0,
+                                                                                     "fats":  0.2,
+                                                                                     "fiber":  0.0
+                                                                                 },
+                                                            "total_score":  0.2719,
+                                                            "base_composite_score":  0.2719,
+                                                            "template_bonus":  0.0,
+                                                            "kg_score":  0.0,
+                                                            "aggravation_penalty":  0.0,
+                                                            "kg_component":  0.0,
+                                                            "dosha_rule_effect":  "Pacifies",
+                                                            "dosha_rule_score":  1.5,
+                                                            "dosha_rule_component":  0.75,
+                                                            "taste_dosha_score":  0.325,
+                                                            "nutrient_alignment_score":  -0.1714,
+                                                            "viruddha_risk_penalty":  0.0,
+                                                            "pairwise_viruddha_penalty":  0.0,
+                                                            "dosha_effect":  {
+
+                                                                             },
+                                                            "viruddha_flags":  [
+
+                                                                               ],
+                                                            "pathya_class":  "Pathya",
+                                                            "pathya_reason":  "Bitter and cooling",
+                                                            "explanation":  "Neem (Leaves): pacifies Pitta; wholesome (Pathya); enhances digestion (Agni)"
+                                                        }
+                                                    ],
+                                    "group_composition":  {
+                                                              "PRIMARY":  1,
+                                                              "PROTEIN":  1,
+                                                              "FRUIT":  1,
+                                                              "CONDIMENT":  1
+                                                          },
+                                    "calories":  405.0,
+                                    "macros":  {
+                                                   "protein":  17.4,
+                                                   "carbs":  58.0,
+                                                   "fats":  12.7
+                                               },
+                                    "effective_calories":  481.5,
+                                    "effective_macros":  {
+                                                             "protein":  16.5,
+                                                             "carbs":  75.5,
+                                                             "fats":  18.8,
+                                                             "fiber":  1.8
+                                                         },
+                                    "why_this_meal":  "Breakfast for Pitta constitution:\nâ¢ Composition: 1 grain(s), 1 protein(s)\nâ¢ Favors: cooling, sweet, coconut\nâ¢ Minimizes: spicy, chilli, hot"
+                                },
+                  "lunch":  {
+                                "type":  "Lunch",
+                                "items":  [
+                                              "Khichdi (Mixed)",
+                                              "Black-eyed Peas",
+                                              "Lentils (Mixed)",
+                                              "cardamom",
+                                              "sweet potato"
+                                          ],
+                                "item_scores":  [
+                                                    {
+                                                        "name":  "Khichdi (Mixed)",
+                                                        "category":  "Dish",
+                                                        "category_group":  "PRIMARY",
+                                                        "serving_grams":  150,
+                                                        "effective_calories":  210.0,
+                                                        "effective_macros":  {
+                                                                                 "protein":  10.5,
+                                                                                 "carbs":  37.5,
+                                                                                 "fats":  3.0,
+                                                                                 "fiber":  0.0
+                                                                             },
+                                                        "total_score":  0.2418,
+                                                        "base_composite_score":  0.2418,
+                                                        "template_bonus":  0.0,
+                                                        "kg_score":  0.0,
+                                                        "aggravation_penalty":  0.0,
+                                                        "kg_component":  0.0,
+                                                        "dosha_rule_effect":  "Pacifies",
+                                                        "dosha_rule_score":  1.5,
+                                                        "dosha_rule_component":  0.75,
+                                                        "taste_dosha_score":  0.175,
+                                                        "nutrient_alignment_score":  0.075,
+                                                        "viruddha_risk_penalty":  0.0,
+                                                        "pairwise_viruddha_penalty":  0.0,
+                                                        "dosha_effect":  {
+
+                                                                         },
+                                                        "viruddha_flags":  [
+
+                                                                           ],
+                                                        "pathya_class":  null,
+                                                        "pathya_reason":  null,
+                                                        "explanation":  "Khichdi (Mixed): pacifies Pitta; provides foundational carbohydrates"
+                                                    },
+                                                    {
+                                                        "name":  "Black-eyed Peas",
+                                                        "category":  "West Indian",
+                                                        "category_group":  "VEGETABLE",
+                                                        "serving_grams":  150,
+                                                        "effective_calories":  174.0,
+                                                        "effective_macros":  {
+                                                                                 "protein":  11.6,
+                                                                                 "carbs":  31.2,
+                                                                                 "fats":  0.8,
+                                                                                 "fiber":  9.8
+                                                                             },
+                                                        "total_score":  0.3072,
+                                                        "base_composite_score":  0.3072,
+                                                        "template_bonus":  0.0,
+                                                        "kg_score":  0.0,
+                                                        "aggravation_penalty":  0.0,
+                                                        "kg_component":  0.0,
+                                                        "dosha_rule_effect":  "Pacifies",
+                                                        "dosha_rule_score":  1.5,
+                                                        "dosha_rule_component":  0.75,
+                                                        "taste_dosha_score":  0.325,
+                                                        "nutrient_alignment_score":  0.33,
+                                                        "viruddha_risk_penalty":  0.0,
+                                                        "pairwise_viruddha_penalty":  0.0,
+                                                        "dosha_effect":  {
+
+                                                                         },
+                                                        "viruddha_flags":  [
+
+                                                                           ],
+                                                        "pathya_class":  null,
+                                                        "pathya_reason":  null,
+                                                        "explanation":  "Black-eyed Peas: pacifies Pitta; adds fiber and micronutrients"
+                                                    },
+                                                    {
+                                                        "name":  "Lentils (Mixed)",
+                                                        "category":  "Pulse",
+                                                        "category_group":  "PROTEIN",
+                                                        "serving_grams":  150,
+                                                        "effective_calories":  174.0,
+                                                        "effective_macros":  {
+                                                                                 "protein":  13.5,
+                                                                                 "carbs":  30.0,
+                                                                                 "fats":  0.6,
+                                                                                 "fiber":  0.0
+                                                                             },
+                                                        "total_score":  0.2062,
+                                                        "base_composite_score":  0.2062,
+                                                        "template_bonus":  0.0,
+                                                        "kg_score":  0.0,
+                                                        "aggravation_penalty":  0.0,
+                                                        "kg_component":  0.0,
+                                                        "dosha_rule_effect":  "Pacifies",
+                                                        "dosha_rule_score":  1.5,
+                                                        "dosha_rule_component":  0.75,
+                                                        "taste_dosha_score":  0.175,
+                                                        "nutrient_alignment_score":  -0.1029,
+                                                        "viruddha_risk_penalty":  0.0,
+                                                        "pairwise_viruddha_penalty":  0.0,
+                                                        "dosha_effect":  {
+
+                                                                         },
+                                                        "viruddha_flags":  [
+
+                                                                           ],
+                                                        "pathya_class":  null,
+                                                        "pathya_reason":  null,
+                                                        "explanation":  "Lentils (Mixed): pacifies Pitta; supports tissue building (Dhatu)"
+                                                    },
+                                                    {
+                                                        "name":  "cardamom",
+                                                        "category":  "Spice",
+                                                        "category_group":  "CONDIMENT",
+                                                        "serving_grams":  10,
+                                                        "effective_calories":  31.1,
+                                                        "effective_macros":  {
+                                                                                 "protein":  1.1,
+                                                                                 "carbs":  6.9,
+                                                                                 "fats":  0.7,
+                                                                                 "fiber":  0.0
+                                                                             },
+                                                        "total_score":  0.2035,
+                                                        "base_composite_score":  0.2035,
+                                                        "template_bonus":  0.0,
+                                                        "kg_score":  0.0,
+                                                        "aggravation_penalty":  0.0,
+                                                        "kg_component":  0.0,
+                                                        "dosha_rule_effect":  "Pacifies",
+                                                        "dosha_rule_score":  1.5,
+                                                        "dosha_rule_component":  0.75,
+                                                        "taste_dosha_score":  0.175,
+                                                        "nutrient_alignment_score":  -0.4414,
+                                                        "viruddha_risk_penalty":  0.0,
+                                                        "pairwise_viruddha_penalty":  0.0,
+                                                        "dosha_effect":  {
+
+                                                                         },
+                                                        "viruddha_flags":  [
+
+                                                                           ],
+                                                        "pathya_class":  "Pathya",
+                                                        "pathya_reason":  "Cooling spice",
+                                                        "explanation":  "cardamom: pacifies Pitta; wholesome (Pathya); enhances digestion (Agni)"
+                                                    },
+                                                    {
+                                                        "name":  "sweet potato",
+                                                        "category":  "Vegetable",
+                                                        "category_group":  "VEGETABLE",
+                                                        "serving_grams":  150,
+                                                        "effective_calories":  129.0,
+                                                        "effective_macros":  {
+                                                                                 "protein":  2.4,
+                                                                                 "carbs":  30.2,
+                                                                                 "fats":  0.2,
+                                                                                 "fiber":  0.0
+                                                                             },
+                                                        "total_score":  0.2712,
+                                                        "base_composite_score":  0.1512,
+                                                        "template_bonus":  0.12,
+                                                        "kg_score":  0.0,
+                                                        "aggravation_penalty":  0.0,
+                                                        "kg_component":  0.0,
+                                                        "dosha_rule_effect":  "Pacifies",
+                                                        "dosha_rule_score":  1.5,
+                                                        "dosha_rule_component":  0.75,
+                                                        "taste_dosha_score":  0.175,
+                                                        "nutrient_alignment_score":  -0.3782,
+                                                        "viruddha_risk_penalty":  0.0,
+                                                        "pairwise_viruddha_penalty":  0.0,
+                                                        "dosha_effect":  {
+
+                                                                         },
+                                                        "viruddha_flags":  [
+
+                                                                           ],
+                                                        "pathya_class":  null,
+                                                        "pathya_reason":  null,
+                                                        "explanation":  "sweet potato: pacifies Pitta; adds fiber and micronutrients"
+                                                    }
+                                                ],
+                                "group_composition":  {
+                                                          "PRIMARY":  1,
+                                                          "VEGETABLE":  2,
+                                                          "PROTEIN":  1,
+                                                          "CONDIMENT":  1
+                                                      },
+                                "calories":  769.0,
+                                "macros":  {
+                                               "protein":  36.1,
+                                               "carbs":  154.4,
+                                               "fats":  9.700000000000001
+                                           },
+                                "effective_calories":  718.1,
+                                "effective_macros":  {
+                                                         "protein":  39.1,
+                                                         "carbs":  135.8,
+                                                         "fats":  5.3,
+                                                         "fiber":  9.8
+                                                     },
+                                "why_this_meal":  "Lunch for Pitta constitution:\nâ¢ Composition: 1 grain(s), 1 protein(s), 2 vegetable(s)\nâ¢ Favors: cool, sweet, bitter\nâ¢ Minimizes: spicy, chilli, hot"
+                            },
+                  "dinner":  {
+                                 "type":  "Dinner",
+                                 "items":  [
+                                               "quinoa",
+                                               "Bitter Gourd",
+                                               "cucumber",
+                                               "Tempeh"
+                                           ],
+                                 "item_scores":  [
+                                                     {
+                                                         "name":  "quinoa",
+                                                         "category":  "Grain",
+                                                         "category_group":  "PRIMARY",
+                                                         "serving_grams":  120,
+                                                         "effective_calories":  57.6,
+                                                         "effective_macros":  {
+                                                                                  "protein":  2.1,
+                                                                                  "carbs":  10.2,
+                                                                                  "fats":  0.9,
+                                                                                  "fiber":  7.0
+                                                                              },
+                                                         "total_score":  0.2212,
+                                                         "base_composite_score":  0.2212,
+                                                         "template_bonus":  0.0,
+                                                         "kg_score":  0.0,
+                                                         "aggravation_penalty":  0.0,
+                                                         "kg_component":  0.0,
+                                                         "dosha_rule_effect":  "Pacifies",
+                                                         "dosha_rule_score":  1.5,
+                                                         "dosha_rule_component":  0.75,
+                                                         "taste_dosha_score":  0.175,
+                                                         "nutrient_alignment_score":  -0.0282,
+                                                         "viruddha_risk_penalty":  0.0,
+                                                         "pairwise_viruddha_penalty":  0.0,
+                                                         "dosha_effect":  {
+
+                                                                          },
+                                                         "viruddha_flags":  [
+
+                                                                            ],
+                                                         "pathya_class":  null,
+                                                         "pathya_reason":  null,
+                                                         "explanation":  "quinoa: pacifies Pitta; provides foundational carbohydrates"
+                                                     },
+                                                     {
+                                                         "name":  "Bitter Gourd",
+                                                         "category":  "Vegetable",
+                                                         "category_group":  "VEGETABLE",
+                                                         "serving_grams":  120,
+                                                         "effective_calories":  20.4,
+                                                         "effective_macros":  {
+                                                                                  "protein":  1.2,
+                                                                                  "carbs":  4.4,
+                                                                                  "fats":  0.2,
+                                                                                  "fiber":  0.0
+                                                                              },
+                                                         "total_score":  0.143,
+                                                         "base_composite_score":  0.143,
+                                                         "template_bonus":  0.0,
+                                                         "kg_score":  0.0,
+                                                         "aggravation_penalty":  0.0,
+                                                         "kg_component":  0.0,
+                                                         "dosha_rule_effect":  "Pacifies",
+                                                         "dosha_rule_score":  1.5,
+                                                         "dosha_rule_component":  0.75,
+                                                         "taste_dosha_score":  0.325,
+                                                         "nutrient_alignment_score":  -0.8161,
+                                                         "viruddha_risk_penalty":  0.0,
+                                                         "pairwise_viruddha_penalty":  0.0,
+                                                         "dosha_effect":  {
+
+                                                                          },
+                                                         "viruddha_flags":  [
+
+                                                                            ],
+                                                         "pathya_class":  "Pathya",
+                                                         "pathya_reason":  "Bitter cools Pitta",
+                                                         "explanation":  "Bitter Gourd: pacifies Pitta; wholesome (Pathya); adds fiber and micronutrients"
+                                                     },
+                                                     {
+                                                         "name":  "cucumber",
+                                                         "category":  "Vegetable",
+                                                         "category_group":  "VEGETABLE",
+                                                         "serving_grams":  100,
+                                                         "effective_calories":  16.0,
+                                                         "effective_macros":  {
+                                                                                  "protein":  0.7,
+                                                                                  "carbs":  3.6,
+                                                                                  "fats":  0.1,
+                                                                                  "fiber":  0.0
+                                                                              },
+                                                         "total_score":  0.129,
+                                                         "base_composite_score":  0.129,
+                                                         "template_bonus":  0.0,
+                                                         "kg_score":  0.0,
+                                                         "aggravation_penalty":  0.0,
+                                                         "kg_component":  0.0,
+                                                         "dosha_rule_effect":  "Pacifies",
+                                                         "dosha_rule_score":  1.5,
+                                                         "dosha_rule_component":  0.75,
+                                                         "taste_dosha_score":  0.25,
+                                                         "nutrient_alignment_score":  -0.85,
+                                                         "viruddha_risk_penalty":  0.0,
+                                                         "pairwise_viruddha_penalty":  0.0,
+                                                         "dosha_effect":  {
+
+                                                                          },
+                                                         "viruddha_flags":  [
+
+                                                                            ],
+                                                         "pathya_class":  "Pathya",
+                                                         "pathya_reason":  "Cooling vegetable",
+                                                         "explanation":  "cucumber: pacifies Pitta; wholesome (Pathya); adds fiber and micronutrients"
+                                                     },
+                                                     {
+                                                         "name":  "Tempeh",
+                                                         "category":  "North Indian",
+                                                         "category_group":  "PROTEIN",
+                                                         "serving_grams":  120,
+                                                         "effective_calories":  231.6,
+                                                         "effective_macros":  {
+                                                                                  "protein":  22.2,
+                                                                                  "carbs":  11.3,
+                                                                                  "fats":  13.0,
+                                                                                  "fiber":  0.0
+                                                                              },
+                                                         "total_score":  0.0737,
+                                                         "base_composite_score":  0.0737,
+                                                         "template_bonus":  0.0,
+                                                         "kg_score":  0.0,
+                                                         "aggravation_penalty":  0.0,
+                                                         "kg_component":  0.0,
+                                                         "dosha_rule_effect":  "Pacifies",
+                                                         "dosha_rule_score":  1.5,
+                                                         "dosha_rule_component":  0.75,
+                                                         "taste_dosha_score":  0.175,
+                                                         "nutrient_alignment_score":  -0.7652,
+                                                         "viruddha_risk_penalty":  0.0,
+                                                         "pairwise_viruddha_penalty":  0.0,
+                                                         "dosha_effect":  {
+
+                                                                          },
+                                                         "viruddha_flags":  [
+
+                                                                            ],
+                                                         "pathya_class":  null,
+                                                         "pathya_reason":  null,
+                                                         "explanation":  "Tempeh: pacifies Pitta; supports tissue building (Dhatu)"
+                                                     }
+                                                 ],
+                                 "group_composition":  {
+                                                           "PRIMARY":  1,
+                                                           "VEGETABLE":  2,
+                                                           "PROTEIN":  1
+                                                       },
+                                 "calories":  346.0,
+                                 "macros":  {
+                                                "protein":  24.64,
+                                                "carbs":  37.99,
+                                                "fats":  13.0
+                                            },
+                                 "effective_calories":  325.6,
+                                 "effective_macros":  {
+                                                          "protein":  26.2,
+                                                          "carbs":  29.5,
+                                                          "fats":  14.2,
+                                                          "fiber":  7.0
+                                                      },
+                                 "why_this_meal":  "Dinner for Pitta constitution:\nâ¢ Composition: 1 grain(s), 1 protein(s), 2 vegetable(s)\nâ¢ Favors: cooling, light, sweet\nâ¢ Minimizes: spicy, chilli, hot"
+                             }
+              },
+    "viruddha_warnings":  [
+
+                          ],
+    "kg_warnings":  [
+
+                    ],
+    "structured_warnings":  [
+
+                            ],
+    "diet_confidence":  0.7062,
+    "confidence_level":  "Moderate",
+    "nutritional_summary":  {
+                                "total_daily_calories":  1525.2,
+                                "total_macros":  {
+                                                     "protein":  81.8,
+                                                     "carbs":  240.8,
+                                                     "fats":  38.3,
+                                                     "fiber":  18.6
+                                                 }
+                            },
+    "ayurvedic_analysis":  {
+                               "prakriti":  "Pitta",
+                               "dominant_doshas":  [
+                                                       "Pitta"
+                                                   ],
+                               "confidence":  0.7062,
+                               "confidence_level":  "Moderate",
+                               "score_breakdown":  {
+                                                       "composite_avg":  0.1994,
+                                                       "kg_avg":  0.0,
+                                                       "viruddha_safety":  0.9615,
+                                                       "calorie_adequacy":  0.8473,
+                                                       "balance_score":  1.0
+                                                   },
+                               "warning_summary":  {
+                                                       "apathya_items":  0,
+                                                       "viruddha_violations":  0,
+                                                       "kg_conflicts":  0,
+                                                       "total":  0
+                                                   }
+                           },
+    "dietary_guidance":  {
+                             "foods_to_favor":  "Sweet, bitter, and astringent tastes. Rice, wheat, mung bean, toor dal, amla, ghee, milk, pomegranate, ash gourd, pumpkin, beans. Include bitter taste generously â it keeps Pitta in balance. Cooling spices: cardamom, fenugreek, nutmeg.",
+                             "foods_to_avoid":  "Chilies, pickles, and foods that are too spicy. Excess oily foods. Fermented and sour foods in excess.",
+                             "lifestyle":  "Maintain a consistent daily routine. Avoid midday heat. Cool, calming exercises â swimming, walking. Self-massage with cooling oils (coconut). Mindfulness through meditation or journaling."
+                         },
+    "diet_plan_id":  "984d4b92-9f15-4b5e-83a7-84a7671d9d8b",
+    "version_id":  "7eef4b71-9aa8-4721-a81c-a933c22fdd6e",
+    "version_number":  "v1"
+}

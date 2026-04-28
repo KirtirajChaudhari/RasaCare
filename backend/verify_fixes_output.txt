@@ -1,0 +1,72 @@
+﻿D:\Engineering Masala\Sem 7\RasaCare\Dev\.venv\Scripts\python.exe : 
+WARNING:app.services.diet.rules:KG service unavailable: Couldn't connect to 
+localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+    + CategoryInfo          : NotSpecified: (WARNING:app.ser....0.0.1:7687')): 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) 
+(reason [WinError 10061] No connection could be made because the target 
+machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) 
+(reason [WinError 10061] No connection could be made because the target 
+machine actively refused it)
+INFO:app.services.diet.scorer:[Scorer] Loaded 1064 ayurvedic properties
+INFO:app.services.diet.clinical_constraints:[Clinical] Profile for patient 
+34ebc3d9-5685-4831-b2e0-61142e60e81b: 0 excluded, 0 conditions, 0 surgeries, 
+cal_factor=1.00, meal_pattern=standard, protein_floor=0g
+INFO:app.services.diet.generator:[DietEngine] Medicinal herb exclusion: 285 
+\u2192 283 foods (2 aushadhis removed)
+INFO:app.services.diet.generator:[DietEngine] STRICT filter: 24 candidates
+=================================================================
+  POST-FIX VERIFICATION REPORT
+=================================================================
+  Prakriti : Kapha
+  Dominant : ['Kapha']
+
+[0] RASA/VIRYA TARGETS (should be Sanskrit, lowercase)
+    Target Rasas  : ['katu', 'tikta', 'kashaya']
+    Target Viryas : ['ushna']
+
+BREAKFAST:
+  Pav Bhaji                      group=PRIMARY      score=+0.1180  (has_rasa)
+  Sesame Seeds                   group=PROTEIN      score=-0.0450  (null_rasa)
+  cumin                          group=CONDIMENT    score=+0.2460  (has_rasa)
+  Composition: {'PRIMARY': 1, 'PROTEIN': 1, 'CONDIMENT': 1}
+
+LUNCH:
+  Dal Makhani                    group=PRIMARY      score=+0.1050  (null_rasa)
+  radish                         group=VEGETABLE    score=+0.2193  (has_rasa)
+  Tandoori Chicken               group=PROTEIN      score=+0.1500  (null_rasa)
+  cinnamon                       group=CONDIMENT    score=+0.1500  (null_rasa)
+  Clove                          group=CONDIMENT    score=+0.2460  (has_rasa)
+  Composition: {'PRIMARY': 1, 'VEGETABLE': 1, 'PROTEIN': 1, 'CONDIMENT': 2}
+
+DINNER:
+  Chhole Bhature                 group=PRIMARY      score=-0.0690  (has_rasa)
+  Eggplant (Brinjal)             group=VEGETABLE    score=+0.0270  (has_rasa)
+  Composition: {'PRIMARY': 1, 'VEGETABLE': 1}
+
+CONFIDENCE  : 0.6947  level=Moderate
+
+BANNED DISHES still present: NONE ù PASS
+Traceback (most recent call last):
+  File "D:\Engineering Masala\Sem 
+7\RasaCare\Dev\backend\scripts\verify_fixes.py", line 85, in <module>
+    out.write_text("\n".join(lines), encoding="utf-8")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.
+3312.0_x64__qbz5n2kfra8p0\Lib\pathlib\_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.
+3312.0_x64__qbz5n2kfra8p0\Lib\pathlib\_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, 
+newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.
+3312.0_x64__qbz5n2kfra8p0\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'D:\\Engineering Masala\\Sem 
+7\\RasaCare\\Dev\\backend\\verify_fixes_output.txt'

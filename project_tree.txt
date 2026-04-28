@@ -1,0 +1,1635 @@
+.
+|-- .next
+|-- .venv
+|-- .vscode
+|   `-- settings.json
+|-- app
+|   |-- (auth)
+|   |   |-- login
+|   |   |   `-- page.tsx
+|   |   `-- register
+|   |       `-- page.tsx
+|   |-- contact
+|   |   `-- page.tsx
+|   |-- doctor
+|   |   |-- audit
+|   |   |   `-- page.tsx
+|   |   |-- dashboard
+|   |   |   `-- page.tsx
+|   |   |-- diet-generator
+|   |   |   `-- page.tsx
+|   |   |-- herbs
+|   |   |   `-- page.tsx
+|   |   |-- patient
+|   |   |   `-- [id]
+|   |   |       |-- diet
+|   |   |       |   |-- history
+|   |   |       |   |   `-- page.tsx
+|   |   |       |   `-- new
+|   |   |       |       `-- page.tsx
+|   |   |       `-- page.tsx
+|   |   |-- prescriptions
+|   |   |   `-- page.tsx
+|   |   |-- profile
+|   |   |   `-- page.tsx
+|   |   `-- layout.tsx
+|   |-- patient
+|   |   |-- daily-plan
+|   |   |   `-- page.tsx
+|   |   |-- dashboard
+|   |   |   `-- page.tsx
+|   |   |-- log
+|   |   |   `-- page.tsx
+|   |   |-- prescriptions
+|   |   |   `-- page.tsx
+|   |   |-- profile
+|   |   |   `-- page.tsx
+|   |   `-- layout.tsx
+|   |-- globals.css
+|   |-- layout.tsx
+|   `-- page.tsx
+|-- backend
+|   |-- alembic
+|   |   |-- __pycache__
+|   |   |-- versions
+|   |   |   |-- __pycache__
+|   |   |   |-- 0bb164236dc5_initial_migration.py
+|   |   |   |-- 1f0c0bb7f6f8_patient_linking_columns.py
+|   |   |   |-- 2ccf3a61d4f0_add_last_visit_to_patients.py
+|   |   |   |-- 7b2f9e3c1a4d_create_herbs_table.py
+|   |   |   |-- 9d2c6f0a8b11_profile_dob_and_doctor_profiles_table.py
+|   |   |   |-- dece47b31cc6_v3_clinical_models_and_food_flags.py
+|   |   |   |-- e5f6a7b8c9d0_create_recipes_table.py
+|   |   |   `-- f70ea5f92795_add_ayurvedic_clinical_columns_to_foods.py
+|   |   |-- env.py
+|   |   |-- README
+|   |   `-- script.py.mako
+|   |-- app
+|   |   |-- __pycache__
+|   |   |-- api
+|   |   |   |-- __pycache__
+|   |   |   `-- deps.py
+|   |   |-- constants
+|   |   |   |-- __pycache__
+|   |   |   |-- __init__.py
+|   |   |   `-- ayurvedic_terms.py
+|   |   |-- core
+|   |   |   |-- __pycache__
+|   |   |   |-- config.py
+|   |   |   `-- security.py
+|   |   |-- ml
+|   |   |   |-- __pycache__
+|   |   |   |-- inference.py
+|   |   |   |-- instructions by mam.txt
+|   |   |   |-- prakriti_model.py
+|   |   |   |-- preprocessing.py
+|   |   |   |-- questionnaire.py
+|   |   |   `-- train.py
+|   |   |-- models
+|   |   |   |-- __pycache__
+|   |   |   |-- __init__.py
+|   |   |   |-- adherence.py
+|   |   |   |-- audit_logger.py
+|   |   |   |-- diet_plan.py
+|   |   |   |-- doctor_profile.py
+|   |   |   |-- food.py
+|   |   |   |-- herb.py
+|   |   |   |-- medical_history.py
+|   |   |   |-- patient.py
+|   |   |   |-- recipe.py
+|   |   |   |-- surgical_history.py
+|   |   |   `-- user.py
+|   |   |-- routers
+|   |   |   |-- __pycache__
+|   |   |   |-- adherence.py
+|   |   |   |-- audit.py
+|   |   |   |-- auth.py
+|   |   |   |-- diet.py
+|   |   |   |-- doctor_profile.py
+|   |   |   |-- foods.py
+|   |   |   |-- herbs.py
+|   |   |   |-- kg.py
+|   |   |   |-- medical_history.py
+|   |   |   |-- ml.py
+|   |   |   |-- patients.py
+|   |   |   |-- recipes.py
+|   |   |   |-- surgical_history.py
+|   |   |   `-- users.py
+|   |   |-- schemas
+|   |   |   |-- __pycache__
+|   |   |   |-- __init__.py
+|   |   |   |-- diet_plan.py
+|   |   |   |-- doctor_profile.py
+|   |   |   |-- food.py
+|   |   |   |-- herb.py
+|   |   |   |-- medical_history.py
+|   |   |   |-- ml.py
+|   |   |   |-- patient.py
+|   |   |   |-- recipe.py
+|   |   |   |-- surgical_history.py
+|   |   |   |-- token.py
+|   |   |   `-- user.py
+|   |   |-- services
+|   |   |   |-- __pycache__
+|   |   |   |-- diet
+|   |   |   |   |-- __pycache__
+|   |   |   |   |-- __init__.py
+|   |   |   |   |-- clinical_constraints.py
+|   |   |   |   |-- generator.py
+|   |   |   |   |-- optimizer.py
+|   |   |   |   |-- presenter.py
+|   |   |   |   |-- repository.py
+|   |   |   |   |-- rules.py
+|   |   |   |   `-- scorer.py
+|   |   |   |-- audit_service.py
+|   |   |   |-- diet_engine_legacy.py
+|   |   |   |-- dosha_rules.py
+|   |   |   |-- kg_service.py
+|   |   |   |-- pathya_apathya.py
+|   |   |   |-- patient_code.py
+|   |   |   |-- pdf_service.py
+|   |   |   `-- prakriti_service.py
+|   |   |-- templates
+|   |   |   `-- diet_plan.html
+|   |   |-- database.py
+|   |   |-- database_async.py
+|   |   `-- main.py
+|   |-- data
+|   |   |-- ayurvedic_properties.csv
+|   |   |-- dosha_diet_templates.csv
+|   |   |-- dosha_food_rules.csv
+|   |   |-- dosha_taste_rules.csv
+|   |   |-- foods_ayurvedic_enrichment_preview.csv
+|   |   |-- foods_ayurvedic_unmatched.csv
+|   |   |-- foods_enriched.csv
+|   |   |-- herbs_merged.json
+|   |   `-- pathya_apathya_rules.csv
+|   |-- kg
+|   |   |-- __pycache__
+|   |   |-- cleaner.py
+|   |   |-- extractor.py
+|   |   |-- kg_builder.py
+|   |   |-- loader.py
+|   |   |-- neo4j_writer.py
+|   |   |-- term_loader.py
+|   |   `-- test_kg_modules.py
+|   |-- models
+|   |   |-- prakriti_feature_importance.png
+|   |   |-- prakriti_metrics.json
+|   |   `-- prakriti_xgb.pkl
+|   |-- scripts
+|   |   |-- __pycache__
+|   |   |-- _analyze_categories.py
+|   |   |-- _check_cats.py
+|   |   |-- _meal_debug.py
+|   |   |-- _query_missing_cal.py
+|   |   |-- _scan_refs.py
+|   |   |-- _scan_refs2.py
+|   |   |-- _search_millets.py
+|   |   |-- _test_explanations.py
+|   |   |-- _test_pathya.py
+|   |   |-- _turmeric_debug.py
+|   |   |-- build_food_name_map.py
+|   |   |-- clean_food_map.py
+|   |   |-- enrich_ayurvedic_properties.py
+|   |   |-- enrich_dosha_rules.py
+|   |   |-- enrich_food_columns.py
+|   |   |-- enrich_food_nutrition.py
+|   |   |-- enrich_foods.py
+|   |   |-- enrich_missing_nutrition.py
+|   |   |-- fix_kg_conflicts.py
+|   |   |-- load_herbs.py
+|   |   |-- merge_herbs.py
+|   |   |-- normalize_dosha_from_rasa.py
+|   |   |-- observe_diet_metrics.py
+|   |   |-- seed_millets.py
+|   |   |-- seed_recipes.py
+|   |   |-- sync_dosha_rules.py
+|   |   |-- tmp_check_herbs.py
+|   |   |-- truncate_herbs.py
+|   |   |-- verify_diet_flow.py
+|   |   `-- verify_doctor_profile.py
+|   |-- utils
+|   |   |-- __pycache__
+|   |   `-- csvPreprocessor.py
+|   |-- .env
+|   |-- add_ayurvedic_columns.py
+|   |-- alembic.ini
+|   |-- alembic_output.txt
+|   |-- api_test_results.txt
+|   |-- backend_output.txt
+|   |-- cat_check_result.txt
+|   |-- cat_out.txt
+|   |-- check_columns.py
+|   |-- check_health.py
+|   |-- check_user_debug.py
+|   |-- config_debug_v2.log
+|   |-- db_error.log
+|   |-- db_success.log
+|   |-- debug_env.py
+|   |-- debug_imports.py
+|   |-- debug_login.py
+|   |-- debug_login_output.txt
+|   |-- diet_test_result_v2.json
+|   |-- diet_test_v3.json
+|   |-- enrich_commit_output.txt
+|   |-- enrich_dryrun_output.txt
+|   |-- enrichment_output.txt
+|   |-- env_debug.txt
+|   |-- food_name_map.csv
+|   |-- import_error.log
+|   |-- install_log.txt
+|   |-- kg_fix_result.txt
+|   |-- meal_debug.txt
+|   |-- meal_test.txt
+|   |-- millet_commit.txt
+|   |-- millet_out.txt
+|   |-- ML_FLOWCHART.md
+|   |-- ML_PIPELINE_FLOWCHART.md
+|   |-- observe_out.txt
+|   |-- observe_output.txt
+|   |-- observe_result.txt
+|   |-- pathya_result.txt
+|   |-- README.md
+|   |-- ref_scan.txt
+|   |-- ref_scan2.txt
+|   |-- requirements.txt
+|   |-- run_alembic.py
+|   |-- seed_diet_test.py
+|   |-- seed_output.txt
+|   |-- seed_recipe_log.txt
+|   |-- simple_db_test.py
+|   |-- simulate_client.py
+|   |-- test_api_flow.py
+|   |-- test_clinical_smoke.py
+|   |-- test_db.py
+|   |-- test_diet_api.py
+|   |-- test_output.txt
+|   |-- turmeric_debug.txt
+|   |-- upgrade_log.txt
+|   |-- user_debug_output.txt
+|   `-- verify_enrichment.py
+|-- components
+|   |-- features
+|   |   |-- CreatePatientModal.tsx
+|   |   |-- DietGenerator.tsx
+|   |   |-- DietVersionHistory.tsx
+|   |   |-- DoctorProfileForm.tsx
+|   |   |-- HerbsExplorer.tsx
+|   |   |-- MedicalHistoryPanel.tsx
+|   |   |-- PatientList.tsx
+|   |   |-- PatientProfile.tsx
+|   |   |-- PrescriptionList.tsx
+|   |   `-- SurgicalHistoryPanel.tsx
+|   |-- patient
+|   |   |-- AdherenceForm.tsx
+|   |   |-- DailyPlan.tsx
+|   |   |-- MyPrescriptions.tsx
+|   |   |-- PatientProfileView.tsx
+|   |   `-- PatientSidebar.tsx
+|   |-- shared
+|   |   |-- BackendReconnectCard.tsx
+|   |   `-- Sidebar.tsx
+|   `-- PrakritiQuestionnaire.tsx
+|-- constants
+|   `-- countryCodes.ts
+|-- contexts
+|   `-- AuthContext.tsx
+|-- Dataset
+|   |-- AyurGenixAI_Dataset
+|   |   |-- AyurGenixAI_Dataset_2.xlsx
+|   |   `-- AyurGenixAI_Dataset_2_csv.csv
+|   |-- by Dr. Joshi Sir
+|   |   |-- Copy of SHREEAROGYAM  marathi _20260218_123619_0000.pdf
+|   |   `-- Prakriti_Diet_Assessment_Questionnaire.docx
+|   |-- Doshas for Vata Pitta and Kapha
+|   |   `-- Doshas for Vata Pitta and Kapha.csv
+|   |-- FoodData_Central_csv_2025-04-24
+|   |   |-- acquisition_samples.csv
+|   |   |-- agricultural_samples.csv
+|   |   |-- branded_food.csv
+|   |   |-- Download API Field Descriptions.xlsx
+|   |   |-- fndds_derivation.csv
+|   |   |-- fndds_ingredient_nutrient_value.csv
+|   |   |-- food.csv
+|   |   |-- food_attribute.csv
+|   |   |-- food_attribute_type.csv
+|   |   |-- food_calorie_conversion_factor.csv
+|   |   |-- food_category.csv
+|   |   |-- food_component.csv
+|   |   |-- food_nutrient.csv
+|   |   |-- food_nutrient_conversion_factor.csv
+|   |   |-- food_nutrient_derivation.csv
+|   |   |-- food_nutrient_source.csv
+|   |   |-- food_portion.csv
+|   |   |-- food_protein_conversion_factor.csv
+|   |   |-- food_update_log_entry.csv
+|   |   |-- foundation_food.csv
+|   |   |-- input_food.csv
+|   |   |-- lab_method.csv
+|   |   |-- lab_method_code.csv
+|   |   |-- lab_method_nutrient.csv
+|   |   |-- market_acquisition.csv
+|   |   |-- measure_unit.csv
+|   |   |-- microbe.csv
+|   |   |-- nutrient.csv
+|   |   |-- retention_factor.csv
+|   |   |-- sample_food.csv
+|   |   |-- sr_legacy_food.csv
+|   |   |-- sub_sample_food.csv
+|   |   |-- sub_sample_result.csv
+|   |   |-- survey_fndds_food.csv
+|   |   `-- wweia_food_category.csv
+|   |-- herb-database-main
+|   |   `-- herb-database-main
+|   |       |-- CITATION.cff
+|   |       |-- CODE_OF_CONDUCT.md
+|   |       |-- CONTRIBUTING.md
+|   |       |-- herb.json
+|   |       |-- herb.md
+|   |       |-- LICENSE
+|   |       `-- README.md
+|   |-- smtg from kaggle
+|   |   |-- archive (1)
+|   |   |   |-- ifct2017_compositions.csv
+|   |   |   `-- ifct2017_compositions.xlsx
+|   |   |-- archive (2)
+|   |   |   `-- Dataset.csv
+|   |   |-- archive (3)
+|   |   |   `-- Food and Calories - Sheet1.csv
+|   |   |-- archive (4)
+|   |   |   |-- ingr_map.pkl
+|   |   |   |-- interactions_test.csv
+|   |   |   |-- interactions_train.csv
+|   |   |   |-- interactions_validation.csv
+|   |   |   |-- PP_recipes.csv
+|   |   |   |-- PP_users.csv
+|   |   |   |-- RAW_interactions.csv
+|   |   |   `-- RAW_recipes.csv
+|   |   |-- Ayurveda Dataset
+|   |   |   |-- ayurveda_books
+|   |   |   |   |-- Ashtank_Hirdaya.txt
+|   |   |   |   |-- Charaka_Samhita_Text_with_English_Tanslation_-_P.V._Sharma.pdf
+|   |   |   |   |-- drug_and_conmetic_act_1940.pdf
+|   |   |   |   |-- Essential_Ayurveda_(Shubhra_Krishan__Shubhra_Krishan_)_(Z-Library).txt
+|   |   |   |   |-- Everyday_Ayurveda_(Bhattacharya,_Bhaswati)_(Z-Library).txt
+|   |   |   |   |-- Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt
+|   |   |   |   |-- Forensic_Medicine.txt
+|   |   |   |   |-- heart_diseases.pdf
+|   |   |   |   |-- KaumarbhrityaTextbookofAyurvedicPediatricsbyDrShilpyGupta.pdf
+|   |   |   |   |-- Kularnava_Tantra_(Arthur_Avalon)_(Z-Library).txt
+|   |   |   |   |-- Kundalini_Tantra_(Swami_Satyananda_Saraswati)_(Z-Library).txt
+|   |   |   |   |-- Lung_diseases.txt
+|   |   |   |   |-- Madhava_Nidana_Madhvakara_Chapters_1-10_Meulenbeld_G.J._Translation.pdf
+|   |   |   |   |-- Maternal__Child_Health_Nursing__Care_of_the_Childbearing__Childrearing_Family-Lippincott_Williams__Wilkins_7th_(2013)_R._N...._(1_,_R._N._Pillitteri,_Adele_etc.)_(Z-Library).pdf
+|   |   |   |   |-- OverviewonAyurvedPrakash.pdf
+|   |   |   |   |-- Parada_vigyanam.txt
+|   |   |   |   |-- Rasa_Shastra_(Andrew_Mason)_(Z-Library).txt
+|   |   |   |   |-- Sushruta_Samhita.txt
+|   |   |   |   |-- Swasthya_Vigyan_(Hindi).txt
+|   |   |   |   |-- The_Paka_Darpanam_The_text_on_Indian_coo.pdf
+|   |   |   |   `-- Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt
+|   |   |   |-- ayurveda_texts
+|   |   |   |   |-- about-cancer_cancerresearchuk_org_about-cancer_cancer-in-general_treatment_complementary-alternative-therapies_individual-therapies_ayurvedic-medicine.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports_.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__t_0b6c00.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__t_123a64.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__t_143d59.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__t_428bca.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__t_49982d.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__t_a83d47.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__t_ba3720.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__t_caa518.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__th_000000.txt
+|   |   |   |   |-- aiia_gov_in_institute-publications_journal-of-ayurveda-case-reports__th_FFFFFF.txt
+|   |   |   |   |-- alveda_life.txt
+|   |   |   |   |-- alveda_life_2023_10_03_.txt
+|   |   |   |   |-- alveda_life_author_kaspars_.txt
+|   |   |   |   |-- alveda_life_stress-management-through-ayurveda_.txt
+|   |   |   |   |-- amrutam_co_in_blogs_daily-reads_9-ayurvedic-instagram-accounts-and-influencers-you-need-to-follow-now.txt
+|   |   |   |   |-- amrutam_co_in_blogs_rediscovering-ayurveda_rediscovering-ayurveda-with-dr-dixa-bhavsar__pos_1__sid_46cbdfc3d__ss_r.txt
+|   |   |   |   |-- amrutam_co_in_collections_e-book.txt
+|   |   |   |   |-- app_chopra_com_CbbY_1275b40d%20.txt
+|   |   |   |   |-- apps_apple_com_app_apple-store_id1490926655_pt_118124154_ct_homepage_mt_8.txt
+|   |   |   |   |-- archive_org_stream_englishtranslati01susruoft_page_2_mode_2up.txt
+|   |   |   |   |-- arogyaexpo_in_.txt
+|   |   |   |   |-- arogyamayurveda_com_.txt
+|   |   |   |   |-- artoflivingretreatcenter_org_ayurveda_panchakarma_.txt
+|   |   |   |   |-- artoflivingretreatcenter_org_blog_ayurveda-101-the-benefits-of-tongue-scraping_.txt
+|   |   |   |   |-- artoflivingretreatcenter_org_blog_ayurveda-101-the-very-basics_.txt
+|   |   |   |   |-- artoflivingretreatcenter_org_blog_pratyahara-yogas-forgotten-limb_.txt
+|   |   |   |   |-- artoflivingretreatcenter_org_blog_understanding-the-agni-principle_.txt
+|   |   |   |   |-- ashtamgamvidya_edu_in_.txt
+|   |   |   |   |-- ashtamgamvidya_edu_in_hallmark-features_mentor-system_.txt
+|   |   |   |   |-- ayboard_in.txt
+|   |   |   |   |-- ayboard_in_.txt
+|   |   |   |   |-- ayugreen_com_.txt
+|   |   |   |   |-- ayurhealing_net.txt
+|   |   |   |   |-- ayurhealing_net_blog_ayurvedic-back-pain-treatment_.txt
+|   |   |   |   |-- ayurhealing_net_blog_ayurvedic-diet-tips-for-balanced-and-healthy-eating_.txt
+|   |   |   |   |-- ayurhealing_net_blog_ayurvedic-herbs-list_.txt
+|   |   |   |   |-- ayurhealing_net_blog_kyphosis-treatment-with-ayurveda_.txt
+|   |   |   |   |-- ayurhealing_net_blog_types-of-ayurvedic-treatments_.txt
+|   |   |   |   |-- ayurhealing_net_blog_understanding-ayurvedic-body-types_.txt
+|   |   |   |   |-- ayurmedinfo_com_2011_06_27_ushirasava-uses-ingredients-side-effects-and-dose_.txt
+|   |   |   |   |-- ayurmedinfo_com_2012_02_18_jatyadi-ghrita-benefits-dosage-how-to-use-side-effects-ingredients-reference_.txt
+|   |   |   |   |-- ayurmedinfo_com_2012_04_19_pushyanuga-churna-benefits-dosage-ingredients-side-effects-reference_.txt
+|   |   |   |   |-- ayurmedinfo_com_2012_04_22_dhurdhurapatradi-thailam-benefits-how-to-use-ingredients-reference_.txt
+|   |   |   |   |-- ayurmedinfo_com_2012_04_27_malatyadi-tailam-benefits-how-to-use-side-effects-ingredients_.txt
+|   |   |   |   |-- ayurmedinfo_com_2012_05_04_musli-khadiradi-kashayam-benefits-dosage-side-effects-ingredients-reference_.txt
+|   |   |   |   |-- ayurmedinfo_com_2012_05_11_rasnadi-choornam-benefits-how-to-use-dosage-ingredients_.txt
+|   |   |   |   |-- ayurmedinfo_com_2012_06_05_chandanbala-laxadi-oil-benefits-how-to-use-ingredients-side-effects_.txt
+|   |   |   |   |-- ayurmedinfo_com_2012_06_05_dhanwantharam-thailam-benefits-how-to-use-ingredients-side-effects_.txt
+|   |   |   |   |-- ayurmedinfo_com_2013_06_03_paranthyadi-thailam-benefits-how-to-use-ingredients-side-effects_.txt
+|   |   |   |   |-- ayurmedinfo_com_2016_06_21_cardiraksh-capsule-uses-dose-ingredients-side-effects_.txt
+|   |   |   |   |-- ayurmedinfo_com_2016_07_16_kalyanakam-kashaya-choornam-uses-dose-ingredients-side-effects_.txt
+|   |   |   |   |-- ayurmedinfo_com_2016_08_08_trichoderm-topical-benefits-use-ingredients_.txt
+|   |   |   |   |-- ayurmedinfo_com_2016_08_08_velwak-topical-benefits-use-ingredients_.txt
+|   |   |   |   |-- ayurmedinfo_com_2016_10_27_colicarmin-syrup-uses-ingredients-dose-side-effects_.txt
+|   |   |   |   |-- ayurvaid_com_blog_ayurveda-approach-to-managing-knee-pain-in-the-elderly_.txt
+|   |   |   |   |-- ayurvaid_com_blog_ayurveda-approach-to-managing-osteoarthritis_.txt
+|   |   |   |   |-- ayurvaid_com_root-cause-disease-reversal_.txt
+|   |   |   |   |-- ayur-vaidya_com_.txt
+|   |   |   |   |-- ayur-vaidya_com_blog_chronic-illness_php.txt
+|   |   |   |   |-- ayurveda_jiva_com_diabetes-management23__utm_source_Jiva_com_utm_medium_Jiva_com_utm_campaign_Jiva_com_DMP_Banner_utm_campaignid_Jiva_com_DMP_Banner_utm_term_india_utm_lang_English.txt
+|   |   |   |   |-- ayurveda_jiva_com_ghar-ghar-ayurveda__utm_source_Jiva_com_utm_medium_Jiva_com_utm_campaign_Jiva_com_GGA_utm_campaignid_Jiva_com_GGA_utm_term_india_utm_lang_hindi.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_10-fantastic-youtube-videos-that-explain-what-ayurveda-is_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_10-of-the-best-cork-yoga-mats-available-online_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_15-incredible-mung-bean-recipes_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_ayurveda-retreats-around-the-world_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_best-online-ayurveda-courses_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_first-steps-for-learning-ayurveda_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_health-benefits-of-bala-oil_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_how-to-meditate-at-home-tips-and-tricks-for-beginners_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_the-ayurveda-secrets-that-help-with-constipation_.txt
+|   |   |   |   |-- ayurvedaforbeginners_com_what-is-panchakarma-ayurvedic-panchakarma-explained_.txt
+|   |   |   |   |-- ayurvedahealthcare_info_ayurveda-journals.txt
+|   |   |   |   |-- ayurvedakumbh_com_index_php_programs_.txt
+|   |   |   |   |-- ayurvedamagazine_org_ayurveda_articledetail_1234_6-ways-digital-technology-is-helping-Ayurveda-grow-and-expand-.txt
+|   |   |   |   |-- ayurvedanetworkbhu_com_about-us_.txt
+|   |   |   |   |-- ayurvedanetworkbhu_com_psychology-and-ayurveda-concept-of-mind_.txt
+|   |   |   |   |-- ayurvedanetworkbhu_com_psychology-and-ayurveda-concept-of-mind__respond.txt
+|   |   |   |   |-- ayurvedaorigin_com_.txt
+|   |   |   |   |-- ayurvedaorigin_com_principles_discovering-the-beauty-and-benefits-of-flowers-in-ayurveda_.txt
+|   |   |   |   |-- ayurvedaorigin_com_principles_discovering-the-beauty-and-benefits-of-flowers-in-ayurveda__respond.txt
+|   |   |   |   |-- ayurvedaposters_com_.txt
+|   |   |   |   |-- ayurvedapractice_com_.txt
+|   |   |   |   |-- ayurvedapractice_com_barley-soup_.txt
+|   |   |   |   |-- ayurvedapractice_com_beetroot-curry_.txt
+|   |   |   |   |-- ayurvedapractice_com_buttermilk_.txt
+|   |   |   |   |-- ayurvedapractice_com_date-flapjacks_.txt
+|   |   |   |   |-- ayurvedapractice_com_lemon-dal_.txt
+|   |   |   |   |-- ayurvedapractice_com_mung-bean-soup_.txt
+|   |   |   |   |-- ayurvedapractice_com_mungdal_.txt
+|   |   |   |   |-- ayurvedapractice_com_pinto-beans-spinach_.txt
+|   |   |   |   |-- ayurvedapractice_com_recipe-for-ghee_.txt
+|   |   |   |   |-- ayurvedapractice_com_recipes_.txt
+|   |   |   |   |-- ayurvedapractice_com_simple-buckwheat-pancakes_.txt
+|   |   |   |   |-- ayurvedapractice_com_smoothies_.txt
+|   |   |   |   |-- ayurvedapractice_com_sourdough-recipe_.txt
+|   |   |   |   |-- ayurvedguru_com_about-us.txt
+|   |   |   |   |-- ayurvedguru_com_blog_2020_05_27_top-7-most-viewed-videos-on-ayurvedgurus-youtube-channel.txt
+|   |   |   |   |-- ayurvedguru_com_dr-manoj-virmani-ayurveda-physician.txt
+|   |   |   |   |-- ayurvedopedia_in_.txt
+|   |   |   |   |-- ayurvedopedia_in_understanding-the-different-types-of-ayurvedic-treatments_.txt
+|   |   |   |   |-- ayurvedopedia_in_understanding-the-different-types-of-ayurvedic-treatments__0-exploring-ayurvedic-medicine.txt
+|   |   |   |   |-- ayurvidya_aiia_gov_in.txt
+|   |   |   |   |-- ayurvidya_aiia_gov_in_course-details_eyJpdiI6IkpnU1lBVDRzdUYxWmJ3VFg0OXJDYVE9PSIsInZhbHVlIjoiaVRrZzJiSUJ1WEdwdW84Y3NrcExZdz09IiwibWFjIjoiMDZjNWUwNzk3NjcwZjU3M2M4ZGNjMGNjMzQ0NzY2NzAxODNiYTJiMDMzN2I2ZTQyYmUyNGViYTQyZGU1ZTVkZCIsInRhZyI6IiJ9.txt
+|   |   |   |   |-- ayurvidya_aiia_gov_in_en.txt
+|   |   |   |   |-- ayushkaam_com_.txt
+|   |   |   |   |-- ayushkaam_com_ayurvedas-perspective-on-disease-prevention_.txt
+|   |   |   |   |-- ayushnext_ayush_gov_in_detail_news_standardization-of-ayurvedic-medicines.txt
+|   |   |   |   |-- ayushnext_ayush_gov_in_detail_post_7-best-tips-for-healthy-skin-by-well-health-organic.txt
+|   |   |   |   |-- ayushnext_ayush_gov_in_detail_post_ayurveda-as-a-career.txt
+|   |   |   |   |-- ayushnext_ayush_gov_in_detail_post_ayurveda-as-a-career_change_language_en.txt
+|   |   |   |   |-- ayushnext_ayush_gov_in_detail_post_tarkeeb-e-advia-composition-of-drugs.txt
+|   |   |   |   |-- ayushveda_in_black-pepper-wonder-herb_.txt
+|   |   |   |   |-- ayutherapy_business_site__m_true.txt
+|   |   |   |   |-- ayutherapy_com_.txt
+|   |   |   |   |-- ayutherapy_com_news_ayurvedic-approach-mental-wellness_.txt
+|   |   |   |   |-- birlaayurveda_co_in_.txt
+|   |   |   |   |-- birlaayurveda_co_in_allergic-rhinitis_.txt
+|   |   |   |   |-- birlaayurveda_co_in_ayurveda-for-weight-loss_.txt
+|   |   |   |   |-- birlaayurveda_co_in_ayurveda-for-weight-loss__respond.txt
+|   |   |   |   |-- birlaayurveda_co_in_ayurvedic-health-benefits-of-coriander_.txt
+|   |   |   |   |-- birlaayurveda_co_in_ayurvedic-lifestyle_.txt
+|   |   |   |   |-- birlaayurveda_co_in_healing-power-of-elakizhi_.txt
+|   |   |   |   |-- birlaayurveda_co_in_panchakarma-treatment-in-ayurveda_.txt
+|   |   |   |   |-- birlaayurveda_co_in_panchakarma-treatment-in-ayurveda__respond.txt
+|   |   |   |   |-- bit_ly_34CSaop.txt
+|   |   |   |   |-- blog_archive_org.txt
+|   |   |   |   |-- blog_archive_org_.txt
+|   |   |   |   |-- blog_archive_org_2023_03_25_the-fight-continues_.txt
+|   |   |   |   |-- blog_archive_org_2023_03_25_the-fight-continues__comment-431849.txt
+|   |   |   |   |-- blog_archive_org_2023_03_25_the-fight-continues__comments.txt
+|   |   |   |   |-- blog_insighttimer_com_blog_category_mental-health-wellbeing_.txt
+|   |   |   |   |-- blog_insighttimer_com_blog_how-to-calm-anxiety-at-night_.txt
+|   |   |   |   |-- blog_insighttimer_com_blog_space-clearing-ayurveda_.txt
+|   |   |   |   |-- blog_journals_cambridge_org_.txt
+|   |   |   |   |-- blog_raplgroup_in_6-natural-ways-to-increase-platelet-count-in-dengue-and-malaria_.txt
+|   |   |   |   |-- blog_raplgroup_in_ancient-wisdom-modern-health-ayurvedas-guide-to-natural-disease-prevention_.txt
+|   |   |   |   |-- blog_raplgroup_in_ancient-wisdom-modern-health-ayurvedas-guide-to-natural-disease-prevention__?~?text_Ayurveda%3A%20A%20Guide%20to%20Natural%20Disease%20Prevention%3A%201,Ayurveda%3A%20A%20Guide%20To%20Natural%20Disease%20Prevention%3A%20.txt
+|   |   |   |   |-- blog_raplgroup_in_well-heart-capsule-benefits-in-blood-pressure_.txt
+|   |   |   |   |-- bookretreats_com_14-day-purification-detoxification-ayurveda-retreat-in-india.txt
+|   |   |   |   |-- bookretreats_com_center_atmantan-wellness-resort.txt
+|   |   |   |   |-- bookretreats_com_s_wellness-retreats_india.txt
+|   |   |   |   |-- bsc-ph_academia_edu_RichardDenila.txt
+|   |   |   |   |-- cameronfreeman_com_.txt
+|   |   |   |   |-- cameronfreeman_com_socio-cultural-anthropology_medical-anthropology_ayurvedic-ethics-modern-medical-ethics_.txt
+|   |   |   |   |-- cancookwilltravel_com_healthy-sweet-potato-bowl-dairy-free_.txt
+|   |   |   |   |-- cayeit_com.txt
+|   |   |   |   |-- cayeit_com_category_ayurveda_.txt
+|   |   |   |   |-- cayeit_com_ethics-in-ayurveda-practice-and-professional-development_.txt
+|   |   |   |   |-- cayeit_com_need-of-innovation-in-ayurveda_.txt
+|   |   |   |   |-- ccras_academia_edu_MGundeti.txt
+|   |   |   |   |-- ccras_nic_in.txt
+|   |   |   |   |-- chopra_com_articles_10-things-you-can-learn-from-your-poop.txt
+|   |   |   |   |-- chopra_com_articles_15-ayurvedic-practices-to-improve-your-health.txt
+|   |   |   |   |-- chopra_com_articles_3-day-weekend-ayurvedic-detox-plan-you-can-do-at-home.txt
+|   |   |   |   |-- chopra_com_articles_4-benefits-of-having-a-life-coach.txt
+|   |   |   |   |-- chopra_com_articles_4-key-nutrients-in-your-leafy-greens.txt
+|   |   |   |   |-- chopra_com_articles_4-mindful-practices-to-declutter-your-home.txt
+|   |   |   |   |-- chopra_com_articles_5-meditation-styles-for-beginners-choosing-the-right-type-for-you.txt
+|   |   |   |   |-- chopra_com_articles_5-steps-to-letting-go-of-your-victim-story.txt
+|   |   |   |   |-- chopra_com_articles_5-ways-beans-boost-your-heart-health.txt
+|   |   |   |   |-- chopra_com_articles_6-holistic-ways-to-fight-sugar-cravings.txt
+|   |   |   |   |-- chopra_com_articles_6-tips-to-guide-the-decision-making-process.txt
+|   |   |   |   |-- chopra_com_articles_7-reasons-you-should-sweat-every-day.txt
+|   |   |   |   |-- chopra_com_articles_8-acupressure-points-to-relieve-headaches.txt
+|   |   |   |   |-- chopra_com_articles_8-tips-to-clear-clutter-in-your-environment.txt
+|   |   |   |   |-- chopra_com_articles_8-ways-to-combat-dehydration.txt
+|   |   |   |   |-- chopra_com_articles_advanced-gratitude-journaling-5-practices-for-increased-happiness.txt
+|   |   |   |   |-- chopra_com_articles_are-the-health-benefits-of-alcohol-overhyped.txt
+|   |   |   |   |-- chopra_com_articles_ask-dr-sheila-daily-routine-for-the-doshas.txt
+|   |   |   |   |-- chopra_com_articles_ayurveda-for-a-calm-mind-and-spirit.txt
+|   |   |   |   |-- chopra_com_articles_decongest-your-lymphatic-system-for-vibrant-health.txt
+|   |   |   |   |-- chopra_com_articles_eating-to-balance-your-mind-body-type.txt
+|   |   |   |   |-- chopra_com_articles_everything-you-need-to-know-about-panchakarma-treatments.txt
+|   |   |   |   |-- chopra_com_articles_garshana-detoxify-at-home-with-ayurvedic-skin-brushing.txt
+|   |   |   |   |-- chopra_com_articles_healing-through-nature.txt
+|   |   |   |   |-- chopra_com_articles_heal-your-gut-with-the-4r-program.txt
+|   |   |   |   |-- chopra_com_articles_heart-healthy-fats-5-steps-to-balance-omega-fatty-acids.txt
+|   |   |   |   |-- chopra_com_articles_how-and-why-to-use-a-neti-pot.txt
+|   |   |   |   |-- chopra_com_articles_how-does-karma-affect-your-life.txt
+|   |   |   |   |-- chopra_com_articles_how-passion-activates-purpose.txt
+|   |   |   |   |-- chopra_com_articles_how-to-establish-a-healthy-emotional-life.txt
+|   |   |   |   |-- chopra_com_articles_how-to-get-restful-sleep.txt
+|   |   |   |   |-- chopra_com_articles_learn-to-embrace-acceptance-in-7-steps.txt
+|   |   |   |   |-- chopra_com_articles_the-art-of-digestion-ayurvedas-key-to-perfect-health.txt
+|   |   |   |   |-- chopra_com_articles_the-health-benefits-of-ginger-tea.txt
+|   |   |   |   |-- chopra_com_articles_the-inner-fire-the-key-to-healthy-digestion-and-detoxification.txt
+|   |   |   |   |-- chopra_com_articles_the-key-to-perfect-health.txt
+|   |   |   |   |-- chopra_com_articles_time-management-techniques-4-ways-to-tackle-your-to-do-list.txt
+|   |   |   |   |-- chopra_com_articles_what-is-guggulu.txt
+|   |   |   |   |-- chopra_com_blogs_ayurveda_3-day-weekend-ayurvedic-detox-plan-you-can-do-at-home.txt
+|   |   |   |   |-- chopra_com_blogs_ayurveda_7-ayurvedic-secrets-for-weight-loss.txt
+|   |   |   |   |-- chopra_com_blogs_ayurveda_an-introduction-to-panchakarma-the-ayurvedic-art-and-science-of-detoxification-and-rejuvenation.txt
+|   |   |   |   |-- chopra_com_blogs_ayurveda_ayurveda-for-spiritual-well-being.txt
+|   |   |   |   |-- chopra_com_blogs_ayurveda_everything-you-need-to-know-about-panchakarma-treatments.txt
+|   |   |   |   |-- chopra_com_blogs_ayurveda_how-to-cleanse-the-ayurvedic-way.txt
+|   |   |   |   |-- chopra_com_blogs_personal-growth_15-ways-to-declutter-your-mind.txt
+|   |   |   |   |-- chopra_com_blogs_personal-growth_7-steps-to-clear-your-internal-clutter.txt
+|   |   |   |   |-- chopra_com_your-guide-to-staying-hydrated.txt
+|   |   |   |   |-- citation-needed_springer_com_v2_references_10_1007_978-3-030-30730-1_45_format_bibtex_flavour_citation.txt
+|   |   |   |   |-- citation-needed_springer_com_v2_references_10_1007_978-3-030-30730-1_45_format_endnote_flavour_citation.txt
+|   |   |   |   |-- citation-needed_springer_com_v2_references_10_1007_978-3-030-30730-1_45_format_refman_flavour_citation.txt
+|   |   |   |   |-- clinics_shuddhi_com_clinic_jalandhar.txt
+|   |   |   |   |-- comparative-guts_net_ayurvedic-medicine_.txt
+|   |   |   |   |-- compareretreats_com_.txt
+|   |   |   |   |-- course_integrativenutrition_com_nutrition-and-wellness-courses.txt
+|   |   |   |   |-- course_integrativenutrition_com_transformational-coaching-courses.txt
+|   |   |   |   |-- course_integrativenutrition_com_yoga-and-meditation-courses.txt
+|   |   |   |   |-- crism_net_news_pdf_rev_pharmacog_olemiss_padma_venkat_pdf.txt
+|   |   |   |   |-- crowdforgeeks_com_interview-questions_top-100-ayurveda-interview-questions-and-answers_?~?text_Ayurveda%2C%20the%20historical%20most%20fitness%20care.txt
+|   |   |   |   |-- crowdforgeeks_com_tutorials.txt
+|   |   |   |   |-- curejoy_com_content_ayurveda-tips-sleep_.txt
+|   |   |   |   |-- curejoy_com_content_category_general-health_.txt
+|   |   |   |   |-- curejoy_com_content_causes-facial-hair-women_.txt
+|   |   |   |   |-- curejoy_com_content_dont-let-stress-get-better_.txt
+|   |   |   |   |-- curejoy_com_content_tag_alternative-medicine_.txt
+|   |   |   |   |-- curejoy_com_content_tag_dosha_.txt
+|   |   |   |   |-- curejoy_com_content_tag_kapha_.txt
+|   |   |   |   |-- curejoy_com_content_tag_lifestyle_.txt
+|   |   |   |   |-- curejoy_com_content_tag_pitta_.txt
+|   |   |   |   |-- curejoy_com_content_tag_sleeping-habit_.txt
+|   |   |   |   |-- curejoy_com_content_tag_vata_.txt
+|   |   |   |   |-- davayurveda_com_.txt
+|   |   |   |   |-- davayurveda_com_dav-cmc_.txt
+|   |   |   |   |-- davayurveda_com_pharmacy_.txt
+|   |   |   |   |-- designthoughts_org_ayurvedic-clinic-design_.txt
+|   |   |   |   |-- designthoughts_org_balcony_.txt
+|   |   |   |   |-- designthoughts_org_brick-in-residential-structure_.txt
+|   |   |   |   |-- designthoughts_org_concrete-blocks-in-architecture_.txt
+|   |   |   |   |-- designthoughts_org_minimalism_.txt
+|   |   |   |   |-- designthoughts_org_vastu-principles-and-architecture-a-simple-guide-to-balance-them_.txt
+|   |   |   |   |-- doctor_ndtv_com_living-healthy_11-foods-that-can-help-detoxify-your-body-naturally-4801474.txt
+|   |   |   |   |-- doctor_ndtv_com_living-healthy_ayurvedic-detoxification-cleanse-your-body-with-these-simple-ways-2334949.txt
+|   |   |   |   |-- doctor_ndtv_com_living-healthy_full-body-detoxification-try-these-5-ways-to-cleanse-your-body-2316007.txt
+|   |   |   |   |-- doctor_ndtv_com_living-healthy_kidney-detox-cleanse-your-kidneys-naturally-with-these-home-remedies-2067345.txt
+|   |   |   |   |-- doctor_ndtv_com_skin_skin-care-tips-learn-method-to-prepare-these-simple-detox-drinks-to-get-glowing-skin-2163854.txt
+|   |   |   |   |-- doctorsoumya_com_.txt
+|   |   |   |   |-- doi_org_10_1007_978-3-030-15943-6_1.txt
+|   |   |   |   |-- doi_org_10_1007_978-81-322-2776-2_21.txt
+|   |   |   |   |-- doi_org_10_1007_s10479-019-03157-7.txt
+|   |   |   |   |-- doi_org_10_1007_s10499-018-0249-z.txt
+|   |   |   |   |-- doi_org_10_1007_s10499-020-00575-4.txt
+|   |   |   |   |-- doi_org_10_1007_s10499-020-00630-0.txt
+|   |   |   |   |-- doi_org_10_1007_s10499-022-00946-z.txt
+|   |   |   |   |-- doi_org_10_1007_s11356-021-13148-6.txt
+|   |   |   |   |-- doi_org_10_1007_s13165-015-0115-5.txt
+|   |   |   |   |-- doi_org_10_1007_s13199-018-0580-1.txt
+|   |   |   |   |-- doi_org_10_1007_s40831-016-0087-z.txt
+|   |   |   |   |-- doi_org_10_1007_s41660-019-00082-x.txt
+|   |   |   |   |-- doi_org_10_1007_s41660-020-00108-9.txt
+|   |   |   |   |-- doi_org_10_1017%2F9780511980145_029.txt
+|   |   |   |   |-- doi_org_10_1017_9780511980145_029.txt
+|   |   |   |   |-- doi_org_10_13040%2FIJPSR_0975-8232_9%282%29_402-16.txt
+|   |   |   |   |-- doi_org_10_13040_IJPSR_0975-8232_9(2)_402-16.txt
+|   |   |   |   |-- doi_org_10_1371%2Fjournal_pone_0247534.txt
+|   |   |   |   |-- doi_org_10_1371_journal_pone_0247534.txt
+|   |   |   |   |-- doi_org_10_20529_IJME_2012_060.txt
+|   |   |   |   |-- doi_org_10_20529_ijme_2012_060_(2).txt
+|   |   |   |   |-- doi_org_10_20529_IJME_2021_039.txt
+|   |   |   |   |-- doi_org_10_20529_ijme_2021_039_(2).txt
+|   |   |   |   |-- doi_org_10_20935%2Fal2992.txt
+|   |   |   |   |-- doi_org_10_20935_AcadBiol6069.txt
+|   |   |   |   |-- doi_org_10_20935_AcadBiol6081.txt
+|   |   |   |   |-- doi_org_10_20935_AcadBiol6132.txt
+|   |   |   |   |-- doi_org_10_20935_AcadBiol6140.txt
+|   |   |   |   |-- doi_org_10_3389%2Ffmicb_2018_02429.txt
+|   |   |   |   |-- doi_org_10_3389%2Ffphar_2012_00024.txt
+|   |   |   |   |-- doi_org_10_3389%2Ffphys_2017_00667.txt
+|   |   |   |   |-- doi_org_10_3389%2Ffpubh_2016_00057.txt
+|   |   |   |   |-- doi_org_10_3389_fmicb_2018_00008.txt
+|   |   |   |   |-- doi_org_10_3389_fmicb_2022_848057.txt
+|   |   |   |   |-- doi_org_10_3389_fphys_2017_00667.txt
+|   |   |   |   |-- doi_org_10_3389_fpubh_2016_00057.txt
+|   |   |   |   |-- doi_org_10_3390%2Fagronomy11050947.txt
+|   |   |   |   |-- doi_org_10_3390%2Fapp10155056.txt
+|   |   |   |   |-- doi_org_10_3390%2Faquacj2030013.txt
+|   |   |   |   |-- doi_org_10_3390%2Fplants11202783.txt
+|   |   |   |   |-- doi_org_10_3390%2Fs23010451.txt
+|   |   |   |   |-- doi_org_10_3390_agronomy11050947.txt
+|   |   |   |   |-- doi_org_10_3390_aquacj2030013.txt
+|   |   |   |   |-- doi_org_10_3390_plants11202783.txt
+|   |   |   |   |-- doi_org_10_3390_s23010451.txt
+|   |   |   |   |-- doi_org_doi_org_10_20935_AcadBiol6099.txt
+|   |   |   |   |-- drclaudiawelch_com.txt
+|   |   |   |   |-- drshardaayurveda_com_.txt
+|   |   |   |   |-- drvaidyas_com_blogs_weight-management_ayurvedic-diet-tips-for-weight-loss.txt
+|   |   |   |   |-- drvaidyas_com_collections_fitness.txt
+|   |   |   |   |-- dx_doi_org_10_1007_s10522-008-9185-z.txt
+|   |   |   |   |-- dx_doi_org_10_1007_s11655-011-0659-5.txt
+|   |   |   |   |-- dx_doi_org_10_1038_437045a.txt
+|   |   |   |   |-- dx_doi_org_10_1055_s-2006-957450.txt
+|   |   |   |   |-- dx_doi_org_10_1136_ard_2010_136226.txt
+|   |   |   |   |-- dx_doi_org_10_1186_1479-5876-6-48.txt
+|   |   |   |   |-- dx_doi_org_10_1371%2Fjournal_pone_0108467.txt
+|   |   |   |   |-- dx_doi_org_10_1371_journal_pone_0037113.txt
+|   |   |   |   |-- dx_doi_org_10_2174_138945011798109464.txt
+|   |   |   |   |-- dx_doi_org_10_3389_fpubh_2014_00245.txt
+|   |   |   |   |-- dx_doi_org_10_3389_fpubh_2016_00057.txt
+|   |   |   |   |-- dx_doi_org_10_3390_su7044199.txt
+|   |   |   |   |-- economictimes_indiatimes_com_news_india_foreigners-make-jaipur-a-hub-for-ayurveda-degrees_articleshow_106342481_cms.txt
+|   |   |   |   |-- edtimes_in_food-2_.txt
+|   |   |   |   |-- edtimes_in_foreigners-flock-to-india-as-ayurveda-degrees-become-the-next-big-thing-for-them_.txt
+|   |   |   |   |-- edtimes_in_tag_ayurveda_.txt
+|   |   |   |   |-- educationjournalist_com_ayurvedas-global-appeal-international-students-paving-the-way_.txt
+|   |   |   |   |-- educationjournalist_com_the-importance-of-deep-sleep-and-optimal-duration_.txt
+|   |   |   |   |-- elementshealingandwellbeing_com_.txt
+|   |   |   |   |-- elementshealingandwellbeing_com_consultations.txt
+|   |   |   |   |-- elementshealingandwellbeing_com_programs.txt
+|   |   |   |   |-- eliteayurveda_com_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_3-little-known-sleeping-tips-for-sciatica_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_3-little-known-sleeping-tips-for-sciatica__respond.txt
+|   |   |   |   |-- eliteayurveda_com_blog_4-things-that-make-young-people-have-heart-attacks_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_4-things-that-make-young-people-have-heart-attacks__respond.txt
+|   |   |   |   |-- eliteayurveda_com_blog_a-closer-look-at-the-inflammatory-pathways-in-skin-conditions_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_ayurveda-ancient-medicines-contemporary-importance_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_ayurveda-healing-cells_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_can-cardiovascular-disorders-be-cured-by-ayurveda_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_complications-of-diabetes-how-does-uncontrolled-diabetes-affect_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_diseases-of-the-immune-skin-diseases-facts-about-bullous-pemphigoid-pemphigus-and-mucous-membrane-pemphigoid_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_how-ayurveda-can-combat-chronic-illnesses_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_how-well-does-ayurveda-treat-diabetes_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_is-self-medication-beneficial-or-harmful-in-ayurveda_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_is-self-medication-beneficial-or-harmful-in-ayurveda__respond.txt
+|   |   |   |   |-- eliteayurveda_com_blog_stem-cell-treatments-for-autism_.txt
+|   |   |   |   |-- eliteayurveda_com_blog_stem-cell-treatments-for-autism__respond.txt
+|   |   |   |   |-- eliteayurveda_com_blog_the-cost-of-managing-chronic-skin-conditions-a-comprehensive-overview_.txt
+|   |   |   |   |-- en_wikibooks_org_w_index_php_title_Ayurveda_oldid_4402471.txt
+|   |   |   |   |-- en_wikibooks_org_w_index_php_title_Ayurveda_stableid_4402471.txt
+|   |   |   |   |-- en_wikibooks_org_wiki_Ayurveda.txt
+|   |   |   |   |-- en_wikipedia_org_w_index_php_title_Ayurveda_action_edit.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Aquaponics.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Avocado.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Ayurveda.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Ayurveda_Classification_and_efficacy.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Ayurveda_Current_status.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Ayurveda_Eight_components.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Ayurveda_Etymology.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Ayurveda_History.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Ayurveda_Practice.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Ayurveda_Principles_and_terminology.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Chakra.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Homeopathy.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Medicine.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Naturopathy.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Shirodhara.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Stress_%28biology%29.txt
+|   |   |   |   |-- en_wikipedia_org_wiki_Template?Pseudoscience.txt
+|   |   |   |   |-- en_wikiquote_org_wiki_Ayurveda.txt
+|   |   |   |   |-- engineering_careers360_com_exams_jee-advanced.txt
+|   |   |   |   |-- epa_academia_edu_AntonyWilliams.txt
+|   |   |   |   |-- erpublication_academia_edu_ERPublication.txt
+|   |   |   |   |-- event_us_artofliving_org_us-en_artoflivingpart2_utm_source_organic_utm_medium_home_utm_content_menu_course_id_811570.txt
+|   |   |   |   |-- event_us_artofliving_org_us-en_breathwork2_lp1.txt
+|   |   |   |   |-- event_us_artofliving_org_us-en_online-course-2_utm_source_organic_utm_medium_home_utm_content_menu_course_id_811569.txt
+|   |   |   |   |-- event_us_artofliving_org_us-en_premiumcourse.txt
+|   |   |   |   |-- event_us_artofliving_org_us-en_research_.txt
+|   |   |   |   |-- event_us_artofliving_org_us-en_sahajsamadhi_utm_source_organic_utm_medium_home_utm_content_menu_course_id_999649.txt
+|   |   |   |   |-- event_us_artofliving_org_us-en_secrets-of-meditation2_lp1.txt
+|   |   |   |   |-- faithbytheword_org_2021_11_04_11-4-2021-how-should-a-christian-view-ayurvedic-medicine_.txt
+|   |   |   |   |-- faithbytheword_org_outreach-to-the-needy-in-africa_.txt
+|   |   |   |   |-- fave_co_3wVt5mU.txt
+|   |   |   |   |-- fave_co_3wYhm5J.txt
+|   |   |   |   |-- fearlessfresh_com_sukham-ayu-ayurvedic-cookbook-mint-rice_.txt
+|   |   |   |   |-- feedmephoebe_com_ayurvedic-kitchari-recipe_.txt
+|   |   |   |   |-- feeds_libsyn_com_128966_rss.txt
+|   |   |   |   |-- food_ndtv_com__pfrom_food-globalnav.txt
+|   |   |   |   |-- food_ndtv_com_health_5-ayurvedic-herbs-you-can-use-to-fight-stress-and-calm-your-mind-1742290.txt
+|   |   |   |   |-- food_ndtv_com_health_8-impressive-benefits-of-brahmi-the-medicinal-ayurvedic-herb-1682250.txt
+|   |   |   |   |-- food_ndtv_com_health_how-to-reduce-stress-9-brilliant-ways-to-calm-yourself-1397941.txt
+|   |   |   |   |-- food_ndtv_com_health_know-your-prakriti-are-you-vata-pitta-or-kapha-1709108.txt
+|   |   |   |   |-- food_ndtv_com_topic_stress.txt
+|   |   |   |   |-- freshmindideas_com_blog_8-ways-to-market-your-ayurveda-clinic_.txt
+|   |   |   |   |-- freshmindideas_com_blog_8-ways-to-market-your-ayurveda-clinic__comment-184.txt
+|   |   |   |   |-- freshmindideas_com_blog_digital-marketing-for-ayurvedic-clinics_.txt
+|   |   |   |   |-- freshmindideas_com_blog_digital-marketing-for-ayurvedic-hospitals_.txt
+|   |   |   |   |-- freshmindideas_com_blog_social-media-marketing-for-ayurveda-clinic_.txt
+|   |   |   |   |-- freshmindideas_com_blog_social-media-marketing-for-ayurveda-clinic__?~?text_Amid_an_ayurvedic_healthcare_decision_cycle.txt
+|   |   |   |   |-- freshmindideas_com_blog_social-media-marketing-for-ayurveda-clinic__?~?text_Conversations_and_behavior_change_are_encouraged.txt
+|   |   |   |   |-- freshmindideas_com_blog_social-media-marketing-for-ayurveda-clinic__?~?text_In_a_world_where_social_media_activity_is.txt
+|   |   |   |   |-- freshmindideas_com_blog_social-media-marketing-for-ayurveda-clinic__?~?text_In_addition_to_social_media_becoming_the.txt
+|   |   |   |   |-- freshmindideas_com_blog_social-media-marketing-for-ayurveda-clinic__?~?text_In_an_ayurvedic_healthcare_marketer’s_toolkit,.txt
+|   |   |   |   |-- freshmindideas_com_blog_socialmedia-marketing-for-ayurvedic-clinic_.txt
+|   |   |   |   |-- freshmindideas_com_our-services_digital-strategy_.txt
+|   |   |   |   |-- government_economictimes_indiatimes_com_news_governance.txt
+|   |   |   |   |-- government_economictimes_indiatimes_com_news_governance_ayurveda-boosting-global-health-through-traditional-systems-of-healing-fitness-diet_109700345.txt
+|   |   |   |   |-- government_economictimes_indiatimes_com_news_governance_utm_source_main_menu2_utm_medium_newsDetail.txt
+|   |   |   |   |-- government_economictimes_indiatimes_com_tag_interview_utm_source_main_menu2_utm_medium_newsDetail.txt
+|   |   |   |   |-- harivihar_com_.txt
+|   |   |   |   |-- heal_me_articles_ayurveda-for-healthy-sleep.txt
+|   |   |   |   |-- health_clevelandclinic_org_7-mediterranean-diet-recipes-to-fuel-your-healthy-lifestyle_.txt
+|   |   |   |   |-- health_clevelandclinic_org_7-reasons-to-start-your-day-with-lemon-water-infographic_.txt
+|   |   |   |   |-- health_clevelandclinic_org_chinese-medicine_.txt
+|   |   |   |   |-- health_clevelandclinic_org_complementary-alternative-medicine.txt
+|   |   |   |   |-- health_clevelandclinic_org_how-to-meditate-and-top-benefits_.txt
+|   |   |   |   |-- health_clevelandclinic_org_how-to-start-a-self-care-routine_.txt
+|   |   |   |   |-- health_clevelandclinic_org_is-colloidal-silver-safe.txt
+|   |   |   |   |-- health_clevelandclinic_org_turmeric-health-benefits_.txt
+|   |   |   |   |-- health_clevelandclinic_org_what-is-ashwagandha_.txt
+|   |   |   |   |-- health_clevelandclinic_org_what-is-ayurveda.txt
+|   |   |   |   |-- health_clevelandclinic_org_what-is-ayurveda_.txt
+|   |   |   |   |-- health_clevelandclinic_org_your-complete-guide-to-sleep_.txt
+|   |   |   |   |-- health_mulaintegrative_com_.txt
+|   |   |   |   |-- hindawi_academia_edu_LoutfyMadkour.txt
+|   |   |   |   |-- ifpindia_academia_edu_Departments_Department_of_Indology_Documents.txt
+|   |   |   |   |-- iitk_academia_edu_YashowantaNMohapatra.txt
+|   |   |   |   |-- ijam_co_in_index_php_ijam_about_submissions_authorGuidelines.txt
+|   |   |   |   |-- ijam_co_in_index_php_ijam_about_submissions_onlineSubmissions.txt
+|   |   |   |   |-- ijraps_in_index_php_ijraps_about.txt
+|   |   |   |   |-- ijraps_in_index_php_ijraps_article_view_27.txt
+|   |   |   |   |-- independent_academia_edu_ijprs.txt
+|   |   |   |   |-- independent_academia_edu_IsaBertling.txt
+|   |   |   |   |-- independent_academia_edu_LjiljanaPrimorac.txt
+|   |   |   |   |-- independent_academia_edu_NaiphinichKotchabhakdi.txt
+|   |   |   |   |-- independent_academia_edu_RGovindReddy.txt
+|   |   |   |   |-- independent_academia_edu_rodopfister.txt
+|   |   |   |   |-- independent_academia_edu_ShaunRamsden.txt
+|   |   |   |   |-- independent_academia_edu_WellingtonMoura23.txt
+|   |   |   |   |-- indiagardening_com_about-us_.txt
+|   |   |   |   |-- indiagardening_com_a-little-more-than-gardening_giloy-health-benefits-of-heart-leaved-moonseed_.txt
+|   |   |   |   |-- indiagardening_com_best-ayurvedic-plants-to-grow-in-india_.txt
+|   |   |   |   |-- indianexpress_com_about_ayurveda_.txt
+|   |   |   |   |-- indianexpress_com_about_medicinal-plants_.txt
+|   |   |   |   |-- indianexpress_com_article_lifestyle_health_flower-power-these-seven-blooms-hold-great-medicinal-importance-hibiscus-rose-jasmine-lotus-7336667_.txt
+|   |   |   |   |-- indianexpress_com_article_lifestyle_health_want-healthy-lungs-try-these-yoga-asanas-and-breathing-techniques-7305654_.txt
+|   |   |   |   |-- innsofaurora_com_.txt
+|   |   |   |   |-- insighttimer_com_blog_ayurvedic-lifestyle-caring-for-the-planet_.txt
+|   |   |   |   |-- iscte-iul_academia_edu_DanielaBevilacqua.txt
+|   |   |   |   |-- isha_sadhguru_org_in_en.txt
+|   |   |   |   |-- isha_sadhguru_org_linga-bhairavi_.txt
+|   |   |   |   |-- isha_sadhguru_org_mahashivratri_.txt
+|   |   |   |   |-- isha_sadhguru_org_other-offerings_work-beyond-stress_.txt
+|   |   |   |   |-- isha_sadhguru_org_yoga.txt
+|   |   |   |   |-- isha_sadhguru_org_yoga_.txt
+|   |   |   |   |-- ishahomeschool_org_.txt
+|   |   |   |   |-- iucn_academia_edu_ThomasBrooks.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_about.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1326.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1334.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1339.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1342.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1345.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1346.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1347.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1350.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_article_view_1351.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_gateway_plugin_AnnouncementFeedGatewayPlugin_atom.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_gateway_plugin_AnnouncementFeedGatewayPlugin_rss.txt
+|   |   |   |   |-- jahm_co_in_index_php_jahm_gateway_plugin_AnnouncementFeedGatewayPlugin_rss2.txt
+|   |   |   |   |-- jivagram_in_.txt
+|   |   |   |   |-- katetowell_com_.txt
+|   |   |   |   |-- katetowell_com_2019_11_3-simple-ways-to-source-more-energy-with-ayurveda_.txt
+|   |   |   |   |-- kripalu_org_.txt
+|   |   |   |   |-- kripalu_org_presenters-programs_ayurveda-and-mind-3-part-series.txt
+|   |   |   |   |-- kripalu_org_resources_ayurveda-and-mental-health.txt
+|   |   |   |   |-- kripalu_org_resources_eight-ayurveda-tips-weight-loss.txt
+|   |   |   |   |-- kripalu_org_schools_ayurveda_200-hour-foundations-ayurveda.txt
+|   |   |   |   |-- kripalu_org_schools_ayurveda_300-hour-ayurvedic-yoga-teacher-training.txt
+|   |   |   |   |-- kripalu_org_schools_yoga_300-hour-yoga-teacher-training.txt
+|   |   |   |   |-- link_springer_com_10_1007_978-3-031-18377-5_35_fromPaywallRec_true.txt
+|   |   |   |   |-- link_springer_com_10_1007_978-981-16-6913-2_32_fromPaywallRec_true.txt
+|   |   |   |   |-- link_springer_com_10_1007_s10661-019-8027-6_fromPaywallRec_true.txt
+|   |   |   |   |-- link_springer_com_10_1007_s10661-022-09871-3_fromPaywallRec_true.txt
+|   |   |   |   |-- link_springer_com_10_1007_s10845-018-1433-8_fromPaywallRec_false.txt
+|   |   |   |   |-- link_springer_com_10_1007_s11069-018-3304-1_fromPaywallRec_true.txt
+|   |   |   |   |-- link_springer_com_10_1007_s11274-016-2137-x_fromPaywallRec_false.txt
+|   |   |   |   |-- link_springer_com_10_1007_s12602-024-10279-3_fromPaywallRec_false.txt
+|   |   |   |   |-- link_springer_com_10_1007_s40726-022-00230-x_fromPaywallRec_false.txt
+|   |   |   |   |-- link_springer_com_10_1186_s42779-019-0016-4_fromPaywallRec_true.txt
+|   |   |   |   |-- link_springer_com_article_10_1007_s10499-023-01261-x.txt
+|   |   |   |   |-- link_springer_com_article_10_1007_s40263-022-00901-9.txt
+|   |   |   |   |-- link_springer_com_article_10_1007_s41660-021-00194-3.txt
+|   |   |   |   |-- link_springer_com_chapter_10_1007_978-3-030-30730-1_45.txt
+|   |   |   |   |-- link_springer_com_chapter_10_1007_978-981-16-5281-3_4.txt
+|   |   |   |   |-- link_springer_com_content_pdf_10_1007_978-3-030-30730-1_45_pdf.txt
+|   |   |   |   |-- link_springer_com_content_pdf_10_1007_978-981-16-5281-3_4.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_978-3-030-15943-6_1.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_978-3-030-15943-6_14.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_978-3-030-15943-6_8.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_978-3-319-28383-8_5.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_978-3-319-41334-1_8.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_978-81-322-2776-2_21.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s10479-019-03157-7.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s10482-013-9954-9.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s10499-018-0249-z.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s10499-020-00575-4.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s10499-020-00630-0.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s10499-022-00946-z.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s11356-015-5898-0.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s11356-021-13148-6.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s13165-015-0115-5.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s13199-018-0580-1.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s40831-016-0087-z.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s41660-019-00082-x.txt
+|   |   |   |   |-- link_springer_com_doi_10_1007_s41660-020-00108-9.txt
+|   |   |   |   |-- liveayurprana_com.txt
+|   |   |   |   |-- liveayurprana_com_.txt
+|   |   |   |   |-- liveayurprana_com_pages_vasant-lad.txt
+|   |   |   |   |-- liveayurprana_com_pages_vasant-lad-bio.txt
+|   |   |   |   |-- livetoserve_com_au_ayurvedic-wellness-coaching_.txt
+|   |   |   |   |-- lkouniv_academia_edu_NeerjaTrivedi.txt
+|   |   |   |   |-- magazine_compareretreats_com_author_infocompareretreats-com_.txt
+|   |   |   |   |-- magazine_compareretreats_com_ayurveda-abhyanga-anti-stress-retreats-at-ananda-in-the-himalayas_.txt
+|   |   |   |   |-- magazine_compareretreats_com_best-luxury-ayurvedic-retreats-in-india_.txt
+|   |   |   |   |-- magazine_compareretreats_com_carnoustie-ayurveda-wellness-resort-overview-review_.txt
+|   |   |   |   |-- magazine_compareretreats_com_healthy-hong-kong_.txt
+|   |   |   |   |-- magazine_compareretreats_com_retreat-review-vana-india_.txt
+|   |   |   |   |-- magazine_compareretreats_com_soukya-retreat-india-review_.txt
+|   |   |   |   |-- magzinfo_com_alternative-and-traditional-medicine_.txt
+|   |   |   |   |-- magzinfo_com_trailblazers-of-ayurvedic-healing-exploring-the-legacy-of-great-practitioners_.txt
+|   |   |   |   |-- maharishi-ayurveda-in_myshopify_com_.txt
+|   |   |   |   |-- maharishiayurvedaindia_com_blogs_wellness-need_the-ayurveda-approach-to-stress-management.txt
+|   |   |   |   |-- mapi_com_blogs_articles_ayurveda-for-stress-11-ways-to-find-your-calm.txt
+|   |   |   |   |-- mapi_com_blogs_articles_ayurveda-stress-and-sleepless-nights.txt
+|   |   |   |   |-- mapi_com_blogs_articles_ten-ayurvedic-dietary-must-dos.txt
+|   |   |   |   |-- mapi_com_blogs_articles_the-ayurvedic-detox-diet.txt
+|   |   |   |   |-- mapi_com_blogs_articles_top-10-ayurvedic-tips-for-a-better-nights-sleep.txt
+|   |   |   |   |-- mapi_com_blogs_articles_understanding-the-5-subdoshas-of-vata.txt
+|   |   |   |   |-- mapi_com_blogs_recipes_nourishing-mung-dahl.txt
+|   |   |   |   |-- mapi_com_blogs_recipes_poached-pears.txt
+|   |   |   |   |-- mapi_com_products_stress-free-emotions.txt
+|   |   |   |   |-- mapi_com_products_worry-free.txt
+|   |   |   |   |-- mapi_com_products_worry-free-tea.txt
+|   |   |   |   |-- medhyaherbals_com.txt
+|   |   |   |   |-- medhyaherbals_com_adaptogens-natural-tonic-nervine_.txt
+|   |   |   |   |-- medhyaherbals_com_dark-circles-under-eyes_.txt
+|   |   |   |   |-- medhyaherbals_com_detox-liver-naturally-ayurveda_.txt
+|   |   |   |   |-- medhyaherbals_com_fibromyalgia-treatment-ayurveda_.txt
+|   |   |   |   |-- medhyaherbals_com_hormone-imbalance-symptoms_.txt
+|   |   |   |   |-- medhyaherbals_com_immune-boosting-foods-nutrients_.txt
+|   |   |   |   |-- medhyaherbals_com_insomnia-ayurveda_.txt
+|   |   |   |   |-- medhyaherbals_com_melatonin-sleep-ayurveda_.txt
+|   |   |   |   |-- medhyaherbals_com_menopause-symptoms_.txt
+|   |   |   |   |-- medhyaherbals_com_sleep-apnea-symptoms-ayurveda_.txt
+|   |   |   |   |-- medhyaherbals_com_wrinkled-skin-ayurveda_.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_chi-longevity-treating-ageing-as-a-disease-promises-age-reversal.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_destinations_india.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_dubai-hamdan-bin-rashid-cancer-hospital-announcement.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_sabah-aims-to-become-a-holistic-wellness-tourism-hub-in-asia.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_tag_india-medical-tourism.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_tag_wellness.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_tag_wellness-retreats.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_the-rise-of-ayurveda-medical-tourism-in-india.txt
+|   |   |   |   |-- medicaltravelmarket_com_news_why-early-diagnosis-for-cancer-is-critical.txt
+|   |   |   |   |-- medicine_careers360_com_articles_bams.txt
+|   |   |   |   |-- medicine_careers360_com_articles_neet.txt
+|   |   |   |   |-- medicine_careers360_com_articles_neet-pg-exam-dates.txt
+|   |   |   |   |-- medicine_careers360_com_colleges_list-of-medical-colleges-in-jodhpur.txt
+|   |   |   |   |-- medicine_careers360_com_colleges_list-of-medical-colleges-in-varanasi.txt
+|   |   |   |   |-- medicine_careers360_com_colleges_list-of-medical-colleges-in-vijayawada.txt
+|   |   |   |   |-- medlineplus_gov_definitions_mineralsdefinitions_html.txt
+|   |   |   |   |-- medlineplus_gov_dietarysupplements_html.txt
+|   |   |   |   |-- medlineplus_gov_vitamins_html.txt
+|   |   |   |   |-- medlineplus_gov_whatsnew_.txt
+|   |   |   |   |-- minimalistbaker_com_easy-kitchari-instant-pot-friendly_.txt
+|   |   |   |   |-- motherofhealth_com_ayurvedic-detox-cleanse.txt
+|   |   |   |   |-- motherofhealth_com_ayurvedic-detox-cleanse_comments.txt
+|   |   |   |   |-- motherofhealth_com_holistic-learning.txt
+|   |   |   |   |-- my_clevelandclinic_org_departments_wellness_integrative_treatments-services_yoga_our-team-tab.txt
+|   |   |   |   |-- naturalhomeremedies_page.txt
+|   |   |   |   |-- naturalhomeremedies_page_.txt
+|   |   |   |   |-- naturalhomeremedies_page_alternative-medicine-articles_.txt
+|   |   |   |   |-- naturalhomeremedies_page_ayurvedic-decluttering_.txt
+|   |   |   |   |-- naturalhomeremedies_page_ayurvedic-decluttering_amp_.txt
+|   |   |   |   |-- nccih_nih_gov_health_ayurveda_introduction_htm.txt
+|   |   |   |   |-- nccih_nih_gov_health_supplements_wiseuse_htm.txt
+|   |   |   |   |-- newsinhealth_nih_gov_2021_12_do-you-need-dietary-supplements.txt
+|   |   |   |   |-- ods_od_nih_gov_factsheets_BotanicalBackground-Consumer_.txt
+|   |   |   |   |-- ods_od_nih_gov_factsheets_ExerciseAndAthleticPerformance-Consumer_.txt
+|   |   |   |   |-- ods_od_nih_gov_factsheets_MVMS-Consumer_.txt
+|   |   |   |   |-- ods_od_nih_gov_factsheets_WeightLoss-HealthProfessional_.txt
+|   |   |   |   |-- ods_od_nih_gov_factsheets_WYNTK-Consumer_.txt
+|   |   |   |   |-- oneworldayurveda_com_blog_author_zen_.txt
+|   |   |   |   |-- oneworldayurveda_com_blog_chronic-pain-and-inflammation-in-ayurveda_.txt
+|   |   |   |   |-- oneworldayurveda_com_tegallalang_.txt
+|   |   |   |   |-- open_spotify_com_show_2L3FTO3183CNEFMF9WR4Cu.txt
+|   |   |   |   |-- open_spotify_com_show_4ywO9cAMXqLeAfb6ZBruO8.txt
+|   |   |   |   |-- ovidsp_ovid_com_ovidweb_cgi_T_JS_PAGE_linkout_SEARCH_18728265_ui.txt
+|   |   |   |   |-- ovidsp_ovid_com_ovidweb_cgi_T_JS_PAGE_linkout_SEARCH_22131752_ui.txt
+|   |   |   |   |-- ovidsp_ovid_com_ovidweb_cgi_T_JS_PAGE_linkout_SEARCH_27313408_ui.txt
+|   |   |   |   |-- oxford_academia_edu_documents.txt
+|   |   |   |   |-- oxford_academia_edu_JasonBirch.txt
+|   |   |   |   |-- panchakarma_com_dayanand-ayurvedic-college-hospital-jalandhar-punjab-p-521_html.txt
+|   |   |   |   |-- pharmeasy_in__utm_source_blog_traffic_utm_medium_header_link_utm_campaign_header_link.txt
+|   |   |   |   |-- pharmeasy_in_blog_5-ayurveda-herbs-that-are-great-for-hair-growth_.txt
+|   |   |   |   |-- pharmeasy_in_blog_6-ayurvedic-science-backed-benefits-of-moringa_.txt
+|   |   |   |   |-- pharmeasy_in_blog_8-powerful-ayurvedic-herbs-with-their-great-benefits_.txt
+|   |   |   |   |-- pharmeasy_in_blog_ashwagandha-benefits-for-skin-exploring-research-backed-improvements_.txt
+|   |   |   |   |-- pharmeasy_in_blog_ayurveda-uses-benefits-side-effects-of-shilajit_.txt
+|   |   |   |   |-- pharmeasy_in_blog_does-ashwagandha-help-with-anxiety_.txt
+|   |   |   |   |-- pharmeasy_in_blog_everherb-tribulus-capsules-the-secret-to-enhanced-vitality-strength_.txt
+|   |   |   |   |-- pharmeasy_in_blog_global-handwashing-day-washing-hands-can-save-lives_.txt
+|   |   |   |   |-- pharmeasy_in_blog_health-benefits-of-neem-and-jaggery_.txt
+|   |   |   |   |-- pharmeasy_in_blog_shatavari-benefits-uses-side-effects_.txt
+|   |   |   |   |-- pharmeasy_in_diagnostics_tests_culture-stool-61.txt
+|   |   |   |   |-- pharmeasy_in_diagnostics_tests_t4-135.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_amrit-veda-tiger-king-cream-3772294.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_bajaj-almond-drops-hair-oil---100ml-36661.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_calcimax-forte-plus-strip-of-30-tablets-19501.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_charak-m2-tone-syrup-6023.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_cremaffin-constipation-relief-syrup-mixed-fruit-225ml-190721.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_dabur-hajmola-tablets-regular-120-tablets-172060.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_dr-biswas-good-health-strong-capsule-pack-of-2--3643157.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_dr-morepen-bp-one-bp-02-bp-monitor-208347.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_himalaya-ashvagandha-immunity-booster-capsules-bottle-of-60-175663.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_himalaya-florasante---20-capsules-3051833.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_lactobacil-plus-probiotic-pineapple-sachet-of-1-g-21338.txt
+|   |   |   |   |-- pharmeasy_in_health-care_products_paurush-jiwan-capsule-60-2976291.txt
+|   |   |   |   |-- pharmeasy_in_health-wellness.txt
+|   |   |   |   |-- pharmeasy_in_health-wellness_intid_blogpost_footer_11781.txt
+|   |   |   |   |-- pharmeasy_in_legal_terms-and-conditions.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_amaryl-2mg-tab-30-s-24070.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_amaryl-mv-2mg-strip-of-15-tablets-24089.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_a-to-z-woman-cap-15-s-174701.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_betadine-2-gargle-big-mint-100ml-37254.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_cardace-10mg-tab-15-s-207337.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_concor-cor-1-25mg-tablet-41906.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_cremaffin-plus-refreshing-flavour-sugar-free-emulsion-225ml-208890.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_deriva-cms-gel-11707.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_emolene-cream-100gm-10991.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_glycomet-gp-4-forte-strip-of-10-tablets-28511.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_metosartan-50mg-strip-of-10-tablets-25568.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_normoz-ds-tab-10-s-211414.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_novorapid-flexpen-inj-3ml-676.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_tacroz-forte-0-1-oint-20gm-11647.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_telista-mt-50mg-strip-of-15-tablets-209894.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_tofadoz-5mg-strip-of-10-tablets-3063052.txt
+|   |   |   |   |-- pharmeasy_in_online-medicine-order_zenoxa-450mg-tablet-14200.txt
+|   |   |   |   |-- pharmeasy_sng_link_Ahz6r_pi1w__dl_push_pharmeasy_clevertap%3A%2F%2Fdeeplink%2Farticle_details__p_article_id%3D11781__smtype_3__force_redirect_1.txt
+|   |   |   |   |-- pib_gov_in_PressReleaseIframePage_aspx_PRID_1978802.txt
+|   |   |   |   |-- pib_gov_in_PressReleaseIframePage_aspx_PRID_2021953.txt
+|   |   |   |   |-- player_fm_series_elements-of-ayurveda-podcast-2997351.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_barefoot-revolution-unleashing-natural-performance_id1402499244_i_1000652105844.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_everyday-ayurveda-and-yoga-at-hale-pule_id960924891.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_feel-better-live-more-with-dr-rangan-chatterjee_id1333552422.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_journey-through-kundalini-terror-ecstasy-and_id1402499244_i_1000644492988.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_medicine-stories_id1317478907.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_sacred-sounds-kirtan-bhakti-yoga-vijay-krishna-130_id1402499244_i_1000646259595.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_super-human-intuition-reading-cycling-blindfolded-mental_id1402499244_i_1000648216027.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_the-life-stylist_id1121467751.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_the-melissa-ambrosini-show_id1196106699.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_the-vital-veda-podcast-ayurveda-holistic-health_id1402499244.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_vedic-worldview_id1215052677.txt
+|   |   |   |   |-- podcasts_apple_com_gb_podcast_what-i-learned-while-touring-australia-with-my_id1402499244_i_1000649983406.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_167-how-to-sustain-the-health-benefits-during-post_id1494199054_i_1000653507652.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_168-grace-self-acceptance-forgiveness-with-sadhvi_id1494199054_i_1000654227463.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_169-decoding-poly-cystic-ovarian-syndrome-pcos-with_id1494199054_i_1000654986302.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_170-exploring-menopause-with-pooja-ajwani_id1494199054_i_1000655727238.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_171-should-you-only-drink-hot-water-according-to-ayurveda_id1494199054_i_1000656444945.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_172-how-to-forgive-live-a-burnout-free-judgement_id1494199054_i_1000657223043.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_ayurvedic-healing-beyond_id1494199054.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_elements-of-ayurveda-podcast_id1268442696.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_feel-better-live-more-with-dr-rangan-chatterjee_id1333552422.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_into-you-wellness_id1542472141.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_the-doctors-farmacy-with-mark-hyman-m-d_id1382804627.txt
+|   |   |   |   |-- podcasts_apple_com_us_podcast_the-simple-ayurveda-podcast_id1436672214_ls_1.txt
+|   |   |   |   |-- podcasts_google_com_feed_aHR0cDovL2VsZW1lbnRzb2ZheXVydmVkYS5saWJzeW4uY29tL3Jzcw.txt
+|   |   |   |   |-- podcasts_google_com_feed_aHR0cHM6Ly9lbGVtZW50c29mYXl1cnZlZGEubGlic3luLmNvbS9yc3M.txt
+|   |   |   |   |-- policylabs_frontiersin_org.txt
+|   |   |   |   |-- policylabs_frontiersin_org_.txt
+|   |   |   |   |-- pranashanti_com_.txt
+|   |   |   |   |-- pranashanti_com_author_devinder_.txt
+|   |   |   |   |-- pranashanti_com_benefits-and-bliss-of-hair-and-scalp-massage_.txt
+|   |   |   |   |-- pranashanti_com_benefits-and-bliss-of-hair-and-scalp-massage__respond.txt
+|   |   |   |   |-- pressoffice_frontiersin_org_.txt
+|   |   |   |   |-- programs_theshaktischool_com_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_11253415.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_18047449_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_18728265.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_18728265_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_19233493_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_19633611_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_19724266_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_20361714_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_21547047_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_21760690_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_22131752.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_22557473.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_22864077_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_23320031_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_23333908.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_23333908_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_23354535_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_23439798_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_24397541_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_25490697_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_25522674_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_26728196_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_27066472.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_27066472_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_27117114_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_27313408_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_27633405_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_27803728_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_27912958_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_28696777_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_28725629_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_29210124.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_29210124_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_29277366_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_29528276_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_29642958_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_29770466_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_29898883_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_30117204_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_30463324_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_30716389_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_30841457_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_31110420_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_31148890_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_31622587_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_31703341_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_31831961_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32046246_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32088363_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32226684_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32242751_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32486519_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32727092_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32857308_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32955913_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_32981501_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_33013406_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_33275529_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_33429835_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_33465446_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_33831467_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_33917843_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_33936244_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_34254920_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_34371114_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_34441940_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_34471640_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_34666973_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_34754179_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_34845411_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_34978226_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_35237422.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_35237422_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_35581106_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_35605740_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_35692138_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_35807419_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_36171802_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_36181264_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_36267759_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_36385888_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_37063285_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_37089709_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_37106820_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_37240430_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_37323050_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_37958031_.txt
+|   |   |   |   |-- pubmed_ncbi_nlm_nih_gov_help__using-mesh-database.txt
+|   |   |   |   |-- pubs_nmsu_edu__h_H173_.txt
+|   |   |   |   |-- rahaayurveda_wordpress_com_2024_03_07_the-best-ayurvedic-remedies-for-stress-management_.txt
+|   |   |   |   |-- rightasrain_uwmedicine_org_mind_mental-health_resilience-after-pandemic.txt
+|   |   |   |   |-- rockholm_com_.txt
+|   |   |   |   |-- saatwika_in_.txt
+|   |   |   |   |-- saatwika_in_ayurvedic-diet-plan-for-weight-loss_.txt
+|   |   |   |   |-- saatwika_in_best-breakfast-according-to-ayurveda_.txt
+|   |   |   |   |-- saatwika_in_best-time-for-dinner-according-to-ayurveda_.txt
+|   |   |   |   |-- saatwika_in_category_diet_.txt
+|   |   |   |   |-- saatwika_in_mindfulness-eating-facts-and-benefits_.txt
+|   |   |   |   |-- saatwika_in_myths-and-facts-about-incompatible-food-combinations-in-ayurveda_.txt
+|   |   |   |   |-- saatwika_in_three-body-types-according-to-ayurveda_.txt
+|   |   |   |   |-- saatwika_in_virechana-treatment-in-ayurveda_.txt
+|   |   |   |   |-- sandesha_sivanandayoga_org_.txt
+|   |   |   |   |-- sandesha_sivanandayoga_org_teachings_.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup__title_Application%20of%20bioactive%20compounds%20from%20Scutellaria%20in%20neurologic%20disorders_pages_79-94_publication_year_2016_author_Hussain%2CF_author_Mittal%2CS_author_Joshee%2CN_author_Parajuli%2CP.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup__title_Ayurveda%20in%20Argentina%20and%20other%20Latin%20American%20countries_journal_J%20Ayurveda%20Integr%20Med_volume_1_issue_3_publication_year_2010_author_Berra%2CJL_author_Molho%2CR.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup__title_Ayurveda%3A%20nature%E2%80%99s%20medicine_publication_year_2012_author_Frawley%2CD_author_Ranade%2CS.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup__title_The%20European%20academy%20of%20Ayurveda%3A%2020%20years%20of%20Ayurvedic%20education%20in%20Germany_journal_Anc%20Sci%20Life_volume_32_issue_1_pages_63-65_publication_year_2012_author_Rosenberg%2CM.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup_title_Ayurgenomics?+a+new+approach+in+personalized+and+preventive+medicine_author_M_+Mukerji_author_B_+Prasher_publication_year_2011_volume_77.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup_title_Ayurveda+and+natural+products+drug+discovery_author_B_+Patwardhan_author_A_+D_+B_+Vaidya_author_M_+Chorghade_journal_Curr+Sci_publication_year_2004_volume_86_pages_789–99.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup_title_Ayurveda+research?+ontological+challenges_author_J_+Nayak_journal_J+Ayurveda+Integr+Med_publication_year_2012_volume_3_pages_17–20_doi_10_4103_0975-9476_93942_pmid_22529675.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup_title_Convalescent+Food+Practices+in+Ayurveda+in+‘Ayurvedic+Science+of+Food+and+Nutrition_author_S_+Rastogi_author_P_+Chaudhari_publication_year_2014_pages_67–80.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup_title_Establishing+the+scientific+validity+of+Tridosha_author_A_+Hankey_journal_Anc+Sci+Life_publication_year_2010_volume_29_pages_6–18.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup_title_Exploring+issues+in+the+development+of+ayurvedic+research+methodology_author_R_+H_+Singh_journal_J+Ayurveda+Integr+Med_publication_year_2010_volume_1_pages_91–5_doi_10_4103_0975-9476_65067_pmid_21836794.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup_title_Insights+into+ayurvedic+biology+–+a+conversation+with+Professor+M_S_+Valiathan_author_K_+Joshi_journal_J+Ayurveda+Integr+Med_publication_year_2012_volume_3_pages_226–9_doi_10_4103_0975-9476_104450.txt
+|   |   |   |   |-- scholar_google_com_scholar_lookup_title_Towards+Ayurvedic+Biology?+A+Decadal+Vision+Document-2006_author_M_+S_+Valiathan_publication_year_2006.txt
+|   |   |   |   |-- scite_ai_reports_27066472.txt
+|   |   |   |   |-- scite_ai_reports_27313408.txt
+|   |   |   |   |-- scite_ai_reports_28696777.txt
+|   |   |   |   |-- shuddhi_com.txt
+|   |   |   |   |-- simple_wikipedia_org_w_index_php_title_Ayurveda_action_edit.txt
+|   |   |   |   |-- simple_wikipedia_org_w_index_php_title_Ayurveda_oldid_9481804.txt
+|   |   |   |   |-- simple_wikipedia_org_w_index_php_title_Template?Pseudoscience_action_edit.txt
+|   |   |   |   |-- simple_wikipedia_org_w_index_php_title_Template?Pseudoscience_oldid_9467170.txt
+|   |   |   |   |-- simple_wikipedia_org_wiki_Ayurveda.txt
+|   |   |   |   |-- simple_wikipedia_org_wiki_Template?Pseudoscience.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_250-modern-science-meets-ayurveda-with-dr-john-douillard.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_250-modern-science-meets-ayurveda-with-dr-john-douillard_comments.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_251-simple-practices-that-add-up-to-a-life-of-dharma-with-richard-masla.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_251-simple-practices-that-add-up-to-a-life-of-dharma-with-richard-masla_comments.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_253-whole-and-integrated-instead-of-happy-and-healthy.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_253-whole-and-integrated-instead-of-happy-and-healthy_comments.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_254-the-heros-journey-rewiring-patterns.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_254-the-heros-journey-rewiring-patterns_comments.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_navigating-liminal-spaces-the-deep-work-of-rest-and-digest.txt
+|   |   |   |   |-- simpleayurveda_libsyn_com_navigating-liminal-spaces-the-deep-work-of-rest-and-digest_comments.txt
+|   |   |   |   |-- sivananda_org_in_chennai_.txt
+|   |   |   |   |-- sivananda_org_in_chennai_who-we-are_.txt
+|   |   |   |   |-- sleep_biomedcentral_com_articles_10_1186_s41606-017-0009-4.txt
+|   |   |   |   |-- somatheeram_in_.txt
+|   |   |   |   |-- somatheeram_org_en_.txt
+|   |   |   |   |-- somatheeram_org_en__gad_source_1_gclid_Cj0KCQjwlN6wBhCcARIsAKZvD5hAsO2f8EBHjG21x8kYn5BUQfP7w5JWlkC8nVtqeJk91A_glf897VsaArAUEALw_wcB.txt
+|   |   |   |   |-- srisriayurvedahospital_org_3-ways-of-natures-pain-management_.txt
+|   |   |   |   |-- srisriayurvedahospital_org_8-youthful-holistic-approch-inside-out_.txt
+|   |   |   |   |-- srisriayurvedahospital_org_about_.txt
+|   |   |   |   |-- srisriayurvedahospital_org_ayurveda-effective-joint-pain-relief_.txt
+|   |   |   |   |-- store_jiva_com_products_ashwagandha-tablets_.txt
+|   |   |   |   |-- store_jiva_com_products_giloy-juice_.txt
+|   |   |   |   |-- store_jiva_com_products_honey.txt
+|   |   |   |   |-- store_jiva_com_products_jiva-a2-ghee-1000-ml_variant_45567775310116_.txt
+|   |   |   |   |-- store_jiva_com_products_pure-shilajit-capsules__.txt
+|   |   |   |   |-- store_jiva_com_products_sleep-well-120-tablets-buy-2-get-1-free_.txt
+|   |   |   |   |-- store_jiva_com_products_sugar-free-chyawanprasha.txt
+|   |   |   |   |-- su_wikipedia_org_w_index_php_title_Tatamba_action_edit.txt
+|   |   |   |   |-- su_wikipedia_org_w_index_php_title_Tatamba_oldid_488734.txt
+|   |   |   |   |-- su_wikipedia_org_wiki_Tatamba.txt
+|   |   |   |   |-- svasthvida_com_.txt
+|   |   |   |   |-- svasthvida_com_blog_.txt
+|   |   |   |   |-- svasthvida_com_services_ayurvedic-treatment-for-atherosclerosis_.txt
+|   |   |   |   |-- svasthvida_com_services_ayurvedic-treatment-for-cancer_.txt
+|   |   |   |   |-- svasthvida_tumblr_com_.txt
+|   |   |   |   |-- tdu_edu_in_.txt
+|   |   |   |   |-- telaviv_academia_edu_DavidGurwitz.txt
+|   |   |   |   |-- theayurvedaexperience_com.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_about-courses.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_a-modernica-nicumin-face-cleansing-jelly.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_a-modernica-zafaloe.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_ayuttva-nail-n-mane-ct-b.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_ayuttvas-sleep-gummies-a.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_ayuttva-thyryt__gl_1?ekdmvt?_ga?ODQ5NTEwMTgyLjE2OTIzNDIwMTY_?_ga_0BK6F6GXYF?MTY5MzU1MTkyMC42LjEuMTY5MzU1MjA4OS41OC4wLjA_.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_ayuttva-toneq.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_firm-focus-face-serum-b.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_iyura-ashwaro-brightening-body-oleator.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_iyura-balaayah-seduction.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_iyura-cleanalyn-natural-jelly-tulsi.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_iyura-keranya-pure-black-seed-potent-hair-potion-cb.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_iyura-turmerisa-a.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_lustrous-hair-and-stronger-nails-in-one-go-with-nail-n-mane.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_mother-s-day-2024.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_pages-iyura-balaayah-romance.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_valentines-day-sale-2024.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_what-is-ayurveda.txt
+|   |   |   |   |-- theayurvedaexperience_com_pages_what-is-ayurveda_?~?text_Ayurveda%20is%20one%20of%20the%20world%E2%80%99s.txt
+|   |   |   |   |-- theayurvedaexperience_com_products_balaayah-black-gram-body-booster-serenity-blend.txt
+|   |   |   |   |-- theayurvedaexperience_com_products_skinxcell-vegan-collagen-booster.txt
+|   |   |   |   |-- theelixirayurveda_com_.txt
+|   |   |   |   |-- theelixirayurveda_com_shipping_php.txt
+|   |   |   |   |-- thehealingardens_com_.txt
+|   |   |   |   |-- thehealingardens_com_testimonials_.txt
+|   |   |   |   |-- thelittleshine_com_.txt
+|   |   |   |   |-- thelittleshine_com_ayurveda-miracle-tea_.txt
+|   |   |   |   |-- thelittleshine_com_ayurveda-seeds_.txt
+|   |   |   |   |-- thelittleshine_com_ayurveda-winter-remedies_.txt
+|   |   |   |   |-- thelittleshine_com_basil-seeds-glowing-skin-healthy-hair_.txt
+|   |   |   |   |-- thelittleshine_com_coconut-hair-growth-products_.txt
+|   |   |   |   |-- thevediclife_com_.txt
+|   |   |   |   |-- thevediclife_com_courses_ayurveda-lifestyle-coach-training_.txt
+|   |   |   |   |-- thevediclife_com_courses_ayurveda-lifestyle-coach-training__current_page_2.txt
+|   |   |   |   |-- threebestrated_in_ayurvedic-clinics-in-jalandhar-pb.txt
+|   |   |   |   |-- threebestrated_in_counseling-centre-in-jalandhar-pb.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_blogs_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_blogs_author_mithun-majumdar_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_blogs_author_ram-n-kumar_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_blogs_author_varun-vashisthaa_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_blogs_voices_ayurveda-personal-care-indians-are-shifting-from-chemical-based-to-herbal-products_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_blogs_voices_india-as-the-emerging-hub-for-global-wellness-and-ayurvedic-treatment_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_blogs_voices_indias-timeless-traditions-yoga-and-ayurveda-offer-solutions-to-global-yearning-for-holistic-health-and-wellness_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_city_jaipur_ayurveda-degrees-next-big-thing-for-foreigners_articleshow_106330788_cms.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_india_govt-introduces-ayush-visa-category-for-foreigners-seeking-medical-treatment-in-india_articleshow_102378828_cms.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_readersblog_simple-ayurveda_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_readersblog_simple-ayurveda_why-ayurveda-is-so-popular-in-kerala-34580_.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_readersblog_simple-ayurveda_why-ayurveda-is-so-popular-in-kerala-34580__comments_show.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_toireporter_author-Syed-Intishab-Ali-479218394_cms.txt
+|   |   |   |   |-- timesofindia_indiatimes_com_topic_indian-medicine.txt
+|   |   |   |   |-- travel_economictimes_indiatimes_com_news_tourism_wellness_how-ayurveda-is-the-new-medical-tourism-attraction_98043429.txt
+|   |   |   |   |-- tunein_com_podcasts_Health--Wellness-Podcasts_Elements-of-Ayurveda-Podcast-p1279139_.txt
+|   |   |   |   |-- ualberta_academia_edu_documents.txt
+|   |   |   |   |-- ualberta_academia_edu_DominikWujastyk.txt
+|   |   |   |   |-- unibasel_academia_edu_MichaelHennig.txt
+|   |   |   |   |-- uni-kiel_academia_edu_ChiaraThumiger.txt
+|   |   |   |   |-- univie_academia_edu_Departments_S%C3%BCdasien_Tibet_und_Buddhismuskunde_Documents.txt
+|   |   |   |   |-- vedix_com.txt
+|   |   |   |   |-- vedix_com_blogs_articles_ayurvedic-head-massage.txt
+|   |   |   |   |-- vedix_com_blogs_articles_common-hair-problems.txt
+|   |   |   |   |-- vedix_com_blogs_articles_how-to-get-thicker-hair.txt
+|   |   |   |   |-- vedix_com_blogs_articles_seborrheic-dermatitis.txt
+|   |   |   |   |-- vedix_com_blogs_articles_shirodhara-treatment.txt
+|   |   |   |   |-- vidyaliving_com_kitchen-apothecary-ayurvedic-sleep-tonic_.txt
+|   |   |   |   |-- vikaspedia_in_health_ayush_ayurveda-1_ayurveda-based-diet-and-life-style-guidelines-for-prevention-of-cardiac-disorders_preventive-cardiology-in-ayurveda.txt
+|   |   |   |   |-- vikaspedia_in_health_ayush_ayurveda-1_ayurveda-based-dietary-guidelines-for-mental-disorders_ayurveda-based-advocacy-for-mental-health.txt
+|   |   |   |   |-- vikaspedia_in_news_ayurveda-gyan-naipunya-initiative-(agni).txt
+|   |   |   |   |-- vivanta_tajhotels_com.txt
+|   |   |   |   |-- vripress_com_index_php_AV_tabs-4.txt
+|   |   |   |   |-- web_archive_org_web_20130101092208_www_fao_org_fishery_culturedspecies_Carassius_carassius_en.txt
+|   |   |   |   |-- web_archive_org_web_20130525105020_www_growseed_org_aquaponics_html.txt
+|   |   |   |   |-- web_archive_org_web_20161210124157_en_oxforddictionaries_com_definition_Ayurveda.txt
+|   |   |   |   |-- web_archive_org_web_20180612211433_en_oxforddictionaries_com_definition_ayurveda.txt
+|   |   |   |   |-- web_archive_org_web_20220121050710_sciencebasedmedicine_org_category_basic-science_.txt
+|   |   |   |   |-- web_archive_org_web_20220121050710_sciencebasedmedicine_org_category_naturopathy_.txt
+|   |   |   |   |-- web_archive_org_web_20220121050710_sciencebasedmedicine_org_category_politics-and-regulation_.txt
+|   |   |   |   |-- web_archive_org_web_20220121062046_sciencebasedmedicine_org_antivaxxers-covid-19-vaccines-and-hacking-the-software-of-life_.txt
+|   |   |   |   |-- web_archive_org_web_20220121062046_sciencebasedmedicine_org_category_announcements_.txt
+|   |   |   |   |-- web_archive_org_web_20220121062046_sciencebasedmedicine_org_category_medical-myths_.txt
+|   |   |   |   |-- web_archive_org_web_20220121062046_sciencebasedmedicine_org_category_obstetrics-gynecology_.txt
+|   |   |   |   |-- web_archive_org_web_20220121062046_sciencebasedmedicine_org_tag_chiropractic_.txt
+|   |   |   |   |-- web_archive_org_web_20220121163737_sciencebasedmedicine_org_2021_02_.txt
+|   |   |   |   |-- web_archive_org_web_20220121163737_sciencebasedmedicine_org_2021_06_.txt
+|   |   |   |   |-- web_archive_org_web_20220121163737_sciencebasedmedicine_org_about-science-based-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220121163737_sciencebasedmedicine_org_open-letter-2_.txt
+|   |   |   |   |-- web_archive_org_web_20220121163737_sciencebasedmedicine_org_the-misinformation-dilemma_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_2021_02_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_2021_12_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_category_book-review_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_category_epidemiology-2_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_category_homeopathy_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_category_medical-ethics_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_category_politics-and-regulation_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_editorial-staff_kimball-c-atwood-iv-md-associate-editor_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_submission-guidelines_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_tag_covid-19_.txt
+|   |   |   |   |-- web_archive_org_web_20220124125645_sciencebasedmedicine_org_tag_vaccines_.txt
+|   |   |   |   |-- web_archive_org_web_20220126023142_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220126040649_sciencebasedmedicine_org_2022_01_.txt
+|   |   |   |   |-- web_archive_org_web_20220126040649_sciencebasedmedicine_org_category_book-review_.txt
+|   |   |   |   |-- web_archive_org_web_20220126040649_sciencebasedmedicine_org_category_critical-thinking_.txt
+|   |   |   |   |-- web_archive_org_web_20220126040649_sciencebasedmedicine_org_category_naturopathy_.txt
+|   |   |   |   |-- web_archive_org_web_20220126040649_sciencebasedmedicine_org_editorial-staff_steven-p-novella-md-founder-and-editor_.txt
+|   |   |   |   |-- web_archive_org_web_20220126040649_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_about-science-based-medicine_website-terms-of-use_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_a-good-book_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_category_ophthalmology_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_category_science-and-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_contributors_scott-gavura-bscphm-mba-rph_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_tag_acupuncture_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_tag_autism_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_tag_complementary-and-alternative-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_sciencebasedmedicine_org_tag_food-and-drug-administration_.txt
+|   |   |   |   |-- web_archive_org_web_20220129024811_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220317202226_sciencebasedmedicine_org_category_clinical-trials_.txt
+|   |   |   |   |-- web_archive_org_web_20220317202226_sciencebasedmedicine_org_category_neurosciencemental-health_.txt
+|   |   |   |   |-- web_archive_org_web_20220317202226_sciencebasedmedicine_org_category_politics-and-regulation_.txt
+|   |   |   |   |-- web_archive_org_web_20220317202226_sciencebasedmedicine_org_category_vaccines_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001635_sciencebasedmedicine_org_author_david-gorski_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001635_sciencebasedmedicine_org_author_mark-crislip_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001635_sciencebasedmedicine_org_category_pharmaceuticals_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001635_sciencebasedmedicine_org_reference_vaccines-and-autism_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001635_sciencebasedmedicine_org_tag_complementary-and-alternative-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001635_sciencebasedmedicine_org_the-return-of-the-revenge-of-covid-19-mrna-vaccines-permanently-alter-your-dna-and-lab-leak_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001636_sciencebasedmedicine_org_2021_12_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001636_sciencebasedmedicine_org_category_cancer-cures_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001636_sciencebasedmedicine_org_category_medical-academia_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001636_sciencebasedmedicine_org_eat-for-life-joel-fuhrmans-nutritarian-diet_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001636_sciencebasedmedicine_org_tag_complementary-and-alternative-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001636_sciencebasedmedicine_org_tag_food-and-drug-administration_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001636_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001638_sciencebasedmedicine_org_about-science-based-medicine_website-terms-of-use_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001638_sciencebasedmedicine_org_category_chronic-fatigue_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001638_sciencebasedmedicine_org_category_science-and-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001638_sciencebasedmedicine_org_editorial-staff_david-h-gorski-md-phd-managing-editor_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001638_sciencebasedmedicine_org_mayim-bialiks-neuriva-commercials-make-questionable-claims_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001638_sciencebasedmedicine_org_neurological-manifestations-of-covid_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001638_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001647_sciencebasedmedicine_org_2021_10_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001647_sciencebasedmedicine_org_about-science-based-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001647_sciencebasedmedicine_org_category_science-and-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001647_sciencebasedmedicine_org_contributors_scott-gavura-bscphm-mba-rph_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001647_sciencebasedmedicine_org_reference_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001647_sciencebasedmedicine_org_submission-guidelines_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_2021_05_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_2021_06_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_2022_03_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_category_announcements_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_category_basic-science_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_category_book-review_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_category_herbs-supplements_page_2_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_category_medical-ethics_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_category_naturopathy_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_contributors_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001705_sciencebasedmedicine_org_tag_naturopathy_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_sciencebasedmedicine_org_author_mark-crislip_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_sciencebasedmedicine_org_category_chiropractic_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_sciencebasedmedicine_org_category_legal_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_sciencebasedmedicine_org_category_neurosciencemental-health_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_sciencebasedmedicine_org_category_nutrition_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_sciencebasedmedicine_org_no-purell-does-not-breed-super-anything_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_sciencebasedmedicine_org_tag_covid-19-vaccine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_sciencebasedmedicine_org_test-2_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001715_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001758_sciencebasedmedicine_org_2021_04_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001758_sciencebasedmedicine_org_2021_07_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001758_sciencebasedmedicine_org_tag_alternative-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001758_sciencebasedmedicine_org_tag_integrative-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001758_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001809_sciencebasedmedicine_org_category_herbs-supplements_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001809_sciencebasedmedicine_org_category_history_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001809_sciencebasedmedicine_org_category_medical-ethics_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001809_sciencebasedmedicine_org_category_neurosciencemental-health_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001809_sciencebasedmedicine_org_editorial-staff_.txt
+|   |   |   |   |-- web_archive_org_web_20220320001809_sciencebasedmedicine_org_reference_.txt
+|   |   |   |   |-- web_archive_org_web_20220320004331_sciencebasedmedicine_org_category_herbs-supplements_.txt
+|   |   |   |   |-- web_archive_org_web_20220320004331_sciencebasedmedicine_org_category_science-and-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220320004331_sciencebasedmedicine_org_tag_autism_.txt
+|   |   |   |   |-- web_archive_org_web_20220320004331_sciencebasedmedicine_org_tag_cancer_.txt
+|   |   |   |   |-- web_archive_org_web_20220320004331_sciencebasedmedicine_org_tag_homeopathy_.txt
+|   |   |   |   |-- web_archive_org_web_20220320004331_sciencebasedmedicine_org_tag_vaccines_.txt
+|   |   |   |   |-- web_archive_org_web_20220320004331_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220327035944_sciencebasedmedicine_org_ayurvedic-practitioners-push-licensing-in-colorado_.txt
+|   |   |   |   |-- web_archive_org_web_20220327035944_sciencebasedmedicine_org_category_book-review_.txt
+|   |   |   |   |-- web_archive_org_web_20220327035944_sciencebasedmedicine_org_category_evolution-and-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220327035944_sciencebasedmedicine_org_category_health-fraud_.txt
+|   |   |   |   |-- web_archive_org_web_20220327035944_sciencebasedmedicine_org_category_veterinary-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220327035944_sciencebasedmedicine_org_tag_legislative-alchemy_.txt
+|   |   |   |   |-- web_archive_org_web_20220327035944_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_about-science-based-medicine_website-terms-of-use_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_acupuncture_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_cancer-cures_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_chiropractic_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_clinical-trials_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_health-fraud_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_homeopathy_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_politics-and-regulation_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_public-health_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_science-and-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_science-and-the-media_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_category_vaccines_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_sciencebasedmedicine_org_page_413_.txt
+|   |   |   |   |-- web_archive_org_web_20220329045837_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220409231005_sciencebasedmedicine_org_category_science-and-medicine_.txt
+|   |   |   |   |-- web_archive_org_web_20220409231005_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220504144750_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20220504144750_sciencebasedmedicine_org_category_naturopathy_.txt
+|   |   |   |   |-- web_archive_org_web_20220504144750_sciencebasedmedicine_org_category_ophthalmology_.txt
+|   |   |   |   |-- web_archive_org_web_20220504144750_sciencebasedmedicine_org_tag_acupuncture_.txt
+|   |   |   |   |-- web_archive_org_web_20220504144750_sciencebasedmedicine_org_tag_antivaccine_.txt
+|   |   |   |   |-- web_archive_org_web_20220504144750_sciencebasedmedicine_org_tag_covid-19_.txt
+|   |   |   |   |-- web_archive_org_web_20220504144750_www_sciencebasedmedicine_org_.txt
+|   |   |   |   |-- web_archive_org_web_20221226202912_epa_academia_edu_AntonyWilliams_f_ri_523.txt
+|   |   |   |   |-- web_archive_org_web_20221226202912_independent_academia_edu_PauloCezarVieira_f_ri_523.txt
+|   |   |   |   |-- web_archive_org_web_20221226202912_www_academia_edu_Documents_in_Chemicals_f_ri_523.txt
+|   |   |   |   |-- web_archive_org_web_20221226202912_www_academia_edu_Documents_in_Cosmetics_and_Fragrance_Marketing_f_ri_523.txt
+|   |   |   |   |-- web_archive_org_web_20221226202912_www_academia_edu_Documents_in_Education_f_ri_523.txt
+|   |   |   |   |-- web_archive_org_web_20221226202912_www_academia_edu_Documents_in_Illustrations_f_ri_523.txt
+|   |   |   |   |-- web_archive_org_web_20221226202912_www_academia_edu_Documents_in_Makeup_and_Cosmetics_f_ri_523.txt
+|   |   |   |   |-- web_archive_org_web_20221226231657_www_academia_edu_Documents_in_Chemistry.txt
+|   |   |   |   |-- web_archive_org_web_20221226231657_www_academia_edu_Documents_in_Earth_Sciences.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_independent_academia_edu_MarcAugsburger_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_independent_academia_edu_MohsenPaulSarfarazi_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_uniroma1_academia_edu_DonatellaMagri_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_74337592_Evaluating_agarwood_products_for_2_2_phenylethyl_chromones_using_direct_analysis_in_real_time_time_of_flight_mass_spectrometry_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Chemistry_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Environmental_Change_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Evolutionary_Biology_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Evolutionary_Psychology_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Flavonoids_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Forensic_Medicine_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Geophysics.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Human_Evolution_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Hydrogeology_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Sedimentology.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Structural_Geology.txt
+|   |   |   |   |-- web_archive_org_web_20221227011703_www_academia_edu_Documents_in_Thymelaeaceae_f_ri_400.txt
+|   |   |   |   |-- web_archive_org_web_20230415232626_univie_academia_edu_AndreyKlebanov.txt
+|   |   |   |   |-- web_archive_org_web_20230415232626_www_academia_edu_56668282.txt
+|   |   |   |   |-- wp_insighttimer_com_blog_ayurveda-weight-loss-obesity_.txt
+|   |   |   |   |-- wp_insighttimer_com_blog_category_mental-health-wellbeing_.txt
+|   |   |   |   |-- wp_insighttimer_com_blog_how-to-calm-anxiety-at-night_.txt
+|   |   |   |   |-- www_academia_edu_102362544_Estimating_wolf_abundance_with_unverified_methods.txt
+|   |   |   |   |-- www_academia_edu_102860781_Yoga_and_Ayurvedic_Medicine_in_South_Asia_https_comparative_guts_net_ayurvedic_medicine_.txt
+|   |   |   |   |-- www_academia_edu_10300675_Yoga_in_the_Mah%C4%81bh%C4%81rata_Yoga_The_Indian_tradition_ed_by_Ian_Whicher_and_David_Carpenter_RoutledgeCurzon_London_and_New_York_2003_13_24.txt
+|   |   |   |   |-- www_academia_edu_107995394_The_cell_as_secret_agent_autonomy_and_intelligence_of_the_living_cell_driving_force_of_development.txt
+|   |   |   |   |-- www_academia_edu_109204452_Population_biology_of_European_hake_Merluccius_merluccius_Linnaeus_1758_in_Greece.txt
+|   |   |   |   |-- www_academia_edu_114052544_The_Amaraugha_and_Amaraughaprabodha_of_Gorak%E1%B9%A3an%C4%81tha_The_Genesis_of_Ha%E1%B9%ADha_and_R%C4%81jayoga.txt
+|   |   |   |   |-- www_academia_edu_11506600_Ayurvedic_Education.txt
+|   |   |   |   |-- www_academia_edu_117962878_Comparative_Guts_Yoga_and_Ayurvedic_Medicine_in_South_Asia.txt
+|   |   |   |   |-- www_academia_edu_118054349_PFISTER_Rodo_2024_The_Body_Maps_of_Master_Yan_Luo.txt
+|   |   |   |   |-- www_academia_edu_13901665_CHEMICAL_AND_MINERAL_COMPOSITIONS_OF_WATER_EXTRACTS_OF_ZOBO_Hibiscus_sabdariffa_.txt
+|   |   |   |   |-- www_academia_edu_1442961_A_Theoretical_Vignette_on_the_Postulated_Effects_of_a_Simple_Drug_by_Chen_Shiduo_1627_1707_Japanese_Sweet_Flag_the_opening_of_the_heart_orifices_and_forgetfulness.txt
+|   |   |   |   |-- www_academia_edu_14723903_Metallurgical_Factors_Affecting_Corrosion_in_Petroleum_and_Chemical_Industries.txt
+|   |   |   |   |-- www_academia_edu_1658865_No_Nature_No_Culture_The_Sanskrit_Case.txt
+|   |   |   |   |-- www_academia_edu_1688505_Medical_Error_and_Medical_Truth_overheads.txt
+|   |   |   |   |-- www_academia_edu_171753_Attitudes_towards_laughter_and_euphoria_in_medieval_Chinese_Daoist_texts.txt
+|   |   |   |   |-- www_academia_edu_233547_.txt
+|   |   |   |   |-- www_academia_edu_233547_Phosphenes_and_Inner_Light_Experiences_in_Medieval_Chinese_Psychophysical_Techniques_An_Exploration.txt
+|   |   |   |   |-- www_academia_edu_25130842_The_Yamas_and_Niyamas_Part_2_Medieval_and_Modern_Views.txt
+|   |   |   |   |-- www_academia_edu_25476431_The_Misfortunes_of_Sam%C4%81dhi.txt
+|   |   |   |   |-- www_academia_edu_25517181_Some_Problematic_Yoga_Sutras_and_their_Buddhist_Background.txt
+|   |   |   |   |-- www_academia_edu_26575865_Review_on_the_book_Bodies_in_Balance_The_Art_of_Tibetan_Medicine_Ed_by_Theresia_Hofer_Rubin_Museum_of_Art_New_York_and_University_of_Washington_Press_Seattle_and_London_2014.txt
+|   |   |   |   |-- www_academia_edu_30511989_Chemical_Constituents_of_Agarwood_Originating_from_the_Endemic_Genus_Aquilaria_Plants.txt
+|   |   |   |   |-- www_academia_edu_31147775_Meditationsgeschichte_1_Der_Meditationsraum_und_seine_Ausstattung_Die_K%C3%B6rperkarten_von_Meister_Yan_Luo_wohl_aus_dem_sp%C3%A4ten_10_Jh_u_Z_.txt
+|   |   |   |   |-- www_academia_edu_31147913_Meditationsgeschichte_2_Herrn_Chens_Unterweisungen_%C3%BCber_den_Inneren_Zinnober_Ein_Meisterwerk_der_physiologischen_Alchemie_aus_dem_China_des_11_Jahrhunderts.txt
+|   |   |   |   |-- www_academia_edu_31943018_Is_effort_required_to_practice_Yoga_postures_OHP_slides.txt
+|   |   |   |   |-- www_academia_edu_3216968_The_Path_to_Liberation_through_Yogic_Mindfulness_in_Early_Ayurveda.txt
+|   |   |   |   |-- www_academia_edu_32526732_himalyan_yog_sansthan_offering_kundalini_yoga_BOOK_pdf.txt
+|   |   |   |   |-- www_academia_edu_32937575_The_Secret_Doctrine_Volume_IV_The_Nature_of_Everything.txt
+|   |   |   |   |-- www_academia_edu_34180035_What_is_vim%C4%81na_in_the_Compendium_of_Caraka_ICTAM_6_12_August_2017_Kiel.txt
+|   |   |   |   |-- www_academia_edu_34602714_Fluent_Bodies_Ayurvedic_Remedies_for_Postcolonial_Imbalance_Chapter_One_Re_inventing_Ayurveda.txt
+|   |   |   |   |-- www_academia_edu_34613361_Healthcare_the_Ayurvedic_way.txt
+|   |   |   |   |-- www_academia_edu_34791044_The_Bakhshali_Manuscript_A_Response_to_the_Bodleian_Librarys_Radiocarbon_Dating.txt
+|   |   |   |   |-- www_academia_edu_36234268_How_to_Learn_from_a_Yoga_Injury_Greg_Bogart_Yoga_Journal_pdf.txt
+|   |   |   |   |-- www_academia_edu_36630924_Ayurveda_and_Plant_based_Interventions_for_Cancer_Management_A_Systematic_Review.txt
+|   |   |   |   |-- www_academia_edu_37739461_A_Review_on_Concept_of_Pain_with_Its_Management_An_Ayurvedic_Approach.txt
+|   |   |   |   |-- www_academia_edu_38364663_%C5%9Ar%C4%AB_Sv%C4%81m%C4%AB_K%E1%B9%9B%E1%B9%A3n%C4%81nanda_e_il_Sistema_dello_Yoga.txt
+|   |   |   |   |-- www_academia_edu_3857598_Revisiting_special_relativity_A_natural_algebraic_alternative_to_Minkowski_spacetime.txt
+|   |   |   |   |-- www_academia_edu_3885112_SCOPE_OF_AYURVEDA_IN_INTEGRATIVE_ONCOLOGY_AAM.txt
+|   |   |   |   |-- www_academia_edu_40073949_Etymological_Derivations_of_12_Surya_mantras_Used_in_Suryanamaskara.txt
+|   |   |   |   |-- www_academia_edu_4125887_Medical_Texts_and_Manuscripts_in_Indian_Cultural_History.txt
+|   |   |   |   |-- www_academia_edu_41840745_Birch_and_Singleton_HAP_JOYS_Dec.txt
+|   |   |   |   |-- www_academia_edu_44972339_2021_Yoga_and_Meditation_Traditions_in_Insular_Southeast_Asia.txt
+|   |   |   |   |-- www_academia_edu_45092865_THE_DHARMAPUTRIK%C4%80_SA%E1%B9%82HIT%C4%80_PRELIMINARY_NOTES_ON_AN_EARLY_TEXT_ON_YOGA.txt
+|   |   |   |   |-- www_academia_edu_46179367_Yoga_and_Advaita_Ved%C4%81nta_in_the_Aparok%E1%B9%A3%C4%81nubh%C5%ABti.txt
+|   |   |   |   |-- www_academia_edu_46913306_Altering_Domains_of_Yoga_An_Arcane_Discipline_or_Orthodox_Philosophy.txt
+|   |   |   |   |-- www_academia_edu_48021089_Scope_of_Ayurveda_Interventions_to_Improve_Palliative_Care_Practices_in_Terminally_Ill_Cancer_Patients.txt
+|   |   |   |   |-- www_academia_edu_492298_Review_of_Gerrit_Jan_Meulenbeld_A_History_of_Indian_Medical_Literature.txt
+|   |   |   |   |-- www_academia_edu_49848951_Francis_Zimmermann_The_jungle_and_the_aroma_of_meats_an_ecological_theme_in_Hindu_medicine_Comparative_Studies_of_Health_Systems_and_Medical_Care_20_Berkeley_University_of_California_Press_1988_8vo_pp_xxiii_254_30_00.txt
+|   |   |   |   |-- www_academia_edu_49960202_.txt
+|   |   |   |   |-- www_academia_edu_56668282.txt
+|   |   |   |   |-- www_academia_edu_56668282_Further_Insight_into_the_Role_of_Dhanvantari_the_physician_to_the_gods_in_the_Su%C5%9Brutasa%E1%B9%83hit%C4%81.txt
+|   |   |   |   |-- www_academia_edu_60162966_%E1%B8%8Calha%E1%B9%87a_and_the_Early_Nepalese_Version_of_the_Su%C5%9Brutasa%E1%B9%83hit%C4%81.txt
+|   |   |   |   |-- www_academia_edu_60195577_The_Effects_of_Yoga_Practice_on_Practitioners_Environmental_Behaviours_Sustainability.txt
+|   |   |   |   |-- www_academia_edu_67504980_Palliative_Care_of_Auto_Immune_Diseases_through_Ayurveda_with_Special_Emphasis_on_Rasaushadhi.txt
+|   |   |   |   |-- www_academia_edu_70716040_Applied_Yoga_Applications_of_Yoga_in_various_fields_of_human_activities.txt
+|   |   |   |   |-- www_academia_edu_71969543_The_Yoga_Texts_Attributed_to_Y%C4%81j%C3%B1avalkya_and_their_Remarks_on_Posture.txt
+|   |   |   |   |-- www_academia_edu_71969620_The_Evidence_for_Hospitals_in_Early_India.txt
+|   |   |   |   |-- www_academia_edu_7328123_Whats_Inside_The_Ayurvedic_Components_of_the_Body.txt
+|   |   |   |   |-- www_academia_edu_74337592_Evaluating_agarwood_products_for_2_2_phenylethyl_chromones_using_direct_analysis_in_real_time_time_of_flight_mass_spectrometry.txt
+|   |   |   |   |-- www_academia_edu_7868605_2005_Networking_Knowledge_The_Ayurvedic_Research_Work_of_the_DHIIR.txt
+|   |   |   |   |-- www_academia_edu_79676476_Baking_the_Body_in_the_Fire_of_Yoga.txt
+|   |   |   |   |-- www_academia_edu_79715700_Masculinity_depletion_and_the_reversal_of_reproduction_in_ha%E1%B9%ADha_yoga.txt
+|   |   |   |   |-- www_academia_edu_8420388_Two_package_waterborne_urethane_systems.txt
+|   |   |   |   |-- www_academia_edu_98655826_Does_insulin_resistance_contribute_to_the_unbrowning_of_brown_adipose_tissue.txt
+|   |   |   |   |-- www_academia_edu_98935757_Becoming_Bodies_An_Ethnographic_Study_of_Ayurvedic_Practice.txt
+|   |   |   |   |-- www_academia_edu_98963202_A_mathematical_model_of_mechanotransduction.txt
+|   |   |   |   |-- www_academia_edu_documents.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Additive_Manufacturing.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Anatolian_Archaeology.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Anthropology_of_the_Body.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Arts.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Cats.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Chemistry.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Chemistry_MostRecent.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Cosmetics_and_Fragrance_Marketing.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Daoist_Healing.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Geochemistry.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Hagiography.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Hathayoga.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Hathayoga_MostDownloaded.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Horticultural_production.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Illustrations.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Inquiry_Based_Learning.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Iodine.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_N%C4%81ths.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Psychedelics.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Religion_and_Art_Sanskrit_Studies_Sanskrit_Aesthetics_Indian_Philosophy_Indian_Music_Dance_and_.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_RSC.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Sanskrit_Grammar_and_Linguistics.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Sanskrit_Literature.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_SDS_PAGE-1.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Skeletal_muscle_biology.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_South_Asia.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Tantra.txt
+|   |   |   |   |-- www_academia_edu_Documents_in_Yoga_Hatha_Raja_Ha_ha_Raja_Meaning_of_Hathayoga_Rajayoga_Medieval_Yoga.txt
+|   |   |   |   |-- www_academia_edu_journals_academia-medicine_about.txt
+|   |   |   |   |-- www_academia_edu_journals_academia-nutrition-and-dietetics_about.txt
+|   |   |   |   |-- www_academia_edu_publishing.txt
+|   |   |   |   |-- www_acharyashunya_com.txt
+|   |   |   |   |-- www_adventuresnsunsets_com_ayurveda-resorts-in-kerala_.txt
+|   |   |   |   |-- www_adventuresnsunsets_com_category_blog_adventures_nature-national-parks_.txt
+|   |   |   |   |-- www_adventuresnsunsets_com_category_travel-type_wellness-travel_.txt
+|   |   |   |   |-- www_adventuresnsunsets_com_places-to-visit-in-kerala_.txt
+|   |   |   |   |-- www_adventuresnsunsets_com_places-to-visit-in-kovalam_.txt
+|   |   |   |   |-- www_ag_auburn_edu_fish_international_introrice_htm.txt
+|   |   |   |   |-- www_agrifarming_in_aquaponic-farming-in-india-a-full-guide.txt
+|   |   |   |   |-- www_agrifarming_in_aquaponics-farming-business-plan-for-profits.txt
+|   |   |   |   |-- www_agrifarming_in_cold-storage-subsidy-loan-and-business-plan.txt
+|   |   |   |   |-- www_agrifarming_in_nabard-schemes-for-fish-farming-in-india.txt
+|   |   |   |   |-- www_agrifarming_in_one-acre-farming-model-income-profit-ideas.txt
+|   |   |   |   |-- www_aiia_gov_in_.txt
+|   |   |   |   |-- www_altmetric_com_details_doi_10_3389_fpubh_2016_00057.txt
+|   |   |   |   |-- www_amazon_com_Banyan-Botanicals-Triphala-Powder-Detoxification_dp_B005EIK9Z4.txt
+|   |   |   |   |-- www_amrita_edu.txt
+|   |   |   |   |-- www_amrita_edu_.txt
+|   |   |   |   |-- www_amrita_edu_center_acara_.txt
+|   |   |   |   |-- www_amrita_edu_center_center-acara_about_.txt
+|   |   |   |   |-- www_amrita_edu_events_unlocking-natures-engineering-secrets-a-3-day-faculty-development-program-on-nature-inspired-engineering_.txt
+|   |   |   |   |-- www_amrita_edu_news_ieee-atal-innovation-mission-aim-recognitions-for-amrita-iqac-vice-chair_.txt
+|   |   |   |   |-- www_amrtasiddhi_com_.txt
+|   |   |   |   |-- www_amrutam_co_in_amrutam-contributors-x-naina-bajaria_.txt
+|   |   |   |   |-- www_amrutam_co_in_rediscovering-ayurveda-x-nidhi-pandya_.txt
+|   |   |   |   |-- www_anandaspa_com.txt
+|   |   |   |   |-- www_anandaspa_com_en_spa_ayurvedic-experiences_treatments.txt
+|   |   |   |   |-- www_anandaspa_com_en_wellbeing-blog.txt
+|   |   |   |   |-- www_anandaspa_com_en_wellbeing-blog_ancient-wisdom,-modern-healing--oriental-therapies-at-ananda_139-2_.txt
+|   |   |   |   |-- www_anandaspa_com_en_wellbeing-blog_ayurveda-on-insomnia_139-33_.txt
+|   |   |   |   |-- www_anandaspa_com_en_wellbeing-blog_the-food-you-eat-“becomes”-you_139-44_.txt
+|   |   |   |   |-- www_andiappanyoga_com_.txt
+|   |   |   |   |-- www_andiappanyoga_com_yoga-classes_.txt
+|   |   |   |   |-- www_andiappanyoga_com_yoga-classes__yoga-therapy-classes.txt
+|   |   |   |   |-- www_andiappanyoga_com_yogafamily_dr-lakshmi-andiappan_.txt
+|   |   |   |   |-- www_andiappanyoga_com_yogafamily_dr-yogananth-andiappan_.txt
+|   |   |   |   |-- www_andiappanyoga_com_yogafamily_guruji-dr-asana-andiappan_.txt
+|   |   |   |   |-- www_andiappanyoga_com_yogafamily_master-mahesh_.txt
+|   |   |   |   |-- www_andiappanyoga_com_yogafamily_master-senthil_.txt
+|   |   |   |   |-- www_andiappanyoga_com_yogafamily_master-vishnu_.txt
+|   |   |   |   |-- www_andiappanyoga_com_yogafamily_yogi-dr-t-a-krishnan_.txt
+|   |   |   |   |-- www_appalachianalchemy_com_.txt
+|   |   |   |   |-- www_apple_com_uk_iphone_.txt
+|   |   |   |   |-- www_aquabiofilter_com.txt
+|   |   |   |   |-- www_arogyanepal_com.txt
+|   |   |   |   |-- www_arogyanepal_com_blog_ayurveda-and-spirituality-a-journey-of-self-discovery.txt
+|   |   |   |   |-- www_arogyanepal_com_blog_stress-relief-ayurveda-retreat-in-nepal.txt
+|   |   |   |   |-- www_artofliving_org_in-en_about-us_sudarshan-kriya.txt
+|   |   |   |   |-- www_artofliving_org_in-en_ayurveda_ayurvedic-tips_top-10-ayurveda-herbs-you-cannot-miss.txt
+|   |   |   |   |-- www_artofliving_org_in-en_ayurveda_recipes_pitta-recipes-to-balance-pitta-dosha.txt
+|   |   |   |   |-- www_artofliving_org_in-en_ayurveda_remedies_healing-asthma-with-ayurveda.txt
+|   |   |   |   |-- www_artofliving_org_in-en_ayurveda_remedies_healthy-hair.txt
+|   |   |   |   |-- www_artofliving_org_in-en_ayurveda_tips_12-hydration-drinks.txt
+|   |   |   |   |-- www_artofliving_org_in-en_ayurveda_tips_balance-your-health-through-ayurveda.txt
+|   |   |   |   |-- www_artofliving_org_in-en_ayurveda_tips_daily-water-intake.txt
+|   |   |   |   |-- www_artofliving_org_in-en_ayurveda_tips_kapha-imbalance-manage.txt
+|   |   |   |   |-- www_artofliving_org_in-en_centers_chennai.txt
+|   |   |   |   |-- www_artofliving_org_in-en_graduate-programs.txt
+|   |   |   |   |-- www_artofliving_org_in-en_solutions_mental-health.txt
+|   |   |   |   |-- www_artofliving_org_in-en_yoga_beginners_healthy-food-habits-yoga-way.txt
+|   |   |   |   |-- www_artofliving_org_in-en_yoga_yoga-poses_dhanurasana-bow-pose.txt
+|   |   |   |   |-- www_artofliving_org_in-en_yoga_yoga-sequences-for_yoga-asanas-for-good-digestion.txt
+|   |   |   |   |-- www_artofliving_org_us-en_ayurveda-101-the-very-basics.txt
+|   |   |   |   |-- www_artofliving_org_us-en_balancing-your-health-and-dosha-types.txt
+|   |   |   |   |-- www_artofliving_org_us-en_blog_7-best-breathing-exercises-to-help-you-reduce-anxiety-and-panic-now.txt
+|   |   |   |   |-- www_artofliving_org_us-en_blog_can-ayurveda-help-with-autumn-allergies-say-bye-bye-to-your-sniffles.txt
+|   |   |   |   |-- www_artofliving_org_us-en_blog_feeling-insecure-you-can-use-these-6-anxiety-tips-for-your-fears.txt
+|   |   |   |   |-- www_artofliving_org_us-en_blog_how-meditation-changes-your-brain.txt
+|   |   |   |   |-- www_artofliving_org_us-en_blog_learn-pranayama-breath-control-and-its-positive-effects-on-your-health.txt
+|   |   |   |   |-- www_artofliving_org_us-en_blog_mental-health-solutions-ayurveda-treats-the-whole-mind-body-complex.txt
+|   |   |   |   |-- www_artofliving_org_us-en_blog_patience-is-a-virtue-how-you-can-easily-wait-for-the-lockdown-to-end.txt
+|   |   |   |   |-- www_artofliving_org_us-en_blog_pranayama-breathing-can-spark-your-creative-fire-try-these-4-today.txt

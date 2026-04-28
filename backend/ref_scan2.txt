@@ -1,0 +1,478 @@
+================================================================================
+REF SCAN 2 — Additional PDF Extractions
+================================================================================
+
+----------------------------------------------------------------------
+FILE: Report_Ayurveda_based_recipe_recommendation_system_240627_021246.pdf
+----------------------------------------------------------------------
+  Total pages: 8
+  --- Page 1/8 ---
+Ayurveda Based Food Recommendation System.
+Final Report
+Aygun Ismayilova
+MIAGE 2IS
+Universit ´e Toulouse Capitole
+aygun.ismayilova@ut-capitole.frXiaoxiao Liu
+MIAGE 2IS
+Universit ´e Toulouse Capitole
+xiaoxiao2.liu@ut-capitole.fr
+Juan Ignacio Zambrano
+MIAGE 2IS
+Universit ´e Toulouse Capitole
+juan-ignacio.zambrano@ut-capitole.frLuc´ıa P´erez Guti ´errez
+MIAGE 2IS
+Universit ´e Toulouse Capitole
+lucia.perez-gutierrez@ut-capitole.fr
+Abstract —This report presents the development of an
+Ayurveda-based food recommendation system promoting health-
+ier and more balanced eating habits for the users’ specific body
+types also known as doshas (Vata, Pitta, and Kapha). Utilizing
+over 28,000 validated recipes from Food.com and Allrecipes.com,
+the system employs Natural Language Processing (NLP) to
+extract and analyze ingredients, scoring them based on Ayurveda
+dietary principles. The recommendation engine leverages a K-
+Nearest Neighbors (KNN) algorithm, optimized for nutritional
+content and dosha compatibility, to provide personalized meal
+suggestions. Additionally, a web platform was developed to allow
+users find their doshas through a comprehensive questionary
+and deliver tailored recipe recommendations and weekly meal
+plans just for them. This holistic approach integrates traditional
+Ayurvedic knowledge with modern data science techniques to
+enhance user well-being through diet.
+I. I NTRODUCTION
+Ayurveda is a traditional system of medicine originating
+from India, with over 5,000 years of history. Its name comes
+from Sanskrit and means ”science of life.” It is based on the
+balance of the three doshas (vata, pitta, and kapha), which
+represent different vital energies. Ayurveda uses a combination
+of diet, herbs, exercise, meditation, and detoxification practices
+to promote physical, mental, and spiritual health. Its holistic
+approach seeks to treat not only the symptoms of diseases
+but also their underlying causes, thus fostering overall well-
+being. The project we have initiated focuses on building
+a food recommendation system based on the principles of
+Ayurveda. The main objective of this project is to create a
+tool that can guide users to adopt healthier and more balanced
+eating habits according to their specific dosha (vata, pitta,
+or kapha). This system allows users to understand certain
+personal characteristics, such as body type, health status, and
+lifestyle, to provide personalized food recommendations based
+on their primary dosha. Additionally,
+  ... [truncated at 2500 chars, total 20605 chars]
+
+----------------------------------------------------------------------
+FILE: Ayurjnanam_Exploring Ayurveda using Knowledge Graphs.pdf
+----------------------------------------------------------------------
+  Total pages: 2
+  --- Page 1/2 ---
+Āyurjñānam: Exploring Āyurveda using Knowledge Graphs
+Hrishikesh Terdalkar        Vishakha Deulgaonkar        Arnab Bhattacharya
+hrishirt@cse.iitk.ac.in              drvishakhajd@gmail.com             arnabb@cse.iitk.ac.in
+Dept. of Computer Science and Engineering, Indian Institute of Technology Kanpur, India
+1. Introduction and Objectives
+The  Bṛhat-Trayī,  consisting  of  Carakasaṃhitā,  Suśrutasaṃhitā,  and  Aṣṭāṅgahṛdaya,  is  an
+encyclopaedic  reference  set  in  Āyurveda.  However,  the  need  for  simpler  texts  led  to  the
+emergence  of  the  Laghu-Trayī  that  includes  Mādhavanidāna,  Śārṅgadharasaṃhitā,  and
+Bhāvaprakāśa. Authored by Ācārya Bhāvamiśra in the 16th century CE, Bhāvaprakāśa is a
+comprehensive work focused on medicine. The classification system of varga in its nighaṇṭu
+section,  Bhāvaprakāśanighaṇṭu, categorizes  substances  based on type,  origin,  and medicinal
+properties. This valuable resource assists practitioners and researchers in Āyurveda.
+We aim to present the information in an accessible manner to promote wider utilization of this
+knowledge. Objectives include creating a robust ontology to capture the semantic information of
+medicinal substances, designing user-friendly interfaces for efficient annotation and curation,
+performing  meticulous  manual  annotation  on  Bhāvaprakāśanighaṇṭu,  and  constructing  an
+accurate  knowledge  graph.  Intuitive  interfaces  will  enable  users  to  explore  the  graph
+interactively, enhancing the exploration of Ayurvedic knowledge.
+2. Methodology
+The Āyurjñānam  system is  a  customized  and improved  deployment  of our previous  work,
+Sangrahaka [1],  a  web-based  tool  for  annotation  of  entities  and  relationships  towards
+construction of knowledge graphs. The tool also offers an interface to query the knowledge
+graph. It uses state-of-the-art technologies, including Python 3.8, Flask 1.1.2, Neo4j Community
+Server 4.2.1, SQLite 3.35.4 for the backend and HTML5, JavaScript, Bootstrap 4.6, and vis.js for
+the frontend.
+Administrators can manage the system through an administrative interface, performing tasks
+such as changing user access, creating corpora, and uploading chapters. The ontology creation
+interface enables addition/deletion of node and relation types while maintaining data integrity.
+The  ontology  creation  process  involved  collaborating  with  Ayurvedic  experts  to  define  the
+concepts,  properties,  and  relationships  relevant  to  the  sema
+  ... [truncated at 2500 chars, total 8350 chars]
+
+----------------------------------------------------------------------
+FILE: 1-s2.0-S2352340923005000-main.pdf
+----------------------------------------------------------------------
+  Total pages: 8
+  --- Page 1/8 ---
+Data in Brief 49 (2023) 109388 
+Contents  lists available  at ScienceDirect  
+Data in Brief 
+journal homepage:  www.elsevier.com/locate/dib  
+Data Article  
+DIMPSAR:  Dataset  for Indian  medicinal  plant  
+species  analysis  and recognition  
+Pushpa  B R ∗, N. Shobha  Rani ∗
+Department  of Computer  Science, School of Computing,  Mysuru, Amrita Vishwa Vidyapeetham,  India 
+a r t i c l e i n f o 
+Article history: 
+Received  6 March 2023 
+Revised 13 June 2023 
+Accepted  4 July 2023 
+Available  online 14 July 2023 
+Dataset link: Indian Medicinal  Leaves 
+Image Datasets (Original  data) 
+Keywords:  
+Plant classiﬁcation  
+Leaf images 
+Whole plant images 
+Mobile captured  images 
+Plant/leaf  analysis a b s t r a c t 
+Mobile-captured  images of medicinal  plants are widely 
+used in various research  investigations.  Machine  vision-based  
+tasks such as the identiﬁcation  of plant species types for in- 
+telligent  imaging  device applications  take a signiﬁcant  part 
+in it. Botanists,  farmers  and researchers  can reliably iden- 
+tify medicinal  plants with the help of images captured  us- 
+ing smartphones.  Mobile captured  images can be used for 
+quality control to make sure that the right plant species are 
+being used in pharmaceutical  products.  In the ﬁeld of edu- 
+cation, pictures  of medicinal  plants and their usage can be 
+used to educate  learners,  medical  professionals,  and the gen- 
+eral public. Further,  various research  investigations  in the 
+area of chemistry,  pharmacology,  the therapeutic  potential  of 
+medicinal  plants, images can be employed.  
+In this paper, we contribute  a dataset of Indian medicinal  
+plant species.  The dataset is collected  from different  regions 
+of Karnataka  and Kerala. Datasets  include characteristics  such 
+as multiple  resolutions,  varying illuminations,  varying back- 
+grounds,  and seasons  in the year. The datasets  consist of 
+5900 images of forty plant species and single leaf images 
+of eighty plant species consisting  of 6900 samples  obtained  
+from real-time  conditions  using smartphones.  The datasets  
+contributed  would be useful to researchers  to investigate  on 
+development  of algorithmic  models based on image process-  
+ing, machine  learning,  and deep learning  concepts  to ed- 
+ucate about medicinal  plants. The dataset can be accessed  
+DOI of original article: 10.1016/j.jarmap.2023.100459  
+∗Corresponding  authors. 
+E-mail addresses:  pushpa@my.amrita.edu  (P.
+  ... [truncated at 2500 chars, total 14806 chars]
+
+----------------------------------------------------------------------
+FILE: MED 117_A dataset of medicinal plants mostly.pdf
+----------------------------------------------------------------------
+  Total pages: 10
+  --- Page 1/10 ---
+Data in Brief 47 (2023) 108983 
+Contents  lists available  at ScienceDirect  
+Data in Brief 
+journal homepage:  www.elsevier.com/locate/dib  
+Data Article  
+MED  117: A dataset  of medicinal  plants  mostly  
+found  in Assam  with  their  leaf images,  
+segmented  leaf frames  and name  table  
+Parismita  Sarma  a , ∗, Parvez  Aziz Boruah  a , Rubul  Buragohain  b 
+a Department  of Information  Technology,  Gauhati University,  Guwahati,  Assam 781014, India 
+b Department  of Botany, Gauhati University,  Guwahati,  Assam 781014, India 
+a r t i c l e i n f o 
+Article history: 
+Received  27 October 2022 
+Revised 22 January 2023 
+Accepted  8 February  2023 
+Available  online 14 February  2023 
+Dataset link: MED117_Medicinal  Plant Leaf 
+Dataset & Name Table (Original  data) 
+Keywords:  
+Medicinal  plant 
+Botanical  name 
+Common  name 
+U-Net segmentation  
+Watershed  segmentation  a b s t r a c t 
+Medicinal  plants are a potential  source of income particu-  
+larly for rural populations  in India who rely on these medic- 
+inal plants to treat a variety of different  diseases  through  
+both targeted  temporary  and daily use. Through  this data pa- 
+per we have given a reference  to our collected  specimen  set 
+where almost 117 (one hundred  seventeen)  medicinal  plant 
+species with their leaf samples  are stored. We have used 
+Mendeley  platform  to store the dataset and visited many 
+medicinal  plant gardens  situated  in Assam to collect them. 
+The dataset consists  of raw leaf samples,  U-net segmented  
+gray leaf samples  and a plant name table. The table includes  
+Botanical  name, family of the species,  Common  name and As- 
+samese name. For segmentation  U-net model was used and 
+the resultant  U-net segmented  gray image frames are up- 
+loaded to the database.  These segmented  samples  can be 
+directly  used for deep learning  model for training  and classi- 
+ﬁcation.  Researchers  will be able to use those to build recog- 
+nition tool for Android  or PC based system. 
+©2 0 2 3 The Author(s).  Published  by Elsevier  Inc. 
+This is an open access article under the CC BY license 
+( http://creativecommons.org/licenses/by/4.0/  ) 
+∗Corresponding  author. 
+E-mail address: pari@gauhati.ac.in  (P. Sarma). 
+https://doi.org/10.1016/j.dib.2023.108983  
+2352-3409/© 2023 The Author(s). Published by Elsevier Inc. This is an open access article under the CC BY license  
+( http://creativecommons.org/licenses/by/4.0/  ) 
+  --- Page 2/10 ---
+2 
+  ... [truncated at 2500 chars, total 13943 chars]
+
+----------------------------------------------------------------------
+FILE: base paper.pdf  (pages 3-7 for methodology & results)
+----------------------------------------------------------------------
+  Total pages: 7
+  --- Page 3/7 ---
+Int. Jr. of Contemp. Res. in Multi.  PEER -REVIEWED JOURNAL  Volume 4 Issue 4 [Jul- Aug] Year 202 5 
+ 
+129 © 2025 Dr. Sunil Kumar Gautam, Dr. Anurag Srivastava, Dr. Nitin Urmaliya, Dr. Priti Hardeniya, Dr. Radha Gupta . This is an open -access article distributed 
+under the terms of the Creative Commons Attribution 4.0 International License (CC BY NC ND). https://creativecommons.org/licenses/by/4.0/ 
+ Table 1:  The Six Rasas in Ayurveda and Their Effects  
+ 
+Rasa (Taste)  Qualities  Effect on Doshas  Food Examples  
+Sweet  Cooling, Heavy  Increases Kapha , Decreases Vata & Pitta  Milk, Rice, Wheat  
+Sour  Hot, Light  Increases Pitta & Kapha, Decreases Vata  Citrus fruits, Yogurt  
+Salty  Heavy, Moist  Increases Kapha & Pitta, Decreases Vata  Salt, Seaweed  
+Pungent  Hot, Light  Increases Pitta & Vata, Decreases Kapha  Chili, Garlic  
+Bitter  Cooling, Light  Increases Vata, Decreases Pitta & Kapha  Bitter gourd, Leafy greens  
+Astringent  Dry, Light  Increases Vata, Decreases Kapha & Pitta  Green bananas, Tea  
+ 
+Modern Food Technology: An Overview  
+Modern food technology refers to various methods and 
+processes that are used to enhance the safety, quality and 
+nutritional value of food. These are food processing, 
+preservation, packaging and fortification technologies, each of 
+which is critical in the provision of safe and nutritious food 
+products. Food technology has considerably increased the shelf 
+life of perishable foods, minimised food wastage as well as 
+increased the convenience of food products.  
+There are numerous processes in food processing which include 
+heating, cooling, drying, fermentation and irradiation to convert 
+the raw materials into final products. These procedures have the 
+capacity to change the texture, taste and nutritional values of 
+food. Canning, freezing, drying and chemical preservation are 
+the methods used to prevent growth of microorganisms and 
+enzyme activity and increase the shelf life of food.  
+Some of the packaging technologies deployed to maintain the 
+quality and safety of food during transportation and storage are 
+modification atmosphere packaging and aseptic packaging. 
+Food fortification refers to the process of adding additional 
+nutrients to foodstuffs to alleviate any nutrient shortage and 
+promote the health of the population.  
+The use of non -thermal food processing has risen to 
+prominence because it allows the food to preserve its sensory 
+properties and nutritional value as well as safety and shelf life 
+(Chacha et al ., 2021)  [3]. Such techniques as high -pressure 
+processing, pulsed electric fields, and cold plasma provide 
+alternatives to conventional thermal processing, which may 
+denature thermal -sensitive nutrients and change the taste of 
+food.  
+The use of various methods is a combination of hurdles, which 
+expose the microorganisms to unfavorable conditions, disrupt 
+homeostasis of microorganisms in food, either temporarily or 
+permanently (Aaliya et al., 2021)  [1]. High -Pressure Processing: HPP is the method that inactivates 
+microorganisms and enzymes with high pressure to extend the 
+shelf life of food, but it does not affect the natural flavor, 
+colour, or nutritional value of food (Chacha et al., 2021) [3]. 
+Pulsed Electric Fields: PEF technology uses short pulses of 
+electricity to treat food and disrupt microbial cell membranes 
+causing inactivation.  
+Cold Plasma: CP utilises ionised gas to produce reactive species 
+that kill microorganisms on the surface of food products 
+(Woldemariam & Emire, 2019) [26]. The emerging technologies 
+overcome the drawbacks of thermal processing that usually 
+leads to the loss of nutrients and unpleasant changes in flavor ( -
+Jambrak et al ., 2019) [9]. Other preservation technologies of 
+foods such as irradiation and high pressure are very commonly 
+used because of their flexibility with solid foods and liquid 
+foods (Lado & Yousef, 2002)  [11]. These techniques are 
+effective in killing dangerou
+  ... [truncated at 4000 chars, total 20130 chars]
+
+----------------------------------------------------------------------
+FLOW DIAGRAMS DIR: D:\Engineering Masala\Sem 7\RasaCare\Ref\for research paper
+----------------------------------------------------------------------
+  Files: ['flow1.pdf', 'flow1.png', 'flow2.pdf', 'flow2.png', 'flow3.pdf', 'flow3.png']
+
+  >> flow1.pdf
+     Pages: 1
+  --- Page 1/1 ---
+RasaCare - Prakriti Determination ML Pipeline
+Data Sources
+Load Primary Dataset
+Doshas for Vata Pitta and Kapha.csv
+Receive Doctor Input
+20-Question MCQ Questionnaire
+Feature Engineering
+Rename & Normalize Columns
+Map Raw Headers → Canonical Features
+Validate Required Features
+Normalize Target Labels
+(Vata / Pitta / Kapha)
+Feature Selection
+Select 25 Categorical Features
+Split Dataset → X (Features), y (Dosha)
+Preprocessing Pipeline
+Handle Missing Values
+(SimpleImputer - Most Frequent)
+Encode Categorical Features
+(OneHotEncoder)
+Transform via ColumnTransformer
+Encode Target Labels
+(LabelEncoder)
+Model Training
+Train/Test Split
+(Stratified)
+Build ML Pipeline
+Preprocessor + XGBoost
+Train XGBoost Classifier
+multi:softprob
+Evaluation
+Predict on Validation Set
+Compute Accuracy
+Generate Classification Report
+Generate Confusion Matrix
+Cross-Validation
+(Stratified K-Fold)
+Artifacts
+Save Trained Model
+prakriti_xgb.pkl
+Save Metrics
+prakriti_metrics.json
+Save Feature Importance Plot
+Inference Pipeline
+Doctor Completes Questionnaire
+Map Answers → 25 ML Features
+Compute Rule-Based Dosha Scores
+Model Artifact Available?Yes No
+Load ML Model
+Create Feature DataFrame
+Predict Probabilities
+Return Prediction + ConfidenceFallback Heuristic Classifier
+Return Heuristic Prediction
+Compare ML vs Rule Profile
+Prioritize ML Prediction
+Attach Ensemble WarningYesConflict?
+  >> flow1.png  (image, 53386 bytes)
+
+  >> flow2.pdf
+     Pages: 1
+  --- Page 1/1 ---
+Prakriti Determination Model - ML Pipeline (RasaCare)
+Phase 1 — Data Input
+Load Primary Dataset
+Doshas for Vata Pitta and Kapha.csv
+Phase 2 — Feature Set
+Select 25 Categorical Features
+Target Label → Dosha
+(Vata / Pitta / Kapha)
+Phase 3 — Data Preprocessing
+Trim & Normalize Column Headers
+Rename via DATASET_COLUMN_MAP
+Validate Required Columns
+Normalize Target Labels
+Valid Dosha Label?Yes No
+Continue Discard Row
+Handle Missing Values
+(SimpleImputer - Most Frequent)
+One-Hot Encode Features
+Encode Target → LabelEncoder
+Phase 4 — Train / Validation Split
+Perform Stratified train_test_split
+(test_size = 0.20)
+Apply Stratified K-Fold CV
+(n_splits = 5)
+Phase 5 — Model Training
+Build sklearn Pipeline
+ColumnTransformer
+(Imputer + OneHotEncoder)
+Train XGBoost Classifier
+(objective = multi:softprob)
+Phase 6 — Evaluation
+Predict on Validation Set
+Compute Accuracy
+Generate Classification Report
+Generate Confusion Matrix
+Compute CV Mean & Std Accuracy
+Phase 7 — Artifact Persistence
+Save Model → prakriti_xgb.pkl
+Save Metrics → prakriti_metrics.json
+Save Feature Importance Plot
+Inference & Serving Phase
+Doctor Runtime Input
+Doctor Completes 20-Question MCQ
+Map Answers → 25 ML Features
+Compute Rule-Based Dosha Scores
+Model Artifact Exists?Yes No
+ML Prediction Path
+Load prakriti_xgb.pkl
+Create Single-Row DataFrame
+Run predict_proba()
+Select Class via argmax
+Return Prediction + Confidence
+mode = "ml"Heuristic Fallback Path
+Run StubPrakritiClassifier
+Apply Rule-Based Scoring Logic
+Return Heuristic Prediction
+mode = "heuristic"
+Ensemble Logic
+Compare ML Prediction vs Rule Profile
+Prioritize ML Prediction
+Attach ensemble_warningYesConflict Detected?
+Final Output
+Return Response to Portal / App
+prediction
+confidence
+probabilities
+dosha_scores
+ensemble_warning (if any)
+mode
+  >> flow2.png  (image, 74980 bytes)
+
+  >> flow3.pdf
+     Pages: 1
+  --- Page 1/1 ---
+Prakriti Determination Model — ML Pipeline
+RasaCare | XGBoost + Rule Engine Hybrid
+PHASE 1 — Data Input
+# #Primary Training Dataset
+Doshas for Vata Pitta and Kapha.csv
+Target column: Dosha
+Classes: Vata ·Pitta ·Kapha
+PHASE 2 — Feature Set (25 Categorical Features)
+# #MODEL_FEATURES — preprocessing.py
+######################################################
+Physical : body_frame · type_of_hair · color_of_hair · skin · complexion
+body_weight · nails · size_and_color_of_the_teeth
+Functional : pace_of_performing_work · mental_activity · memory
+sleep_pattern · weather_conditions · reaction_under_adverse_situations
+Behavioural : mood · eating_habit · hunger · body_temperature
+joints · nature · body_energy · quality_of_voice
+Other : dreams · social_relations · body_odor
+PHASE 3 — Data Preprocessing
+##Step 1 — Column Normalization
+Trim and rename raw CSV headers via DATASET_COLUMN_MAP
+e.g.  "Body Frame" → body_frame     "Sleep Pattern" → sleep_pattern
+#Step 2 — Column Validation
+Verify all 25 model features + target column are present
+Raises ValueError if any required column is missing
+# # #Step 3 — Label Normalization
+Apply str.strip().title() on target Dosha column
+Rows where value not in {Vata, Pitta, Kapha} are dropped
+# #Step 4 — Missing Value Imputation
+SimpleImputer(strategy="most_frequent")
+Applied to all 25 categorical features inside the sklearn Pipeline
+##Step 5 — One-Hot Encoding
+OneHotEncoder(handle_unknown="ignore")
+Expands each category into binary columns
+Unknown categories encountered at inference are silently zeroed</color>
+# #Step 6 — Target Label Encoding
+LabelEncoder encodes y string labels → integers
+Persisted inside model artifact for inverse_transform at inference time
+PHASE 4 — Train / Validation Split
+✂#Stratified Train-Test Split
+train_test_split(test_size=0.20)
+stratify = y_encoded   random_state = 42
+80% training   ·   20% validation# #5-Fold Stratified Cross-Validation
+StratifiedKFold(n_splits=5, shuffle=True)
+scoring = accurac
+  ... [truncated at 2000 chars, total 5451 chars]
+  >> flow3.png  (image, 275048 bytes)

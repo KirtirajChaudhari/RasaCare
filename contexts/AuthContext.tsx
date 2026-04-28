@@ -13,6 +13,7 @@ interface AuthContextType {
     hasBackendToken: boolean;
     logout: () => Promise<void>;
     login: (email: string, password: string, expectedRole?: "doctor" | "patient") => Promise<{ error: any }>;
+    signInWithGoogle: (role: "doctor" | "patient") => Promise<{ error: any }>;
     register: (
         email: string,
         password: string,
@@ -32,6 +33,7 @@ const AuthContext = createContext<AuthContextType>({
     hasBackendToken: false,
     logout: async () => { },
     login: async () => ({ error: null }),
+    signInWithGoogle: async () => ({ error: null }),
     register: async () => ({ error: null, data: null }),
     updateProfile: async () => ({ user: null, error: null }),
     reauthenticateBackend: async () => ({ error: null }),
@@ -177,6 +179,24 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return { error };
     };
 
+    const signInWithGoogle = async (role: "doctor" | "patient") => {
+        const siteUrl =
+            process.env.NEXT_PUBLIC_SITE_URL ||
+            (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
+
+        const { error } = await supabase.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: `${siteUrl}/auth/callback?role=${role}`,
+                queryParams: {
+                    // Ask Google to always show the account picker
+                    prompt: "select_account",
+                },
+            },
+        });
+        return { error };
+    };
+
     const register = async (
         email: string,
         password: string,
@@ -311,6 +331,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 hasBackendToken,
                 logout,
                 login,
+                signInWithGoogle,
                 register,
                 updateProfile,
                 reauthenticateBackend,
