@@ -1,0 +1,31 @@
+======================================================================
+Pathya-Apathya CSV Builder
+======================================================================
+✓ Loaded raw data: 10 conditions
+✓ Generated 573 condition-level rules
+✓ Saved: D:\Engineering Masala\Sem 7\RasaCare\Dev\webscrap\pathya_apathya_condition_rules.csv
+✓ Loaded 133 existing dosha-level rules
+✓ Saved: D:\Engineering Masala\Sem 7\RasaCare\Dev\webscrap\pathya_apathya_rules_v2.csv
+
+======================================================================
+CSV BUILD SUMMARY
+======================================================================
+
+Condition                   Pathya  Apathya    Total
+-------------------------------------------------------
+Amavata                         62       17       79
+Amlapitta                       24       28       52
+Ashmari                         19       14       33
+Kamala                          27       21       48
+Mutrakrichra                    19       13       32
+Prameha                         18        0       18
+Raktagata Vata                  24       22       46
+Sandhigata Vata                 27       19       46
+Sthoulya                        32       26       58
+Vatarakta                      161        0      161
+-------------------------------------------------------
+TOTAL CONDITION RULES          413      160      573
+
+Existing dosha rules:            133
+New condition rules:             573
+Total merged rules:              706

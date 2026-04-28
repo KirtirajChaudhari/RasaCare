@@ -1,0 +1,104 @@
+=== ENVIRONMENT CHECK ===
+Python: C:\Users\raj02\AppData\Local\Programs\Python\Python313\python.exe
+Version: 3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]
+
+Checking imports...
+  requests: 2.32.5
+  bs4: MISSING - No module named 'bs4'
+  Installing beautifulsoup4...
+  bs4: 4.14.3 (just installed)
+  lxml: OK
+
+=== RUNNING SCRAPER ===
+
+======================================================================
+Caraka Samhita Online — Pathya/Apathya Scraper
+Source: carakasamhitaonline.com (via Wayback Machine)
+======================================================================
+
+[1/10] Amavata (Rheumatoid Arthritis)
+  Page: Amavata
+  → Trying Wayback Machine... OK (97 KB)
+  ✓ Pathya: 21 items, Apathya: 8 items
+  ⏳ Waiting 3s...
+
+[2/10] Prameha (Diabetes)
+  Page: Prameha_Chikitsa
+  → Trying Wayback Machine... OK (181 KB)
+  ✓ Pathya: 3 items, Apathya: 0 items
+  ⏳ Waiting 3s...
+
+[3/10] Vatarakta (Gout)
+  Page: Vatarakta
+  → Trying Wayback Machine... HTTP 404
+  → Trying live site... FAILED (ReadTimeout)
+  ✗ Could not fetch page — SKIPPING
+
+[4/10] Sthoulya (Obesity)
+  Page: Sthoulya
+  → Trying Wayback Machine... HTTP 404
+  → Trying live site... FAILED (ReadTimeout)
+  ✗ Could not fetch page — SKIPPING
+
+[5/10] Amlapitta (GERD)
+  Page: Amlapitta
+  → Trying Wayback Machine... HTTP 404
+  → Trying live site... FAILED (ConnectTimeout)
+  ✗ Could not fetch page — SKIPPING
+
+[6/10] Mutrakrichra (CKD)
+  Page: Mutrakrichra
+  → Trying Wayback Machine... HTTP 404
+  → Trying live site... FAILED (ReadTimeout)
+  ✗ Could not fetch page — SKIPPING
+
+[7/10] Ashmari (Kidney Stones)
+  Page: Ashmari_Chikitsa
+  → Trying Wayback Machine... HTTP 404
+  → Trying live site... FAILED (ConnectTimeout)
+  ✗ Could not fetch page — SKIPPING
+
+[8/10] Kamala (Fatty Liver)
+  Page: Kamala
+  → Trying Wayback Machine... OK (29 KB)
+  ⚠ Thin results — trying treatment/management sections...
+  ✓ Pathya: 0 items, Apathya: 0 items
+  ⚠ WARNING: No Pathya/Apathya sections detected!
+  ⏳ Waiting 3s...
+
+[9/10] Raktagata Vata (Hypertension)
+  Page: Raktagata_Vata
+  → Trying Wayback Machine... HTTP 404
+  → Trying live site... FAILED (ConnectTimeout)
+  ✗ Could not fetch page — SKIPPING
+
+[10/10] Sandhigata Vata (Osteoarthritis)
+  Page: Sandhigata_Vata
+  → Trying Wayback Machine... HTTP 404
+  → Trying live site... FAILED (ReadTimeout)
+  ✗ Could not fetch page — SKIPPING
+
+✓ Raw data saved to: D:\Engineering Masala\Sem 7\RasaCare\Dev\webscrap\scraped_caraka_raw.json
+
+======================================================================
+SCRAPING SUMMARY
+======================================================================
+Condition                   Pathya  Apathya Status              
+----------------------------------------------------------------------
+Amavata                         21        8 ✓ ok
+Prameha                          3        0 ✓ ok
+Vatarakta                        0        0 ⚠ fetch_failed
+Sthoulya                         0        0 ⚠ fetch_failed
+Amlapitta                        0        0 ⚠ fetch_failed
+Mutrakrichra                     0        0 ⚠ fetch_failed
+Ashmari                          0        0 ⚠ fetch_failed
+Kamala                           0        0 ⚠ no_pathya_apathya_found
+Raktagata Vata                   0        0 ⚠ fetch_failed
+Sandhigata Vata                  0        0 ⚠ fetch_failed
+----------------------------------------------------------------------
+TOTAL                           24        8
+
+Total food items: 32
+Conditions scraped: 10
+
+=== SCRAPER COMPLETE ===

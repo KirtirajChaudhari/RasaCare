@@ -1,0 +1,111 @@
+PS D:\Engineering Masala\Sem 7\RasaCare\Dev> python backend/evaluate_diet_model.py
+2026-03-26 18:33:51,520 - INFO - ================================================================================
+2026-03-26 18:33:51,520 - INFO - STARTING COMPREHENSIVE DIET GENERATOR MODEL EVALUATION
+2026-03-26 18:33:51,520 - INFO - ================================================================================
+2026-03-26 18:33:51,520 - INFO -
+Phase 1: Creating test patient profiles...
+2026-03-26 18:33:58,888 - INFO - Test patient created: Vata Patient - Young (prakriti: Vata, age: 25)
+2026-03-26 18:33:59,404 - INFO - Test patient created: Vata Patient - Middle Aged (prakriti: Vata, age: 45)
+2026-03-26 18:33:59,920 - INFO - Test patient created: Vata Patient - Senior (prakriti: Vata, age: 65)
+2026-03-26 18:34:00,435 - INFO - Test patient created: Pitta Patient - Young (prakriti: Pitta, age: 28)
+2026-03-26 18:34:00,950 - INFO - Test patient created: Pitta Patient - Middle Aged (prakriti: Pitta, age: 42)
+2026-03-26 18:34:01,465 - INFO - Test patient created: Pitta Patient - Senior (prakriti: Pitta, age: 68)
+2026-03-26 18:34:01,980 - INFO - Test patient created: Kapha Patient - Young (prakriti: Kapha, age: 30)
+2026-03-26 18:34:02,495 - INFO - Test patient created: Kapha Patient - Middle Aged (prakriti: Kapha, age: 50)
+2026-03-26 18:34:06,979 - INFO - [Scorer] Loaded 1064 ayurvedic properties
+2026-03-26 18:34:07,826 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 18:34:07,931 - INFO - Evaluating: Vata Patient - Middle Aged (Vata)
+2026-03-26 18:34:11,071 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 18:34:11,202 - INFO - Evaluating: Vata Patient - Senior (Vata)
+2026-03-26 18:34:14,350 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 18:34:14,457 - INFO - Evaluating: Pitta Patient - Young (Pitta)
+2026-03-26 18:34:17,647 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 18:34:17,772 - INFO - Evaluating: Pitta Patient - Middle Aged (Pitta)
+2026-03-26 18:34:20,976 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 18:34:21,086 - INFO - Evaluating: Pitta Patient - Senior (Pitta)
+2026-03-26 18:34:24,252 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 18:34:24,329 - INFO - Evaluating: Kapha Patient - Young (Kapha)
+2026-03-26 18:34:27,488 - INFO - [DietEngine] STRICT filter: 28 candidates
+2026-03-26 18:34:27,594 - INFO - Evaluating: Kapha Patient - Middle Aged (Kapha)
+2026-03-26 18:34:30,721 - INFO - [DietEngine] STRICT filter: 28 candidates
+2026-03-26 18:34:30,823 - INFO - Evaluating: Kapha Patient - Senior (Kapha)
+2026-03-26 18:34:33,965 - INFO - [DietEngine] STRICT filter: 28 candidates
+2026-03-26 18:34:34,068 - INFO - Evaluating: Vata-Pitta (Vata-Pitta)
+2026-03-26 18:34:37,240 - INFO - [DietEngine] STRICT filter: 17 candidates
+2026-03-26 18:34:37,410 - INFO - Evaluating: Pitta-Kapha (Pitta-Kapha)
+2026-03-26 18:34:40,567 - INFO - [DietEngine] STRICT filter: 18 candidates
+2026-03-26 18:34:40,736 - INFO - Evaluating: Vata-Kapha (Vata-Kapha)
+2026-03-26 18:34:43,948 - INFO - [DietEngine] STRICT filter: 17 candidates
+2026-03-26 18:34:44,116 - INFO - 
+Phase 3: Computing summary metrics...
+2026-03-26 18:34:44,120 - INFO - 
+Results saved to: backend/diet_model_evaluation_20260326_183444.json
+
+================================================================================
+DIET GENERATOR ML MODEL - EVALUATION REPORT
+================================================================================
+
+Timestamp: 2026-03-26T18:33:51.520039
+Total Evaluations: 12
+Successful Plans: 12
+Success Rate: 100.0%
+
+CONFIDENCE ANALYSIS
+--------------------------------------------------------------------------------
+  Average Confidence Score: 0.699 (0-1 scale)
+  Min Confidence: 0.654
+  Max Confidence: 0.723
+  Std Dev: 0.018
+
+  Distribution by Confidence Level:
+    - Moderate: 100.0%
+
+COMPONENT SCORES (per food basis, -1 to +1 scale)
+--------------------------------------------------------------------------------
+  DOSHA_RULE           Mean:   0.000  Range: [  0.000,   0.000]
+  TASTE_DOSHA          Mean:   0.427  Range: [  0.054,   1.000]
+  KG                   Mean:   0.036  Range: [  0.000,   0.167]
+  NUTRIENT             Mean:  -0.274  Range: [ -0.400,  -0.191]
+  VIRUDDHA             Mean:  -0.007  Range: [ -0.028,   0.000]
+  PATHYA_APATHYA       Mean:   0.000  Range: [  0.000,   0.000]
+
+PLAN-LEVEL METRICS (plan builders)
+--------------------------------------------------------------------------------
+  composite_avg        0.107
+  kg_avg               0.054
+  viruddha_safety      0.997
+  cal_adequacy         0.840
+  balance_score        1.000
+
+FOOD SELECTION ACCURACY
+--------------------------------------------------------------------------------
+  Foods with Positive Score: 0.0%
+  Pathya (Wholesome) Foods: 0.0%
+  Proper Rasa Match: 98.6%
+
+MEAL STRUCTURE COMPLIANCE
+--------------------------------------------------------------------------------
+  BREAKFAST    Has Items: 100.0%  Has Primary: 100.0%
+  LUNCH        Has Items: 100.0%  Has Primary: 100.0%
+  DINNER       Has Items: 100.0%  Has Primary: 100.0%
+
+WARNINGS & VIOLATIONS
+--------------------------------------------------------------------------------
+  Average Warnings per Plan: 1.1
+  Total Warnings: 13
+  Max in Single Plan: 3
+
+OVERALL MODEL ACCURACY
+================================================================================
+
+Component Accuracies (weighted):
+  success_rate          100.0%  (weight: 20%) →   0.2%
+  confidence             69.9%  (weight: 25%) →   0.2%
+  plan_quality           50.0%  (weight: 30%) →   0.1%
+  food_selection          0.0%  (weight: 15%) →   0.0%
+  meal_structure        100.0%  (weight: 10%) →   0.1%
+
+  OVERALL ACCURACY        0.6%
+================================================================================
+
+PS D:\Engineering Masala\Sem 7\RasaCare\Dev> 

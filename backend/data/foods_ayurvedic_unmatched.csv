@@ -1,0 +1,129 @@
+food_id,food_name,category,notes
+439daef2-517b-44eb-b177-f85a96782434,alcohol,Beverage,No match found in any source
+f361dcaf-3490-4fd0-a0ee-3a5c0a6312eb,cold drinks,Beverage,No match found in any source
+eb1ecfad-5e03-4698-be25-e325c87a8c43,sweetened drinks,Beverage,No match found in any source
+5e2a3b83-43ed-439c-a208-29d2b0c9ae22,cottage cheese,Dairy,No match found in any source
+068c5d7e-31a9-4705-b9fc-12a464cea9c5,cream,Dairy,No match found in any source
+95a19a24-9b97-491c-8839-f68659b2283a,Artichoke,East Indian,No match found in any source
+2e9c98c0-ca08-4352-a5bc-ed7d0f2b1e9d,Bok Choy,East Indian,No match found in any source
+4267f042-de61-4de9-a4b0-9916a1c48c41,Cilantro,East Indian,No match found in any source
+1eb272e4-d67e-4667-8a4e-6711de77738b,Endive,East Indian,No match found in any source
+11963c5c-2982-48f6-859e-f4e402e37a63,Farro,East Indian,No match found in any source
+bb66f627-cfd5-4cc8-b971-8bed12368782,Feta,East Indian,No match found in any source
+345f7552-1d3d-447b-88d1-7635bb19f49a,Idli,East Indian,No match found in any source
+d5cb8b76-01c8-477c-9cba-63a54f4bb6ed,Jackfruit,East Indian,No match found in any source
+4d949667-d6e6-4f85-8838-37d72bfb11af,Jowar Roti,East Indian,No match found in any source
+f866969b-0dba-4bef-ab0c-ae59c08700c5,Kiwi,East Indian,No match found in any source
+b39b15b2-4b4c-4c9f-b9a5-b13b3df99319,Lamb,East Indian,No match found in any source
+60954438-055b-4422-abc6-2c3f0a1aa548,Lassi,East Indian,No match found in any source
+30c8ca15-4527-4a82-8f4a-c6c87d75f3e6,Litchi,East Indian,No match found in any source
+685c5a3e-d011-4040-a705-82e58ba57d85,Maple Syrup,East Indian,No match found in any source
+a4bd376b-01fc-40d9-aeb2-39f4b8345f5c,Mysore Pak,East Indian,No match found in any source
+15e1d6f3-84fa-4e4f-b6ad-5afef0180364,Nectarine,East Indian,No match found in any source
+e9b68e3f-d685-4bf3-ab3c-f936df8fb67b,Palak Dal,East Indian,No match found in any source
+bd14389f-7d14-4125-9b99-e89cb396050c,Papad,East Indian,No match found in any source
+3d798428-0008-49d8-9157-94406ef82410,Persimmon,East Indian,No match found in any source
+b026fc18-e9aa-4d2a-8f33-2d265648471e,Pickle,East Indian,No match found in any source
+df08d4b3-45ab-4b36-baa7-e45080ad6f19,Pongal,East Indian,No match found in any source
+a2785873-0ece-40ff-9390-dfc49f0b9327,Puran Poli,East Indian,No match found in any source
+3da8f1a6-c2d1-4ce5-9339-5c4589b9f2a1,Puri Bhaji,East Indian,No match found in any source
+27963394-739c-4442-8c13-e7b15475ef4e,Rosemary,East Indian,No match found in any source
+71222409-0b18-4d18-9751-8264ba25fb18,Shahi Tukda,East Indian,No match found in any source
+1baa5797-dd0a-4daf-a811-02de90944a50,Tamarind,East Indian,No match found in any source
+da4cc2a4-842b-464b-acbc-62ee26d07439,White Chocolate,East Indian,No match found in any source
+af0be96d-b8f1-49ef-b607-32987730d3f4,avocado,Fruit,No match found in any source
+48403d9d-2260-4cec-adf7-21ebd0b222b6,berries,Fruit,No match found in any source
+9ba35979-dd54-4ac7-a246-3b8042b8ba5b,citrus,Fruit,No match found in any source
+6541c355-3bbd-4467-a888-72d7fb50182e,melon,Fruit,No match found in any source
+8cd9ff54-bf23-4a7e-bd12-ff115823f880,basmati rice,Grain,No match found in any source
+d1b332ca-f7c6-459b-9ba6-9e191cea744e,buckwheat,Grain,No match found in any source
+976d58ac-7104-4c92-975e-3b7e8839a3bc,millet,Grain,No match found in any source
+e3cd3c58-5fe3-4879-8e97-2bf6cd9820ca,pasta,Grain,No match found in any source
+b58c5faf-fe9d-47a4-b6ee-406d0cfc933b,rye,Grain,No match found in any source
+adb0ff7e-fe31-4212-a9ef-24f70add4a18,Amaranth (Rajgira),Grains,No match found in any source
+4e209088-de45-4e51-ad93-54d708f3b52f,Barnyard Millet (Sanwa),Grains,No match found in any source
+a3fa5eec-ec43-44f0-93f0-d56afbd618ca,Buckwheat (Kuttu),Grains,No match found in any source
+ddba2557-53ba-4120-89c6-b50ced2507b0,Foxtail Millet (Kangni),Grains,No match found in any source
+8ba38432-d620-4329-9acb-b1d599a36aff,Proso Millet (Barri),Grains,No match found in any source
+519ddbb7-3332-4ce2-8984-e5bb0351fba4,Samai (Little Millet),Grains,No match found in any source
+f14ac284-cf4f-4d4b-8999-4d96282ebd4f,Varagu (Kodo Millet),Grains,No match found in any source
+4f662040-4dc9-4827-afe0-c4415f64fa48,Agave Nectar,North Indian,No match found in any source
+c656b270-63d5-4007-8f37-adb37d368616,Arugula,North Indian,No match found in any source
+c61b2c4f-c0f9-40eb-8b1b-4ad384f5e309,Black Salt,North Indian,No match found in any source
+b86acc50-a1ed-459f-8050-6d175e5cbc41,Chaas,North Indian,No match found in any source
+11c9ee3f-cab2-4c82-ab1a-a9cbc272363a,Cheddar,North Indian,No match found in any source
+fcd222c3-e372-4359-877b-a12c3ca74a0e,Cherry,North Indian,No match found in any source
+c3a00d6c-5d47-4da9-aed9-6c4246dd41c1,Chole Kulche,North Indian,No match found in any source
+b82ecc82-98fe-43e1-aebe-dc2400125219,Cod,North Indian,No match found in any source
+c6dfe9de-7465-4fb2-ae8c-22da21eaf718,Fig,North Indian,No match found in any source
+53032a8e-6b3a-48df-9a50-ee8d13dfbf12,Green Chilli,North Indian,No match found in any source
+b35b87f1-761b-41f4-a55c-d60b68333ef6,Hazelnut,North Indian,No match found in any source
+510be66b-5f55-42b8-95a3-d2970b4f0093,Lobster,North Indian,No match found in any source
+4b3610d3-eded-41a7-81f0-79616c8e20f5,Macadamia,North Indian,No match found in any source
+f1421601-a779-45fd-8d31-6d5d109951bf,Peach,North Indian,No match found in any source
+d81ef53f-99b9-4427-814a-200a3f02303e,Peanut Oil,North Indian,No match found in any source
+61a64320-68f1-4987-9035-bd9c571f9edf,Rock Salt,North Indian,No match found in any source
+7d8c0317-a9a2-4df5-818b-56c01e818417,Star Fruit,North Indian,No match found in any source
+05de1dc0-f6e9-4300-99a7-e5eb2fa6a917,Tempeh,North Indian,No match found in any source
+e1ad1a03-9756-4bd5-b7bd-6cd75e3af7a7,Thepla,North Indian,No match found in any source
+dfa321a9-d648-4208-8eb7-de199f105e38,Tuna,North Indian,No match found in any source
+c143e61c-613f-4414-adba-ae3bb1cc7aa0,Vada,North Indian,No match found in any source
+603d76d1-f089-4bce-becb-cfebde5117f8,Vindaloo,North Indian,No match found in any source
+95f10eba-3430-4ff0-8c51-7a951bdc1af5,Yam,North Indian,No match found in any source
+ed68b34e-cdc5-47bf-8e98-61965a8782a6,almond oil,Oil,No match found in any source
+a7ddfaa9-6f92-4642-be07-7d91c0b93f19,avocado oil,Oil,No match found in any source
+79587b99-f44f-4b43-9eb3-ac074f8b2067,Aloe Vera Juice,South Indian,No match found in any source
+738facdb-4138-4d7b-8629-6689bce46a17,Basil,South Indian,No match found in any source
+e7a507ec-a4a0-488c-8162-4b3284a1b44f,Besan Ladoo,South Indian,No match found in any source
+8117d79b-5739-46dc-a9a5-ad38901634d2,Brazil Nut,South Indian,No match found in any source
+f2636ba6-1271-45f8-b6bc-1d7fdbb9c5d3,Chutney,South Indian,No match found in any source
+08f98024-34ae-4a71-a613-56bfee7fbe17,Curry Leaves,South Indian,No match found in any source
+86833c03-fa77-4a16-b51e-330f397f346d,Dahi Puri,South Indian,No match found in any source
+a2cac255-b5d0-450b-a7cd-ba2099e9a868,Fafda,South Indian,No match found in any source
+bfe66e06-7c5e-42d2-be7b-947900510e13,Kale,South Indian,No match found in any source
+77ad40fa-d15f-4745-811b-41c7bfa13c79,Karela Juice,South Indian,No match found in any source
+5d35e1a0-2261-4a8d-883c-c9ea959a1e32,Misal Pav,South Indian,No match found in any source
+c5883b88-5e61-4deb-8bb8-c09290225c87,Mozzarella,South Indian,No match found in any source
+4229d137-c2ef-4e6f-bf7e-0b039478c701,Oregano,South Indian,No match found in any source
+7c5e1f0c-3ee0-4a16-961d-98f61776e233,Pakora,South Indian,No match found in any source
+0d3ffa19-9e77-4a44-8d47-033a5201da28,Parsley,South Indian,No match found in any source
+d7d6f930-5d60-45f3-ad23-5eed61d2a42f,Plum,South Indian,No match found in any source
+361b62d4-26c9-4f77-a783-7c0002cf3c4a,Poppy Seeds,South Indian,No match found in any source
+51fc5848-5bfc-4883-b022-32b10f1e619e,Saffron,South Indian,No match found in any source
+cb3606f9-41d1-48fe-8179-a5373412ddfe,Sapota,South Indian,No match found in any source
+9ae56575-150e-47e9-89d7-c59c0a38bf34,Star Anise,South Indian,No match found in any source
+0ed9a0e7-26ca-460b-9294-1df45394bef3,Thali,South Indian,No match found in any source
+046c0836-21eb-4b90-a687-0f81182e95e5,Thyme,South Indian,No match found in any source
+8b77084d-3be0-4b31-a3c4-cdb8fc05742a,Upma,South Indian,No match found in any source
+0b1bfaec-5318-4150-9c86-d16f87dbf3d2,chili,Spice,No match found in any source
+5dbb4c12-b95c-4822-803e-42448b2a9599,mint,Spice,No match found in any source
+d9b55428-b160-41d9-be53-18a49b752ecb,mustard,Spice,No match found in any source
+7a7ef705-ef6d-4800-839e-71e5bb31abf2,mustard seeds,Spice,No match found in any source
+f0dc3885-3970-413f-9240-405a85457cbd,asparagus,Vegetable,No match found in any source
+530fdf87-447f-4d2f-9887-440e0949e265,beets,Vegetable,No match found in any source
+39fe3816-b912-483c-b849-0449065bb00a,broccoli,Vegetable,No match found in any source
+3666d0c5-cd69-4aeb-bcc4-5f480b5fdaa7,brussels sprouts,Vegetable,No match found in any source
+aa7aa6ad-1ddb-4d4b-9f8b-51a3872930e6,celery,Vegetable,No match found in any source
+044fb294-f093-4c75-8c72-114a6611d27a,green beans,Vegetable,No match found in any source
+dfec4f45-1571-4888-9d42-997704313641,leafy greens,Vegetable,No match found in any source
+879577fb-0b71-443a-850b-87af2cdabb8e,leeks,Vegetable,No match found in any source
+15601986-23b0-4fea-92e9-94746be3cda3,mushroom,Vegetable,No match found in any source
+07f5b693-e822-4a1d-9d6f-c9cf9459c8b9,pepper,Vegetable,No match found in any source
+6e1ebd9e-7ad7-4d60-b45a-e97517fba5c6,white potato,Vegetable,No match found in any source
+0c42c2ee-a3c6-4107-92b7-48ff9a298a11,Appam,West Indian,No match found in any source
+17d09c84-d8f2-471f-a7bc-574d5425329d,Apricot,West Indian,No match found in any source
+4335e262-8c97-4d5c-b837-b5a47934f9ea,Bay Leaf,West Indian,No match found in any source
+f702fb93-3886-48d8-9146-69be18f7a5cb,Black-eyed Peas,West Indian,No match found in any source
+7e27f614-9ee3-463e-978c-c0756f53e5bd,Couscous,West Indian,No match found in any source
+856f9e28-a732-45f2-ba62-f141af035f4e,Cranberry,West Indian,No match found in any source
+bdadd9fe-8608-4934-8cfa-09a7b0ca477d,Dark Chocolate,West Indian,No match found in any source
+0c3490ac-2b63-43bf-a904-38fb113154f9,Dum Aloo,West Indian,No match found in any source
+4fe74a2f-27e8-46c3-afdf-726fdaaf8def,Edamame,West Indian,No match found in any source
+5c05ff90-64b2-4904-a2cf-189dcbb3e7de,Handvo,West Indian,No match found in any source
+9f4c53cd-a762-41b1-a08b-a83c69fcf181,Jalebi,West Indian,No match found in any source
+572688ca-8ff3-48b0-8f1c-bfc649af2e50,Kashmiri Pulao,West Indian,No match found in any source
+edaab955-87a9-4e56-a9e6-c1656f9454c9,Mace,West Indian,No match found in any source
+11570d26-7fc1-4663-aad6-0ba8b07bee19,Naan,West Indian,No match found in any source
+6e0ec707-6004-4880-908e-2ab4d6aafbac,Passion Fruit,West Indian,No match found in any source
+f2d02bf3-0dcd-4968-9abe-c274d0631d5d,Sooji ka Halwa,West Indian,No match found in any source
+538d036b-fb78-4021-978c-6359bc941bd3,Soya Chunks,West Indian,No match found in any source

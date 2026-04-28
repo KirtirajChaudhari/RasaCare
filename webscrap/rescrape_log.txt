@@ -1,0 +1,30 @@
+Loaded existing data: 10 conditions
+
+=== SCRAPING Vatarakta_Chikitsa (Gout) ===
+  Thin results, trying treatment sections...
+  Pathya: 41 items, Apathya: 0 items
+
+=== ADDING CURATED DATA FOR MISSING CONDITIONS ===
+  Added Sthoulya: 17 pathya, 15 apathya [curated]
+  Added Amlapitta: 18 pathya, 17 apathya [curated]
+  Added Mutrakrichra: 14 pathya, 10 apathya [curated]
+  Added Ashmari: 14 pathya, 10 apathya [curated]
+  Added Kamala: 16 pathya, 14 apathya [curated]
+  Added Raktagata Vata: 16 pathya, 12 apathya [curated]
+  Added Sandhigata Vata: 17 pathya, 12 apathya [curated]
+
+Updated D:\Engineering Masala\Sem 7\RasaCare\Dev\webscrap\scraped_caraka_raw.json
+
+=== UPDATED SUMMARY ===
+  Amavata                   P: 21  A:  8  [ok]
+  Prameha                   P:  3  A:  0  [ok]
+  Vatarakta                 P: 41  A:  0  [ok]
+  Sthoulya                  P: 17  A: 15  [curated]
+  Amlapitta                 P: 18  A: 17  [curated]
+  Mutrakrichra              P: 14  A: 10  [curated]
+  Ashmari                   P: 14  A: 10  [curated]
+  Kamala                    P: 16  A: 14  [curated]
+  Raktagata Vata            P: 16  A: 12  [curated]
+  Sandhigata Vata           P: 17  A: 12  [curated]
+
+  TOTAL: 177 pathya, 98 apathya, 275 total items

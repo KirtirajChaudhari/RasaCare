@@ -1,0 +1,301 @@
+(.venv) PS D:\Engineering Masala\Sem 7\RasaCare\Dev\backend> python evaluate_diet_model.py
+2026-03-26 17:41:25,791 - INFO - ================================================================================
+2026-03-26 17:41:25,791 - INFO - STARTING COMPREHENSIVE DIET GENERATOR MODEL EVALUATION
+2026-03-26 17:41:25,791 - INFO - ================================================================================
+2026-03-26 17:41:25,791 - INFO -
+Phase 1: Creating test patient profiles...
+2026-03-26 17:41:37,188 - INFO - Test patient created: Vata Patient - Young (prakriti: Vata, age: 25)
+2026-03-26 17:41:40,757 - INFO - Test patient created: Vata Patient - Middle Aged (prakriti: Vata, age: 45)
+2026-03-26 17:41:44,322 - INFO - Test patient created: Vata Patient - Senior (prakriti: Vata, age: 65)
+2026-03-26 17:41:47,906 - INFO - Test patient created: Pitta Patient - Young (prakriti: Pitta, age: 28)
+2026-03-26 17:41:51,363 - INFO - Test patient created: Pitta Patient - Middle Aged (prakriti: Pitta, age: 42)
+2026-03-26 17:41:54,790 - INFO - Test patient created: Pitta Patient - Senior (prakriti: Pitta, age: 68)
+2026-03-26 17:41:58,230 - INFO - Test patient created: Kapha Patient - Young (prakriti: Kapha, age: 30)
+2026-03-26 17:42:01,655 - INFO - Test patient created: Kapha Patient - Middle Aged (prakriti: Kapha, age: 50)
+2026-03-26 17:42:05,067 - INFO - Test patient created: Kapha Patient - Senior (prakriti: Kapha, age: 70)
+2026-03-26 17:42:08,491 - INFO - Test patient created: Vata-Pitta (prakriti: Vata-Pitta, age: 35)
+2026-03-26 17:42:11,903 - INFO - Test patient created: Pitta-Kapha (prakriti: Pitta-Kapha, age: 40)
+2026-03-26 17:42:15,320 - INFO - Test patient created: Vata-Kapha (prakriti: Vata-Kapha, age: 38)
+2026-03-26 17:42:15,321 - INFO - Created 12 test patients
+2026-03-26 17:42:15,321 - INFO -
+Phase 2: Generating and evaluating diet plans...
+2026-03-26 17:42:15,582 - INFO - Evaluating: Vata Patient - Young (Vata)
+2026-03-26 17:42:19,672 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:42:19,936 - INFO - [Scorer] Loaded 1064 ayurvedic properties
+2026-03-26 17:42:20,781 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:42:21,054 - INFO - Evaluating: Vata Patient - Middle Aged (Vata)
+2026-03-26 17:42:25,128 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:42:26,218 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:42:26,492 - INFO - Evaluating: Vata Patient - Senior (Vata)
+2026-03-26 17:42:30,563 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:42:31,687 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:42:31,961 - INFO - Evaluating: Pitta Patient - Young (Pitta)
+2026-03-26 17:42:36,011 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:42:37,100 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:42:37,374 - INFO - Evaluating: Pitta Patient - Middle Aged (Pitta)
+2026-03-26 17:42:41,441 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:42:42,529 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:42:42,803 - INFO - Evaluating: Pitta Patient - Senior (Pitta)
+2026-03-26 17:42:46,849 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:42:47,946 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:42:48,221 - INFO - Evaluating: Kapha Patient - Young (Kapha)
+2026-03-26 17:42:52,241 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:42:53,337 - INFO - [DietEngine] STRICT filter: 28 candidates
+2026-03-26 17:42:53,616 - INFO - Evaluating: Kapha Patient - Middle Aged (Kapha)
+2026-03-26 17:42:57,683 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+ilter: 28 candidates
+2026-03-26 17:43:04,485 - INFO - Evaluating: Vata-Pitta (Vata-Pitta)
+2026-03-26 17:43:08,549 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:43:10,437 - INFO - [DietEngine] STRICT filter: 17 candidates
+2026-03-26 17:43:10,712 - INFO - Evaluating: Pitta-Kapha (Pitta-Kapha)
+2026-03-26 17:43:14,775 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:43:16,399 - INFO - [DietEngine] STRICT filter: 18 candidates
+2026-03-26 17:43:16,416 - INFO - Evaluating: Vata-Kapha (Vata-Kapha)
+2026-03-26 17:43:20,477 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:43:21,847 - INFO - [DietEngine] STRICT filter: 17 candidates
+2026-03-26 17:43:21,863 - INFO - 
+Phase 3: Computing summary metrics...
+2026-03-26 17:43:21,865 - INFO -
+Results saved to: backend/diet_model_evaluation_20260326_174321.json
+
+================================================================================
+DIET GENERATOR ML MODEL - EVALUATION REPORT
+================================================================================
+
+Timestamp: 2026-03-26T17:41:25.791215
+Total Evaluations: 12
+Successful Plans: 12
+Success Rate: 100.0%
+
+CONFIDENCE ANALYSIS
+--------------------------------------------------------------------------------
+  Average Confidence Score: 0.000 (0-1 scale)
+  Min Confidence: 0.000
+  Max Confidence: 0.000
+  Std Dev: 0.000
+
+  Distribution by Confidence Level:
+    - Moderate: 100.0%
+
+COMPONENT SCORES (per food basis, -1 to +1 scale)
+--------------------------------------------------------------------------------
+
+PLAN-LEVEL METRICS (plan builders)
+--------------------------------------------------------------------------------
+  composite_avg        0.000
+  kg_avg               0.000
+  viruddha_safety      0.000
+  cal_adequacy         0.000
+  balance_score        0.000
+
+FOOD SELECTION ACCURACY
+--------------------------------------------------------------------------------
+  Foods with Positive Score: 0.0%
+  Pathya (Wholesome) Foods: 0.0%
+  Proper Rasa Match: 0.0%
+
+MEAL STRUCTURE COMPLIANCE
+--------------------------------------------------------------------------------
+  BREAKFAST    Has Items: 0.0%  Has Primary: 0.0%
+  LUNCH        Has Items: 0.0%  Has Primary: 0.0%
+  DINNER       Has Items: 0.0%  Has Primary: 0.0%
+
+WARNINGS & VIOLATIONS
+--------------------------------------------------------------------------------
+  Average Warnings per Plan: 0.0
+  Total Warnings: 0
+  Max in Single Plan: 0
+
+OVERALL MODEL ACCURACY
+================================================================================
+
+Component Accuracies (weighted):
+  success_rate          100.0%  (weight: 20%) →   0.2%
+  confidence              0.0%  (weight: 25%) →   0.0%
+  plan_quality           50.0%  (weight: 30%) →   0.1%
+  food_selection          0.0%  (weight: 15%) →   0.0%
+  meal_structure          0.0%  (weight: 10%) →   0.0%
+
+  OVERALL ACCURACY        0.3%
+================================================================================
+
+(.venv) PS D:\Engineering Masala\Sem 7\RasaCare\Dev\backend> 
+(.venv) PS D:\Engineering Masala\Sem 7\RasaCare\Dev> python run_model_evaluation.py
+
+================================================================================
+RasaCare Diet Generator - ML Model Evaluation
+================================================================================
+
+📋 Running comprehensive model evaluation on 12 test patients...
+⏱️  This will take 1-2 minutes...
+
+2026-03-26 17:44:09,841 - INFO - ================================================================================
+2026-03-26 17:44:09,841 - INFO - STARTING COMPREHENSIVE DIET GENERATOR MODEL EVALUATION
+2026-03-26 17:44:09,841 - INFO - ================================================================================
+2026-03-26 17:44:09,841 - INFO -
+Phase 1: Creating test patient profiles...
+2026-03-26 17:44:15,651 - INFO - Test patient created: Vata Patient - Young (prakriti: Vata, age: 25)
+2026-03-26 17:44:16,155 - INFO - Test patient created: Vata Patient - Middle Aged (prakriti: Vata, age: 45)
+2026-03-26 17:44:16,662 - INFO - Test patient created: Vata Patient - Senior (prakriti: Vata, age: 65)
+2026-03-26 17:44:17,174 - INFO - Test patient created: Pitta Patient - Young (prakriti: Pitta, age: 28)
+2026-03-26 17:44:17,678 - INFO - Test patient created: Pitta Patient - Middle Aged (prakriti: Pitta, age: 42)
+2026-03-26 17:44:18,183 - INFO - Test patient created: Pitta Patient - Senior (prakriti: Pitta, age: 68)
+2026-03-26 17:44:18,691 - INFO - Test patient created: Kapha Patient - Young (prakriti: Kapha, age: 30)
+2026-03-26 17:44:19,197 - INFO - Test patient created: Kapha Patient - Middle Aged (prakriti: Kapha, age: 50)
+2026-03-26 17:44:19,705 - INFO - Test patient created: Kapha Patient - Senior (prakriti: Kapha, age: 70)
+2026-03-26 17:44:20,208 - INFO - Test patient created: Vata-Pitta (prakriti: Vata-Pitta, age: 35)
+2026-03-26 17:44:20,714 - INFO - Test patient created: Pitta-Kapha (prakriti: Pitta-Kapha, age: 40)
+2026-03-26 17:44:21,218 - INFO - Test patient created: Vata-Kapha (prakriti: Vata-Kapha, age: 38)
+2026-03-26 17:44:21,218 - INFO - Created 12 test patients
+2026-03-26 17:44:21,218 - INFO -
+Phase 2: Generating and evaluating diet plans...
+2026-03-26 17:44:21,218 - INFO - Evaluating: Vata Patient - Young (Vata)
+2026-03-26 17:44:25,289 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:44:25,546 - INFO - [Scorer] Loaded 1064 ayurvedic properties
+2026-03-26 17:44:26,360 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:44:26,374 - INFO - Evaluating: Vata Patient - Middle Aged (Vata)
+2026-03-26 17:44:30,425 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:44:31,488 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:44:31,502 - INFO - Evaluating: Vata Patient - Senior (Vata)
+2026-03-26 17:44:35,551 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:44:36,620 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:44:36,636 - INFO - Evaluating: Pitta Patient - Young (Pitta)
+2026-03-26 17:44:40,707 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:44:42,086 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:44:42,100 - INFO - Evaluating: Pitta Patient - Middle Aged (Pitta)
+2026-03-26 17:44:46,143 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:44:47,321 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:44:47,335 - INFO - Evaluating: Pitta Patient - Senior (Pitta)
+2026-03-26 17:44:51,404 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:44:52,468 - INFO - [DietEngine] STRICT filter: 22 candidates
+2026-03-26 17:44:52,483 - INFO - Evaluating: Kapha Patient - Young (Kapha)
+2026-03-26 17:44:56,531 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:44:57,602 - INFO - [DietEngine] STRICT filter: 28 candidates
+2026-03-26 17:44:57,620 - INFO - Evaluating: Kapha Patient - Middle Aged (Kapha)
+2026-03-26 17:45:01,662 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:45:02,728 - INFO - [DietEngine] STRICT filter: 28 candidates
+2026-03-26 17:45:02,746 - INFO - Evaluating: Kapha Patient - Senior (Kapha)
+2026-03-26 17:45:06,815 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:45:07,891 - INFO - [DietEngine] STRICT filter: 28 candidates
+2026-03-26 17:45:07,909 - INFO - Evaluating: Vata-Pitta (Vata-Pitta)
+2026-03-26 17:45:11,947 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:45:13,036 - INFO - [DietEngine] STRICT filter: 17 candidates
+2026-03-26 17:45:13,051 - INFO - Evaluating: Pitta-Kapha (Pitta-Kapha)
+2026-03-26 17:45:17,117 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:45:19,222 - INFO - [DietEngine] STRICT filter: 18 candidates
+2026-03-26 17:45:19,238 - INFO - Evaluating: Vata-Kapha (Vata-Kapha)
+2026-03-26 17:45:23,288 - WARNING - KG service unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-03-26 17:45:25,134 - INFO - [DietEngine] STRICT filter: 17 candidates
+2026-03-26 17:45:25,151 - INFO - 
+Phase 3: Computing summary metrics...
+2026-03-26 17:45:25,153 - INFO - 
+Results saved to: backend/diet_model_evaluation_20260326_174525.json
+
+================================================================================
+DIET GENERATOR ML MODEL - EVALUATION REPORT
+================================================================================
+
+Timestamp: 2026-03-26T17:44:09.841112
+Total Evaluations: 12
+Successful Plans: 12
+Success Rate: 100.0%
+
+CONFIDENCE ANALYSIS
+--------------------------------------------------------------------------------
+  Average Confidence Score: 0.000 (0-1 scale)
+  Min Confidence: 0.000
+  Max Confidence: 0.000
+  Std Dev: 0.000
+
+  Distribution by Confidence Level:
+    - Moderate: 100.0%
+
+COMPONENT SCORES (per food basis, -1 to +1 scale)
+--------------------------------------------------------------------------------
+
+PLAN-LEVEL METRICS (plan builders)
+--------------------------------------------------------------------------------
+  composite_avg        0.000
+  kg_avg               0.000
+  viruddha_safety      0.000
+  cal_adequacy         0.000
+  balance_score        0.000
+
+FOOD SELECTION ACCURACY
+--------------------------------------------------------------------------------
+  Foods with Positive Score: 0.0%
+  Pathya (Wholesome) Foods: 0.0%
+  Proper Rasa Match: 0.0%
+
+MEAL STRUCTURE COMPLIANCE
+--------------------------------------------------------------------------------
+  BREAKFAST    Has Items: 0.0%  Has Primary: 0.0%
+  LUNCH        Has Items: 0.0%  Has Primary: 0.0%
+  DINNER       Has Items: 0.0%  Has Primary: 0.0%
+
+WARNINGS & VIOLATIONS
+--------------------------------------------------------------------------------
+  Average Warnings per Plan: 0.0
+  Total Warnings: 0
+  Max in Single Plan: 0
+
+OVERALL MODEL ACCURACY
+================================================================================
+
+Component Accuracies (weighted):
+  success_rate          100.0%  (weight: 20%) →   0.2%
+  confidence              0.0%  (weight: 25%) →   0.0%
+  plan_quality           50.0%  (weight: 30%) →   0.1%
+  food_selection          0.0%  (weight: 15%) →   0.0%
+  meal_structure          0.0%  (weight: 10%) →   0.0%
+
+  OVERALL ACCURACY        0.3%
+================================================================================
+
+(.venv) PS D:\Engineering Masala\Sem 7\RasaCare\Dev> 

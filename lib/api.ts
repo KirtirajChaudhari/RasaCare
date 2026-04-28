@@ -47,6 +47,17 @@ export const setApiAuthToken = (token: string | null) => {
     runtimeBearerToken = token;
 };
 
+export const persistBackendToken = (token: string | null) => {
+    if (typeof window !== "undefined") {
+        if (token) {
+            window.localStorage.setItem(BACKEND_TOKEN_KEY, token);
+        } else {
+            window.localStorage.removeItem(BACKEND_TOKEN_KEY);
+        }
+    }
+    setApiAuthToken(token);
+};
+
 const clearInvalidBackendToken = () => {
     runtimeBearerToken = null;
     if (typeof window !== "undefined") {
@@ -588,6 +599,29 @@ export const backendAuth = {
 
         if (!response.ok) {
             let message = "Unable to obtain backend token";
+            try {
+                const body = await response.json();
+                message = body?.detail || body?.message || message;
+            } catch {
+                // ignore
+            }
+            throw new Error(message);
+        }
+
+        return response.json() as Promise<{ access_token: string }>;
+    },
+    async loginWithSupabase(accessToken: string, role?: string) {
+        const response = await fetch(buildUrl("/auth/login/supabase"), {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+            },
+            body: JSON.stringify({ access_token: accessToken, role: role ?? null }),
+        });
+
+        if (!response.ok) {
+            let message = "Unable to obtain backend token via Google login";
             try {
                 const body = await response.json();
                 message = body?.detail || body?.message || message;

@@ -1,0 +1,69 @@
+
+================================================================================
+DIET GENERATOR ML MODEL - EVALUATION REPORT
+================================================================================
+
+Timestamp: 2026-03-28T12:24:41.658376
+Total Evaluations: 12
+Successful Plans: 12
+Success Rate: 100.0%
+
+CONFIDENCE ANALYSIS
+--------------------------------------------------------------------------------
+  Average Confidence Score: 0.739 (0-1 scale)
+  Min Confidence: 0.710
+  Max Confidence: 0.773
+  Std Dev: 0.015
+
+  Distribution by Confidence Level:
+    - Moderate: 91.7%
+    - High: 8.3%
+
+COMPONENT SCORES (per food basis, -1 to +1 scale)
+--------------------------------------------------------------------------------
+  DOSHA_RULE           Mean:   0.720  Range: [  0.688,   0.750]
+  TASTE_DOSHA          Mean:   0.433  Range: [  0.040,   1.000]
+  KG                   Mean:   0.064  Range: [  0.000,   0.256]
+  NUTRIENT             Mean:   0.390  Range: [  0.268,   0.477]
+  VIRUDDHA             Mean:  -0.017  Range: [ -0.051,   0.000]
+  PATHYA_APATHYA       Mean:   0.082  Range: [  0.000,   0.288]
+  ML_MODEL             Mean:   0.318  Range: [  0.259,   0.436]
+
+PLAN-LEVEL METRICS (plan builders)
+--------------------------------------------------------------------------------
+  composite_avg        0.316
+  kg_avg               0.154
+  viruddha_safety      0.991
+  cal_adequacy         0.847
+  balance_score        1.000
+
+FOOD SELECTION ACCURACY
+--------------------------------------------------------------------------------
+  Foods with Positive Score: 0.0%
+  Pathya (Wholesome) Foods: 0.0%
+  Proper Rasa Match: 97.9%
+
+MEAL STRUCTURE COMPLIANCE
+--------------------------------------------------------------------------------
+  BREAKFAST    Has Items: 100.0%  Has Primary: 100.0%
+  LUNCH        Has Items: 100.0%  Has Primary: 100.0%
+  DINNER       Has Items: 100.0%  Has Primary: 100.0%
+
+WARNINGS & VIOLATIONS
+--------------------------------------------------------------------------------
+  Average Warnings per Plan: 1.2
+  Total Warnings: 14
+  Max in Single Plan: 5
+
+OVERALL MODEL ACCURACY
+================================================================================
+
+Component Accuracies (weighted):
+
+================================================================================
+RasaCare Diet Generator - ML Model Evaluation
+================================================================================
+
+[*] Running comprehensive model evaluation on 12 test patients...
+[*] This will take 1-2 minutes...
+

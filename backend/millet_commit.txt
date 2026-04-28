@@ -1,0 +1,18 @@
+﻿--- MILLET SEEDING ---
+Millets to add: 0
+Already exist:  11
+
+Skipped (already exist):
+  - Ragi (Finger Millet)
+  - Bajra (Pearl Millet)
+  - Jowar (Sorghum)
+  - Samai (Little Millet)
+  - Varagu (Kodo Millet)
+  - Foxtail Millet (Kangni)
+  - Barnyard Millet (Sanwa)
+  - Proso Millet (Barri)
+  - Quinoa
+  - Amaranth (Rajgira)
+  - Buckwheat (Kuttu)
+
+No new millets to add.

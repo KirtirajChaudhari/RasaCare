@@ -1,0 +1,591 @@
+RasaCare Project Review PPT Content (Slide-Wise)
+Version: Draft for ongoing development stage
+
+How to use this file:
+- Each section below maps to one slide title you provided.
+- Keep each slide to 4-6 bullets maximum.
+- For diagram slides, use the PlantUML code directly in PlantText.
+- Since development is still in progress, status labels are included as: Implemented / Partial / Planned.
+
+==================================================
+SLIDE 1: Title, Team, Problem Statement, Scope
+==================================================
+Suggested slide content:
+- Project Title: RasaCare - Ayurvedic Clinical Diet and Nutrition Portal
+- Team: [Add member names, roles, and guide name]
+- Problem Statement:
+  Current diet recommendation systems are generic and do not combine Ayurvedic principles,
+  patient-specific clinical context, and explainable AI scoring in one workflow.
+- Objective:
+  Build a doctor-patient platform that generates personalized, explainable Ayurvedic diet plans
+  using ML-based prakriti assessment, rule engines, and a knowledge graph.
+- Scope:
+  1) Doctor and patient portals
+  2) Prakriti prediction and questionnaire
+  3) Diet generation with scoring and warnings
+  4) Audit logs, prescriptions, adherence tracking
+  5) Integration with PostgreSQL + Neo4j
+- Current status: Core backend and major frontend modules implemented; testing and refinements ongoing.
+
+==================================================
+SLIDE 2: Chosen SDLC Model and Why It Fits Your Project
+==================================================
+Suggested slide content:
+- Selected model: Incremental Development Model
+- Why Incremental:
+  1) Multi-module system (Auth, ML, Diet Engine, KG, UI) needed phased delivery
+  2) Allowed early validation of critical flows (login, patient creation, diet generation)
+  3) Supported continuous integration of ML and Ayurvedic rule refinements
+- Increment snapshots:
+  Increment 1: Core auth + user/patient management
+  Increment 2: Diet engine base pipeline + rule scoring
+  Increment 3: ML prakriti prediction + questionnaire flow
+  Increment 4: Knowledge graph integration + explainability
+  Increment 5: UI polishing + audit/versioning + test hardening
+- Current status: Incremental enhancements still active (usability and validation layers).
+
+==================================================
+SLIDE 3: Requirements-to-Model Traceability (SRS constraints mapped to artifacts)
+==================================================
+Suggested slide content:
+- Traceability approach: Each major functional requirement mapped to model artifacts and code modules.
+- Key mapping examples:
+  FR-01 User authentication -> Use case + sequence model -> Auth router + JWT security
+  FR-02 Patient profile management -> ER + class model -> Patient model + patients router
+  FR-03 Personalized diet generation -> Activity/model logic -> 6-layer diet engine
+  FR-04 Explainability -> Component contracts -> scorer + presenter + KG explanation APIs
+  FR-05 Versioned prescriptions -> Data model + state transitions -> DietPlanVersion + compare endpoints
+- Non-functional alignment:
+  Security -> Argon2 + JWT + role checks
+  Modularity -> layered services
+  Maintainability -> router/service/repository separation
+- Current status: Traceability matrix prepared and being updated with final test evidence.
+
+Optional PlantUML (Traceability Overview):
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Doctor
+actor Patient
+
+rectangle "SRS Requirements" {
+  usecase "FR-01\nAuth & Roles" as FR1
+  usecase "FR-02\nPatient Management" as FR2
+  usecase "FR-03\nDiet Generation" as FR3
+  usecase "FR-04\nExplainability" as FR4
+  usecase "FR-05\nVersioning" as FR5
+}
+
+rectangle "Model/Design Artifacts" {
+  usecase "Use Case + Sequence" as M1
+  usecase "ER + Class Model" as M2
+  usecase "Behavior + Rules" as M3
+  usecase "Component Interfaces" as M4
+  usecase "State + Data Versioning" as M5
+}
+
+rectangle "Implementation" {
+  component "auth router\nsecurity.py" as C1
+  component "patients router\nPatient model" as C2
+  component "diet generator\nscorer/optimizer" as C3
+  component "kg router\npresenter" as C4
+  component "DietPlanVersion\ncompare API" as C5
+}
+
+Doctor --> FR1
+Doctor --> FR2
+Doctor --> FR3
+Doctor --> FR5
+Patient --> FR1
+Patient --> FR5
+
+FR1 --> M1
+FR2 --> M2
+FR3 --> M3
+FR4 --> M4
+FR5 --> M5
+
+M1 --> C1
+M2 --> C2
+M3 --> C3
+M4 --> C4
+M5 --> C5
+@enduml
+
+==================================================
+SLIDE 4: Data Objects Model (ER/Domain model with attributes and relationships)
+==================================================
+Suggested slide content:
+- Core entities: User, Patient, DietPlan, DietPlanVersion, Food, Herb, Recipe, AdherenceLog, AuditLog, DoctorProfile.
+- Important attributes:
+  User(role, email), Patient(prakriti, age, agni), DietPlan(status),
+  DietPlanVersion(meal_plan JSON, warnings), Food(nutrients + ayurvedic properties).
+- Key relationships:
+  Doctor(User) -> many Patients
+  Patient -> many DietPlans
+  DietPlan -> many DietPlanVersions
+  User -> many AuditLogs
+  Patient -> many AdherenceLogs
+- Design intent:
+  Supports personalization, history/versioning, auditability, and explainable outputs.
+- Current status: Schema implemented in backend models and migrations applied.
+
+PlantUML ER-style code:
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "User" as User {
+  *id : UUID
+  --
+  email : string
+  hashed_password : string
+  role : enum
+}
+
+entity "Patient" as Patient {
+  *id : UUID
+  --
+  user_id : UUID
+  doctor_id : UUID
+  age : int
+  prakriti : string
+  vikriti : string
+  agni : string
+  allergies : text
+}
+
+entity "DietPlan" as DietPlan {
+  *id : UUID
+  --
+  patient_id : UUID
+  doctor_id : UUID
+  status : string
+  created_at : datetime
+}
+
+entity "DietPlanVersion" as DietPlanVersion {
+  *id : UUID
+  --
+  diet_plan_id : UUID
+  version_no : int
+  meal_plan_json : json
+  warnings_json : json
+}
+
+entity "Food" as Food {
+  *id : UUID
+  --
+  name : string
+  calories : float
+  protein : float
+  carbs : float
+  fat : float
+  rasa : string
+  virya : string
+  vipaka : string
+}
+
+entity "AdherenceLog" as AdherenceLog {
+  *id : UUID
+  --
+  patient_id : UUID
+  date : date
+  water_intake : float
+  mood_score : int
+  sleep_score : int
+}
+
+entity "AuditLog" as AuditLog {
+  *id : UUID
+  --
+  user_id : UUID
+  action : string
+  details_json : json
+  ts : datetime
+}
+
+entity "DoctorProfile" as DoctorProfile {
+  *id : UUID
+  --
+  user_id : UUID
+  full_name : string
+  contact_details : string
+}
+
+User ||--o{ Patient : "doctor manages"
+Patient ||--o{ DietPlan : has
+DietPlan ||--o{ DietPlanVersion : versions
+Patient ||--o{ AdherenceLog : records
+User ||--o{ AuditLog : generates
+User ||--|| DoctorProfile : owns
+@enduml
+
+==================================================
+SLIDE 5: Class Design (Class diagram with responsibilities)
+==================================================
+Suggested slide content:
+- Major class groups:
+  1) API Routers (request handling)
+  2) Service Layer (business rules)
+  3) Diet Engine Layers (repository, rules, scorer, optimizer, presenter, generator)
+  4) Data Models and schemas
+- Responsibility matching:
+  Generator orchestrates flow,
+  Scorer computes 6-signal score,
+  Optimizer builds meal composition,
+  Presenter creates explainable output contract.
+- OOP usage:
+  Encapsulation of rule engines,
+  modular service contracts,
+  class-based separation of concerns.
+- Current status: Core class responsibilities implemented; refactoring for cleaner interfaces in progress.
+
+PlantUML class diagram code:
+@startuml
+skinparam classAttributeIconSize 0
+
+class DietGenerator {
+  +generate_plan(patient_id)
+}
+
+class FoodRepository {
+  +get_all_foods()
+}
+
+class PatientRepository {
+  +get_by_id(patient_id)
+}
+
+class DoshaRuleEngine {
+  +evaluate(food, context)
+}
+
+class ViruddhaEngine {
+  +check_pair_conflicts(meal_items)
+}
+
+class PathyaEngine {
+  +classify(food, dosha)
+}
+
+class KGRuleEngine {
+  +score_food(food, prakriti)
+}
+
+class DietScorer {
+  +score_food(food, patient_ctx)
+  +compute_confidence(plan)
+}
+
+class MealOptimizer {
+  +build_meal(candidates, budget)
+}
+
+class DietPresenter {
+  +present(plan, analysis)
+}
+
+class PrakritiService {
+  +predict_from_questionnaire(answers)
+}
+
+DietGenerator --> FoodRepository
+DietGenerator --> PatientRepository
+DietGenerator --> DietScorer
+DietGenerator --> MealOptimizer
+DietGenerator --> DietPresenter
+
+DietScorer --> DoshaRuleEngine
+DietScorer --> ViruddhaEngine
+DietScorer --> PathyaEngine
+DietScorer --> KGRuleEngine
+
+PrakritiService ..> DietGenerator : "provides prakriti context"
+@enduml
+
+==================================================
+SLIDE 6: Behavioral Model (State transition diagram for key workflow)
+==================================================
+Suggested slide content:
+- Workflow modeled: Doctor creates/updates patient profile -> requests diet generation -> reviews warnings -> saves/prescribes plan -> patient follows daily plan -> logs adherence -> doctor reviews outcomes.
+- Key states:
+  Draft, Generated, Reviewed, Prescribed, Follow-up, Revised.
+- Transition controls:
+  Warnings and confidence score influence doctor approval/override decisions.
+- Current status: State flow implemented at API and UI levels; edge-case transitions under testing.
+
+PlantUML state diagram code:
+@startuml
+[*] --> DraftPatientData
+DraftPatientData --> DietGenerationRequested : submit patient profile
+DietGenerationRequested --> DietGenerated : engine success
+DietGenerationRequested --> DraftPatientData : validation failure
+
+DietGenerated --> UnderReview : doctor inspects score/warnings
+UnderReview --> Prescribed : approve
+UnderReview --> RevisedDraft : edit/override
+RevisedDraft --> DietGenerationRequested : regenerate
+
+Prescribed --> PatientFollowingPlan : patient dashboard active
+PatientFollowingPlan --> AdherenceLogged : submit daily log
+AdherenceLogged --> FollowUpReview : doctor checks progress
+FollowUpReview --> Prescribed : continue current plan
+FollowUpReview --> RevisedDraft : revise plan
+
+Prescribed --> Archived : closed / replaced by newer version
+@enduml
+
+==================================================
+SLIDE 7: Mathematical and Algorithm Model (goal function, assumptions, complexity)
+==================================================
+Suggested slide content:
+- Goal:
+  Maximize clinical and Ayurvedic suitability of diet plans while satisfying nutrition and safety constraints.
+- Composite food score:
+  FinalScore(food) = sum(w_i * s_i), where i in {dosha, taste, KG, nutrient, viruddha, pathya}
+- for latex equation:- FinalScore(\text{food}) = \sum_{i \in \{\text{dosha, taste, KG, nutrient, viruddha, pathya}\}} (w_i \cdot s_i)
+= expanded : FinalScore = (w_dosha * s_dosha) + (w_taste * s_taste) + (w_KG * s_KG) + (w_nutrient * s_nutrient) + (w_viruddha * s_viruddha) + (w_pathya * s_pathya)
+- Constraints:
+  1) Meal calorie budget limits (B/L/D)
+  2) Allergy exclusions
+  3) PRIMARY item cap per meal
+  4) Viruddha conflict minimization
+- Assumptions:
+  1) Rule datasets are sufficiently representative
+  2) KG may be unavailable; soft-fail fallback is valid
+  3) Nutritional metadata incompleteness handled via penalties
+- Complexity (high-level):
+  Let N be candidate foods, M be meal slots.
+  Scoring approx O(N), constrained meal assembly approx O(N log N) with sorted candidate ranking;
+  overall per plan practical complexity near O(N log N).
+- Current status: Deterministic scoring/selection implemented; further optimization of ranking and caching ongoing.
+
+==================================================
+SLIDE 8: System Architecture (architectural style + module interfaces + dependencies)
+==================================================
+Suggested slide content:
+- Architectural style: Layered + modular service-oriented backend with clear API boundaries.
+- Frontend:
+  Next.js App Router, role-based dashboards, API client layer.
+- Backend:
+  FastAPI routers -> services -> repositories -> PostgreSQL/Neo4j.
+- AI/Intelligence modules:
+  ML prakriti predictor + Diet engine + KG service.
+- Interface contracts:
+  REST JSON endpoints, versioned plan objects, scoring explanation payloads.
+- Dependencies:
+  Supabase (auth/db integration), SQLAlchemy/Alembic, XGBoost/scikit-learn, Neo4j, spaCy.
+- Current status: Architecture operational; monitoring, test coverage, and deployment hardening in progress.
+
+PlantUML architecture diagram code:
+@startuml
+skinparam componentStyle rectangle
+
+package "Frontend" {
+  [Next.js Web App] as FE
+  [Auth Context] as AuthCtx
+  [API Client] as ApiClient
+}
+
+package "Backend (FastAPI)" {
+  [Auth Router]
+  [Patients Router]
+  [Diet Router]
+  [ML Router]
+  [KG Router]
+  [Adherence Router]
+
+  [Prakriti Service]
+  [Diet Generator]
+  [Diet Scorer]
+  [Meal Optimizer]
+  [KG Service]
+}
+
+database "PostgreSQL (Supabase)" as PG
+cloud "Neo4j" as Neo
+component "ML Model\n(XGBoost .pkl)" as ML
+
+FE --> AuthCtx
+FE --> ApiClient
+ApiClient --> [Auth Router]
+ApiClient --> [Patients Router]
+ApiClient --> [Diet Router]
+ApiClient --> [ML Router]
+ApiClient --> [KG Router]
+ApiClient --> [Adherence Router]
+
+[Diet Router] --> [Diet Generator]
+[Diet Generator] --> [Diet Scorer]
+[Diet Generator] --> [Meal Optimizer]
+[Diet Scorer] --> [KG Service]
+[ML Router] --> [Prakriti Service]
+[Prakriti Service] --> ML
+
+[Auth Router] --> PG
+[Patients Router] --> PG
+[Diet Router] --> PG
+[Adherence Router] --> PG
+[KG Service] --> Neo
+@enduml
+
+==================================================
+SLIDE 9: Component Diagram
+==================================================
+Suggested slide content:
+- UI Components:
+  Dashboard modules, Diet Generator UI, Daily Plan, Adherence form, Herbs explorer.
+- Backend Components:
+  Router layer, diet services, ML service, KG service, security service, audit service.
+- Data Components:
+  PostgreSQL entities, Neo4j graph, model artifacts.
+- Integration contracts:
+  API request/response schemas, shared domain fields, version identifiers.
+- Current status: Most components integrated; some non-critical UI/validation components still under refinement.
+
+PlantUML component diagram code:
+@startuml
+skinparam componentStyle rectangle
+
+package "Web UI" {
+  [Doctor Dashboard]
+  [Patient Dashboard]
+  [Diet Generator UI]
+  [Adherence UI]
+  [Herbs Explorer UI]
+}
+
+package "API Layer" {
+  [Auth API]
+  [Patient API]
+  [Diet API]
+  [ML API]
+  [KG API]
+  [Audit API]
+}
+
+package "Service Layer" {
+  [Security Service]
+  [Patient Service]
+  [Diet Engine Service]
+  [Prakriti ML Service]
+  [Knowledge Graph Service]
+  [Audit Service]
+}
+
+package "Data Layer" {
+  database "PostgreSQL"
+  database "Neo4j"
+  [ML Artifacts]
+}
+
+[Doctor Dashboard] --> [Diet Generator UI]
+[Doctor Dashboard] --> [Auth API]
+[Patient Dashboard] --> [Adherence UI]
+[Patient Dashboard] --> [Patient API]
+
+[Diet Generator UI] --> [Diet API]
+[Herbs Explorer UI] --> [KG API]
+[Adherence UI] --> [Patient API]
+
+[Auth API] --> [Security Service]
+[Patient API] --> [Patient Service]
+[Diet API] --> [Diet Engine Service]
+[ML API] --> [Prakriti ML Service]
+[KG API] --> [Knowledge Graph Service]
+[Audit API] --> [Audit Service]
+
+[Patient Service] --> "PostgreSQL"
+[Diet Engine Service] --> "PostgreSQL"
+[Knowledge Graph Service] --> "Neo4j"
+[Prakriti ML Service] --> [ML Artifacts]
+[Audit Service] --> "PostgreSQL"
+@enduml
+
+==================================================
+SLIDE 10: Feature Completeness (functions planned vs coded)
+==================================================
+Suggested slide content:
+- Tracking method: planned feature list vs implemented API/pages/components.
+- Suggested status table for slide:
+  1) Auth + role routing: Implemented
+  2) Doctor patient management: Implemented
+  3) Diet generation (core): Implemented
+  4) Diet version compare + PDF: Implemented/Partial validation
+  5) Prakriti questionnaire prediction: Implemented
+  6) KG explainability endpoints: Implemented
+  7) Adherence logging: Implemented
+  8) Automated regression tests: Partial (in progress)
+  9) Production deployment hardening: Planned/In progress
+- Mention clearly:
+  Current review stage focuses on functional readiness and integration stability,
+  with final polishing and full validation ongoing.
+
+==================================================
+SLIDE 11: Technology Selection + Third-Party Components and Understanding
+==================================================
+Suggested slide content:
+- Frontend: Next.js + TypeScript + Tailwind
+  Reason: structured routing, scalable UI, faster development with strong typing.
+- Backend: FastAPI + SQLAlchemy + Alembic
+  Reason: rapid API development, schema-driven design, migration support.
+- Data: PostgreSQL (transactional clinical data) + Neo4j (relation-rich Ayurvedic knowledge).
+- ML: XGBoost + scikit-learn calibration
+  Reason: robust performance on tabular dosha features and probability outputs.
+- Security: Argon2 + JWT + role-based controls.
+- Off-the-shelf components used with understanding:
+  Supabase Auth, spaCy NLP pipeline, WeasyPrint for PDF exports.
+- Risk and mitigation:
+  Third-party dependency changes managed via pinned requirements and compatibility checks.
+
+==================================================
+SLIDE 12: Test Strategy (unit, integration, system, acceptance)
+==================================================
+Suggested slide content:
+- Testing levels defined:
+  Unit: rule engines, scoring methods, utility functions
+  Integration: API + DB + service interactions
+  System: end-to-end doctor/patient workflows
+  Acceptance: stakeholder walkthrough against SRS scenarios
+- Current execution status:
+  Unit: Partial and increasing
+  Integration: Active for major APIs
+  System: Core path smoke-tested
+  Acceptance: Preliminary internal demos completed; formal external UAT planned
+- Evidence tracked:
+  endpoint test outputs, debug logs, e2e scripts, test result JSON artifacts.
+- Current status: Testing framework active; coverage expansion is ongoing.
+
+Optional PlantUML testing strategy diagram:
+@startuml
+skinparam rectangle {
+  RoundCorner 10
+}
+rectangle "Acceptance Tests\n(Scenario Validation)" as A
+rectangle "System Tests\n(E2E Workflows)" as S
+rectangle "Integration Tests\n(API + DB + Services)" as I
+rectangle "Unit Tests\nFunctions and Methods)" as U
+
+A -down-> S
+S -down-> I
+I -down-> U
+@enduml
+==================================================
+SLIDE 13: Dataset Testing (standard datasets + why chosen)
+==================================================
+Suggested slide content:
+- Dataset sources used:
+  1) Dosha questionnaire dataset for prakriti ML training
+  2) Ayurvedic food rule datasets (enriched rules)
+  3) USDA/FoodData-style nutrition references for food nutrient grounding
+  4) Ayurvedic properties dataset (rasa/virya/vipaka)
+- Why these datasets:
+  Combines domain authenticity (Ayurveda) with nutritional structure (macro data)
+  and supports hybrid AI + rule-based personalization.
+- Validation approach:
+  model metrics (accuracy/F1), rule coverage checks, missing-value handling,
+  output sanity checks through sample patient profiles.
+- Current status:
+  baseline dataset testing completed for major modules; continuous enrichment and retesting ongoing.

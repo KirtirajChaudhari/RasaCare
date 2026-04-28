@@ -1,0 +1,47 @@
+﻿D:\Engineering Masala\Sem 7\RasaCare\Dev\.venv\Scripts\python.exe : KG service 
+unavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', 
+'127.0.0.1:7687')):
+    + CategoryInfo          : NotSpecified: (KG service unav....0.0.1:7687')): 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) 
+(reason [WinError 10061] No connection could be made because the target 
+machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) 
+(reason [WinError 10061] No connection could be made because the target 
+machine actively refused it)
+============================================================
+  POST-ENRICHMENT OBSERVATION REPORT
+============================================================
+
+[1] CANDIDATE POOL SIZE
+    Total foods in DB:          285
+    With calories:              285  (100.0%)
+    With all 4 macros:          277  (97.2%)
+    With fiber:                 167  (58.6%)
+    Missing calories:           0
+
+[2] MEAL DIVERSITY  (patient 34ebc3d9...)
+    Total items across meals:   10
+    Unique food items:          10
+    Diversity ratio:            1.00
+    Breakfast : Pav Bhaji, Sesame Seeds, cumin
+    Lunch     : Dal Makhani, radish, Tandoori Chicken, cinnamon, Clove
+    Dinner    : Chhole Bhature, Eggplant (Brinjal)
+
+[3] NUTRIENT ALIGNMENT
+    Breakfast : cal=  404.7  prot= 11.4g  carbs= 46.8g  fats= 21.0g
+    Lunch     : cal=  468.2  prot= 35.4g  carbs= 37.0g  fats= 22.7g
+    Dinner    : cal=  505.0  prot= 13.0g  carbs= 58.5g  fats= 24.2g
+    DAILY     : cal= 1377.9  prot= 59.8g  carbs=142.3g  fats= 67.9g
+
+[4] CONFIDENCE SCORE
+    Diet confidence:            0.6947
+    Confidence level:           Moderate
+
+[5] WARNINGS
+    Viruddha warnings:          0
+    KG dosha warnings:          0
+
+============================================================

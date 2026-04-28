@@ -1,0 +1,29 @@
+NOT FOUND: Vatarakta
+ERROR: Sthoulya -> HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=15)
+NOT FOUND: Amlapitta
+NOT FOUND: Mutrakrichra
+NOT FOUND: Ashmari_Chikitsa
+FOUND: Kamala -> ts=20221005155830, size=7405
+ERROR: Raktagata_Vata -> HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=15)
+NOT FOUND: Sandhigata_Vata
+FOUND: Vatarakta_Chikitsa -> ts=20221005151753, size=64955
+NOT FOUND: Sthoulya_Chikitsa
+NOT FOUND: Medoroga
+NOT FOUND: Amlapitta_Chikitsa
+NOT FOUND: Mutrakrichra_Chikitsa
+NOT FOUND: Ashmari
+NOT FOUND: Kamala_Chikitsa
+NOT FOUND: Yakritodara
+NOT FOUND: Sandhigata_Vata_Chikitsa
+NOT FOUND: Sandhigatavata
+NOT FOUND: Raktagata_Vata_Chikitsa
+NOT FOUND: Raktavata
+ERROR: Prameha -> HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /cdx/search/cdx?url=https%3A%2F%2Fcarakasamhitaonline.com%2Findex.php%2FPrameha&output=json&limit=3&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Clength (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000001E31760E710>, 'Connection to web.archive.org timed out. (connect timeout=15)'))
+ERROR: Amavata_Chikitsa -> HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /cdx/search/cdx?url=https%3A%2F%2Fcarakasamhitaonline.com%2Findex.php%2FAmavata_Chikitsa&output=json&limit=3&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Clength (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000001E31760DD10>, 'Connection to web.archive.org timed out. (connect timeout=15)'))
+ERROR: Vata_Vyadhi -> HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /cdx/search/cdx?url=https%3A%2F%2Fcarakasamhitaonline.com%2Findex.php%2FVata_Vyadhi&output=json&limit=3&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Clength (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000001E31760FD90>, 'Connection to web.archive.org timed out. (connect timeout=15)'))
+ERROR: Pathya_Apathya -> HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /cdx/search/cdx?url=https%3A%2F%2Fcarakasamhitaonline.com%2Findex.php%2FPathya_Apathya&output=json&limit=3&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Clength (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000001E31760F9D0>, 'Connection to web.archive.org timed out. (connect timeout=15)'))
+
+Total pages searched: 24
+Found on Wayback: 2
+
+Results saved to wayback_urls.json

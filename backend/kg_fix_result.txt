@@ -1,0 +1,478 @@
+=== TURMERIC DOSHA RELATIONS ===
+  turmeric → increases → Vata   (source: podcasts_google_com_feed_aHR0cDovL2VsZW1lbnRzb2ZheXVydmVkYS5saWJzeW4uY29tL3Jzcw.txt)
+  turmeric → increases → Vata   (source: podcasts_google_com_feed_aHR0cHM6Ly9lbGVtZW50c29mYXl1cnZlZGEubGlic3luLmNvbS9yc3M.txt)
+  turmeric → pacifies → Vata   (source: CSV:dosha_food_rules)
+  turmeric → pacifies → Pitta   (source: CSV:dosha_food_rules)
+  turmeric → reduces → Kapha   (source: Essential_Ayurveda_(Shubhra_Krishan__Shubhra_Krishan_)_(Z-Library).txt)
+  turmeric → aggravates → Kapha   (source: Rasa_Shastra_(Andrew_Mason)_(Z-Library).txt)
+  turmeric → pacifies → Kapha   (source: CSV:dosha_food_rules)
+
+=== SCANNING FOR CONFLICTS ===
+
+  CONFLICT: agnimantha → Pitta
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: amla → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: Ashtank_Hirdaya.txt)
+    increases (source: Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt)
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details_.txt)
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details__nonamp_1_commentform.txt)
+
+  CONFLICT: amla → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    increases (source: Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt)
+    reduces (source: medhyaherbals_com_menopause-symptoms_.txt)
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details_.txt)
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details__nonamp_1_commentform.txt)
+
+  CONFLICT: amla → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: Ashtank_Hirdaya.txt)
+    increases (source: Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt)
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details_.txt)
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details__nonamp_1_commentform.txt)
+
+  CONFLICT: ashwagandha → Vata
+    aggravates (source: maharishiayurvedaindia_com_blogs_wellness-need_the-ayurveda-approach-to-stress-management.txt)
+    increases (source: mapi_com_blogs_articles_ayurveda-for-stress-11-ways-to-find-your-calm.txt)
+    pacifies (source: store_jiva_com_products_ashwagandha-tablets_.txt)
+    pacifies (source: www_keralaayurveda_biz_blog_optimising-vata-dosha-imbalance.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: bala → Pitta
+    pacifies (source: Ashtank_Hirdaya.txt)
+    increases (source: Ashtank_Hirdaya.txt)
+
+  CONFLICT: bhallataka → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: bhallataka → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: bibhitaki → Vata
+    pacifies (source: www_banyanbotanicals_com_triphala-tablets-11_.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: brahmi → Kapha
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: chitrak → Vata
+    increases (source: www_banyanbotanicals_com_info_ayurvedic-living_living-ayurveda_health-guides_understanding-agni_ama-the-antithesis-of-agni_.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: dadima → Kapha
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: dadima → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: draksharishta → Pitta
+    reduces (source: www_keralaayurveda_biz_product_avipathi-choornam.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: ela → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: ela → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: fish → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    reduces (source: birlaayurveda_co_in_allergic-rhinitis_.txt)
+    aggravates (source: chopra_com_articles_eating-to-balance-your-mind-body-type.txt)
+    increases (source: www_artofliving_org_in-en_ayurveda_remedies_healing-asthma-with-ayurveda.txt)
+
+  CONFLICT: ghee → Vata
+    pacifies (source: Ashtank_Hirdaya.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_ancient-wisdom,-modern-healing--oriental-therapies-at-ananda_139-2_.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_ayurveda-on-insomnia_139-33_.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_the-food-you-eat-“becomes”-you_139-44_.txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: ginger → Kapha
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: chopra_com_articles_eating-to-balance-your-mind-body-type.txt)
+    increases (source: chopra_com_articles_the-health-benefits-of-ginger-tea.txt)
+    reduces (source: www_banyanbotanicals_com_ginger-powder_.txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: ginger → Pitta
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: chopra_com_articles_eating-to-balance-your-mind-body-type.txt)
+    increases (source: chopra_com_articles_the-health-benefits-of-ginger-tea.txt)
+
+  CONFLICT: ginger → Vata
+    aggravates (source: chopra_com_articles_eating-to-balance-your-mind-body-type.txt)
+    reduces (source: www_banyanbotanicals_com_ginger-powder_.txt)
+    increases (source: www_banyanbotanicals_com_info_ayurvedic-living_living-ayurveda_health-guides_understanding-agni_ama-the-antithesis-of-agni_.txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: godhuma → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    reduces (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: godhuma → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    increases (source: Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: gomutra → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: gomutra → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: guggulu → Pitta
+    reduces (source: chopra_com_articles_what-is-guggulu.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: guggulu → Vata
+    reduces (source: chopra_com_articles_what-is-guggulu.txt)
+    increases (source: www_banyanbotanicals_com_info_ayurvedic-living_living-ayurveda_health-guides_understanding-agni_ama-the-antithesis-of-agni_.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: honey → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    reduces (source: birlaayurveda_co_in_allergic-rhinitis_.txt)
+
+  CONFLICT: jambu → Kapha
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details_.txt)
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details__nonamp_1_commentform.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: jambu → Pitta
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details_.txt)
+    increases (source: www_easyayurveda_com_2013_01_29_jamun-benefits-usage-dose-side-effects-complete-ayurveda-details__nonamp_1_commentform.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: jatamansi → Vata
+    increases (source: mapi_com_blogs_articles_ayurveda-for-stress-11-ways-to-find-your-calm.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: kushtha → Pitta
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: kusumbha → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: kusumbha taila → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: lakuca → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: lodhra → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: madhu → Pitta
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: maricha → Pitta
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: milk → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    reduces (source: Essential_Ayurveda_(Shubhra_Krishan__Shubhra_Krishan_)_(Z-Library).txt)
+    aggravates (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    reduces (source: Rasa_Shastra_(Andrew_Mason)_(Z-Library).txt)
+    reduces (source: birlaayurveda_co_in_allergic-rhinitis_.txt)
+    increases (source: www_artofliving_org_in-en_ayurveda_remedies_healing-asthma-with-ayurveda.txt)
+    aggravates (source: CSV:dosha_food_rules)
+
+  CONFLICT: milk → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    reduces (source: Rasa_Shastra_(Andrew_Mason)_(Z-Library).txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: milk → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    increases (source: podcasts_google_com_feed_aHR0cDovL2VsZW1lbnRzb2ZheXVydmVkYS5saWJzeW4uY29tL3Jzcw.txt)
+    increases (source: podcasts_google_com_feed_aHR0cHM6Ly9lbGVtZW50c29mYXl1cnZlZGEubGlic3luLmNvbS9yc3M.txt)
+    increases (source: www_artofliving_org_in-en_ayurveda_remedies_healing-asthma-with-ayurveda.txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: mudga → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    reduces (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: mulaka → Pitta
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: nimba taila → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: nimba taila → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: nirgundi → Pitta
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: palandu → Pitta
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: patala → Pitta
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: patola → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: phanita → Pitta
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: pippali → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: pippali → Pitta
+    aggravates (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: pippali → Vata
+    aggravates (source: Ashtank_Hirdaya.txt)
+    increases (source: www_banyanbotanicals_com_info_ayurvedic-living_living-ayurveda_health-guides_understanding-agni_ama-the-antithesis-of-agni_.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: rice → Vata
+    increases (source: www_anandaspa_com_en_wellbeing-blog.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_ancient-wisdom,-modern-healing--oriental-therapies-at-ananda_139-2_.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_ayurveda-on-insomnia_139-33_.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_the-food-you-eat-“becomes”-you_139-44_.txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: riddhi → Kapha
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: saireyaka → Kapha
+    aggravates (source: Sushruta_Samhita.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: sesame → Vata
+    reduces (source: Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_ancient-wisdom,-modern-healing--oriental-therapies-at-ananda_139-2_.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_ayurveda-on-insomnia_139-33_.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_the-food-you-eat-“becomes”-you_139-44_.txt)
+    pacifies (source: www_banyanbotanicals_com_sesame-oil_.txt)
+
+  CONFLICT: sita → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    reduces (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: sita → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    aggravates (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: sita → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: surana → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: tala → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: tila → Kapha
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: tila taila → Kapha
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: trikatu → Vata
+    reduces (source: www_banyanbotanicals_com_ginger-powder_.txt)
+    increases (source: www_banyanbotanicals_com_info_ayurvedic-living_living-ayurveda_health-guides_understanding-agni_ama-the-antithesis-of-agni_.txt)
+
+  CONFLICT: turmeric → Kapha
+    reduces (source: Essential_Ayurveda_(Shubhra_Krishan__Shubhra_Krishan_)_(Z-Library).txt)
+    aggravates (source: Rasa_Shastra_(Andrew_Mason)_(Z-Library).txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: turmeric → Vata
+    increases (source: podcasts_google_com_feed_aHR0cDovL2VsZW1lbnRzb2ZheXVydmVkYS5saWJzeW4uY29tL3Jzcw.txt)
+    increases (source: podcasts_google_com_feed_aHR0cHM6Ly9lbGVtZW50c29mYXl1cnZlZGEubGlic3luLmNvbS9yc3M.txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: varunadi kashayam → Vata
+    reduces (source: Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: vasa → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: vasa → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: vetasa → Vata
+    pacifies (source: Ashtank_Hirdaya.txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: vriddhi → Kapha
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: wheat → Vata
+    aggravates (source: Ashtank_Hirdaya.txt)
+    increases (source: Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_ancient-wisdom,-modern-healing--oriental-therapies-at-ananda_139-2_.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_ayurveda-on-insomnia_139-33_.txt)
+    increases (source: www_anandaspa_com_en_wellbeing-blog_the-food-you-eat-“becomes”-you_139-44_.txt)
+    pacifies (source: CSV:dosha_food_rules)
+
+  CONFLICT: yava → Kapha
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: yava → Pitta
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+  CONFLICT: yava → Vata
+    increases (source: Ashtank_Hirdaya.txt)
+    pacifies (source: Ashtank_Hirdaya.txt)
+    increases (source: Translational_Ayurveda_(Sanjeev_Rastogi)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: zingiber → Pitta
+    pacifies (source: Evidence-Based_Ayurveda_Defining_A_New_Scientific_Path_(C._P._Khare)_(Z-Library).txt)
+    aggravates (source: DB:herbs.aggravate)
+
+  CONFLICT: zingiber → Vata
+    aggravates (source: Ashtank_Hirdaya.txt)
+    pacifies (source: DB:herbs.pacify)
+
+Total conflicts found: 78
+
+=== FIXING TURMERIC ===
+  Found 1 harmful relation(s) to remove:
+    Removing: aggravates (source: Rasa_Shastra_(Andrew_Mason)_(Z-Library).txt)
+  Deleted 1 conflicting relation(s)
+
+=== FIX ALL CONFLICTS (keeping beneficial, removing harmful) ===
+  Fixed agnimantha → Pitta: removed 1 harmful rel(s)
+  Fixed amla → Kapha: removed 5 harmful rel(s)
+  Fixed amla → Pitta: removed 4 harmful rel(s)
+  Fixed amla → Vata: removed 5 harmful rel(s)
+  Fixed ashwagandha → Vata: removed 2 harmful rel(s)
+  Fixed bala → Pitta: removed 1 harmful rel(s)
+  Fixed bhallataka → Kapha: removed 1 harmful rel(s)
+  Fixed bhallataka → Vata: removed 1 harmful rel(s)
+  Fixed bibhitaki → Vata: removed 1 harmful rel(s)
+  Fixed brahmi → Kapha: removed 1 harmful rel(s)
+  Fixed chitrak → Vata: removed 1 harmful rel(s)
+  Fixed dadima → Kapha: removed 1 harmful rel(s)
+  Fixed dadima → Pitta: removed 1 harmful rel(s)
+  Fixed draksharishta → Pitta: removed 1 harmful rel(s)
+  Fixed ela → Kapha: removed 1 harmful rel(s)
+  Fixed ela → Vata: removed 1 harmful rel(s)
+  Fixed fish → Kapha: removed 3 harmful rel(s)
+  Fixed ghee → Vata: removed 4 harmful rel(s)
+  Fixed ginger → Kapha: removed 2 harmful rel(s)
+  Fixed ginger → Pitta: removed 2 harmful rel(s)
+  Fixed ginger → Vata: removed 2 harmful rel(s)
+  Fixed godhuma → Kapha: removed 2 harmful rel(s)
+  Fixed godhuma → Vata: removed 2 harmful rel(s)
+  Fixed gomutra → Kapha: removed 1 harmful rel(s)
+  Fixed gomutra → Vata: removed 1 harmful rel(s)
+  Fixed guggulu → Pitta: removed 1 harmful rel(s)
+  Fixed guggulu → Vata: removed 1 harmful rel(s)
+  Fixed honey → Kapha: removed 1 harmful rel(s)
+  Fixed jambu → Kapha: removed 2 harmful rel(s)
+  Fixed jambu → Pitta: removed 2 harmful rel(s)
+  Fixed jatamansi → Vata: removed 1 harmful rel(s)
+  Fixed kushtha → Pitta: removed 1 harmful rel(s)
+  Fixed kusumbha → Kapha: removed 1 harmful rel(s)
+  Fixed kusumbha taila → Kapha: removed 1 harmful rel(s)
+  Fixed lakuca → Pitta: removed 1 harmful rel(s)
+  Fixed lodhra → Kapha: removed 1 harmful rel(s)
+  Fixed madhu → Pitta: removed 1 harmful rel(s)
+  Fixed maricha → Pitta: removed 1 harmful rel(s)
+  Fixed milk → Kapha: removed 4 harmful rel(s)
+  Fixed milk → Pitta: removed 1 harmful rel(s)
+  Fixed milk → Vata: removed 4 harmful rel(s)
+  Fixed mudga → Kapha: removed 1 harmful rel(s)
+  Fixed mulaka → Pitta: removed 1 harmful rel(s)
+  Fixed nimba taila → Kapha: removed 1 harmful rel(s)
+  Fixed nimba taila → Pitta: removed 1 harmful rel(s)
+  Fixed nirgundi → Pitta: removed 1 harmful rel(s)
+  Fixed palandu → Pitta: removed 1 harmful rel(s)
+  Fixed patala → Pitta: removed 1 harmful rel(s)
+  Fixed patola → Pitta: removed 1 harmful rel(s)
+  Fixed phanita → Pitta: removed 1 harmful rel(s)
+  Fixed pippali → Kapha: removed 1 harmful rel(s)
+  Fixed pippali → Pitta: removed 2 harmful rel(s)
+  Fixed pippali → Vata: removed 2 harmful rel(s)
+  Fixed rice → Vata: removed 4 harmful rel(s)
+  Fixed riddhi → Kapha: removed 1 harmful rel(s)
+  Fixed saireyaka → Kapha: removed 1 harmful rel(s)
+  Fixed sesame → Vata: removed 4 harmful rel(s)
+  Fixed sita → Kapha: removed 2 harmful rel(s)
+  Fixed sita → Pitta: removed 2 harmful rel(s)
+  Fixed sita → Vata: removed 1 harmful rel(s)
+  Fixed surana → Kapha: removed 1 harmful rel(s)
+  Fixed tala → Pitta: removed 1 harmful rel(s)
+  Fixed tila → Kapha: removed 1 harmful rel(s)
+  Fixed tila taila → Kapha: removed 1 harmful rel(s)
+  Fixed trikatu → Vata: removed 1 harmful rel(s)
+  Fixed turmeric → Vata: removed 2 harmful rel(s)
+  Fixed varunadi kashayam → Vata: removed 1 harmful rel(s)
+  Fixed vasa → Pitta: removed 1 harmful rel(s)
+  Fixed vasa → Vata: removed 2 harmful rel(s)
+  Fixed vetasa → Vata: removed 1 harmful rel(s)
+  Fixed vriddhi → Kapha: removed 1 harmful rel(s)
+  Fixed wheat → Vata: removed 6 harmful rel(s)
+  Fixed yava → Kapha: removed 1 harmful rel(s)
+  Fixed yava → Pitta: removed 1 harmful rel(s)
+  Fixed yava → Vata: removed 3 harmful rel(s)
+  Fixed zingiber → Pitta: removed 1 harmful rel(s)
+  Fixed zingiber → Vata: removed 1 harmful rel(s)
+
+Total conflicts fixed: 77

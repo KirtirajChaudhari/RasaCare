@@ -1,0 +1,707 @@
+Dosha,Condition,FoodPattern,Classification,Reason,Citation
+Vata,,rice,Pathya,Sweet and grounding,
+Vata,,wheat,Pathya,Sweet and nourishing,
+Vata,,ghee,Pathya,Lubricating and nourishing,
+Vata,,milk,Pathya,Sweet and calming,
+Vata,,mung,Pathya,Easy to digest legume,
+Vata,,almond,Pathya,Nourishing and grounding,
+Vata,,cashew,Pathya,Sweet and grounding,
+Vata,,walnut,Pathya,Nourishing oil-rich nut,
+Vata,,sesame,Pathya,Warming and lubricating,
+Vata,,banana,Pathya,Sweet and grounding fruit,
+Vata,,mango,Pathya,Sweet and nourishing,
+Vata,,papaya,Pathya,Digestive and sweet,
+Vata,,dates,Pathya,Sweet and energy-giving,
+Vata,,carrot,Pathya,Sweet root vegetable,
+Vata,,beet,Pathya,Sweet root vegetable,
+Vata,,sweet potato,Pathya,Sweet and grounding,
+Vata,,avocado,Pathya,Oily and nourishing,
+Vata,,egg,Pathya,Nourishing protein,
+Vata,,chicken,Pathya,Light and nourishing meat,
+Vata,,fish,Pathya,Easily digestible protein,
+Vata,,ginger,Pathya,Warming digestive,
+Vata,,cinnamon,Pathya,Warming spice,
+Vata,,cumin,Pathya,Digestive spice,
+Vata,,asafoetida,Pathya,Anti-vata spice,
+Vata,,millet,Apathya,Light and drying,
+Vata,,ragi,Apathya,Light and drying,
+Vata,,bajra,Apathya,Light and drying,
+Vata,,jowar,Apathya,Light and drying,
+Vata,,barley,Apathya,Light and drying,
+Vata,,corn,Apathya,Light and drying,
+Vata,,raw salad,Apathya,Cold and hard to digest,
+Vata,,cabbage,Apathya,Gas-producing,
+Vata,,cauliflower,Apathya,Gas-producing,
+Vata,,broccoli,Apathya,Gas-producing,
+Vata,,bitter gourd,Apathya,Bitter increases Vata,
+Vata,,green peas,Apathya,Gas-producing,
+Vata,,beans,Apathya,Gas-producing,
+Vata,,chickpea,Apathya,Gas-producing,
+Vata,,apple,Apathya,Astringent fruit,
+Vata,,pomegranate,Apathya,Astringent fruit,
+Vata,,cranberry,Apathya,Astringent and light,
+Pitta,,rice,Pathya,Cooling and sweet,
+Pitta,,wheat,Pathya,Cooling grain,
+Pitta,,barley,Pathya,Cooling and light,
+Pitta,,milk,Pathya,Cooling and sweet,
+Pitta,,ghee,Pathya,Cooling fat,
+Pitta,,coconut,Pathya,Cooling and sweet,
+Pitta,,coconut oil,Pathya,Cooling oil,
+Pitta,,cucumber,Pathya,Cooling vegetable,
+Pitta,,lettuce,Pathya,Cooling green,
+Pitta,,bitter gourd,Pathya,Bitter cools Pitta,
+Pitta,,asparagus,Pathya,Cooling vegetable,
+Pitta,,zucchini,Pathya,Cooling and sweet,
+Pitta,,pumpkin,Pathya,Sweet and cooling,
+Pitta,,watermelon,Pathya,Cooling fruit,
+Pitta,,grape,Pathya,Sweet and cooling,
+Pitta,,pomegranate,Pathya,Cooling and astringent,
+Pitta,,apple,Pathya,Sweet and cooling,
+Pitta,,pear,Pathya,Sweet and cooling,
+Pitta,,melon,Pathya,Sweet and cooling,
+Pitta,,mint,Pathya,Cooling herb,
+Pitta,,coriander,Pathya,Cooling spice,
+Pitta,,fennel,Pathya,Cooling digestive,
+Pitta,,cardamom,Pathya,Cooling spice,
+Pitta,,turmeric,Pathya,Bitter and cooling,
+Pitta,,neem,Pathya,Bitter and cooling,
+Pitta,,chili,Apathya,Too heating,
+Pitta,,pepper,Apathya,Heating spice,
+Pitta,,mustard,Apathya,Heating,
+Pitta,,ginger,Apathya,Heating (in excess),
+Pitta,,garlic,Apathya,Heating,
+Pitta,,onion,Apathya,Heating (raw),
+Pitta,,tomato,Apathya,Sour and heating,
+Pitta,,citrus,Apathya,Sour,
+Pitta,,lemon,Apathya,Sour (in excess),
+Pitta,,vinegar,Apathya,Sour and fermented,
+Pitta,,yogurt,Apathya,Sour and heating,
+Pitta,,pickle,Apathya,Sour and salty,
+Pitta,,alcohol,Apathya,Heating,
+Pitta,,fermented,Apathya,Sour,
+Pitta,,fried,Apathya,Oily and heating,
+Pitta,,sesame,Apathya,Heating oil,
+Pitta,,mustard oil,Apathya,Very heating,
+Pitta,,peanut,Apathya,Heating,
+Pitta,,red meat,Apathya,Heating,
+Kapha,,millet,Pathya,Light and drying,
+Kapha,,ragi,Pathya,Light and scraping,
+Kapha,,bajra,Pathya,Light with heating quality,
+Kapha,,jowar,Pathya,Light grain,
+Kapha,,barley,Pathya,Light and drying,
+Kapha,,buckwheat,Pathya,Light grain,
+Kapha,,corn,Pathya,Light and drying,
+Kapha,,honey,Pathya,Scraping property,
+Kapha,,ginger,Pathya,Heating digestive,
+Kapha,,pepper,Pathya,Heating and light,
+Kapha,,chili,Pathya,Kapha-reducing,
+Kapha,,turmeric,Pathya,Bitter and light,
+Kapha,,mustard,Pathya,Heating and light,
+Kapha,,garlic,Pathya,Heating,
+Kapha,,bitter gourd,Pathya,Bitter reduces Kapha,
+Kapha,,leafy greens,Pathya,Light and bitter,
+Kapha,,spinach,Pathya,Light green,
+Kapha,,cabbage,Pathya,Light vegetable,
+Kapha,,asparagus,Pathya,Light vegetable,
+Kapha,,beans,Pathya,Light protein,
+Kapha,,lentils,Pathya,Light protein,
+Kapha,,moong,Pathya,Light and easy to digest,
+Kapha,,apple,Pathya,Light fruit,
+Kapha,,pear,Pathya,Light fruit,
+Kapha,,pomegranate,Pathya,Astringent fruit,
+Kapha,,cranberry,Pathya,Light and astringent,
+Kapha,,rice,Apathya,Heavy and sweet,
+Kapha,,wheat,Apathya,Heavy grain,
+Kapha,,oats,Apathya,Heavy and mucus-forming,
+Kapha,,dairy,Apathya,Heavy and mucus-forming,
+Kapha,,milk,Apathya,Heavy (except goat milk),
+Kapha,,cheese,Apathya,Heavy and mucus-forming,
+Kapha,,butter,Apathya,Heavy fat,
+Kapha,,ghee,Apathya,Heavy (in excess),
+Kapha,,yogurt,Apathya,Heavy and mucus-forming,
+Kapha,,ice cream,Apathya,Cold and heavy,
+Kapha,,banana,Apathya,Heavy and sweet,
+Kapha,,mango,Apathya,Sweet and heavy,
+Kapha,,watermelon,Apathya,Watery and sweet,
+Kapha,,dates,Apathya,Sweet and heavy,
+Kapha,,sweet potato,Apathya,Sweet and heavy,
+Kapha,,avocado,Apathya,Heavy and oily,
+Kapha,,nut,Apathya,Heavy and oily,
+Kapha,,coconut,Apathya,Heavy,
+Kapha,,sugar,Apathya,Sweet increases Kapha,
+Kapha,,salt,Apathya,Retains water,
+Kapha,,fried,Apathya,Heavy and oily,
+Kapha,,cold drinks,Apathya,Cold and heavy,
+,Amavata,disintegration of ama,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,barley,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,horse gram,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,kodo millet,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,the red variety of rice are recommended. these foods are light,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,easy to digest. barley kernels,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,other products made from barley lower inflammatory markers,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,green leafy vegetables,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,fruits contain a variety of polyphenols,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,bioflavonoids,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,catechins,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,carotenoids,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,vitamin c,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,riboflavin,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,vitamin e,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,low molecular weight compounds. these constituents have antioxidant,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,fibrinolytic,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,neem,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,pointed gourd,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,parwal,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,gokshura are recommended,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,spices like ginger,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,turmeric,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,garlic help to add flavor to these dishes,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,also have antimicrobial,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,anti-inflammatory,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,analgesic properties besides their agni promoting impact,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,wine-old wine,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,asava,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,arishta,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,meat of laav pakshi-jungle bush quail prepared with traditional buttermilk,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,following proper daily regimen,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,night regimen,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,yogic exercise in the morning time,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,breathing exercise,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,meditation,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,the majority of allergens come from dairy,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,animal products,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,which cause an increased production of pro-inflammatory prostaglandins,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,cold,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,impure water,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,lentils like urad,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,heavy foods,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,vegetable like arabi or eddo,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,indian spinach,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,fish,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,sea foods,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,strenous physical activities after taking heavy meals,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,stress,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,emotional disturbances,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,suppression of natural urges,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,lack of sleep,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,daytime sleep after meals,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,diet has an important role in pathogenesis,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,prevention,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,there is a marked shift in intestinal microbiota,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,lactobacillus species,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,forms scfas,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,the treatment of amavata includes use of diet with bitter,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,pungent taste. they are rich source of tannins,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,that are powerful anti-oxidants,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,have free radical scavenging property,Pathya,Wholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,the majority of allergens come from dairy,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,animal products,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,which cause an increased production of pro-inflammatory prostaglandins,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,cold,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,impure water,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,lentils like urad,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,heavy foods,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,vegetable like arabi or eddo,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,indian spinach,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,fish,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,sea foods,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,strenous physical activities after taking heavy meals,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,stress,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,emotional disturbances,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,suppression of natural urges,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,lack of sleep,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Amavata,daytime sleep after meals,Apathya,Unwholesome for Rheumatoid Arthritis (Amavata),
+,Prameha,the patient suffering from prameha should drink sarodaka,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,kushodaka,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,honey,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,is prepared after fermenting for a long time,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,spit- roasted meat of animals,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,birds,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,arishtas,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,decoctions,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,various types of linctus,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,persons habitually taking roasted barley,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,dry corn- flour,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,mung bean,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,green gram,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,moong,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,amalaka do not suffer from prameha,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,shvitra,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,mutrakrucchra,Pathya,Wholesome for Diabetes (Prameha),
+,Prameha,kaphaja kushtha . [46-48],Pathya,Wholesome for Diabetes (Prameha),
+,Vatarakta,in this condition,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the blood should let out with shringa,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,jalauka,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,suchi,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,alabu,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pracchana or siravyadha depending on morbidity,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,strength of the patient,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,after proper oleation,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the patient should be given frequent basti including anuvasana basti,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,niruha basti . besides fomentation,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,massage,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,ointments,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,food,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sneha be given to the patient which do not cause burning sensation. now listen,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,specific remedies. [41–42],Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,in case of uttana vatashonita affecting superficial tissues only,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the patient should be treated with alepana,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,abhyanga,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,parisheka,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,upanaha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,in the case of gambhira vatarakta the patient should be treated with purgation,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,asthapana basti,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,snehapana,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,in the disease where the vata is predominant,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,one should over come the disease with medicated ghee,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,oil,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,vasa,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,majja either by intake or massage or enema,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the diseased part should be treated with warm upanaha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,where the rakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pitta both are predominant,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,patient should be treated by mild purgation,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,ghee,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,intake of milk,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,bathing in decoction made from medicinal plants,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,basti . the rakta - pitta dominance should be treated with cold,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,refrigerant alepa,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,where the kapha is predominant,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,in patient of vatarakta he should be treated with mild emesis,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,avoid excessive oleation,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sudation,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,fasting. lukewarm lepa are useful. [43–46],Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,in the patients of vatarakta with vata - kapha predominance,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,swelling of the part,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pain,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,itching due to stasis of the dosha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,like wise in the patients suffering from vatarakta with rakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pitta predominance,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,if are applied with ushna dravya will cause daha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,kleda,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,tearing of the skin. therefore,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,in cases of vatarakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,old barley,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,wheat,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,nevara,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,rice,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,shashtika dhanya are good to eat,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,soup of flesh of vishkira,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pratuda or soup of pulses,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pea,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,bengal gram,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,lentils,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,makushtha can be taken by adding plenty of ghee,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,by the patients of vatarakta . [50–51],Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,green vegetables like sunishnaka,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,vetagra,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,kakmachi buddings of shatavari,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,bathua,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,chenopodium,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,upodika,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sauvarchala,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,followed by intake of milk of cow,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,buffaloes,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,or goats is beneficial. thus,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the treatment of vatarakta is said to be in brief,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the same will be said again in details. [52–54],Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,for the anulomana of the dosha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,milk,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,if the vata is avrita by the pitta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,rakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the patient should be given fresh warm milk mixed with trivrita churna to drink,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,one should not apply unctuous,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,stouting drugs in the beginning. instead kapha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,meda dhatu subjugate with physical exercises,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,shodhana,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,virechana,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,intake of arishta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,butter milk with abhaya.[156-157],Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,one should use old wheat,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,barley to eat,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sidhu,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,arishtha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sura,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,asava to drink,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,shilajatu,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,guggulu,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,makshika as well,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,in gambhira vatarakta if blood is vitiated severely,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,it should be treated like vāta first,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,there after steps should be taken to pacify vatarakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the disordered part due to excessive aggravation of rakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pitta get inflammed or torn,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,cleansing,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,excess intake of salty,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sour,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pungent foods with spices,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,excess consumption of fatty substances,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,alcohol,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,aquatic animals,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,dentine hypersensitivity,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,stomatitis,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,halitosis,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,heartburn,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,papules. consumption of astringent,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pungent,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,bitter,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,ruksha food items vitiate vata dosha . consumption of tikshna,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,vidahi are other factors responsible for vitiating rakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the dietary habits like intake of food during indigestion,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,incompatible food,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,metabolism,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,gambhira types of vatarakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,reduce vitiation of blood,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,main drugs:,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,guduchi,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,kokilaksha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,suranjana,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,vataja,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,kaishora guggulu,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,500-1000 mg,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,between two meals,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,kokilaksha kwatha + ghee + honey,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,pittaja,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,raktaja,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,mauktika kamduha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,60-250 mg,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,guduchi kwatha,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,kaphaja,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,harad,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,chebulic myrobalan,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,1-3 grams,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,before meals,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,two times,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,milk or lukewarm water,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,ajmodadi choorna,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,vatavidhvanasana rasa,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,vatari rasa,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sinhanad guggulu,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,yogaraj guggulu,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,barley,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,amrit bhallatak,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,amrita guggulu was observed in thirty patients of uttana vatarakta,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,egg,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sahacharadhi kashayam,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,maharasnadi kashayam,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,vatarakta . it concluded that the total phenolic content,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,the antioxidant property of the products justify the protective,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,corrective effects produced by the products in vata,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,vatarakta disorders. the phenolic content is highest in mk,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,followed by dk. the phenolic content of mrk,Pathya,Wholesome for Gout (Vatarakta),
+,Vatarakta,sk,Pathya,Wholesome for Gout (Vatarakta),
+,Sthoulya,old rice - light,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,easy to digest,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,barley - has lekhana,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,medoghna properties,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,green gram - light,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,easy to digest legume,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,horse gram - reduces kapha,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,medas,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,honey - has scraping property,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,reduces kapha,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,bitter gourd - bitter taste reduces medas,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,drumstick - light,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,pungent,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,buttermilk - light,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,digestive,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,warm water - stimulates digestion,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,ginger - agni deepana,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,ama pachana,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,turmeric - medoghna,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,anti-inflammatory,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,fenugreek - reduces fat accumulation,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,triphala,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,amla,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,harad,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,baheda,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,scraping,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,kodo millet - light grain,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,amaranth - light,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,nutritious,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,pointed gourd - light vegetable,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,indian gooseberry - rich in vitamin c,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,metabolic enhancer,Pathya,Wholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,new rice - heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,increases kapha,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,medas,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,wheat flour preparations - guru,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,black gram - heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,sugarcane,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,its products - sweet,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,increases medas,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,milk - heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,sweet,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,curd/yogurt - heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,sour,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,channel-blocking,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,butter - heavy fat,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,ghee in excess - increases medas,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,banana - heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,sweet fruit,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,dates - sweet,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,sweet potato - heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,sweet tuber,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,coconut - heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,fried foods - heavy,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,cold drinks,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,cold water - hampers digestion,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Sthoulya,daytime sleep - increases kapha,Apathya,Unwholesome for Obesity (Sthoulya),Cha.Sa. Sutra Sthana 21/3-4; Cha.Sa. Sutra Sthana 21/20-27; Su.Sa. Sutra Sthana 15/37; A.Hr. Sutra Sthana 14
+,Amlapitta,old rice - cooling,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,light,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,barley - cooling grain,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,green gram - easy to digest,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,not sour,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,wheat - sweet,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,cooling,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,pointed gourd - cooling vegetable,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,bitter gourd - bitter reduces pitta,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,ash gourd - cooling,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,pitta-shamaka,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,pomegranate - sweet variety,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,digestive,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,coconut water - cooling,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,indian gooseberry - despite sour taste,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,is pitta-shamaka,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,coriander - cooling spice,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,fennel - cooling digestive,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,cumin - digestive without heating,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,cardamom - cooling spice,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,milk - cooling,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,ghee - cooling fat,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,sugar candy - cooling sweet,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,banana - cooling fruit,Pathya,Wholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,sour foods - aggravate pitta,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,acidity,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,citrus fruits in excess - increase sourness,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,tomato - sour,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,heating,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,vinegar,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,fermented foods - sour,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,pitta-aggravating,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,curd/yogurt - sour,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,increases pitta,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,pickle - sour,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,salty,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,spicy/pungent foods - aggravate pitta,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,chili,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,black pepper in excess - heating,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,garlic - heating,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,mustard - heating,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,sesame oil - heating,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,alcohol - heating,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,tea,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,coffee in excess - acidic,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,fried,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,oily foods - heavy,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,increase pitta,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,stale/leftover food - vitiates pitta,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,incompatible food combinations - produces ama,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,pitta,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Amlapitta,skipping meals - increases gastric acid,Apathya,Unwholesome for GERD (Amlapitta),Kashyapa Samhita Khila Sthana 16; Madhava Nidana 51; Yogaratnakara - Amlapitta Chikitsa
+,Mutrakrichra,barley - diuretic,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,cooling,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,old rice - light,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,diuretic,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,green gram - light,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,kidney-friendly legume,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,ash gourd - diuretic,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,cucumber - diuretic,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,bottle gourd - light,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,coriander - cooling,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,coconut water - hydrating,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,sugarcane juice - diuretic,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,nutritive,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,punarnava - renal tonic,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,gokshura - mutrala,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,indian gooseberry - rasayana for kidneys,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,warm water - promotes urination,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,banana stem juice - diuretic,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,reduces crystals,Pathya,Wholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,horse gram - aggravates vata in kidneys,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,black gram - heavy on kidneys,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,sesame - heating,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,mustard - heating,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,aggravates pitta,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,excessive salt - water retention,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,hard on kidneys,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,spicy foods - heating,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,alcohol - nephrotoxic,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,suppression of urge to urinate - obstructs channels,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,stale,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,heavy foods - produce ama,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Mutrakrichra,excess protein/meat - burdens kidneys,Apathya,Unwholesome for CKD (Mutrakrichra),Cha.Sa. Chikitsa Sthana 26; Su.Sa. Uttara Tantra 58; A.Hr. Nidana Sthana 9
+,Ashmari,barley - diuretic,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,prevents stone formation,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,old rice - light,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,diuretic,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,green gram - light legume,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,horse gram - strong diuretic,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,dissolves stones,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,coconut water - prevents crystal formation,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,banana stem - reduces crystal formation,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,radish - diuretic,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,breaks stones,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,cucumber - hydrating,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,ash gourd - cooling diuretic,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,gokshura - ashmari-bhanjana,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,punarnava - renal tonic,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,pashanabheda - litholytic,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,plenty of water,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,fluids - prevents stone formation,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,lemon juice - citrate prevents calcium stones,Pathya,Wholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,spinach in excess - high oxalate,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,promotes stones,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,tomato seeds - promote stone formation,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,beetroot in excess - high oxalate,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,excess milk,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,dairy - calcium-based stones,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,excess salt - increases calcium excretion,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,black gram - heavy,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,channel-blocking,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,suppression of urination - promotes stone formation,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,insufficient water intake - concentrates urine,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,excess non-veg/protein - uric acid stones,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,excess sugar,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Ashmari,sweets - metabolic imbalance,Apathya,Unwholesome for Kidney Stones (Ashmari),Cha.Sa. Chikitsa Sthana 26/31-48; Su.Sa. Nidana Sthana 3; Su.Sa. Chikitsa Sthana 7
+,Kamala,old rice - light on liver,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,barley - light,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,scraping,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,green gram - light,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,liver-friendly,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,bitter gourd - bitter,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,hepatoprotective,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,pointed gourd - light,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,cooling,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,indian gooseberry - rasayana,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,neem - bitter,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,detoxifying for liver,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,turmeric - hepatoprotective,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,anti-inflammatory,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,sugarcane juice - nutritive for damaged liver,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,pomegranate - digestive,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,liver-supportive,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,honey - light,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,triphala,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,amla,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,harad,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,baheda,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,ghee in moderation - pitta-shamaka,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,buttermilk - light,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,digestive,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,indian gooseberry,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,kutki - yakrit-uttejaka,Pathya,Wholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,alcohol - primary hepatotoxin,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,fried,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,oily foods - heavy on liver,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,black gram - heavy,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,channel-blocking,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,curd/yogurt - heavy,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,sour,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,blocks channels,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,excess salt - water retention,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,excess spicy food - aggravates pitta in liver,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,stale/leftover food - produces ama,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,red meat - heavy protein load on liver,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,sesame - heating,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,mustard - heating,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,anger,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,stress - aggravate pitta,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,affect liver,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,daytime sleep - increases kapha,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,heavy,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,sweet foods in excess - increase medas deposition in liver,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Kamala,incompatible food combinations,Apathya,Unwholesome for Fatty Liver (Kamala),Cha.Sa. Chikitsa Sthana 16; Madhava Nidana - Kamala Nidana; A.Hr. Nidana Sthana 13
+,Raktagata Vata,old rice - calming,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,light,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,barley - cooling,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,green gram - light,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,balancing,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,wheat - nourishing without heating,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,pointed gourd - cooling vegetable,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,ash gourd - cooling,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,calming,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,bottle gourd - cooling,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,indian gooseberry - rasayana,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,vascular health,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,pomegranate - hridya,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,garlic in moderation - rakta prasadana,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,sarpagandha - traditional antihypertensive,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,arjuna bark - hridya,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,vascular tonic,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,jatamansi - calming,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,reduces stress,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,ghee - vata-shamaka,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,nourishing,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,milk - cooling,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,meditation,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,pranayama - stress reduction,Pathya,Wholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,excess salt - raises blood pressure,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,water retention,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,spicy/pungent foods - aggravate vata,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,pitta in blood,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,fried foods - heavy,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,obstructive,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,alcohol - heating,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,raises blood pressure,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,caffeine excess - stimulating,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,raises pressure,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,red meat - heating,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,heavy,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,pickles,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,fermented foods - high salt,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,sour,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,stress,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,anger - aggravate vata,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,pitta,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,excessive exercise - aggravates vata,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,suppression of natural urges - disturbs vata,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,night vigil - aggravates vata,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Raktagata Vata,smoking - damages rakta dhatu,Apathya,Unwholesome for Hypertension (Raktagata Vata),Cha.Sa. Chikitsa Sthana 28; Su.Sa. Nidana Sthana 1; A.Hr. Nidana Sthana 16; Concept from Cha.Sa. Sutra Sthana 24 (Vividhashitapitiya)
+,Sandhigata Vata,wheat - nourishing,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,vata-shamaka,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,old rice - balancing,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,black gram - vata-shamaka,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,nourishing for joints,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,milk - nourishing,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,ghee - lubricating,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,joint-nourishing,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,sesame oil - vata-shamaka,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,bone-nourishing,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,sesame seeds - rich in calcium,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,garlic - vata-shamaka,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,anti-inflammatory,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,ginger - anti-inflammatory,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,digestive,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,castor oil - vata-shamaka,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,joint lubricant,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,grapes/raisins - nourishing,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,dates - nourishing,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,strengthening,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,almonds - bone-nourishing,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,warm foods,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,beverages - vata-shamaka,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,rasna - anti-inflammatory herb,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,ashwagandha - balya,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,guggulu - anti-inflammatory,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,joint health,Pathya,Wholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,barley - light,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,drying,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,aggravates vata,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,chickpea - vata-aggravating,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,kodo millet - light,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,bitter gourd - vata-aggravating,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,raw salads,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,cold foods - aggravate vata,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,cabbage,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,cauliflower - gas-producing,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,vata-aggravating,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,excess fasting - increases vata,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,cold water,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,cold drinks - aggravate vata,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,excessive walking/standing - strains joints,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,night vigil - vata-aggravating,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,suppression of natural urges - vata-aggravating,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,dried,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22
+,Sandhigata Vata,stale food - ruksha,Apathya,Unwholesome for Osteoarthritis (Sandhigata Vata),Cha.Sa. Chikitsa Sthana 28/37; Su.Sa. Nidana Sthana 1/28; A.Hr. Nidana Sthana 15; Madhava Nidana 22

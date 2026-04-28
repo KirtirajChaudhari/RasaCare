@@ -1,0 +1,17 @@
+  Ragi                      -> category=South Indian
+  Parsley                   -> category=South Indian
+  Artichoke                 -> category=East Indian
+  Tofu                      -> category=East Indian
+  brussels sprouts          -> category=Vegetable
+  Walnut                    -> category=Nut
+  Green Chilli              -> category=North Indian
+  garlic                    -> category=Vegetable
+  Persimmon                 -> category=East Indian
+
+=== GROUP DISTRIBUTION ===
+  PRIMARY         123
+  PROTEIN          43
+  CONDIMENT        43
+  VEGETABLE        35
+  FRUIT            30
+  OTHER            11
