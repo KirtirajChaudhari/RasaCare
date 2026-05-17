@@ -1,9 +1,13 @@
 # RasaCare — Ayurvedic Clinical Diet & Nutrition Portal
 
-> **Ministry of Ayush | Problem Statement PS-25024**
+> **Smart India Hackathon 2025 (SIH 2025) | Ministry of Ayush | PS Number: SIH25024**
+> **Official PS Title:** Comprehensive Cloud-Based Practice Management & Nutrient Analysis Software for Ayurvedic Dietitians, Tailored for Ayurveda-Focused Diet Plans
+> **Theme:** MedTech / BioTech / HealthTech · **Category:** Software
 > Academic partnership: Shree Arogyam Ayurved Healthcare, Nashik
 > Clinical guidance: Dr. Kedar Joshi (BAMS MD) · Academic supervisor: Ms. Thombare
 
+![SIH 2025](https://img.shields.io/badge/SIH_2025-SIH25024-FF6B35?style=flat-square&logo=gov.in&logoColor=white)
+![Ministry of Ayush](https://img.shields.io/badge/Ministry_of_Ayush-MedTech-138808?style=flat-square&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white)
@@ -409,12 +413,15 @@ RasaCare is designed for clinical use, not consumer self-prescription. Key safeg
 
 | Role | Name |
 |------|------|
-| Lead Developer | Kirtiraj Chaudhari |
-| Team | Pranjal Nitin Kapadnis · Altaf Ajit Tadavi · Rutuja Santosh Gangurde |
+| Lead Developer | Kirtiraj Nitin Chaudhari |
+| Developers | Pranjal Nitin Kapadnis · Altaf Ajit Tadavi · Rutuja Santosh Gangurde |
 | Clinical Guidance | Dr. Kedar Joshi (BAMS MD), Shree Arogyam Ayurved Healthcare, Nashik |
 | Academic Supervisor | Ms. Thombare |
 | Institution | Final Year Engineering (2025–26) |
-| Project Code | Ministry of Ayush — PS-25024 |
+| Hackathon | Smart India Hackathon 2025 (SIH 2025) |
+| Organization | Ministry of Ayush |
+| PS Number | SIH25024 |
+| Theme | MedTech / BioTech / HealthTech |
 
 ---
 
