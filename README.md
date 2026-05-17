@@ -418,28 +418,6 @@ RasaCare is designed for clinical use, not consumer self-prescription. Key safeg
 
 ---
 
-## Publication
-
-A systematic review paper on AI-driven Ayurvedic clinical diet management has been published. A primary research/results paper is in preparation targeting a Scopus-indexed journal.
-
-If you use RasaCare's datasets or methodology in your research, please cite:
-
-```bibtex
-@misc{rasacare2026,
-  title   = {RasaCare: An ML-Augmented Ayurvedic Clinical Diet Portal with
-             Prakriti Classification and Multi-Layer Rule-Based Constraint Engine},
-  author  = {Chaudhari, Kirtiraj and Kapadnis, Pranjal Nitin and
-             Tadavi, Altaf Ajit and Gangurde, Rutuja Santosh},
-  year    = {2026},
-  note    = {Ministry of Ayush Problem Statement PS-25024.
-             Clinical partner: Shree Arogyam Ayurved Healthcare, Nashik.
-             Under guidance of Dr. Kedar Joshi (BAMS MD)},
-  url     = {https://github.com/KirtirajChaudhari/RasaCare}
-}
-```
-
----
-
 ## Deployment
 
 > Deployment is planned. This section will be updated when live.
