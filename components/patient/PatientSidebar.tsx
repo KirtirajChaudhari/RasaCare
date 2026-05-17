@@ -4,14 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-import { ClipboardList, User, HelpCircle, LogOut, Menu, X, CalendarCheck, FileEdit } from "lucide-react";
+import { ClipboardList, User, HelpCircle, LogOut, Menu, X } from "lucide-react";
 import { clsx } from "clsx";
 
 const navItems = [
-    { name: "Prescribed Diets", href: "/patient/dashboard", icon: ClipboardList },
+    { name: "Diet Chart", href: "/patient/diet-chart", icon: ClipboardList },
     { name: "My Prescriptions", href: "/patient/prescriptions", icon: ClipboardList },
-    { name: "Daily Plan", href: "/patient/daily-plan", icon: CalendarCheck },
-    { name: "Log Adherence", href: "/patient/log", icon: FileEdit },
     { name: "Profile", href: "/patient/profile", icon: User },
     { name: "Help", href: "/contact", icon: HelpCircle },
 ];
@@ -52,6 +50,10 @@ export function PatientSidebar() {
                 </div>
 
                 <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+                    {/* PENDING: backend — restore when adherence API is ready */}
+                    {/* Daily Plan nav item hidden until adherence tracking is wired. */}
+                    {/* PENDING: backend — restore when adherence API is ready */}
+                    {/* Log Adherence nav item hidden until adherence tracking is wired. */}
                     {navItems.map((item) => {
                         const Icon = item.icon;
                         const isActive = pathname === item.href;
@@ -88,7 +90,7 @@ export function PatientSidebar() {
                         className="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg"
                     >
                         <LogOut size={20} />
-                        <span>Logout</span>
+                        <span>Sign Out</span>
                     </button>
                 </div>
             </div>

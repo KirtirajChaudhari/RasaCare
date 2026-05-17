@@ -15,10 +15,10 @@ def read_users(
     db: Session = Depends(get_db),
     skip: int = 0,
     limit: int = 100,
-    current_user: UserModel = Depends(deps.get_current_active_user),
+    _: UserModel = Depends(deps.require_admin),
 ) -> Any:
     """
-    Retrieve users.
+    Retrieve users. Admin only.
     """
     users = db.query(UserModel).offset(skip).limit(limit).all()
     return users
@@ -28,9 +28,10 @@ def create_user(
     *,
     db: Session = Depends(get_db),
     user_in: UserCreate,
+    current_user: UserModel = Depends(deps.require_admin),
 ) -> Any:
     """
-    Create new user.
+    Create new user. Admin only.
     """
     user = db.query(UserModel).filter(UserModel.email == user_in.email).first()
     if user:

@@ -32,3 +32,5 @@ class Patient(Base):
     doctor = relationship("User", back_populates="patients", foreign_keys=[doctor_id])
     account = relationship("User", back_populates="patient_profile", foreign_keys=[user_id])
     diet_plans = relationship("DietPlan", back_populates="patient")
+    medical_histories = relationship("MedicalHistory", back_populates="patient", cascade="all, delete-orphan")
+    surgical_histories = relationship("SurgicalHistory", back_populates="patient", cascade="all, delete-orphan")

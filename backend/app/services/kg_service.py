@@ -36,6 +36,23 @@ SEVERITY_MAP: dict[str, Severity] = {
     "reduces": Severity.INFO,
 }
 
+# Maps V1 relation strings to V2 named relationship types
+_V1_TO_V2_REL: dict[str, str] = {
+    "pacifies":  "PACIFIES",
+    "reduces":   "PACIFIES",
+    "aggravates": "AGGRAVATES",
+    "increases":  "AGGRAVATES",
+}
+
+# V2 → V1 normalisation for SEVERITY_MAP / get_kg_warnings_for_foods callers
+_V2_TO_V1_REL: dict[str, str] = {
+    "PACIFIES":       "pacifies",
+    "AGGRAVATES":     "aggravates",
+    "BENEFICIAL_FOR": "pacifies",
+    "IS_PATHYA_FOR":  "pacifies",
+    "IS_APATHYA_FOR": "aggravates",
+}
+
 
 # ---------------------------------------------------------------------------
 # KG Service
@@ -70,13 +87,26 @@ class KGService:
     # --- Food queries (all 4 relation types) ------------------------------
 
     def _foods_by_relation(self, relation: str, dosha: str) -> list[str]:
-        query = """
+        v2_rel = _V1_TO_V2_REL.get(relation.lower())
+        if v2_rel:
+            v2_query = f"""
+            MATCH (f:Entity)-[:{v2_rel}]->(d:Entity)
+            WHERE (d:Dosha)
+              AND toLower(coalesce(d.canonical_name, d.name)) = toLower($dosha)
+              AND (f.disputed IS NULL OR f.disputed = false)
+            RETURN DISTINCT coalesce(f.canonical_name, f.name) AS name
+            ORDER BY name
+            """
+            results = self._run_list_query(v2_query, dosha=dosha)
+            if results:
+                return results
+        v1_query = """
         MATCH (f:Food)-[r:RELATION]->(d:Dosha)
         WHERE r.type = $relation AND toLower(d.name) = toLower($dosha)
         RETURN DISTINCT f.name AS name
         ORDER BY name
         """
-        return self._run_list_query(query, relation=relation, dosha=dosha)
+        return self._run_list_query(v1_query, relation=relation, dosha=dosha)
 
     def get_foods_aggravating_dosha(self, dosha: str) -> list[str]:
         return self._foods_by_relation("aggravates", dosha)
@@ -93,13 +123,27 @@ class KGService:
     # --- Herb queries (all 4 relation types) ------------------------------
 
     def _herbs_by_relation(self, relation: str, dosha: str) -> list[str]:
-        query = """
+        v2_rel = _V1_TO_V2_REL.get(relation.lower())
+        if v2_rel:
+            v2_query = f"""
+            MATCH (h:Entity)-[:{v2_rel}]->(d:Entity)
+            WHERE (h:Herb OR h.entity_type = 'herb')
+              AND (d:Dosha)
+              AND toLower(coalesce(d.canonical_name, d.name)) = toLower($dosha)
+              AND (h.disputed IS NULL OR h.disputed = false)
+            RETURN DISTINCT coalesce(h.canonical_name, h.name) AS name
+            ORDER BY name
+            """
+            results = self._run_list_query(v2_query, dosha=dosha)
+            if results:
+                return results
+        v1_query = """
         MATCH (h:Herb)-[r:RELATION]->(d:Dosha)
         WHERE r.type = $relation AND toLower(d.name) = toLower($dosha)
         RETURN DISTINCT h.name AS name
         ORDER BY name
         """
-        return self._run_list_query(query, relation=relation, dosha=dosha)
+        return self._run_list_query(v1_query, relation=relation, dosha=dosha)
 
     def get_herbs_pacifying_dosha(self, dosha: str) -> list[str]:
         return self._herbs_by_relation("pacifies", dosha)
@@ -117,12 +161,33 @@ class KGService:
 
     def explain_food_dosha(self, food: str, dosha: str) -> list[dict]:
         """Return all known relations between a food/herb and a dosha with source."""
-        query = """
+        v2_query = """
+        MATCH (f:Entity)-[r]->(d:Entity)
+        WHERE (d:Dosha)
+          AND (
+            toLower(coalesce(f.canonical_name, f.name)) = toLower($food)
+            OR toLower($food) IN [x IN coalesce(f.canonical_aliases, []) | toLower(x)]
+          )
+          AND toLower(coalesce(d.canonical_name, d.name)) = toLower($dosha)
+          AND type(r) IN ['PACIFIES', 'AGGRAVATES', 'BENEFICIAL_FOR',
+                          'IS_PATHYA_FOR', 'IS_APATHYA_FOR']
+          AND (r.disputed IS NULL OR r.disputed = false)
+        RETURN coalesce(f.canonical_name, f.name) AS food,
+               type(r) AS relation,
+               coalesce(d.canonical_name, d.name) AS dosha,
+               coalesce(r.source_name, 'Knowledge Graph V2') AS source
+        """
+        results = self._run_record_query(v2_query, food=food, dosha=dosha)
+        if results:
+            for rec in results:
+                rec["relation"] = _V2_TO_V1_REL.get(rec.get("relation", ""), rec.get("relation", ""))
+            return results
+        v1_query = """
         MATCH (f:Entity)-[r:RELATION]->(d:Dosha)
         WHERE toLower(f.name) = toLower($food) AND toLower(d.name) = toLower($dosha)
         RETURN f.name AS food, r.type AS relation, d.name AS dosha, r.source AS source
         """
-        return self._run_record_query(query, food=food, dosha=dosha)
+        return self._run_record_query(v1_query, food=food, dosha=dosha)
 
     def get_kg_warnings_for_foods(
         self, food_names: list[str], prakriti: str

@@ -48,3 +48,18 @@ build/
 *.xlsx
 *.pkl
 *.tsbuildinfo
+# Added by code-review-graph
+.code-review-graph/
+
+DevDataset/
+.graphify_*
+graphify-out/
+graphify_*.py
+.codex/
+.cursor/
+.kiro/
+.mcp.json
+.opencode.json
+.cursorrules
+.windsurfrules
+diet_response.json

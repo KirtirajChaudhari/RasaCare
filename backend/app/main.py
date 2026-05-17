@@ -2,7 +2,21 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import logging
 from app.core.config import settings
-from app.routers import auth, users, patients, foods, diet, herbs, ml, kg, recipes, audit, adherence
+from app.routers import (
+    adherence,
+    audit,
+    auth,
+    diet,
+    foods,
+    herbs,
+    kg,
+    medical_history,
+    ml,
+    patients,
+    recipes,
+    surgical_history,
+    users,
+)
 from app.services.diet.scorer import resolve_weights
 
 logger = logging.getLogger(__name__)
@@ -35,6 +49,8 @@ app.include_router(ml.router, prefix=f"{settings.API_V1_STR}/ml", tags=["ml"])
 app.include_router(kg.router, prefix=f"{settings.API_V1_STR}/kg", tags=["kg"])
 app.include_router(audit.router, prefix=f"{settings.API_V1_STR}/audit", tags=["audit"])
 app.include_router(adherence.router, prefix=f"{settings.API_V1_STR}/adherence", tags=["adherence"])
+app.include_router(medical_history.router, prefix=f"{settings.API_V1_STR}/patients", tags=["medical-history"])
+app.include_router(surgical_history.router, prefix=f"{settings.API_V1_STR}/patients", tags=["surgical-history"])
 
 # Doctor Profiles
 from app.routers import doctor_profile

@@ -1,5 +1,5 @@
-import { MyPrescriptions } from "@/components/patient/MyPrescriptions";
+import { redirect } from "next/navigation";
 
 export default function PatientDashboard() {
-    return <MyPrescriptions />;
+    redirect("/patient/diet-chart");
 }

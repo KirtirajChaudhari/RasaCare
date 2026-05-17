@@ -24,6 +24,15 @@ const emptyProfile: PatientProfileState = {
     age: "",
 };
 
+const calculateAge = (dob?: string) => {
+    if (!dob) return null;
+    const birthDate = new Date(dob);
+    if (Number.isNaN(birthDate.getTime())) return null;
+    const today = new Date();
+    return today.getFullYear() - birthDate.getFullYear() -
+        (today < new Date(new Date(birthDate).setFullYear(today.getFullYear())) ? 1 : 0);
+};
+
 export function PatientProfileView() {
     const { user, patientCode, loading: authLoading, hasBackendToken, role } = useAuth();
     const [loading, setLoading] = useState(true);
@@ -55,11 +64,12 @@ export function PatientProfileView() {
         setLoading(true);
         try {
             const data = await api.getMyProfile();
+            const dob = (data as any).dateOfBirth || data.dob || user?.user_metadata?.dob || "";
             const mapped: PatientProfileState = {
                 name: data.name || user?.user_metadata?.full_name || "",
                 phone: data.phone || user?.user_metadata?.phone || "",
                 patient_code: data.patient_code || patientCode || user?.user_metadata?.patient_code || "",
-                dob: data.dob || user?.user_metadata?.dob || "",
+                dob,
                 gender: data.gender || "",
                 age: data.age ? String(data.age) : "",
             };
@@ -126,6 +136,8 @@ export function PatientProfileView() {
         return <div className="p-8 text-center text-gray-500">Loading profile...</div>;
     }
 
+    const age = calculateAge(profile.dob);
+
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
@@ -189,7 +201,7 @@ export function PatientProfileView() {
                             </div>
                             <div>
                                 <p className="text-xs uppercase tracking-[0.3em] text-gray-400">Age</p>
-                                <p className="mt-2 text-base font-semibold text-gray-900">{profile.age || "Add age"}</p>
+                                <p className="mt-2 text-base font-semibold text-gray-900">{age !== null ? `${age} years` : "—"}</p>
                             </div>
                             <div>
                                 <p className="text-xs uppercase tracking-[0.3em] text-gray-400">Date of Birth</p>

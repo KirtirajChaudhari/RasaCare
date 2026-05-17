@@ -1,5 +1,6 @@
-import { AdherenceForm } from "@/components/patient/AdherenceForm";
+import { redirect } from "next/navigation";
 
 export default function LogPage() {
-    return <AdherenceForm />;
+    // PENDING: backend — restore when adherence API is ready
+    redirect("/patient/diet-chart");
 }

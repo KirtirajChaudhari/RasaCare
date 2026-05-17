@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, HelpCircle, MessageSquare, Book } from "lucide-react";
+import { Mail, Phone, MapPin, HelpCircle, ChevronDown, ChevronUp, Book } from "lucide-react";
 
 export default function ContactPage() {
     return (
@@ -65,8 +65,9 @@ export default function ContactPage() {
                         },
                     ].map(({ q, a }, i) => (
                         <details key={i} className="py-3 group">
-                            <summary className="cursor-pointer font-medium text-gray-800 group-open:text-green-700 flex items-center gap-2">
-                                <MessageSquare size={16} className="text-gray-400 group-open:text-green-600 flex-shrink-0" />
+                            <summary className="cursor-pointer list-none font-medium text-gray-800 group-open:text-green-700 flex items-center gap-2 [&::-webkit-details-marker]:hidden">
+                                <ChevronDown size={16} className="text-gray-400 group-open:hidden flex-shrink-0" />
+                                <ChevronUp size={16} className="hidden text-green-600 group-open:block flex-shrink-0" />
                                 {q}
                             </summary>
                             <p className="mt-2 text-sm text-gray-600 pl-6">{a}</p>

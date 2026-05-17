@@ -74,3 +74,4 @@ class SaveEditedDietPlanResponse(BaseModel):
     version_number: str
     saved_at: datetime
     meal_plan: Dict[str, Any]
+    disclaimer: Optional[str] = None

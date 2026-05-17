@@ -72,11 +72,12 @@ def deduplicate_dosha_rules() -> None:
         elif aggravates_count > pacifies_count:
             resolved = "Aggravates"
         else:
-            # Tie between Pacifies and Aggravates → neutral
-            resolved = "Neutral"
+            # Equal counts — cannot pick a winner automatically.
+            # Mark as Disputed so Stage 4 DISPUTED_EDGE_HANDLER processes these.
+            resolved = "Disputed"
 
-        # Override with Moderate if it's the only conflict partner
-        if resolved == "Neutral" and moderate_count > 0 and neutral_count == 0:
+        # Override with Moderate if it's the only conflict partner and no real tie
+        if resolved == "Disputed" and moderate_count > 0 and neutral_count == 0 and pacifies_count == 0 and aggravates_count == 0:
             resolved = "Moderate"
 
         # Pick one representative row (prefer one with the resolved effect, keep category)
@@ -93,10 +94,12 @@ def deduplicate_dosha_rules() -> None:
         writer.writeheader()
         writer.writerows(deduplicated)
 
+    disputed_count = sum(1 for r in deduplicated if r.get("Effect") == "Disputed")
     print(f"Output rows:   {len(deduplicated)}")
     print(f"Rows removed:  {len(rows) - len(deduplicated)}")
     print(f"Unique (Dosha,Item) pairs: {len(groups)}")
     print(f"Conflicts before: {conflicts_before}, after: 0 (all resolved)")
+    print(f"Disputed (tie): {disputed_count} rows marked as Disputed → feed to DISPUTED_EDGE_HANDLER")
 
 
 if __name__ == "__main__":

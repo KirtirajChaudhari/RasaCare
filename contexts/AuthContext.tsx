@@ -6,23 +6,26 @@ import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import { api, backendAuth, setApiAuthToken, hasStaticBackendToken } from "@/lib/api";
 
+type AuthRole = "doctor" | "patient";
+
 interface AuthContextType {
     user: User | null;
     session: Session | null;
     loading: boolean;
     hasBackendToken: boolean;
     logout: () => Promise<void>;
-    login: (email: string, password: string, expectedRole?: "doctor" | "patient") => Promise<{ error: any }>;
-    signInWithGoogle: (role: "doctor" | "patient") => Promise<{ error: any }>;
+    login: (email: string, password: string, expectedRole?: AuthRole) => Promise<{ error: any }>;
+    signInWithGoogle: (role: AuthRole) => Promise<{ error: any }>;
     register: (
         email: string,
         password: string,
         name: string,
-        metadata?: Record<string, any>
+        metadata?: Record<string, any>,
+        captchaToken?: string
     ) => Promise<{ error: any; data: any }>;
     updateProfile: (data: { displayName?: string; email?: string }) => Promise<{ user: User | null; error: any }>;
     reauthenticateBackend: (password: string) => Promise<{ error: any }>;
-    role: "doctor" | "patient" | null;
+    role: AuthRole | null;
     patientCode: string | null;
 }
 
@@ -43,12 +46,29 @@ const AuthContext = createContext<AuthContextType>({
 
 export const useAuth = () => useContext(AuthContext);
 
+const isAuthRole = (value: unknown): value is AuthRole => value === "doctor" || value === "patient";
+
+const decodeJwtPayload = (token: string): Record<string, any> | null => {
+    try {
+        const [, payload] = token.split(".");
+        if (!payload || typeof window === "undefined") {
+            return null;
+        }
+
+        const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+        return JSON.parse(window.atob(padded));
+    } catch {
+        return null;
+    }
+};
+
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const BACKEND_TOKEN_KEY = "rcBackendToken";
     const [user, setUser] = useState<User | null>(null);
     const [session, setSession] = useState<Session | null>(null);
     const [loading, setLoading] = useState(true);
-    const [role, setRole] = useState<"doctor" | "patient" | null>(null);
+    const [role, setRole] = useState<AuthRole | null>(null);
     const [patientCode, setPatientCode] = useState<string | null>(null);
     const [hasBackendToken, setHasBackendToken] = useState(hasStaticBackendToken);
     const [patientSyncSignature, setPatientSyncSignature] = useState<string | null>(null);
@@ -64,6 +84,20 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         }
     };
 
+    const getStoredBackendRole = (): AuthRole | null => {
+        if (typeof window === "undefined") {
+            return null;
+        }
+
+        const storedToken = window.localStorage.getItem(BACKEND_TOKEN_KEY);
+        if (!storedToken) {
+            return null;
+        }
+
+        const tokenRole = decodeJwtPayload(storedToken)?.role;
+        return isAuthRole(tokenRole) ? tokenRole : null;
+    };
+
     const persistBackendToken = (token: string | null) => {
         if (typeof window !== "undefined") {
             if (token) {
@@ -74,6 +108,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         }
         setApiAuthToken(token);
         updateBackendTokenState(!!token);
+    };
+
+    const persistSupabaseRole = async (nextRole: AuthRole) => {
+        const { data } = await supabase.auth.getUser();
+        const currentUser = data.user;
+        if (!currentUser || currentUser.user_metadata?.role === nextRole) {
+            return;
+        }
+
+        await supabase.auth.updateUser({
+            data: {
+                ...currentUser.user_metadata,
+                role: nextRole,
+            },
+        });
     };
 
     const applyUserContext = (nextUser: User | null) => {
@@ -88,8 +137,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         disableDemoMode();
 
         const metadataRole = nextUser.user_metadata?.role;
-        if (metadataRole === "doctor" || metadataRole === "patient") {
+        const backendRole = getStoredBackendRole();
+        if (isAuthRole(metadataRole)) {
             setRole(metadataRole);
+        } else if (backendRole) {
+            setRole(backendRole);
         } else if (nextUser.email?.includes("doc")) {
             setRole("doctor");
         } else {
@@ -129,8 +181,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             router.push("/login");
         };
 
+        const onBackendTokenUpdated = async (event: Event) => {
+            const token = (event as CustomEvent<{ token?: string | null }>).detail?.token ?? null;
+            setApiAuthToken(token);
+            updateBackendTokenState(!!token);
+
+            const { data } = await supabase.auth.getUser();
+            applyUserContext(data.user ?? null);
+        };
+
         if (typeof window !== "undefined") {
             window.addEventListener("rc-backend-token-invalid", onBackendTokenInvalid);
+            window.addEventListener("rc-backend-token-updated", onBackendTokenUpdated);
         }
 
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
@@ -142,12 +204,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return () => {
             if (typeof window !== "undefined") {
                 window.removeEventListener("rc-backend-token-invalid", onBackendTokenInvalid);
+                window.removeEventListener("rc-backend-token-updated", onBackendTokenUpdated);
             }
             subscription.unsubscribe();
         };
     }, []);
 
-    const login = async (email: string, password: string, expectedRole?: "doctor" | "patient") => {
+    const login = async (email: string, password: string, expectedRole?: AuthRole) => {
         const { error } = await supabase.auth.signInWithPassword({
             email,
             password,
@@ -169,6 +232,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             try {
                 const tokenResponse = await backendAuth.login(email, password, expectedRole);
                 persistBackendToken(tokenResponse.access_token);
+                if (isAuthRole(tokenResponse.role)) {
+                    setRole(tokenResponse.role);
+                    setPatientCode(tokenResponse.patient_code ?? null);
+                    persistSupabaseRole(tokenResponse.role).catch((metadataError) => {
+                        console.warn("Unable to persist Supabase role metadata", metadataError);
+                    });
+                }
             } catch (backendError: any) {
                 await supabase.auth.signOut();
                 applyUserContext(null);
@@ -179,7 +249,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return { error };
     };
 
-    const signInWithGoogle = async (role: "doctor" | "patient") => {
+    const signInWithGoogle = async (role: AuthRole) => {
         const siteUrl =
             process.env.NEXT_PUBLIC_SITE_URL ||
             (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
@@ -201,12 +271,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         email: string,
         password: string,
         name: string,
-        metadata?: Record<string, any>
+        metadata?: Record<string, any>,
+        captchaToken?: string
     ) => {
+        console.log("DEBUG: register() called with captchaToken:", captchaToken ? `${captchaToken.substring(0, 20)}...` : "missing");
         const { data, error } = await supabase.auth.signUp({
             email,
             password,
             options: {
+                ...(captchaToken ? { captcha_token: captchaToken } : {}),
                 data: {
                     full_name: name,
                     role: metadata?.role ?? "patient",
@@ -214,10 +287,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 },
             },
         });
+        console.log("DEBUG: Supabase signUp response:", { hasError: !!error, errorMessage: error?.message });
 
         if (!error) {
             try {
-                const targetRole = (metadata?.role ?? "patient") as "doctor" | "patient" | "admin";
+                const targetRole = (metadata?.role ?? "patient") as AuthRole | "admin";
                 await backendAuth.ensureUser({
                     email,
                     password,

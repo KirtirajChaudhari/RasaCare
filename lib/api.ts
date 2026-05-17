@@ -54,6 +54,7 @@ export const persistBackendToken = (token: string | null) => {
         } else {
             window.localStorage.removeItem(BACKEND_TOKEN_KEY);
         }
+        window.dispatchEvent(new CustomEvent("rc-backend-token-updated", { detail: { token } }));
     }
     setApiAuthToken(token);
 };
@@ -608,7 +609,7 @@ export const backendAuth = {
             throw new Error(message);
         }
 
-        return response.json() as Promise<{ access_token: string }>;
+        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null }>;
     },
     async loginWithSupabase(accessToken: string, role?: string) {
         const response = await fetch(buildUrl("/auth/login/supabase"), {
@@ -631,6 +632,6 @@ export const backendAuth = {
             throw new Error(message);
         }
 
-        return response.json() as Promise<{ access_token: string }>;
+        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null }>;
     },
 };

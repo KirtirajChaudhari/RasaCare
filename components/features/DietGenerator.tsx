@@ -76,6 +76,27 @@ function ConfidenceMeter({ score, level }: { score: number; level: string }) {
     );
 }
 
+function StatusBadge({ status }: { status: string }) {
+    if (status === "draft")
+        return (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                <AlertTriangle size={11} /> AI Draft — Pending Review
+            </span>
+        );
+    if (status === "prescribed")
+        return (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 border border-green-300">
+                <CheckCircle size={11} /> Prescribed
+            </span>
+        );
+    if (!status) return null;
+    return (
+        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-300">
+            {status}
+        </span>
+    );
+}
+
 export function DietGenerator({ patientId }: { patientId: string }) {
     const [generatedDiet, setGeneratedDiet] = useState<any>(null);
     const [patientInfo, setPatientInfo] = useState<any>(null);
@@ -144,6 +165,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                 nutritionalSummary: data.nutritional_summary || {},
                 ayurvedicAnalysis: data.ayurvedic_analysis || {},
                 dietaryGuidance: data.dietary_guidance || {},
+                status: (data.status as string) || "",
+                disclaimer: (data.disclaimer as string) || null,
                 _original: data,
             };
 
@@ -334,6 +357,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                     <h1 className="text-2xl font-bold text-gray-900">RasaCare Clinical Diet Planner</h1>
                     <p className="text-sm text-gray-500">Ayurveda-focused practice management and nutrient analysis workflow</p>
                 </div>
+                {generatedDiet?.status && <StatusBadge status={generatedDiet.status} />}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -477,6 +501,17 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                         </div>
                     ) : (
                         <>
+                            {/* ─── Clinical Disclaimer Banner ─── */}
+                            {generatedDiet.disclaimer && (
+                                <div className="bg-amber-50 border border-amber-300 rounded-xl p-4 flex gap-3">
+                                    <AlertTriangle className="mt-0.5 flex-shrink-0 text-amber-600" size={18} />
+                                    <div>
+                                        <p className="text-xs font-semibold uppercase tracking-wide text-amber-800 mb-1">Clinical Disclaimer</p>
+                                        <p className="text-sm text-amber-900 leading-relaxed">{generatedDiet.disclaimer}</p>
+                                    </div>
+                                </div>
+                            )}
+
                             {/* ─── KG Warnings ─── */}
                             {generatedDiet.kgWarnings.length > 0 && (
                                 <div className="bg-orange-50 border border-orange-200 rounded-xl p-5 space-y-2">
@@ -563,7 +598,14 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                         <MealIcon size={20} className="text-green-700" />
                                                     </div>
                                                     <div>
-                                                        <h3 className="font-semibold text-gray-900 text-lg">{meal.type}</h3>
+                                                        <div className="flex items-center gap-2">
+                                                            <h3 className="font-semibold text-gray-900 text-lg">{meal.type}</h3>
+                                                            {generatedDiet.status === "draft" && (
+                                                                <span className="text-[10px] font-medium text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
+                                                                    Pending doctor review
+                                                                </span>
+                                                            )}
+                                                        </div>
                                                         <div className="flex items-center gap-3 text-xs text-gray-500 mt-0.5">
                                                             <span className="flex items-center gap-1"><Flame size={12} />{Math.round(mealCal)} kcal</span>
                                                             {mealMacros.protein && <span>P: {mealMacros.protein.toFixed(1)}g</span>}

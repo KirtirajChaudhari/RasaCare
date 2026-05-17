@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { ClipboardCheck, Shield, Sparkles, Stethoscope, User2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { generatePatientCode } from "@/lib/utils";
@@ -21,6 +22,8 @@ const roleOptions: Array<{ key: "doctor" | "patient"; label: string; description
 ];
 
 export default function RegisterPage() {
+    const hcaptchaSiteKey = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
+    const captchaRef = useRef<HCaptcha>(null);
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
@@ -32,6 +35,7 @@ export default function RegisterPage() {
     const [loading, setLoading] = useState(false);
     const [successCode, setSuccessCode] = useState<string | null>(null);
     const [selectedRole, setSelectedRole] = useState<"patient" | "doctor">("patient");
+    const [captchaToken, setCaptchaToken] = useState("");
     const [mounted, setMounted] = useState(false);
 
     const router = useRouter();
@@ -69,6 +73,18 @@ export default function RegisterPage() {
             return;
         }
 
+        if (!hcaptchaSiteKey) {
+            setError("CAPTCHA is not configured. Set NEXT_PUBLIC_HCAPTCHA_SITE_KEY in the frontend environment.");
+            return;
+        }
+
+        if (!captchaToken) {
+            setError("Complete the CAPTCHA challenge before creating an account");
+            return;
+        }
+
+        console.log("DEBUG: Attempting registration with captchaToken:", captchaToken ? "present" : "missing");
+
         const patientCode = selectedRole === "patient" ? generatePatientCode() : null;
         setLoading(true);
 
@@ -83,7 +99,7 @@ export default function RegisterPage() {
                 metadata.gender = gender;
             }
 
-            const { error } = await register(email, password, name, metadata);
+            const { error } = await register(email, password, name, metadata, captchaToken);
             if (error) throw error;
 
             if (patientCode) {
@@ -101,6 +117,8 @@ export default function RegisterPage() {
             setError(err.message || "Failed to register");
             setSuccessCode(null);
         } finally {
+            setCaptchaToken("");
+            captchaRef.current?.resetCaptcha();
             setLoading(false);
         }
     };
@@ -273,6 +291,32 @@ export default function RegisterPage() {
                             </div>
                         </div>
 
+                        <div className="space-y-2">
+                            <label className="block text-sm font-medium text-gray-700">Verification</label>
+                            {hcaptchaSiteKey ? (
+                                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white px-3 py-4 shadow-sm">
+                                    <HCaptcha
+                                        ref={captchaRef}
+                                        sitekey={hcaptchaSiteKey}
+                                        onVerify={(token) => {
+                                            setError("");
+                                            setCaptchaToken(token);
+                                        }}
+                                        onExpire={() => setCaptchaToken("")}
+                                        onChalExpired={() => setCaptchaToken("")}
+                                        onError={() => {
+                                            setCaptchaToken("");
+                                            setError("CAPTCHA verification failed. Please try again.");
+                                        }}
+                                    />
+                                </div>
+                            ) : (
+                                <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                                    Add NEXT_PUBLIC_HCAPTCHA_SITE_KEY to the frontend environment to enable signup.
+                                </div>
+                            )}
+                        </div>
+
                         {error && (
                             <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                                 {error}
@@ -301,10 +345,14 @@ export default function RegisterPage() {
 
                         <button
                             type="submit"
-                            disabled={loading}
+                            disabled={loading || !hcaptchaSiteKey || !captchaToken}
                             className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#224d39] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1b3c2c] disabled:cursor-not-allowed disabled:opacity-70"
                         >
-                            {loading ? "Creating secure account..." : `Create ${selectedRole} account`}
+                            {loading
+                                ? "Creating secure account..."
+                                : !captchaToken
+                                  ? "Complete verification to continue"
+                                  : `Create ${selectedRole} account`}
                             <Sparkles size={16} />
                         </button>
                     </form>

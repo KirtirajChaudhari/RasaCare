@@ -5,6 +5,27 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { api } from "@/lib/api";
 
+function PlanStatusBadge({ status }: { status: string }) {
+    if (status === "draft")
+        return (
+            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                AI Draft — Pending Review
+            </span>
+        );
+    if (status === "prescribed")
+        return (
+            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-green-100 text-green-800 border border-green-300">
+                Prescribed
+            </span>
+        );
+    if (!status) return null;
+    return (
+        <span className="inline-flex items-center text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 border border-gray-300">
+            {status}
+        </span>
+    );
+}
+
 export function DietVersionHistory({ patientId }: { patientId: string }) {
     const [plans, setPlans] = useState<any[]>([]);
     const [selectedPlanId, setSelectedPlanId] = useState("");
@@ -99,6 +120,10 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
                                 </option>
                             ))}
                         </select>
+                        {(() => {
+                            const selected = plans.find((p) => p.diet_plan_id === selectedPlanId);
+                            return selected?.status ? <PlanStatusBadge status={selected.status} /> : null;
+                        })()}
                     </div>
 
                     <div className="bg-white border border-gray-200 rounded-lg p-4">

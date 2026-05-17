@@ -235,6 +235,7 @@ python run_model_evaluation.py   # from project root
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
+NEXT_PUBLIC_HCAPTCHA_SITE_KEY=your-hcaptcha-sitekey
 NEXT_PUBLIC_IS_DEMO=false
 ```
 
