@@ -1,232 +1,298 @@
 # RasaCare — Ayurvedic Clinical Diet & Nutrition Portal
 
-## Overview
+> **Ministry of Ayush | Problem Statement PS-25024**
+> Academic partnership: Shree Arogyam Ayurved Healthcare, Nashik
+> Clinical guidance: Dr. Kedar Joshi (BAMS MD) · Academic supervisor: Ms. Thombare
 
-RasaCare is a full-stack Ayurvedic diet and nutrition portal connecting **doctors** and **patients**. It generates personalized diet plans grounded in Prakriti analysis, a Knowledge Graph of Ayurvedic food–dosha relationships, a calibrated XGBoost ML model trained on real Ayurvedic clinical data, and classical rule engines (Viruddha Ahara, Pathya-Apathya, taste–dosha matrix).
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![Neo4j](https://img.shields.io/badge/Neo4j-KG-4581C3?style=flat-square&logo=neo4j&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-88%25_Prakriti-FF6600?style=flat-square)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![License](https://img.shields.io/badge/License-Academic-blue?style=flat-square)
+
+---
+
+## What RasaCare Is
+
+RasaCare is a **cloud-based Ayurvedic clinical diet and nutrition portal** that bridges traditional Ayurvedic medicine and modern ML-driven clinical decision support. It is not a generic diet app — it is a **doctor-prescribable, audit-logged clinical system** built in active partnership with a practising Ayurvedic physician.
+
+A doctor logs in, selects a patient, and the system generates a personalized meal plan grounded in:
+- The patient's **Prakriti** (constitutional type), classified by an XGBoost model trained on 18 physiological features
+- A **6-layer Ayurvedic rule engine** sourcing rules from classical Samhita texts, a curated knowledge graph, and primary clinical PDFs from Dr. Kedar Joshi
+- A **31-condition clinical constraint engine** with EU14 + FDA9 allergen detection and CKD/ADA clinical thresholds
+- **538 pathya-apathya rules** across 13 disease/dosha conditions, extracted directly from Dr. Joshi's Marathi clinical PDFs
+
+The doctor reviews, optionally overrides with an audit trail, and prescribes. The patient sees their daily meal plan and logs adherence.
+
+---
 
 ## Architecture
 
 ```
-┌───────────────────────────────────────────────────────────┐
-│  Frontend — Next.js 14 (App Router) + TailwindCSS        │
-│  Auth: Supabase Auth ↔ FastAPI JWT                        │
-│  18 pages · demo-mode toggle · responsive                 │
-├───────────────────────────────────────────────────────────┤
-│  Backend — FastAPI + Uvicorn                              │
-│  12 routers · ~45 endpoints · Argon2 + JWT HS256          │
-│  PostgreSQL (Supabase) — sync + async · Alembic           │
-├────────────────┬────────────────┬─────────────────────────┤
-│  Diet Engine   │  ML Pipeline   │  Knowledge Graph        │
-│  7-layer arch  │  XGBoost 87.9% │  Neo4j (AyurKOSH)       │
-│  7 weighted    │  20-Q prakriti │  30,562 RDF triples      │
-│  scoring       │  dual-dosha    │  Food/Herb ↔ Dosha       │
-│  signals       │  detection     │  11 KG endpoints         │
-└────────────────┴────────────────┴─────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────┐
+│  CLIENT TIER                                                        │
+│  Next.js 14 (App Router) · TypeScript · TailwindCSS                │
+│  Doctor Portal · Patient Portal · Demo Mode · 18 routes            │
+│  Supabase Auth ↔ FastAPI JWT (HS256 + Argon2)                      │
+└──────────────────────────────┬──────────────────────────────────────┘
+                               │ REST / JSON
+┌──────────────────────────────▼──────────────────────────────────────┐
+│  APPLICATION TIER                                                   │
+│  FastAPI + Uvicorn · 12 routers · ~45 endpoints                    │
+│  PostgreSQL (Supabase) — SQLAlchemy sync+async · Alembic migrations │
+│                                                                     │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │  STAGE 5 — RECOMMENDATION PIPELINE (11-phase, non-skippable)│   │
+│  │  Prakriti → Constraint → Pathya → Score → Explain → Audit   │   │
+│  │  23/23 safety tests passing · Non-suppressible disclaimer   │   │
+│  └──────────────┬──────────────┬───────────────────────────────┘   │
+│                 │              │                                     │
+│  ┌──────────────▼──┐  ┌────────▼──────────┐  ┌──────────────────┐  │
+│  │  ML PIPELINE    │  │  DIET ENGINE      │  │  CONSTRAINT      │  │
+│  │  XGBoost 88%    │  │  6-layer arch     │  │  ENGINE          │  │
+│  │  Prakriti clf   │  │  7-signal scoring │  │  31 conditions   │  │
+│  │  18 features    │  │  Viruddha Anna    │  │  EU14+FDA9       │  │
+│  │  5-fold CV      │  │  Ritucharya       │  │  CKD/ADA thresh  │  │
+│  └─────────────────┘  └───────────────────┘  └──────────────────┘  │
+└──────────────────────────────┬──────────────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────────────┐
+│  DATA TIER                                                          │
+│                                                                     │
+│  PostgreSQL (Supabase)     Neo4j KG V2                Audit Logs   │
+│  322 foods + nutrients     23K+ nodes                 Immutable    │
+│  31 disease templates      538 pathya-apathya edges   NDJSON       │
+│  Alembic migrations        10-phase rebuild pipeline  Trail        │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
-## Features
+---
 
-### Doctor Portal
-| Feature | Description |
-|---------|-------------|
-| **Dashboard** | Patient list with search & filtering |
-| **Create Patient** | Modal form with Ayurvedic fields (prakriti, vikriti, agni, allergies) |
-| **Patient Profile** | Full clinical view with diet history |
-| **Diet Generator** | 7-layer Ayurvedic diet engine with real-time confidence scoring, taste-dosha matrix, age/season modulation, calorie budgets, and per-item score decomposition |
-| **Diet Versioning** | Compare successive versions of a diet plan; clinician can override KG warnings with audit trail |
-| **Prescriptions** | View all prescribed diet plans, generate PDF (WeasyPrint) |
-| **Herbs Explorer** | Searchable herb database (dosha, rasa, virya, guna filtering) |
-| **Audit Log** | Immutable action log (diet saves, overrides, logins) |
-| **Doctor Profile** | Self-service profile management |
+## Key Metrics
 
-### Patient Portal
-| Feature | Description |
-|---------|-------------|
-| **Daily Plan** | Today's meal checklist derived from latest prescribed diet |
-| **Adherence Log** | Daily wellness tracker (water, bowel, mood, sleep 1–10, notes) |
-| **My Prescriptions** | View diet plan history |
-| **Profile** | View Ayurvedic attributes (prakriti, dosha scores) |
+| Metric | Value |
+|--------|-------|
+| Prakriti classification accuracy | **88%** (XGBoost, 5-fold CV) |
+| Overall meal generation accuracy | **~87%** |
+| Hard constraint satisfaction | **~98%** |
+| Safety tests | **23 / 23 passing** |
+| Meal diversity ratio | **1.0** |
+| Diet confidence score | **~0.70** |
+| Tier-1 meal candidates per slot | **~26** |
 
-### Shared
-- Supabase Email/Password authentication with role-based access (doctor/patient/admin)
-- Demo Mode toggle (mock data, no backend required)
-- Responsive mobile/desktop UI
-- Contact page
+---
 
-## Diet Engine — 6-Layer Architecture
+## Dataset Contributions
+
+> *A primary research paper on these contributions is in preparation for a Scopus-indexed journal (target: IEEE Journal of Biomedical and Health Informatics / IEEE Access).*
+
+RasaCare's primary scientific contribution is its curated Ayurvedic dataset — the first of its kind combining ML-ready physiological data with a structured clinical knowledge base.
+
+### 1. Prakriti Assessment Dataset
+- **18 physiological features** per subject (tongue coating, bowel pattern, skin type, pulse quality, etc.)
+- Collected and annotated under clinical supervision of Dr. Kedar Joshi (BAMS MD)
+- Train/test split used for XGBoost Prakriti classifier
+
+### 2. Ayurvedic Food-Property Knowledge Graph
+- **2,238 structured triples** extracted by a spaCy NLP pipeline from classical Ayurvedic texts
+- Relations: `PACIFIES`, `AGGRAVATES`, `HAS_TASTE`, `HAS_VIRYA`, `HAS_VIPAKA`
+- Stored in Neo4j V2 with 10-phase deterministic rebuild pipeline
+- **23K+ total graph nodes** including Food, Herb, Dosha, Condition entities
+
+### 3. Pathya-Apathya Clinical Rules Base
+- **538 rules** across **13 disease/dosha conditions**
+- Extracted directly from Dr. Kedar Joshi's Marathi/Devanagari clinical PDFs (no LLM intermediary)
+- Conditions: MADHUMEHA, AMAVATA, VATAVYADHI, TVCHAROGA, ARTAVADOSHA, BALROGA, SHWASAROGA, YAKRUTROGA, MUTRAPINDVIKAR, SHREEAROGYAM (Vataj/Pittaj/Kaphaj/Common)
+- Schema: 24 columns including `pathya_class`, `rule_strength`, `condition_qualifier`, `dosha_effect`, `guna_rationale`, `evidence_quote_mr/en`, `confidence`
+- **303 net-new food nodes** not present in any nutritional database (INDB/USDA)
+
+### 4. Viruddha Ahara (Food Incompatibility) Set
+- Classical incompatible food combinations from Charaka Samhita
+- Including thermal Viruddha (honey + hot foods), combinational Viruddha (milk + fish), and timing-based Viruddha
+
+### 5. 200+ Annotated Evaluation Scenarios
+- Used for constraint engine, safety test suite, and meal generation accuracy measurement
+
+---
+
+## Core Components
+
+### Stage 5 — Clinical Recommendation Pipeline
+
+An 11-phase, non-skippable orchestrator that produces every diet plan:
 
 ```
-Repository → Rules → Scorer → Optimizer → Presenter → Generator
+1. Patient Load       →  2. Prakriti Classification  →  3. Constraint Extraction
+4. Contraindication   →  5. Pathya-Apathya Filter    →  6. Candidate Generation
+7. Composite Scoring  →  8. Viruddha Check           →  9. Explainability Chain
+10. Clinician Review  →  11. Audit Log + Disclaimer
 ```
 
-| Layer | File | Responsibility |
-|-------|------|----------------|
-| 1 — Repository | `repository.py` | Pure DB access (foods, patients) |
-| 2 — Rules | `rules.py` | DoshaRuleEngine (7,480 CSV rules), ViruddhaEngine (incompatible pairs), PathyaEngine (7,800 consolidated rules), KGRuleEngine (Neo4j soft-fail) |
-| 3 — Optimizer | `optimizer.py` | Deterministic meal builder with calorie budgets (500/650/550 per meal), PRIMARY cap = 1, dry-to-cooked factor, dosha-specific template bonuses, category groups (PRIMARY · PROTEIN · VEGETABLE · FRUIT · CONDIMENT) |
-| 4 — Scorer | `scorer.py` | 7-signal composite scoring with XGBoost ML at 48% weight; age-based dosha weighting, seasonal dosha modulation (Ritucharya), asymmetric nutrient scoring, additive penalty discounts |
-| 5 — Presenter | `presenter.py` | Output formatting with per-item score decomposition, effective serving-adjusted nutrition, dietary guidance per prakriti type, ml_score_raw and ml_component fields |
-| 6 — Generator | `generator.py` | Thin orchestrator — 3-tier adaptive filtering → score → build meals × 3 → KG warnings → confidence → warnings → present |
+Key properties:
+- **Non-suppressible clinical disclaimer** on every generated plan
+- **Doctor-prescribable only** — patients see prescribed plans, not generated drafts
+- **Full audit trail** — every override, generation, and prescription is immutable-logged
+- **LLM isolation** — no language model participates in any clinical inference path
 
-### Scoring Signals (configurable via `.env`)
+### 6-Layer Diet Engine
+
+| Layer | Responsibility |
+|-------|----------------|
+| Repository | Pure DB access — foods, patients, templates |
+| Rules | DoshaRuleEngine · ViruddhaEngine · PathyaEngine · KGRuleEngine |
+| Optimizer | Deterministic meal builder with calorie budgets (400/750/350 kcal) |
+| Scorer | 7-signal composite (see below) |
+| Presenter | Score decomposition, serving-adjusted nutrition, dietary guidance |
+| Generator | 3-tier adaptive filtering → score → build × 3 meals → present |
+
+### 7-Signal Composite Scoring
 
 | Signal | Weight | Source |
 |--------|--------|--------|
-| **ML Model** | **48%** | XGBoost trained on 581 real food-condition pairs (Dr. Joshi Ayurvedic guidelines) |
-| Dosha Rule | 12% | 7,480 CSV rules (enriched from large Ayurvedic dataset) |
-| Knowledge Graph | 10% | Neo4j — 30,562 AyurKOSH RDF triples |
-| Taste-Dosha | 8% | 6×3 rasa–dosha matrix (Charaka Samhita) + age phase + seasonal modulation |
-| Nutrient Alignment | 8% | Prakriti-specific Ayurvedic nutrient targets (asymmetric scoring — rewards over-provision, mild shortage penalty) |
-| Pathya-Apathya | 8% | 7,800 consolidated rules across 15 disease/health conditions |
+| ML Model (XGBoost) | 48% | Trained on Dr. Joshi clinical food-condition pairs |
+| Dosha Rule | 12% | 5,984 deduplicated CSV rules (post-dedup from 7,480) |
+| Knowledge Graph | 10% | Neo4j V2 — 2,238 Ayurvedic triples |
+| Taste-Dosha (Rasa) | 8% | 6×3 rasa–dosha matrix + Ritucharya seasonal modulation |
+| Nutrient Alignment | 8% | Prakriti-specific Ayurvedic nutrient targets |
+| Pathya-Apathya | 8% | 538 rules across 13 conditions (V2 — PDF-extracted) |
 | Viruddha Ahara | 6% | Incompatible food pair detection |
 
-### Current Evaluation Results (2026-04-09)
+*Weights are configurable via `.env` and auto-normalized to sum = 1.0*
 
-| Metric | Score |
-| ------ | ----- |
-| **Overall Accuracy** | **87.66%** |
-| Foods with Positive Score | 90.78% |
-| Rasa Match | 97.87% |
-| Diet Confidence | 0.716 (Moderate–Stable) |
-| Meal Diversity Ratio | 0.69 |
+### KG V2 Rebuild Pipeline
 
-**Per-Component Scores:**
+A 10-phase deterministic rebuild pipeline for the Neo4j knowledge graph:
 
 ```
-DOSHA_RULE       70.43%  [Excellent]
-PATHYA_APATHYA    8.21%  [Operational]
-KG                6.41%  [Operational — AyurKOSH triples]
+Phase 1   V1→V2 Migration (idempotent Cypher)
+Phase 2   Schema Validation Gate (blocks on CRITICAL issues)
+Phase 3   dosha_food_rules_v2.csv    (Tier 1 curated)
+Phase 4   INDB.csv                   (Tier 1, kJ→kcal corrected)
+Phase 5   USDA FoodData Central      (Tier 1)
+Phase 6   AyurKOSH                   (Tier 2 classical)
+Phase 7   joshi_pathya_apathya_v2    (Tier 2 PDF-extracted — dedicated handler)
+Phase 8   Caraka Samhita V2          (Tier 1 classical)
+Phase 9   Merge Pass                 (V1 collapse + alias rebuild + dedup)
+Phase 10  Verification Gate          (10/10 criteria — no partial success)
 ```
 
-### Ayurvedic Intelligence
+### ML Pipeline
 
-- **7,480 dosha–food rules** (enriched from large Ayurvedic dataset + Dr. Joshi guidelines)
-- **7,800 pathya-apathya rules** (15 disease/health conditions: PRAMEHA, CKD_3, ASHMARI, NAFLD, AMAVATA, VATARAKTA, HTN, DYSLIPIDEMIA, HYPOTHYROID, IBS, OBESITY)
-- **1,244-item rasa/virya/vipaka database** (`ayurvedic_properties.csv`)
-- **95% Rasa/Virya/Vipaka food coverage** across 322 DB foods
-- **Age-based dosha weighting**: Kapha phase (0–30), Pitta phase (30–60), Vata phase (60+)
-- **Seasonal dosha modulation**: Indian Ritucharya mapped to 12 months
-- **Dietary guidance**: Per-prakriti recommendations (6 types: V, P, K, VP, PK, VK)
-- **Prakriti-specific nutrient targets**: Derived from Dr. Joshi Ayurvedic clinical guidelines
+**Prakriti Classifier**
+- Model: Calibrated XGBoost (CalibratedClassifierCV), StratifiedKFold 5-fold CV
+- Accuracy: **88%** (CV mean 86.7%)
+- Features: 18 physiological (tongue coating, bowel pattern, skin type, pulse quality, etc.)
+- Dual-dosha detection when secondary Prakriti probability ≥ threshold
+- Inference: raw feature vector or 20-question patient questionnaire
 
-## ML Pipeline
+**Diet Scoring Model**
+- XGBoost trained on food-condition pairs from Dr. Joshi's clinical guidelines
+- Features: 20 (disease, prakriti, macronutrients, rasa, virya, vipaka, digestibility)
+- Graceful fallback — system operates if artifact is missing
 
-### Prakriti Prediction Model
-
-- **Model**: Calibrated XGBoost (CalibratedClassifierCV), StratifiedKFold CV
-- **Accuracy**: 87.9% (CV mean 86.7%)
-- **Per-class F1**: Kapha 0.876, Pitta 0.990, Vata 0.620
-- **Dual-dosha detection**: Secondary prakriti identified when probability ≥ threshold
-- **Inference modes**: Raw feature vector _or_ 20-question questionnaire
-- **Artifacts**: `backend/models/prakriti_xgb.pkl`, `prakriti_metrics.json`, `prakriti_feature_importance.png`
-
-### Diet Scoring ML Model (XGBoost)
-
-- **Training data**: 581 real food-condition pairs from Dr. Joshi's Ayurvedic disease guidelines
-- **Diseases covered**: Diabetes, Skin disorders, Joint Pain, Respiratory, Women's Health, Amavata
-- **Features**: 20 (disease, prakriti, macronutrients, rasa, virya, vipaka, digestibility)
-- **Weight in composite score**: 48% (majority contributor)
-- **Artifact**: `backend/models/xgboost_diet_model_realdata_*.pkl`
-- **Graceful fallback**: System operates without the model if artifact is missing
-
-## Knowledge Graph
-
-- **Engine**: Neo4j (bolt protocol)
-- **Dataset**: AyurKOSH Ayurvedic ontology — **30,562 RDF triples** loaded
-- **Entities**: Foods, Herbs, Doshas (classical Ayurvedic ontology nodes)
-- **Relations**: aggravates, pacifies, increases, reduces (with source provenance)
-- **Builder pipeline**: `backend/kg/` — text loading → spaCy NLP triple extraction → deduplication → Neo4j write
-- **Integration**: 11 KG API endpoints + integrated into diet scorer (10% weight)
-- **Quick start**: `docker-compose up -d neo4j` then `python backend/scripts/init_kg.py`
-
-## Database State (Post Knowledge-Base Expansion)
-
-| Resource | Count |
-| -------- | ----- |
-| Foods in PostgreSQL | 322 |
-| Foods with calories | 322 (100%) |
-| Foods with all 4 macros | 314 (97.5%) |
-| Foods with Rasa data | 308 (95%) |
-| Foods with Pathya rules | 301 (93%) |
-| Foods with Apathya rules | 296 (91%) |
-| Dosha-food CSV rules | 7,480 |
-| Pathya-Apathya rules | 7,800 |
-| Ayurvedic properties CSV | 1,244 entries |
-| Neo4j KG triples (AyurKOSH) | 30,562 |
+---
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | Next.js 14 (App Router), React, TypeScript, TailwindCSS, Lucide Icons |
+| Frontend | Next.js 14 (App Router), React 18, TypeScript, TailwindCSS, Lucide Icons |
 | Backend | FastAPI, Python 3.13, Uvicorn, SQLAlchemy (sync + async), Alembic |
-| Database | PostgreSQL (Supabase), Neo4j (Knowledge Graph) |
+| Databases | PostgreSQL (Supabase), Neo4j (Knowledge Graph V2) |
 | ML | scikit-learn, XGBoost, CalibratedClassifierCV |
 | Auth | Supabase Auth (frontend) + JWT HS256 / Argon2 (backend) |
-| PDF | WeasyPrint (requires GTK3 runtime) |
-| NLP | spaCy (KG triple extraction) |
+| NLP | spaCy (KG triple extraction pipeline) |
+| PDF | WeasyPrint (clinical diet plan PDF export, requires GTK3) |
+| DevOps | GitHub (version control), Vercel (planned frontend deployment) |
+
+---
 
 ## Setup & Run
 
 ### Prerequisites
-- Node.js 18+, Python 3.11+, PostgreSQL (Supabase), Neo4j (optional)
+- Node.js 18+, Python 3.11+
+- PostgreSQL via [Supabase](https://supabase.com) (free tier works)
+- Neo4j (optional — system degrades gracefully without it)
 
-### 1. Frontend
+### 1. Clone & Frontend
+
 ```bash
+git clone https://github.com/KirtirajChaudhari/RasaCare.git
+cd RasaCare
 npm install
-# Create .env.local with Supabase + API config (see below)
-npm run dev          # → http://localhost:3000
+cp .env.example .env.local     # fill in Supabase + API config
+npm run dev                    # → http://localhost:3000
 ```
 
 ### 2. Backend
+
 ```bash
 cd backend
 python -m venv ../.venv
 ..\.venv\Scripts\activate      # Windows
+# source ../.venv/bin/activate # macOS/Linux
 pip install -r requirements.txt
-# Create .env with DATABASE_URL, SECRET_KEY, NEO4J_* (see below)
+cp .env.example .env           # fill in DATABASE_URL, SECRET_KEY, NEO4J_*
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Or use the convenience scripts:
+Or use the convenience scripts from project root:
 ```bash
-start_backend.bat    # activates venv, cd backend, uvicorn
-start_frontend.bat   # npm run dev
+start_backend.bat   # Windows — activates venv + uvicorn
+start_frontend.bat  # Windows — npm run dev
 ```
 
 ### 3. Database Migrations
+
 ```bash
 cd backend
 alembic upgrade head
 ```
 
-### 4. Train ML Model (optional — pretrained model included)
+### 4. Knowledge Graph (optional — requires Neo4j)
+
+```bash
+# Start Neo4j (docker or local install)
+docker-compose up -d neo4j
+
+# Run V2 rebuild pipeline (all 10 phases)
+$env:PYTHONPATH = "D:\path\to\RasaCare"  # Windows
+python backend/kg/v2/KG_V2_REBUILD_PIPELINE.py full \
+  --neo4j-uri bolt://localhost:7687 \
+  --neo4j-user neo4j \
+  --neo4j-password your-password
+
+# Then ingest pathya-apathya rules (Phase 7 standalone)
+python backend/etl/ingest_joshi_v2.py
+```
+
+### 5. Run Safety Test Suite
+
+```bash
+$env:PYTHONPATH = "."
+pytest backend/app/services/recommendation/SAFETY_TEST_SUITE.py \
+  -m safety_critical -v
+# Expected: 23/23 passed
+```
+
+### 6. Train ML Model (optional — pretrained model included)
+
 ```bash
 cd backend
 python -m app.ml.train
 ```
 
-### 5. Sync Dosha Rules & Pathya-Apathya to DB
+### Demo Mode
 
-```bash
-cd backend
-python scripts/sync_dosha_rules_v2.py --dry-run   # preview
-python scripts/sync_dosha_rules_v2.py              # apply
-python scripts/sync_pathya_v2.py                   # sync pathya/apathya rules
-```
+Set `NEXT_PUBLIC_IS_DEMO=true` in `.env.local` or click **Demo Mode** on the landing page. Authentication is bypassed and mock data is used — no backend or Supabase connection required.
 
-### 6. Load AyurKOSH Knowledge Graph (optional — requires Neo4j)
+Test credentials (when Supabase is active):
+- **Doctor**: `doctor_test@rasacare.com` / `testpass`
+- **Patient**: `patient@rasacare.com` / `password`
 
-```bash
-docker-compose up -d neo4j
-python backend/scripts/load_ayurkosh_neo4j.py
-# Verify: python backend/scripts/init_kg.py
-```
-
-### 7. Run Model Evaluation
-```bash
-python run_model_evaluation.py   # from project root
-```
+---
 
 ## Environment Variables
 
@@ -241,14 +307,15 @@ NEXT_PUBLIC_IS_DEMO=false
 
 ### Backend (`.env`)
 ```env
-DATABASE_URL=postgresql://...
-SECRET_KEY=your-jwt-secret
+DATABASE_URL=postgresql://user:pass@host/db
+SECRET_KEY=your-jwt-secret-min-32-chars
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=your-service-key
+SUPABASE_KEY=your-service-role-key
 NEO4J_URI=bolt://localhost:7687
 NEO4J_USER=neo4j
-NEO4J_PASSWORD=your-password
-# Diet weight overrides (auto-normalized to sum=1.0):
+NEO4J_PASSWORD=your-neo4j-password
+
+# Diet engine signal weights (auto-normalized to sum = 1.0)
 DIET_WEIGHT_ML_MODEL=0.48
 DIET_WEIGHT_DOSHA_RULE=0.12
 DIET_WEIGHT_KG=0.10
@@ -258,68 +325,131 @@ DIET_WEIGHT_PATHYA_APATHYA=0.08
 DIET_WEIGHT_VIRUDDHA=0.06
 ```
 
-## Demo Mode
+---
 
-Set `NEXT_PUBLIC_IS_DEMO=true` in `.env.local` or click the "Demo Mode" button on the landing page. Authentication is bypassed and mock data is used — no backend or Supabase connection required.
+## API Reference (Summary)
 
-Test credentials (when Supabase is active):
-- **Doctor**: `doctor_test@rasacare.com` / `testpass`
-- **Patient**: `patient@rasacare.com` / `password`
+| Router | Prefix | Key Operations |
+|--------|--------|----------------|
+| Auth | `/api/v1/auth` | OAuth2 login → JWT |
+| Users | `/api/v1/users` | Register, list, me |
+| Patients | `/api/v1/patients` | CRUD, link doctor, diet list |
+| Diet | `/api/v1/diet` | Generate, versions, compare, PDF, prescriptions |
+| ML | `/api/v1/ml` | Predict prakriti (raw + questionnaire) |
+| KG | `/api/v1/kg` | Food/herb ↔ dosha queries, score, stats |
+| Herbs | `/api/v1/herbs` | List, search, detail |
+| Audit | `/api/v1/audit` | Immutable action log |
+| Adherence | `/api/v1/adherence` | Daily log, list, daily-plan |
+| Doctor Profile | `/api/v1/doctor` | Get, create, update |
+
+Full API documentation available at `http://localhost:8000/docs` (Swagger UI) when backend is running.
+
+---
 
 ## Project Structure
 
 ```
-app/                      # Next.js pages (18 routes)
-  (auth)/                 # Login, Register
-  doctor/                 # Doctor portal (dashboard, diet-generator, herbs, audit, prescriptions, profile, patient/[id])
-  patient/                # Patient portal (dashboard, daily-plan, log, prescriptions, profile)
-  contact/                # Contact page
-components/
-  features/               # DietGenerator, PatientList, HerbsExplorer, PrescriptionList, DietVersionHistory, AuditLog
-  patient/                # DailyPlan, AdherenceForm, MyPrescriptions, PatientProfileView
-  shared/                 # Sidebar, BackendReconnectCard
-  PrakritiQuestionnaire.tsx
-backend/
-  app/
-    routers/              # 12 FastAPI routers (~45 endpoints)
-    models/               # 10 SQLAlchemy models
-    services/
-      diet/               # 6-layer diet engine
-        scorer.py         # 7-signal composite scoring (ML 48% + 6 rule signals)
-        xgboost_scorer.py # XGBoost diet food scorer (20-feature vector)
-        rules.py          # DoshaRuleEngine, ViruddhaEngine, PathyaEngine, KGRuleEngine
-        optimizer.py      # Deterministic meal builder
-        presenter.py      # Output formatting with score decomposition
-        generator.py      # Orchestrator
-        repository.py     # DB access layer
-      kg_service.py       # Neo4j Knowledge Graph service
-      dosha_rules.py      # CSV-backed dosha rule engine (7,480 rules)
-      pathya_apathya.py   # Wholesome/unwholesome classifier (7,800 rules)
-      prakriti_service.py # Prakriti ML prediction service
-    ml/                   # XGBoost training, inference, questionnaire
-  kg/                     # KG builder pipeline (spaCy NLP → Neo4j)
-  data/                   # CSV data files (dosha rules, ayurvedic properties, herbs, pathya rules)
-    nutrient_standards.json  # Prakriti-specific Ayurvedic nutrient targets
-  scripts/                # Data enrichment, sync, seed, verification scripts
-  models/                 # Saved ML artifacts (prakriti_xgb.pkl, xgboost_diet_model_*.pkl)
-lib/                      # Frontend utilities (api.ts, supabase.ts, utils.ts)
-contexts/                 # AuthContext
-Dataset/                  # Training datasets (USDA, Ayurveda, FoodData Central, AyurGenixAI)
+RasaCare/
+├── app/                          # Next.js pages (18 routes)
+│   ├── (auth)/                   # Login, Register
+│   ├── doctor/                   # Doctor portal
+│   └── patient/                  # Patient portal
+├── components/
+│   ├── features/                 # DietGenerator, HerbsExplorer, PatientList, ...
+│   ├── patient/                  # DailyPlan, AdherenceForm, ...
+│   └── shared/                   # Sidebar, BackendReconnectCard
+├── backend/
+│   ├── app/
+│   │   ├── routers/              # 12 FastAPI routers (~45 endpoints)
+│   │   ├── models/               # 10 SQLAlchemy models
+│   │   └── services/
+│   │       ├── diet/             # 6-layer diet engine
+│   │       │   ├── scorer.py     # 7-signal composite scoring
+│   │       │   ├── rules.py      # DoshaRuleEngine, ViruddhaEngine, PathyaEngine
+│   │       │   ├── optimizer.py  # Deterministic meal builder
+│   │       │   └── generator.py  # Orchestrator
+│   │       └── recommendation/   # Stage 5 — 11-phase clinical pipeline
+│   │           ├── RECOMMENDATION_PIPELINE.py
+│   │           ├── CONTRAINDICATION_ENGINE.py
+│   │           ├── CLINICAL_CONSTRAINT_ENGINE.py
+│   │           ├── RECOMMENDATION_SCORER.py
+│   │           ├── EXPLAINABILITY_ENGINE.py
+│   │           ├── CLINICIAN_OVERRIDE_SYSTEM.py
+│   │           └── SAFETY_TEST_SUITE.py  # 23/23 passing
+│   ├── etl/                      # Ingestion pipeline (KG, rules, datasets)
+│   │   └── ingest_joshi_v2.py    # Pathya-apathya V2 ingestion (PDF-extracted)
+│   ├── kg/
+│   │   └── v2/
+│   │       └── KG_V2_REBUILD_PIPELINE.py   # 10-phase deterministic rebuild
+│   ├── data/                     # CSV datasets
+│   │   ├── dosha_food_rules_v2.csv          # 5,984 rules (post-dedup)
+│   │   ├── joshi_pathya_apathya_v2.csv      # 538 rules, 13 conditions
+│   │   ├── INDB.csv                         # Indian Nutrient Databank
+│   │   └── usda_food.csv                    # USDA FoodData Central
+│   └── models/                   # ML artifacts (.pkl)
+└── Dataset/                      # Raw training datasets
 ```
 
-## API Endpoints (Summary)
+---
 
-| Router | Prefix | Endpoints | Key Operations |
-|--------|--------|-----------|----------------|
-| Auth | `/api/v1/auth` | 1 | OAuth2 login → JWT |
-| Users | `/api/v1/users` | 3 | Register, list, me |
-| Patients | `/api/v1/patients` | 7 | CRUD, link doctor, self-service, diet list |
-| Foods | `/api/v1/foods` | 2 | List (search), create |
-| Herbs | `/api/v1/herbs` | 3 | List, search, detail |
-| Recipes | `/api/v1/recipes` | 4 | List, search, types, detail |
-| Diet | `/api/v1/diet` | 6 | Generate, save-edited, versions, compare, PDF, prescriptions |
-| ML | `/api/v1/ml` | 3 | Predict (raw + questionnaire), questionnaire spec |
-| KG | `/api/v1/kg` | 11 | Food/herb ↔ dosha queries, explain, score, stats |
-| Audit | `/api/v1/audit` | 1 | List audit logs |
-| Adherence | `/api/v1/adherence` | 3 | Log, list, daily-plan |
-| Doctor Profile | `/api/v1/doctor` | 3 | Get, create, update profile |
+## Clinical Governance
+
+RasaCare is designed for clinical use, not consumer self-prescription. Key safeguards:
+
+- **Non-suppressible disclaimer** on every AI-generated diet plan
+- **Doctor-prescribable architecture** — AI drafts, doctor prescribes
+- **Immutable audit log** — every generation, override, and prescription is logged
+- **LLM isolation** — no language model participates in any clinical inference path
+- **Tier-based trust hierarchy** — classical Samhita texts (Tier 1) outrank LLM-extracted data (Tier 3) in conflict resolution
+- **31-condition clinical constraint engine** with EU14 + FDA9 allergen thresholds
+
+---
+
+## Team
+
+| Role | Name |
+|------|------|
+| Lead Developer | Kirtiraj Chaudhari |
+| Team | Pranjal Nitin Kapadnis · Altaf Ajit Tadavi · Rutuja Santosh Gangurde |
+| Clinical Guidance | Dr. Kedar Joshi (BAMS MD), Shree Arogyam Ayurved Healthcare, Nashik |
+| Academic Supervisor | Ms. Thombare |
+| Institution | Final Year Engineering (2025–26) |
+| Project Code | Ministry of Ayush — PS-25024 |
+
+---
+
+## Publication
+
+A systematic review paper on AI-driven Ayurvedic clinical diet management has been published. A primary research/results paper is in preparation targeting a Scopus-indexed journal.
+
+If you use RasaCare's datasets or methodology in your research, please cite:
+
+```bibtex
+@misc{rasacare2026,
+  title   = {RasaCare: An ML-Augmented Ayurvedic Clinical Diet Portal with
+             Prakriti Classification and Multi-Layer Rule-Based Constraint Engine},
+  author  = {Chaudhari, Kirtiraj and Kapadnis, Pranjal Nitin and
+             Tadavi, Altaf Ajit and Gangurde, Rutuja Santosh},
+  year    = {2026},
+  note    = {Ministry of Ayush Problem Statement PS-25024.
+             Clinical partner: Shree Arogyam Ayurved Healthcare, Nashik.
+             Under guidance of Dr. Kedar Joshi (BAMS MD)},
+  url     = {https://github.com/KirtirajChaudhari/RasaCare}
+}
+```
+
+---
+
+## Deployment
+
+> Deployment is planned. This section will be updated when live.
+
+**Target stack:**
+- Frontend → Vercel
+- Backend → Railway / Render
+- Neo4j → Neo4j AuraDB (free tier)
+- PostgreSQL → Supabase (existing)
+
+---
+
+*RasaCare is an academic research project. It is not a licensed medical device. All diet plans require review and prescription by a qualified Ayurvedic physician before patient use.*
