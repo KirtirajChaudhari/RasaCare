@@ -12,7 +12,7 @@ Phase 3  — dosha_food_rules_v2.csv  (Tier 1 curated)
 Phase 4  — INDB.csv                 (Tier 1, kJ→kcal correction applied)
 Phase 5  — USDA FoodData Central    (Tier 1)
 Phase 6  — AyurKOSH dataset         (Tier 2 classical)
-Phase 7  — joshi_pathya_apathya.csv (Tier 2 LLM-extracted)
+Phase 7  — joshi_pathya_apathya_v2.csv (Tier 2 clinical, PDF-extracted)
 Phase 8  — Caraka Samhita V2 CSV    (Tier 1 classical)
 Phase 9  — Merge pass               (collapse V1 name-nodes, alias arrays)
 Phase 10 — Verification gate        (fails → FAILED status, no partial success)
@@ -145,8 +145,8 @@ _SOURCE_FILES: dict[str, dict[str, Any]] = {
         "phase": 6,
     },
     "joshi_pathya_apathya": {
-        "path": _DATA_DIR / "joshi_pathya_apathya.csv",
-        "source_name": "Dr. Joshi Pathya-Apathya (LLM-extracted)",
+        "path": _DATA_DIR / "joshi_pathya_apathya_v2.csv",
+        "source_name": "Dr. Joshi Pathya-Apathya V2 (PDF-extracted)",
         "source_tier": 2,
         "entity_type": "food",
         "phase": 7,
@@ -429,6 +429,77 @@ class KGV2RebuildPipeline:
         return report
 
     # ------------------------------------------------------------------
+    # Phase 7 — Joshi Pathya-Apathya V2 (dedicated handler)
+    # ------------------------------------------------------------------
+
+    def _run_phase7_joshi(self, source_path: Path) -> tuple[int, int, list[str]]:
+        """
+        Dedicated ingestion handler for joshi_pathya_apathya_v2.csv.
+
+        The generic PipelineOrchestrator only creates Food nodes (entity_type=food)
+        and has no concept of Condition nodes or IS_PATHYA_FOR / IS_APATHYA_FOR edges.
+        This method calls ingest_joshi_v2.run() directly which handles:
+          - MERGE 13 Condition nodes (MADHUMEHA, AMAVATA, etc.)
+          - Food node resolution (match existing by name, create if absent)
+          - IS_PATHYA_FOR / IS_APATHYA_FOR edge creation with full provenance
+
+        Returns (nodes_created, edges_created, errors).
+        """
+        try:
+            from backend.etl.ingest_joshi_v2 import run as joshi_run
+        except ImportError as exc:
+            return 0, 0, [f"ingest_joshi_v2 import failed: {exc}"]
+
+        # Temporarily capture stats by monkey-patching is not clean — instead
+        # we run the function and read the graph delta before/after.
+        errors: list[str] = []
+        nodes_before = 0
+        edges_before = 0
+
+        try:
+            with self._driver.session(database=self._database) as session:
+                r = session.run(
+                    "MATCH (n:Entity) RETURN count(n) AS nodes "
+                    "UNION ALL "
+                    "MATCH ()-[r:IS_PATHYA_FOR|IS_APATHYA_FOR]->() RETURN count(r) AS nodes"
+                )
+                results = [rec["nodes"] for rec in r]
+                nodes_before = results[0] if len(results) > 0 else 0
+                edges_before = results[1] if len(results) > 1 else 0
+        except Exception as exc:
+            logger.warning("Phase 7 pre-count failed: %s", exc)
+
+        try:
+            joshi_run(
+                neo4j_uri=self._uri,
+                neo4j_user=self._user,
+                neo4j_password=self._password,
+                csv_path=source_path,
+                dry_run=False,
+            )
+        except Exception as exc:
+            errors.append(f"ingest_joshi_v2.run() failed: {exc}")
+            logger.error("Phase 7 Joshi ingestion error: %s", exc)
+            return 0, 0, errors
+
+        nodes_after = 0
+        edges_after = 0
+        try:
+            with self._driver.session(database=self._database) as session:
+                r = session.run(
+                    "MATCH (n:Entity) RETURN count(n) AS nodes "
+                    "UNION ALL "
+                    "MATCH ()-[r:IS_PATHYA_FOR|IS_APATHYA_FOR]->() RETURN count(r) AS nodes"
+                )
+                results = [rec["nodes"] for rec in r]
+                nodes_after = results[0] if len(results) > 0 else 0
+                edges_after = results[1] if len(results) > 1 else 0
+        except Exception as exc:
+            logger.warning("Phase 7 post-count failed: %s", exc)
+
+        return (nodes_after - nodes_before), (edges_after - edges_before), errors
+
+    # ------------------------------------------------------------------
     # Phase 10 — Verification
     # ------------------------------------------------------------------
 
@@ -703,7 +774,14 @@ class KGV2RebuildPipeline:
             phase_nodes = 0
             phase_edges = 0
 
-            if _ORCHESTRATOR_AVAILABLE and PipelineConfig and PipelineOrchestrator:
+            # ── Phase 7: dedicated Joshi V2 handler ──────────────────
+            # The generic PipelineOrchestrator cannot handle this source —
+            # it only creates Food nodes and has no IS_PATHYA_FOR /
+            # IS_APATHYA_FOR edge logic. Route to dedicated handler.
+            if phase_num == 7 and source_key == "joshi_pathya_apathya":
+                phase_nodes, phase_edges, phase_errors = self._run_phase7_joshi(source_path)
+
+            elif _ORCHESTRATOR_AVAILABLE and PipelineConfig and PipelineOrchestrator:
                 try:
                     config = PipelineConfig(
                         source_path=source_path,
@@ -908,7 +986,11 @@ class KGV2RebuildPipeline:
             phase_nodes = 0
             phase_edges = 0
 
-            if _ORCHESTRATOR_AVAILABLE and PipelineConfig and PipelineOrchestrator:
+            # ── Phase 7: dedicated Joshi V2 handler ──────────────────
+            if phase_num == 7 and source_key == "joshi_pathya_apathya":
+                phase_nodes, phase_edges, phase_errors = self._run_phase7_joshi(source_path)
+
+            elif _ORCHESTRATOR_AVAILABLE and PipelineConfig and PipelineOrchestrator:
                 try:
                     config = PipelineConfig(
                         source_path=source_path,
