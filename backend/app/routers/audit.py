@@ -51,11 +51,10 @@ def list_audit_logs(
     limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
-    current_user: User = Depends(deps.get_current_active_user),
+    _: User = Depends(deps.require_doctor_or_admin),
 ):
     """
-    Return audit log entries (newest first).
-    Only doctors / admins should call this.
+    Return audit log entries (newest first). Doctor or admin only.
     """
     query = db.query(AuditLog).order_by(desc(AuditLog.timestamp))
 

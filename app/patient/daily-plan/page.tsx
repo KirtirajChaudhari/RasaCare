@@ -1,5 +1,6 @@
-import { DailyPlan } from "@/components/patient/DailyPlan";
+import { redirect } from "next/navigation";
 
 export default function DailyPlanPage() {
-    return <DailyPlan />;
+    // PENDING: backend — restore when adherence API is ready
+    redirect("/patient/diet-chart");
 }

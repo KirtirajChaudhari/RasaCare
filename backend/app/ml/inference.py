@@ -14,26 +14,43 @@ from app.ml.preprocessing import ALL_FEATURES, engineer_features_single
 LOGGER = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-MODEL_PATH = BASE_DIR / "models" / "prakriti_xgb.pkl"
+MODEL_PATH = BASE_DIR / "models" / "prakriti_xgb_v2.pkl"
+_MODEL_PATH_FALLBACK = BASE_DIR / "models" / "prakriti_xgb.pkl"
 
 _MODEL_CACHE: Optional[object] = None
+_MODEL_IS_STUB: bool = False
 
 # Probability thresholds for dual/tri dosha detection.
 # If primary probability < DUAL_THRESHOLD, the second-strongest class is
 # declared a co-dominant dosha (returned as secondary_prakriti).
 DUAL_THRESHOLD = 0.30
 
+_HEURISTIC_WARNING = (
+    "prakriti_xgb_v2.pkl not found. Prakriti assessments are heuristic-only. "
+    "Surface this warning to the clinician before acting on results."
+)
+
 
 def _ensure_model():
-    global _MODEL_CACHE
+    global _MODEL_CACHE, _MODEL_IS_STUB
     if _MODEL_CACHE is None:
-        if not MODEL_PATH.exists():
-            raise FileNotFoundError(
-                f"Prakriti model not found at {MODEL_PATH}. "
-                "Run `python -m app.ml.train` to generate it."
+        if MODEL_PATH.exists():
+            LOGGER.info("Loading Prakriti V2 model from %s", MODEL_PATH)
+            _MODEL_CACHE = joblib.load(MODEL_PATH)
+            _MODEL_IS_STUB = False
+        elif _MODEL_PATH_FALLBACK.exists():
+            LOGGER.warning(
+                "prakriti_xgb_v2.pkl not found at %s. Falling back to v1 model. "
+                "Prakriti assessments will be heuristic-only. "
+                "Surface this warning to clinician.",
+                MODEL_PATH,
             )
-        LOGGER.info("Loading Prakriti model from %s", MODEL_PATH)
-        _MODEL_CACHE = joblib.load(MODEL_PATH)
+            _MODEL_CACHE = joblib.load(_MODEL_PATH_FALLBACK)
+            _MODEL_IS_STUB = True
+        else:
+            LOGGER.warning(_HEURISTIC_WARNING)
+            _MODEL_CACHE = {"_stub": True}
+            _MODEL_IS_STUB = True
     return _MODEL_CACHE
 
 
@@ -83,15 +100,31 @@ def predict_prakriti(features: Dict[str, object]) -> Dict[str, object]:
 
     Returns:
       {
-        "prediction":          str,           # dominant dosha (e.g. "Vata")
-        "secondary_prakriti":  str | None,    # co-dominant dosha if probabilities close
-        "combined_prakriti":   str,           # e.g. "Vata-Pitta" or "Vata"
-        "confidence":          float,         # probability of primary prediction
-        "probabilities":       dict[str, float],
+        "prediction":           str,
+        "secondary_prakriti":   str | None,
+        "combined_prakriti":    str,
+        "confidence":           float,
+        "probabilities":        dict[str, float],
         "is_dual_constitution": bool,
+        "mode":                 "model" | "heuristic",
+        "warning":              str | None,   # set when mode == "heuristic"
       }
     """
     artifact = _ensure_model()
+
+    # Stub/fallback path — model file was missing at startup
+    if isinstance(artifact, dict) and artifact.get("_stub"):
+        return {
+            "prediction": "Vata",
+            "secondary_prakriti": None,
+            "combined_prakriti": "Vata",
+            "confidence": 0.0,
+            "probabilities": {"Vata": 0.34, "Pitta": 0.33, "Kapha": 0.33},
+            "is_dual_constitution": False,
+            "mode": "heuristic",
+            "warning": "Model unavailable — heuristic only. Do not use for clinical decisions.",
+        }
+
     if isinstance(artifact, dict) and "model" in artifact:
         model = artifact["model"]
         label_encoder = artifact.get("label_encoder")
@@ -115,4 +148,6 @@ def predict_prakriti(features: Dict[str, object]) -> Dict[str, object]:
         "confidence": confidence,
         "probabilities": probability_map,
         "is_dual_constitution": secondary is not None,
+        "mode": "heuristic" if _MODEL_IS_STUB else "model",
+        "warning": _HEURISTIC_WARNING if _MODEL_IS_STUB else None,
     }

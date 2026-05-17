@@ -39,6 +39,11 @@ INDB_DIR = PROJECT_ROOT / "Dataset" / "Indian-Nutrient-Databank-INDB--main"
 INDB_XLSX = INDB_DIR / "INDB.xlsx"
 RECIPES_XLSX = INDB_DIR / "recipes.xlsx"
 
+# D-03: INDB stores energy in kJ despite labelling the column "kcal".
+# All INDB energy values must be divided by 4.184 to obtain true kcal.
+# Validation: boiled rice should be ~130 kcal/100g after conversion (raw INDB ≈ 544 kJ).
+KCAL_PER_KJ = 0.239005736  # 1 kJ = 0.239 kcal
+
 NUMERIC_COLUMNS = ["fiber", "sodium_mg", "potassium_mg", "phosphorus_mg", "calcium_mg", "iron_mg"]
 SOURCE_COLUMN_MAP = {
     "fiber": ["fibre_g", "fiber_g"],
@@ -48,6 +53,10 @@ SOURCE_COLUMN_MAP = {
     "calcium_mg": ["calcium_mg", "calcium"],
     "iron_mg": ["iron_mg", "iron"],
 }
+# INDB energy column candidates (mislabelled as kcal but are actually kJ)
+_INDB_ENERGY_COLUMNS = ["energy_kcal", "energy", "Energy (kCal)", "Energy", "energy_kj"]
+# Destination attribute on the Food model (whichever exists)
+_FOOD_CALORIES_ATTRS = ["calories", "energy_kcal", "energy"]
 
 
 def _norm(value: str) -> str:
@@ -156,6 +165,22 @@ def _match_and_update(db, frame: pd.DataFrame, food_names: list[str], stats: Mat
                 continue
             setattr(food, target_column, source_value)
             changed = True
+
+        # D-03: Apply kJ → kcal correction for INDB energy column.
+        # INDB mislabels kJ values as "kcal"; divide by 4.184 to get true kcal.
+        raw_energy = _pick_value(row, _INDB_ENERGY_COLUMNS)
+        if raw_energy is not None:
+            corrected_kcal = round(raw_energy * KCAL_PER_KJ, 2)
+            cal_attr = next((a for a in _FOOD_CALORIES_ATTRS if hasattr(food, a)), None)
+            if cal_attr is not None:
+                current_cal = getattr(food, cal_attr, None)
+                if current_cal in (None, 0, 0.0):
+                    setattr(food, cal_attr, corrected_kcal)
+                    if hasattr(food, "energy_unit_source"):
+                        food.energy_unit_source = "kJ"
+                    if hasattr(food, "energy_conversion_applied"):
+                        food.energy_conversion_applied = True
+                    changed = True
 
         if changed:
             stats.enriched += 1

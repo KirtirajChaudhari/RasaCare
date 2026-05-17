@@ -1,8 +1,6 @@
 from collections import Counter
 from typing import Dict, Tuple
 
-from app.ml import inference
-
 
 class StubPrakritiClassifier:
     """Rule-based fallback used when the ML artifact is unavailable."""
@@ -80,10 +78,12 @@ class PrakritiModel:
 
     def predict(self, payload: Dict[str, str | int]) -> Dict[str, object]:
         try:
+            from app.ml import inference
+
             result = inference.predict_prakriti(payload)
             result["mode"] = "ml"
             return result
-        except FileNotFoundError:
+        except (FileNotFoundError, ImportError, ModuleNotFoundError):
             label, confidence, probabilities = self._stub.predict(payload)
             return {
                 "prediction": label,

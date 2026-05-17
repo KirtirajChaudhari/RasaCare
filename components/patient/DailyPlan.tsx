@@ -51,6 +51,7 @@ export function DailyPlan() {
                     <h1 className="text-2xl font-bold text-gray-900">Today&apos;s Plan</h1>
                     <p className="text-gray-500">{today}</p>
                 </div>
+                {/* PENDING: backend — restore when adherence API is ready */}
                 <div className="text-right">
                     <div className="text-2xl font-bold text-green-600">{progress}%</div>
                     <div className="text-xs text-gray-500">Completed</div>
@@ -106,6 +107,7 @@ export function DailyPlan() {
                 )}
             </div>
 
+            {/* PENDING: backend — restore when adherence API is ready */}
             <div className="grid grid-cols-2 gap-4">
                 <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 flex items-center gap-3">
                     <div className="bg-blue-100 p-2 rounded-full text-blue-600">

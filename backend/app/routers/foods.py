@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from app.api import deps
 from app.models.food import Food
-from app.models.user import User
+from app.models.user import User, UserRole
 from app.schemas.food import Food as FoodSchema, FoodCreate
 from app.database import get_db
 
@@ -36,7 +36,7 @@ def create_food(
     """
     Create new food. Admin only.
     """
-    if current_user.role != "admin":
+    if current_user.role != UserRole.ADMIN:
         raise HTTPException(status_code=403, detail="Not enough permissions")
     
     food = Food(**food_in.dict())

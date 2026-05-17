@@ -1,0 +1,906 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import {
+    ArrowLeft, RefreshCw, Save, CheckCircle, FileText, AlertTriangle, Info,
+    Flame, Droplets, Leaf, Zap, ChevronDown, ChevronUp, Activity, Apple,
+    UtensilsCrossed, Moon, Sun, Sunrise, Shield, Heart, Scale, BarChart3
+} from "lucide-react";
+import Link from "next/link";
+import { api, Food } from "@/lib/api";
+
+type SavedDietVersion = {
+    version_number?: string | number;
+};
+
+/* ── Helpers ─────────────────────────────────────────────────────────── */
+
+const DOSHA_COLORS: Record<string, { bg: string; text: string; border: string }> = {
+    Vata: { bg: "bg-sky-50", text: "text-sky-700", border: "border-sky-200" },
+    Pitta: { bg: "bg-red-50", text: "text-red-700", border: "border-red-200" },
+    Kapha: { bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200" },
+};
+
+const DOSHA_EFFECT_STYLES: Record<string, { bg: string; text: string; icon: typeof Leaf }> = {
+    Pacifies: { bg: "bg-green-100", text: "text-green-800", icon: Leaf },
+    Aggravates: { bg: "bg-red-100", text: "text-red-800", icon: Flame },
+    Neutral: { bg: "bg-gray-100", text: "text-gray-600", icon: Scale },
+};
+
+const MEAL_ICONS: Record<string, typeof Sun> = {
+    Breakfast: Sunrise,
+    Lunch: Sun,
+    Dinner: Moon,
+};
+
+const CATEGORY_GROUP_COLORS: Record<string, string> = {
+    PRIMARY: "bg-amber-100 text-amber-800",
+    PROTEIN: "bg-blue-100 text-blue-800",
+    VEGETABLE: "bg-green-100 text-green-800",
+    FRUIT: "bg-pink-100 text-pink-800",
+    CONDIMENT: "bg-purple-100 text-purple-800",
+    DAIRY: "bg-cyan-100 text-cyan-800",
+};
+
+function ScoreBar({ value, max = 1, color = "bg-green-500" }: { value: number; max?: number; color?: string }) {
+    const pct = Math.min(Math.max((value / max) * 100, 0), 100);
+    return (
+        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+            <div className={`h-full rounded-full transition-all ${color}`} style={{ width: `${pct}%` }} />
+        </div>
+    );
+}
+
+function MacroRing({ label, value, unit, color }: { label: string; value: number; unit: string; color: string }) {
+    return (
+        <div className="flex flex-col items-center">
+            <div className={`w-14 h-14 rounded-full border-4 ${color} flex items-center justify-center`}>
+                <span className="text-sm font-bold">{Math.round(value)}</span>
+            </div>
+            <span className="text-xs text-gray-500 mt-1">{label}</span>
+            <span className="text-[10px] text-gray-400">{unit}</span>
+        </div>
+    );
+}
+
+function ConfidenceMeter({ score, level }: { score: number; level: string }) {
+    const pct = Math.round(score * 100);
+    const color = pct >= 70 ? "text-green-600" : pct >= 50 ? "text-amber-600" : "text-red-600";
+    const ringColor = pct >= 70 ? "border-green-400" : pct >= 50 ? "border-amber-400" : "border-red-400";
+    return (
+        <div className="flex items-center gap-3">
+            <div className={`w-16 h-16 rounded-full border-4 ${ringColor} flex items-center justify-center`}>
+                <span className={`text-lg font-bold ${color}`}>{pct}%</span>
+            </div>
+            <div>
+                <div className="text-sm font-semibold text-gray-700">Diet Confidence</div>
+                <div className={`text-xs font-medium ${color}`}>{level}</div>
+            </div>
+        </div>
+    );
+}
+
+export function DietGenerator({ patientId }: { patientId: string }) {
+    const [generatedDiet, setGeneratedDiet] = useState<any>(null);
+    const [patientInfo, setPatientInfo] = useState<any>(null);
+    const [patientLoading, setPatientLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
+    const [success, setSuccess] = useState(false);
+    const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+    const [doctorNotes, setDoctorNotes] = useState("");
+
+    // Foods dataset for manual additions
+    const [foods, setFoods] = useState<Food[]>([]);
+    const [foodsLoading, setFoodsLoading] = useState(false);
+    const [foodsError, setFoodsError] = useState<string | null>(null);
+    const [foodSelections, setFoodSelections] = useState<Record<number, string>>({});
+    const foodsDatalistId = "diet-foods-list";
+
+    // Confirmation states
+    const [reviewed, setReviewed] = useState(false);
+    const [consent, setConsent] = useState(false);
+    const [overriddenKgWarnings, setOverriddenKgWarnings] = useState<Record<number, boolean>>({});
+    const [overriddenViruddhaWarnings, setOverriddenViruddhaWarnings] = useState<Record<number, boolean>>({});
+
+    // Collapsible states for scoring details
+    const [expandedScores, setExpandedScores] = useState<Record<string, boolean>>({});
+
+    const toggleScoreExpand = (key: string) =>
+        setExpandedScores((prev) => ({ ...prev, [key]: !prev[key] }));
+
+    const handleGenerate = async () => {
+        if (!patientInfo?.prakriti) {
+            alert("Patient Prakriti Not Assessed");
+            return;
+        }
+        setLoading(true);
+        try {
+            const data = await api.generateDietPlan(patientId);
+
+            const mealKeys = ["breakfast", "lunch", "dinner"] as const;
+            const mealLabels = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
+
+            const mealData = mealKeys.map((key) => ({
+                type: mealLabels[key],
+                items: data.meals?.[key]?.items || [],
+                itemScores: data.meals?.[key]?.item_scores || [],
+                calories: data.meals?.[key]?.calories || 0,
+                effectiveCalories: data.meals?.[key]?.effective_calories || 0,
+                macros: data.meals?.[key]?.macros || {},
+                effectiveMacros: data.meals?.[key]?.effective_macros || {},
+                groupComposition: data.meals?.[key]?.group_composition || {},
+                whyThisMeal: data.meals?.[key]?.why_this_meal || "",
+            }));
+
+            const adapted = {
+                meals: mealData,
+                herbs: data.herbs || ["Triphala", "Ashwagandha"],
+                warnings: data.viruddha_warnings || [],
+                kgWarnings: data.kg_warnings || [],
+                structuredWarnings: data.structured_warnings || [],
+                dietConfidence: data.diet_confidence,
+                confidenceLevel: data.confidence_level,
+                prakriti: data.prakriti,
+                dominantDoshas: data.dominant_doshas || [],
+                dietPlanId: data.diet_plan_id,
+                versionId: data.version_id,
+                versionNumber: data.version_number,
+                nutritionalSummary: data.nutritional_summary || {},
+                ayurvedicAnalysis: data.ayurvedic_analysis || {},
+                dietaryGuidance: data.dietary_guidance || {},
+                _original: data,
+            };
+
+            setGeneratedDiet(adapted);
+            setOverriddenKgWarnings({});
+            setOverriddenViruddhaWarnings({});
+            setExpandedScores({});
+            setSuccess(false);
+            setPdfUrl(null);
+        } catch (error) {
+            console.error(error);
+            alert("Failed to generate diet plan. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const buildSavePayload = () => {
+        if (!generatedDiet) return null;
+
+        return {
+            patient_id: patientId,
+            original_plan_id: generatedDiet.dietPlanId,
+            meals: {
+                breakfast: generatedDiet.meals?.[0]?.items || [],
+                lunch: generatedDiet.meals?.[1]?.items || [],
+                dinner: generatedDiet.meals?.[2]?.items || [],
+            },
+            overrides: {
+                kg: (generatedDiet.kgWarnings || []).map((_: any, idx: number) => ({
+                    index: idx,
+                    overridden: Boolean(overriddenKgWarnings[idx]),
+                    reason: overriddenKgWarnings[idx] ? "Doctor override" : undefined,
+                })),
+                viruddha: (generatedDiet.warnings || []).map((_: any, idx: number) => ({
+                    index: idx,
+                    overridden: Boolean(overriddenViruddhaWarnings[idx]),
+                    reason: overriddenViruddhaWarnings[idx] ? "Doctor override" : undefined,
+                })),
+            },
+            doctor_notes: doctorNotes || undefined,
+        };
+    };
+
+    const handlePrescribe = async () => {
+        if (!reviewed || !consent) {
+            alert("Please confirm review and consent.");
+            return;
+        }
+        if (!generatedDiet?.dietPlanId) {
+            alert("No generated plan available to save.");
+            return;
+        }
+
+        try {
+            const payload = buildSavePayload();
+            if (!payload) return;
+            const saved = await api.saveEditedDietPlan(payload as any) as SavedDietVersion;
+            setGeneratedDiet((prev: any) => ({ ...prev, savedVersion: saved }));
+            setSuccess(true);
+        } catch (error) {
+            console.error(error);
+            alert("Failed to save edited clinical plan.");
+        }
+    };
+
+    const handleSaveDraft = async () => {
+        if (!generatedDiet?.dietPlanId) {
+            alert("No generated plan available to save.");
+            return;
+        }
+        try {
+            const payload = buildSavePayload();
+            if (!payload) return;
+            const saved = await api.saveEditedDietPlan(payload as any) as SavedDietVersion;
+            setGeneratedDiet((prev: any) => ({ ...prev, savedVersion: saved }));
+            alert(`Draft saved as ${saved.version_number ?? "new version"}`);
+        } catch (error) {
+            console.error(error);
+            alert("Failed to save draft.");
+        }
+    };
+
+    const handleDownloadPDF = async () => {
+        if (!generatedDiet?._original) {
+            alert("No diet plan data to export.");
+            return;
+        }
+        try {
+            const response = await api.generateDietPDF(generatedDiet._original) as any;
+            if (response.url) {
+                window.open(response.url, "_blank");
+                setPdfUrl(response.url);
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Failed to generate PDF.");
+        }
+    };
+
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+        const loadPatient = async () => {
+            try {
+                const data = await api.getPatient(patientId);
+                setPatientInfo(data);
+            } catch (error) {
+                console.error(error);
+            } finally {
+                setPatientLoading(false);
+            }
+        };
+        loadPatient();
+        const loadFoods = async () => {
+            setFoodsLoading(true);
+            setFoodsError(null);
+            try {
+                const data = await api.getFoods({ limit: 2000 });
+                setFoods(data);
+            } catch (error) {
+                console.error(error);
+                setFoodsError(error instanceof Error ? error.message : "Failed to load foods dataset");
+            } finally {
+                setFoodsLoading(false);
+            }
+        };
+        loadFoods();
+    }, []);
+
+    const updateMealItem = (mealIndex: number, itemIndex: number, value: string) => {
+        if (!generatedDiet) return;
+        const nextMeals = [...generatedDiet.meals];
+        nextMeals[mealIndex] = { ...nextMeals[mealIndex] };
+        nextMeals[mealIndex].items = [...nextMeals[mealIndex].items];
+        nextMeals[mealIndex].items[itemIndex] = value;
+        setGeneratedDiet({ ...generatedDiet, meals: nextMeals });
+    };
+
+    const updateFoodSelection = (mealIndex: number, value: string) => {
+        setFoodSelections((prev) => ({ ...prev, [mealIndex]: value }));
+    };
+
+    const addMealItem = (mealIndex: number) => {
+        if (!generatedDiet) return;
+        const candidate = (foodSelections[mealIndex] ?? "").trim() || (foods[0]?.name ?? "");
+        if (!candidate) return;
+        const nextMeals = [...generatedDiet.meals];
+        nextMeals[mealIndex] = { ...nextMeals[mealIndex] };
+        nextMeals[mealIndex].items = [...nextMeals[mealIndex].items, candidate];
+        setGeneratedDiet({ ...generatedDiet, meals: nextMeals });
+        setFoodSelections((prev) => ({ ...prev, [mealIndex]: "" }));
+    };
+
+    const removeMealItem = (mealIndex: number, itemIndex: number) => {
+        if (!generatedDiet) return;
+        const nextMeals = [...generatedDiet.meals];
+        nextMeals[mealIndex] = { ...nextMeals[mealIndex] };
+        nextMeals[mealIndex].items = nextMeals[mealIndex].items.filter((_: string, idx: number) => idx !== itemIndex);
+        setGeneratedDiet({ ...generatedDiet, meals: nextMeals });
+    };
+
+    if (!mounted) {
+        return <div className="p-6">Loading...</div>;
+    }
+
+    const ns = generatedDiet?.nutritionalSummary || {};
+    const aa = generatedDiet?.ayurvedicAnalysis || {};
+    const sb = aa.score_breakdown || {};
+    const ws = aa.warning_summary || {};
+
+    return (
+        <div className="space-y-6">
+            <datalist id={foodsDatalistId}>
+                {foods.map((f) => (
+                    <option key={f.id} value={f.name} />
+                ))}
+            </datalist>
+
+            <Link href={`/doctor/patient/${patientId}`} className="flex items-center text-gray-500 hover:text-green-600">
+                <ArrowLeft size={20} className="mr-2" />
+                Back to Patient
+            </Link>
+
+            <div className="flex justify-between items-center">
+                <div>
+                    <h1 className="text-2xl font-bold text-gray-900">RasaCare Clinical Diet Planner</h1>
+                    <p className="text-sm text-gray-500">Ayurveda-focused practice management and nutrient analysis workflow</p>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {/* Clinical Inputs */}
+                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-4 h-fit lg:sticky lg:top-6">
+                    <h2 className="font-semibold text-lg text-gray-900">Clinical Inputs</h2>
+                    <div className="rounded-lg border border-gray-200 p-3 bg-gray-50">
+                        <div className="text-xs uppercase tracking-wide text-gray-500">Stored Prakriti (Source of Truth)</div>
+                        {patientLoading ? (
+                            <div className="text-sm text-gray-500 mt-1">Loading patient profile...</div>
+                        ) : patientInfo?.prakriti ? (
+                            <>
+                                <div className="flex items-center gap-2 mt-1">
+                                    {(generatedDiet?.dominantDoshas || [patientInfo.prakriti]).map((d: string) => {
+                                        const dc = DOSHA_COLORS[d] || { bg: "bg-gray-50", text: "text-gray-700", border: "border-gray-200" };
+                                        return (
+                                            <span key={d} className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-sm font-semibold border ${dc.bg} ${dc.text} ${dc.border}`}>
+                                                <Activity size={14} />
+                                                {d}
+                                            </span>
+                                        );
+                                    })}
+                                </div>
+                            </>
+                        ) : (
+                            <div className="text-sm text-red-600 mt-1">Prakriti missing. Diet generation is disabled.</div>
+                        )}
+                    </div>
+                    <p className="text-sm text-gray-600">
+                        Diet generation is fully based on stored patient prakriti and KG clinical rules.
+                    </p>
+                    <button
+                        onClick={handleGenerate}
+                        disabled={loading || patientLoading || !patientInfo?.prakriti}
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 transition"
+                    >
+                        {loading ? <RefreshCw className="animate-spin" size={20} /> : <UtensilsCrossed size={20} />}
+                        {loading ? "Generating..." : "Generate Diet Plan"}
+                    </button>
+
+                    {/* ─── Ayurvedic Analysis (sidebar) ─── */}
+                    {generatedDiet && (
+                        <div className="space-y-4 pt-4 border-t border-gray-100">
+                            {/* Confidence */}
+                            {generatedDiet.dietConfidence !== undefined && (
+                                <ConfidenceMeter score={generatedDiet.dietConfidence} level={generatedDiet.confidenceLevel || "n/a"} />
+                            )}
+
+                            {/* Score breakdown */}
+                            {Object.keys(sb).length > 0 && (
+                                <div className="space-y-2">
+                                    <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-1">
+                                        <BarChart3 size={14} /> Score Breakdown
+                                    </div>
+                                    {[
+                                        { key: "composite_avg", label: "Composite Avg", color: "bg-blue-500" },
+                                        { key: "viruddha_safety", label: "Viruddha Safety", color: "bg-green-500" },
+                                        { key: "calorie_adequacy", label: "Calorie Adequacy", color: "bg-amber-500" },
+                                        { key: "balance_score", label: "Balance", color: "bg-purple-500" },
+                                        { key: "kg_avg", label: "KG Score", color: "bg-cyan-500" },
+                                    ].map(({ key, label, color }) =>
+                                        sb[key] !== undefined ? (
+                                            <div key={key}>
+                                                <div className="flex justify-between text-xs text-gray-600 mb-0.5">
+                                                    <span>{label}</span>
+                                                    <span className="font-medium">{(sb[key] * 100).toFixed(0)}%</span>
+                                                </div>
+                                                <ScoreBar value={sb[key]} color={color} />
+                                            </div>
+                                        ) : null
+                                    )}
+                                </div>
+                            )}
+
+                            {/* Warning summary */}
+                            {Object.keys(ws).length > 0 && (ws.total > 0) && (
+                                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+                                    <div className="text-xs font-semibold text-amber-700 mb-1 flex items-center gap-1">
+                                        <Shield size={14} /> Warning Summary
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-1 text-xs text-amber-800">
+                                        <span>Apathya items:</span><span className="font-semibold">{ws.apathya_items}</span>
+                                        <span>Viruddha violations:</span><span className="font-semibold">{ws.viruddha_violations}</span>
+                                        <span>KG conflicts:</span><span className="font-semibold">{ws.kg_conflicts}</span>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Nutritional Summary */}
+                            {ns.total_daily_calories && (
+                                <div className="space-y-3">
+                                    <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-1">
+                                        <Zap size={14} /> Daily Nutrition
+                                    </div>
+                                    <div className="text-center">
+                                        <div className="text-3xl font-bold text-gray-900">{Math.round(ns.total_daily_calories)}</div>
+                                        <div className="text-xs text-gray-500">Total kcal</div>
+                                    </div>
+                                    <div className="flex justify-around">
+                                        <MacroRing label="Protein" value={ns.total_macros?.protein || 0} unit="g" color="border-blue-400" />
+                                        <MacroRing label="Carbs" value={ns.total_macros?.carbs || 0} unit="g" color="border-amber-400" />
+                                        <MacroRing label="Fats" value={ns.total_macros?.fats || 0} unit="g" color="border-pink-400" />
+                                        <MacroRing label="Fiber" value={ns.total_macros?.fiber || 0} unit="g" color="border-green-400" />
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Dietary Guidance */}
+                            {generatedDiet.dietaryGuidance && Object.keys(generatedDiet.dietaryGuidance).length > 0 && (
+                                <div className="space-y-3 pt-3 border-t border-gray-100">
+                                    <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-1">
+                                        <Heart size={14} /> Dietary Guidance ({generatedDiet.prakriti})
+                                    </div>
+                                    <div className="space-y-2">
+                                        <div className="bg-green-50 border border-green-200 rounded-lg p-2.5">
+                                            <div className="text-xs font-semibold text-green-700 mb-1">✅ Foods to Favor</div>
+                                            <p className="text-xs text-green-800 leading-relaxed">{generatedDiet.dietaryGuidance.foods_to_favor}</p>
+                                        </div>
+                                        <div className="bg-red-50 border border-red-200 rounded-lg p-2.5">
+                                            <div className="text-xs font-semibold text-red-700 mb-1">❌ Foods to Avoid</div>
+                                            <p className="text-xs text-red-800 leading-relaxed">{generatedDiet.dietaryGuidance.foods_to_avoid}</p>
+                                        </div>
+                                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-2.5">
+                                            <div className="text-xs font-semibold text-blue-700 mb-1">🧘 Lifestyle</div>
+                                            <p className="text-xs text-blue-800 leading-relaxed">{generatedDiet.dietaryGuidance.lifestyle}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+
+                {/* ─── Generator Output ─── */}
+                <div className="lg:col-span-2 space-y-6">
+                    {!generatedDiet ? (
+                        <div className="bg-white p-12 rounded-xl shadow-sm border border-gray-200 text-center">
+                            <UtensilsCrossed size={48} className="mx-auto text-gray-300 mb-4" />
+                            <p className="text-gray-400 text-lg">No diet plan generated yet</p>
+                            <p className="text-gray-300 text-sm mt-1">Select a patient and click Generate to create an Ayurvedic diet plan</p>
+                        </div>
+                    ) : (
+                        <>
+                            {/* ─── KG Warnings ─── */}
+                            {generatedDiet.kgWarnings.length > 0 && (
+                                <div className="bg-orange-50 border border-orange-200 rounded-xl p-5 space-y-2">
+                                    <div className="flex items-center text-orange-700 font-semibold text-sm">
+                                        <AlertTriangle className="mr-2" size={18} /> KG Warnings (dosha alignment)
+                                    </div>
+                                    <div className="space-y-2 text-sm text-orange-800">
+                                        {generatedDiet.kgWarnings.map((w: any, idx: number) => (
+                                            <div key={idx} className="flex items-start gap-2">
+                                                <span className="mt-0.5">
+                                                    {w.severity === "CRITICAL" ? "🚫" : w.severity === "WARNING" ? "⚠️" : "ℹ️"}
+                                                </span>
+                                                <div>
+                                                    <div className="font-medium">{w.food} — {w.relation} {w.dosha}</div>
+                                                    <div className="text-xs text-orange-700">{w.explanation}</div>
+                                                    {w.source && <div className="text-xs text-orange-600">Source: {w.source}</div>}
+                                                    <label className="text-xs text-orange-700 inline-flex items-center gap-2 mt-1">
+                                                        <input type="checkbox" checked={Boolean(overriddenKgWarnings[idx])} onChange={(e) => setOverriddenKgWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
+                                                        Doctor override
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ─── Viruddha Warnings ─── */}
+                            {generatedDiet.warnings.length > 0 && (
+                                <div className="bg-yellow-50 border-l-4 border-yellow-400 rounded-r-xl p-5">
+                                    <div className="flex items-center text-yellow-800 font-semibold text-sm mb-2">
+                                        <Info className="mr-2" size={18} /> Incompatible Combinations (Viruddha)
+                                    </div>
+                                    <div className="text-sm text-yellow-700 space-y-1">
+                                        {generatedDiet.warnings.map((w: string, idx: number) => (
+                                            <div key={idx} className="flex items-start justify-between gap-2">
+                                                <span>• {w}</span>
+                                                <label className="text-xs text-yellow-700 inline-flex items-center gap-2 shrink-0">
+                                                    <input type="checkbox" checked={Boolean(overriddenViruddhaWarnings[idx])} onChange={(e) => setOverriddenViruddhaWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
+                                                    Override
+                                                </label>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ─── Structured Warnings ─── */}
+                            {generatedDiet.structuredWarnings?.length > 0 && (
+                                <div className="space-y-2">
+                                    <div className="flex items-center text-gray-700 font-semibold text-sm">
+                                        <AlertTriangle className="mr-2" size={16} /> Clinical Observations
+                                    </div>
+                                    {generatedDiet.structuredWarnings.map((w: any, idx: number) => {
+                                        const styles: Record<string, string> = {
+                                            high: "bg-red-50 border-red-300 text-red-800",
+                                            medium: "bg-amber-50 border-amber-300 text-amber-800",
+                                            low: "bg-green-50 border-green-300 text-green-800",
+                                        };
+                                        const icons: Record<string, string> = { high: "🚫", medium: "⚠️", low: "ℹ️" };
+                                        return (
+                                            <div key={idx} className={`border rounded-lg p-3 text-sm ${styles[w.severity] || "bg-gray-50 border-gray-300 text-gray-800"}`}>
+                                                <span className="mr-1">{icons[w.severity] || "ℹ️"}</span>
+                                                <span className="font-medium capitalize">[{w.type}]</span> {w.message}
+                                                {w.food && <span className="ml-1 text-xs opacity-75">({w.food})</span>}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
+
+                            {/* ─── Meals ─── */}
+                            {generatedDiet.meals.map((meal: any, mealIdx: number) => {
+                                const MealIcon = MEAL_ICONS[meal.type] || Sun;
+                                const mealCal = meal.effectiveCalories || meal.calories || 0;
+                                const mealMacros = meal.effectiveMacros || meal.macros || {};
+                                return (
+                                    <div key={mealIdx} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                                        {/* Meal header */}
+                                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 border-b border-gray-200 px-5 py-4">
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                                        <MealIcon size={20} className="text-green-700" />
+                                                    </div>
+                                                    <div>
+                                                        <h3 className="font-semibold text-gray-900 text-lg">{meal.type}</h3>
+                                                        <div className="flex items-center gap-3 text-xs text-gray-500 mt-0.5">
+                                                            <span className="flex items-center gap-1"><Flame size={12} />{Math.round(mealCal)} kcal</span>
+                                                            {mealMacros.protein && <span>P: {mealMacros.protein.toFixed(1)}g</span>}
+                                                            {mealMacros.carbs && <span>C: {mealMacros.carbs.toFixed(1)}g</span>}
+                                                            {mealMacros.fats && <span>F: {mealMacros.fats.toFixed(1)}g</span>}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {/* Group composition chips */}
+                                                <div className="flex gap-1.5 flex-wrap justify-end">
+                                                    {Object.entries(meal.groupComposition || {}).map(([group, count]) => (
+                                                        <span key={group} className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${CATEGORY_GROUP_COLORS[group] || "bg-gray-100 text-gray-600"}`}>
+                                                            {group} ×{count as number}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            {/* Why this meal */}
+                                            {meal.whyThisMeal && (
+                                                <div className="mt-3 bg-white/70 rounded-lg p-3 text-sm text-gray-700 border border-green-100">
+                                                    <div className="text-xs font-semibold text-green-700 mb-1 flex items-center gap-1">
+                                                        <Heart size={12} /> Ayurvedic Rationale
+                                                    </div>
+                                                    {meal.whyThisMeal.split("\n").map((line: string, i: number) => (
+                                                        <div key={i} className={i === 0 ? "font-medium" : ""}>{line}</div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Food items */}
+                                        <div className="p-5 space-y-3">
+                                            {meal.itemScores?.length > 0 ? (
+                                                /* ─── Rich item cards (when score data available) ─── */
+                                                meal.itemScores.map((score: any, i: number) => {
+                                                    const effect = DOSHA_EFFECT_STYLES[score.dosha_rule_effect] || DOSHA_EFFECT_STYLES.Neutral;
+                                                    const EffectIcon = effect.icon;
+                                                    const scoreKey = `${mealIdx}-${i}`;
+                                                    const isExpanded = expandedScores[scoreKey];
+                                                    return (
+                                                        <div key={i} className="border border-gray-100 rounded-lg hover:border-gray-200 transition">
+                                                            {/* Item main row */}
+                                                            <div className="p-3 flex items-start gap-3">
+                                                                <div className="flex-1 min-w-0">
+                                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                                        <input
+                                                                            value={meal.items[i] || score.name}
+                                                                            onChange={(e) => updateMealItem(mealIdx, i, e.target.value)}
+                                                                            className="font-medium text-gray-900 border-b border-transparent hover:border-gray-300 focus:border-green-500 focus:outline-none px-0 py-0 bg-transparent text-sm"
+                                                                        />
+                                                                        {/* Category badge */}
+                                                                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${CATEGORY_GROUP_COLORS[score.category_group] || "bg-gray-100 text-gray-600"}`}>
+                                                                            {score.category}
+                                                                        </span>
+                                                                        {/* Dosha effect badge */}
+                                                                        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium ${effect.bg} ${effect.text}`}>
+                                                                            <EffectIcon size={10} />
+                                                                            {score.dosha_rule_effect}
+                                                                        </span>
+                                                                        {/* Pathya badge */}
+                                                                        {score.pathya_class && (
+                                                                            <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${score.pathya_class === "Pathya" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
+                                                                                {score.pathya_class === "Pathya" ? "✓ Pathya" : "✗ Apathya"}
+                                                                            </span>
+                                                                        )}
+                                                                    </div>
+                                                                    {/* Explanation */}
+                                                                    {score.explanation && (
+                                                                        <p className="text-xs text-gray-500 mt-1 leading-relaxed">{score.explanation}</p>
+                                                                    )}
+                                                                    {/* Pathya reason */}
+                                                                    {score.pathya_reason && (
+                                                                        <p className="text-[11px] text-green-600 mt-0.5 italic">{score.pathya_reason}</p>
+                                                                    )}
+                                                                    {/* Quick stats row */}
+                                                                    <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                                                                        <span className="flex items-center gap-1"><Apple size={11} />{score.serving_grams}g</span>
+                                                                        <span className="flex items-center gap-1"><Flame size={11} />{Math.round(score.effective_calories)} kcal</span>
+                                                                        {score.effective_macros && (
+                                                                            <>
+                                                                                <span>P: {score.effective_macros.protein?.toFixed(1)}g</span>
+                                                                                <span>C: {score.effective_macros.carbs?.toFixed(1)}g</span>
+                                                                                <span>F: {score.effective_macros.fats?.toFixed(1)}g</span>
+                                                                            </>
+                                                                        )}
+                                                                    </div>
+                                                                </div>
+
+                                                                {/* Score + actions */}
+                                                                <div className="flex flex-col items-end gap-1 shrink-0">
+                                                                    <div className="text-right">
+                                                                        <div className="text-lg font-bold text-gray-900">{(score.total_score ?? 0).toFixed(2)}</div>
+                                                                        <div className="text-[10px] text-gray-400">score</div>
+                                                                    </div>
+                                                                    <div className="flex gap-1">
+                                                                        <button
+                                                                            type="button"
+                                                                            onClick={() => toggleScoreExpand(scoreKey)}
+                                                                            className="p-1 text-gray-400 hover:text-gray-600 rounded"
+                                                                            title="Score details"
+                                                                        >
+                                                                            {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                                                                        </button>
+                                                                        <button
+                                                                            type="button"
+                                                                            onClick={() => removeMealItem(mealIdx, i)}
+                                                                            className="p-1 text-gray-400 hover:text-red-500 rounded text-xs"
+                                                                            title="Remove item"
+                                                                        >
+                                                                            ✕
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            {/* Expanded score details */}
+                                                            {isExpanded && (
+                                                                <div className="border-t border-gray-100 bg-gray-50/50 px-3 py-2.5 space-y-2">
+                                                                    <div className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">Score Decomposition</div>
+                                                                    <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Base composite</span>
+                                                                            <span className="font-mono font-medium">{(score.base_composite_score ?? 0).toFixed(4)}</span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Template bonus</span>
+                                                                            <span className="font-mono font-medium">{(score.template_bonus ?? 0).toFixed(4)}</span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">KG score</span>
+                                                                            <span className="font-mono font-medium">{(score.kg_score ?? 0).toFixed(4)}</span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">KG component</span>
+                                                                            <span className="font-mono font-medium">{(score.kg_component ?? 0).toFixed(4)}</span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Dosha rule</span>
+                                                                            <span className="font-mono font-medium">{score.dosha_rule_effect} ({(score.dosha_rule_score ?? 0).toFixed(2)})</span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Dosha component</span>
+                                                                            <span className="font-mono font-medium">{(score.dosha_rule_component ?? 0).toFixed(4)}</span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Taste-dosha (rasa)</span>
+                                                                            <span className={`font-mono font-medium ${(score.taste_dosha_score ?? 0) > 0 ? "text-green-600" : (score.taste_dosha_score ?? 0) < 0 ? "text-red-600" : ""}`}>
+                                                                                {(score.taste_dosha_score ?? 0).toFixed(4)}
+                                                                            </span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Nutrient alignment</span>
+                                                                            <span className={`font-mono font-medium ${(score.nutrient_alignment_score ?? 0) < 0 ? "text-red-600" : "text-green-600"}`}>
+                                                                                {(score.nutrient_alignment_score ?? 0).toFixed(4)}
+                                                                            </span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Aggravation penalty</span>
+                                                                            <span className={`font-mono font-medium ${(score.aggravation_penalty ?? 0) < 0 ? "text-red-600" : ""}`}>
+                                                                                {(score.aggravation_penalty ?? 0).toFixed(4)}
+                                                                            </span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Viruddha risk</span>
+                                                                            <span className={`font-mono font-medium ${(score.viruddha_risk_penalty ?? 0) < 0 ? "text-red-600" : ""}`}>
+                                                                                {(score.viruddha_risk_penalty ?? 0).toFixed(4)}
+                                                                            </span>
+                                                                        </div>
+                                                                        <div className="flex justify-between">
+                                                                            <span className="text-gray-500">Pairwise viruddha</span>
+                                                                            <span className={`font-mono font-medium ${(score.pairwise_viruddha_penalty ?? 0) < 0 ? "text-red-600" : ""}`}>
+                                                                                {(score.pairwise_viruddha_penalty ?? 0).toFixed(4)}
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    {score.viruddha_flags?.length > 0 && (
+                                                                        <div className="text-xs text-red-600 mt-1">
+                                                                            Viruddha flags: {score.viruddha_flags.join(", ")}
+                                                                        </div>
+                                                                    )}
+                                                                    {Object.keys(score.dosha_effect || {}).length > 0 && (
+                                                                        <div className="text-xs text-gray-600 mt-1">
+                                                                            Dosha effects: {Object.entries(score.dosha_effect).map(([k, v]) => `${k}: ${(v as string[]).join(", ")}`).join("; ")}
+                                                                        </div>
+                                                                    )}
+                                                                    {/* Visual score bar */}
+                                                                    <div className="mt-2">
+                                                                        <ScoreBar value={score.total_score ?? 0} max={0.5} color={
+                                                                            (score.total_score ?? 0) > 0.2 ? "bg-green-500" :
+                                                                            (score.total_score ?? 0) > 0.1 ? "bg-amber-500" : "bg-red-400"
+                                                                        } />
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    );
+                                                })
+                                            ) : (
+                                                /* Fallback: plain item inputs */
+                                                meal.items.map((item: string, i: number) => (
+                                                    <div key={i} className="flex gap-2">
+                                                        <input
+                                                            value={item}
+                                                            onChange={(e) => updateMealItem(mealIdx, i, e.target.value)}
+                                                            className="flex-1 border border-gray-300 rounded-md px-2 py-1 text-sm"
+                                                        />
+                                                        <button type="button" onClick={() => removeMealItem(mealIdx, i)} className="px-2 py-1 text-xs border border-gray-300 rounded-md hover:bg-gray-50">
+                                                            Remove
+                                                        </button>
+                                                    </div>
+                                                ))
+                                            )}
+
+                                            {/* Add new item */}
+                                            <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center pt-2 border-t border-gray-100">
+                                                <input
+                                                    list={foodsDatalistId}
+                                                    value={foodSelections[mealIdx] ?? ""}
+                                                    onChange={(e) => updateFoodSelection(mealIdx, e.target.value)}
+                                                    placeholder="Add food from database..."
+                                                    className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm bg-gray-50 focus:bg-white focus:border-green-300 transition"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => addMealItem(mealIdx)}
+                                                    className="px-3 py-1.5 text-xs font-medium border border-green-200 text-green-700 bg-green-50 rounded-lg hover:bg-green-100 transition"
+                                                    disabled={foodsLoading || foods.length === 0}
+                                                >
+                                                    + Add Item
+                                                </button>
+                                            </div>
+                                            {foodsError && <div className="text-xs text-red-600">{foodsError}</div>}
+                                            {foodsLoading && <div className="text-xs text-gray-500">Loading foods dataset…</div>}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+
+                            {/* ─── Herbs ─── */}
+                            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                                <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                                    <Leaf size={18} className="text-green-600" /> Recommended Herbs
+                                </h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {generatedDiet.herbs.map((herb: string, i: number) => (
+                                        <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-100">
+                                            <Droplets size={14} />
+                                            {herb}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ─── Actions & Confirmation ─── */}
+                            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 space-y-4">
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Doctor Notes (clinical rationale)</label>
+                                    <textarea
+                                        value={doctorNotes}
+                                        onChange={(e) => setDoctorNotes(e.target.value)}
+                                        rows={3}
+                                        className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:border-green-500 focus:ring-1 focus:ring-green-500 transition"
+                                        placeholder="Optional notes for medico-legal traceability"
+                                    />
+                                </div>
+
+                                {generatedDiet.savedVersion && (
+                                    <div className="text-xs text-green-700 bg-green-50 border border-green-200 rounded-lg p-3 flex items-center gap-2">
+                                        <CheckCircle size={16} />
+                                        Saved clinical version: {generatedDiet.savedVersion.version_number}
+                                    </div>
+                                )}
+
+                                {!success && (
+                                    <div className="bg-gray-50 p-4 rounded-lg space-y-2">
+                                        <label className="flex items-center space-x-2 text-sm text-gray-700 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={reviewed}
+                                                onChange={(e) => setReviewed(e.target.checked)}
+                                                className="rounded text-green-600 focus:ring-green-500"
+                                            />
+                                            <span>I have reviewed the contraindications and warnings.</span>
+                                        </label>
+                                        <label className="flex items-center space-x-2 text-sm text-gray-700 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={consent}
+                                                onChange={(e) => setConsent(e.target.checked)}
+                                                className="rounded text-green-600 focus:ring-green-500"
+                                            />
+                                            <span>Patient consent has been recorded.</span>
+                                        </label>
+                                    </div>
+                                )}
+
+                                <div className="flex justify-end gap-4">
+                                    {success ? (
+                                        <div className="flex items-center text-green-600">
+                                            <CheckCircle size={20} className="mr-2" />
+                                            Prescribed Successfully
+                                            <button
+                                                onClick={handleDownloadPDF}
+                                                className="ml-4 flex items-center gap-2 px-4 py-2 border border-green-600 text-green-600 rounded-lg hover:bg-green-50 transition"
+                                            >
+                                                <FileText size={20} />
+                                                Download PDF
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            <button
+                                                onClick={handleSaveDraft}
+                                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition"
+                                            >
+                                                Save as Draft
+                                            </button>
+                                            <button
+                                                onClick={handlePrescribe}
+                                                disabled={!reviewed || !consent}
+                                                className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                                            >
+                                                <Save size={20} />
+                                                Prescribe Diet
+                                            </button>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                        </>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}
