@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { api, Food } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
 
 type SavedDietVersion = {
     version_number?: string | number;
@@ -81,6 +82,7 @@ function ConfidenceMeter({ score, level }: { score: number; level: string }) {
 }
 
 export function DietGenerator({ patientId }: { patientId: string }) {
+    const { hasBackendToken } = useAuth();
     const [generatedDiet, setGeneratedDiet] = useState<any>(null);
     const [patientInfo, setPatientInfo] = useState<any>(null);
     const [patientLoading, setPatientLoading] = useState(true);
@@ -252,6 +254,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
 
     useEffect(() => {
         setMounted(true);
+        if (!hasBackendToken) return;
+
         const loadPatient = async () => {
             try {
                 const data = await api.getPatient(patientId);
@@ -277,7 +281,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             }
         };
         loadFoods();
-    }, []);
+    }, [hasBackendToken]);
 
     const updateMealItem = (mealIndex: number, itemIndex: number, value: string) => {
         if (!generatedDiet) return;
@@ -427,7 +431,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                             )}
 
                             {/* Nutritional Summary */}
-                            {ns.total_daily_calories && (
+                            {ns.total_daily_calories != null && (
                                 <div className="space-y-3">
                                     <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-1">
                                         <Zap size={14} /> Daily Nutrition

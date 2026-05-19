@@ -14,8 +14,11 @@ from app.ml.preprocessing import ALL_FEATURES, engineer_features_single
 LOGGER = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-MODEL_PATH = BASE_DIR / "models" / "prakriti_xgb_v2.pkl"
-_MODEL_PATH_FALLBACK = BASE_DIR / "models" / "prakriti_xgb.pkl"
+# V1 is a full sklearn Pipeline (preprocessor + classifier) and handles raw string
+# features correctly.  V2 is a bare XGBClassifier saved without its preprocessor
+# and cannot accept object-dtype columns — it is kept as a secondary fallback only.
+MODEL_PATH = BASE_DIR / "models" / "prakriti_xgb.pkl"
+_MODEL_PATH_V2 = BASE_DIR / "models" / "prakriti_xgb_v2.pkl"
 
 _MODEL_CACHE: Optional[object] = None
 _MODEL_IS_STUB: bool = False
@@ -35,17 +38,16 @@ def _ensure_model():
     global _MODEL_CACHE, _MODEL_IS_STUB
     if _MODEL_CACHE is None:
         if MODEL_PATH.exists():
-            LOGGER.info("Loading Prakriti V2 model from %s", MODEL_PATH)
+            LOGGER.info("Loading Prakriti V1 pipeline model from %s", MODEL_PATH)
             _MODEL_CACHE = joblib.load(MODEL_PATH)
             _MODEL_IS_STUB = False
-        elif _MODEL_PATH_FALLBACK.exists():
+        elif _MODEL_PATH_V2.exists():
             LOGGER.warning(
-                "prakriti_xgb_v2.pkl not found at %s. Falling back to v1 model. "
-                "Prakriti assessments will be heuristic-only. "
-                "Surface this warning to clinician.",
+                "prakriti_xgb.pkl not found at %s. V2 model lacks preprocessing pipeline "
+                "and may not produce accurate results. Prakriti assessments may be unreliable.",
                 MODEL_PATH,
             )
-            _MODEL_CACHE = joblib.load(_MODEL_PATH_FALLBACK)
+            _MODEL_CACHE = joblib.load(_MODEL_PATH_V2)
             _MODEL_IS_STUB = True
         else:
             LOGGER.warning(_HEURISTIC_WARNING)
@@ -54,16 +56,24 @@ def _ensure_model():
     return _MODEL_CACHE
 
 
-def _coerce_features(features: Dict[str, object]) -> pd.DataFrame:
-    # Compute engineered numeric features from the raw answers first
+def _coerce_features(features: Dict[str, object], is_pipeline: bool = False) -> pd.DataFrame:
     engineered = engineer_features_single(features)
     features = {**features, **engineered}
 
-    normalized: Dict[str, object] = {}
-    for column in ALL_FEATURES:
-        value = features.get(column)
-        normalized[column] = value if value not in ("", None) else None
-    return pd.DataFrame([normalized])
+    if is_pipeline:
+        # V1 Pipeline model handles OHE internally — pass all features as-is.
+        normalized: Dict[str, object] = {}
+        for column in ALL_FEATURES:
+            value = features.get(column)
+            normalized[column] = value if value not in ("", None) else None
+        return pd.DataFrame([normalized])
+
+    # V2 bare classifier — numeric columns only (engineered features).
+    numeric: Dict[str, object] = {}
+    from app.ml.preprocessing import ENGINEERED_FEATURES
+    for column in ENGINEERED_FEATURES:
+        numeric[column] = features.get(column, 0)
+    return pd.DataFrame([numeric])
 
 
 def _detect_constitution(
@@ -132,7 +142,10 @@ def predict_prakriti(features: Dict[str, object]) -> Dict[str, object]:
         model = artifact
         label_encoder = None
 
-    frame = _coerce_features(features)
+    # V1 model is a full sklearn Pipeline; V2 is a bare XGBClassifier.
+    from sklearn.pipeline import Pipeline as _Pipeline
+    is_pipeline = isinstance(model, _Pipeline)
+    frame = _coerce_features(features, is_pipeline=is_pipeline)
     raw_probs: np.ndarray = model.predict_proba(frame)[0]
     classes = list(label_encoder.classes_) if label_encoder is not None else list(model.classes_)
 

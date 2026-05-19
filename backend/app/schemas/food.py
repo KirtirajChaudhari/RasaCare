@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List, Dict
+from typing import Optional, List, Dict, Union
 from uuid import UUID
 
 class FoodBase(BaseModel):
@@ -16,7 +16,7 @@ class FoodBase(BaseModel):
     guna: List[str] = []
     virya: Optional[str] = None
     vipaka: Optional[str] = None
-    dosha_effect: Dict[str, str] = {}
+    dosha_effect: Optional[Dict[str, Union[str, float, int]]] = None
     contraindications: List[str] = []
 
 class FoodCreate(FoodBase):

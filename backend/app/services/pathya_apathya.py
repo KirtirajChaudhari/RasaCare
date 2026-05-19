@@ -40,35 +40,40 @@ def _normalize(value: str) -> str:
 
 @lru_cache(maxsize=1)
 def load_pathya_apathya_rules() -> list[PathyaApathyaRule]:
-    """Load Pathya-Apathya rules from CSV."""
+    """Load Pathya-Apathya rules from CSV (Joshi format: condition_code/rule_type/food_item_en)."""
     if not DATA_PATH.exists():
         return []
 
+    # Map prakriti condition codes to dosha names; GENERAL applies to all three.
+    DOSHA_CODES: dict[str, list[str]] = {
+        "VATA":    ["Vata"],
+        "PITTA":   ["Pitta"],
+        "KAPHA":   ["Kapha"],
+        "GENERAL": ["Vata", "Pitta", "Kapha"],
+    }
+
     rules: list[PathyaApathyaRule] = []
-    with DATA_PATH.open("r", encoding="utf-8", newline="") as f:
-        # Skip comment lines (starting with #)
-        lines = [line for line in f if not line.strip().startswith('#') and line.strip()]
-        
-    # Re-parse the filtered lines
-    from io import StringIO
-    csv_content = StringIO('\n'.join(lines))
-    reader = csv.DictReader(csv_content)
-    
-    for row in reader:
-        dosha = (row.get("Dosha") or "").strip().title()
-        pattern = _normalize(row.get("FoodPattern") or "")
-        classification = (row.get("Classification") or "").strip().title()
-        reason = (row.get("Reason") or "").strip()
-        
-        if not dosha or not pattern or classification not in {"Pathya", "Apathya"}:
-            continue
-        
-        rules.append(PathyaApathyaRule(
-            dosha=dosha,
-            food_pattern=pattern,
-            classification=classification,
-            reason=reason,
-        ))
+    with DATA_PATH.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            code  = (row.get("condition_code") or "").strip().upper()
+            rtype = (row.get("rule_type") or "").strip().lower()
+            food  = _normalize(row.get("food_item_en") or "")
+            reason = (row.get("clinical_notes") or row.get("preparation_notes") or "").strip()
+
+            if code not in DOSHA_CODES or not food:
+                continue
+            classification = "Pathya" if rtype == "pathya" else ("Apathya" if rtype == "apathya" else "")
+            if not classification:
+                continue
+
+            for dosha in DOSHA_CODES[code]:
+                rules.append(PathyaApathyaRule(
+                    dosha=dosha,
+                    food_pattern=food,
+                    classification=classification,
+                    reason=reason,
+                ))
     return rules
 
 

@@ -17,6 +17,15 @@ class PatientBase(BaseModel):
     agni: Optional[str] = None
     notes: Optional[str] = None
     patient_code: Optional[str] = None
+    dietary_preference:   Optional[str]       = None
+    food_restrictions:    Optional[List[str]] = None
+    medications:          Optional[List[str]] = None
+    pregnancy_status:     Optional[bool]      = False
+    is_lactating:         Optional[bool]      = False
+    ckd_stage:            Optional[int]       = None
+    hba1c:                Optional[float]     = None
+    is_immunocompromised: Optional[bool]      = False
+    medical_conditions:   Optional[List[str]] = Field(default_factory=list)
 
 class PatientCreate(PatientBase):
     phone: str
@@ -36,6 +45,15 @@ class PatientUpdate(BaseModel):
     agni: Optional[str] = None
     notes: Optional[str] = None
     patient_code: Optional[str] = None
+    dietary_preference:   Optional[str]       = None
+    food_restrictions:    Optional[List[str]] = None
+    medications:          Optional[List[str]] = None
+    pregnancy_status:     Optional[bool]      = None
+    is_lactating:         Optional[bool]      = None
+    ckd_stage:            Optional[int]       = None
+    hba1c:                Optional[float]     = None
+    is_immunocompromised: Optional[bool]      = None
+    medical_conditions:   Optional[List[str]] = None
 
 class PatientInDBBase(PatientBase):
     id: UUID

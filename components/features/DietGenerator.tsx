@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { api, Food } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
 
 /* ── Helpers ─────────────────────────────────────────────────────────── */
 
@@ -98,6 +99,7 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 export function DietGenerator({ patientId }: { patientId: string }) {
+    const { hasBackendToken } = useAuth();
     const [generatedDiet, setGeneratedDiet] = useState<any>(null);
     const [patientInfo, setPatientInfo] = useState<any>(null);
     const [patientLoading, setPatientLoading] = useState(true);
@@ -271,6 +273,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
 
     useEffect(() => {
         setMounted(true);
+        if (!hasBackendToken) return;
+
         const loadPatient = async () => {
             try {
                 const data = await api.getPatient(patientId);
@@ -296,7 +300,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             }
         };
         loadFoods();
-    }, []);
+    }, [hasBackendToken]);
 
     const updateMealItem = (mealIndex: number, itemIndex: number, value: string) => {
         if (!generatedDiet) return;

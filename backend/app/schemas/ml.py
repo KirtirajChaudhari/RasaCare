@@ -75,3 +75,7 @@ class QuestionnairePredictResponse(PrakritiPredictResponse):
     mapped_features: Dict[str, str | None] = Field(default_factory=dict)
     rule_based_profile: str
     ensemble_warning: str | None = None
+    # Reconciliation metadata — tells the UI which engine made the final call.
+    decision_source: Literal["rule_engine_dominant", "ml_ambiguous_rules", "ml_only"] = "ml_ambiguous_rules"
+    rule_dominance: float = Field(default=0.0, ge=0.0, le=1.0)
+    ml_raw_prediction: str | None = None

@@ -78,4 +78,7 @@ def predict_prakriti_from_questionnaire(
         mapped_features=result.get("mapped_features", {}),
         rule_based_profile=result.get("rule_based_profile", ""),
         ensemble_warning=result.get("ensemble_warning"),
+        decision_source=result.get("decision_source", "ml_ambiguous_rules"),
+        rule_dominance=result.get("rule_dominance", 0.0),
+        ml_raw_prediction=result.get("ml_raw_prediction"),
     )

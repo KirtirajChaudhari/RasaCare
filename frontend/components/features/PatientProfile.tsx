@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, Edit } from "lucide-react";
 import { PrakritiQuestionnaire } from "@/components/PrakritiQuestionnaire";
 import { QuestionnaireSelection } from "@/utils/doshaScoring";
+import MedicalConditionsStep from "@/components/features/MedicalConditionsStep";
 
 type PatientProfileView = "profile" | "prakriti";
 
@@ -22,10 +23,17 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
     const [scores, setScores] = useState({ Vata_score: 0, Pitta_score: 0, Kapha_score: 0 });
     const [vikriti, setVikriti] = useState("");
     const [showReassessment, setShowReassessment] = useState(false);
+    const [activeConditions, setActiveConditions] = useState<string[]>([]);
 
     useEffect(() => {
         loadPatient();
     }, [id, view]);
+
+    useEffect(() => {
+        if (patient?.medical_conditions) {
+            setActiveConditions(patient.medical_conditions);
+        }
+    }, [patient?.medical_conditions]);
 
     useEffect(() => {
         const shouldShowQuestionnaire = view === "prakriti" && (!patient?.prakriti || showReassessment);
@@ -118,6 +126,11 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                         className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
                     >
                         Create Diet Plan
+                        {activeConditions.length > 0 && (
+                            <span className="ml-2 inline-flex items-center justify-center w-5 h-5 rounded-full bg-white text-green-700 text-xs font-bold">
+                                {activeConditions.length}
+                            </span>
+                        )}
                     </Link>
                 </div>
             </div>
@@ -198,7 +211,30 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                             <div>
                                 Rule Score Profile: <strong>{prediction.score_profile}</strong> (Vata {scores.Vata_score}, Pitta {scores.Pitta_score}, Kapha {scores.Kapha_score})
                             </div>
-                            {prediction.ensemble_warning && (
+
+                            {/* Source-aware decision banner */}
+                            {prediction.decision_source === "rule_engine_dominant" && !prediction.ensemble_warning && (
+                                <div className="rounded bg-green-100 border border-green-300 text-green-800 px-3 py-2">
+                                    Rule engine indicates <strong>{prediction.predicted_prakriti}</strong> with strong dominance ({Math.round((prediction.rule_dominance ?? 0) * 100)}%). This is the clinical assessment.
+                                </div>
+                            )}
+                            {prediction.decision_source === "rule_engine_dominant" && prediction.ensemble_warning && (
+                                <div className="rounded bg-amber-100 border border-amber-300 text-amber-900 px-3 py-2">
+                                    <span className="font-semibold">Clinical rules overrode ML.</span> {prediction.ensemble_warning}
+                                </div>
+                            )}
+                            {prediction.decision_source === "ml_ambiguous_rules" && prediction.ensemble_warning && (
+                                <div className="rounded bg-blue-50 border border-blue-200 text-blue-800 px-3 py-2">
+                                    {prediction.ensemble_warning}
+                                </div>
+                            )}
+                            {prediction.decision_source === "ml_only" && (
+                                <div className="rounded bg-gray-100 border border-gray-200 text-gray-700 px-3 py-2">
+                                    No rule scores available — ML prediction only.
+                                </div>
+                            )}
+                            {/* Legacy fallback for responses without decision_source */}
+                            {!prediction.decision_source && prediction.ensemble_warning && (
                                 <div className="rounded bg-amber-100 border border-amber-200 text-amber-800 px-3 py-2">
                                     {prediction.ensemble_warning}
                                 </div>
@@ -220,6 +256,41 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                 </div>
                 )}
             </div>
+
+            {/* Medical Conditions — shown on profile view only */}
+            {view === "profile" && (
+                <>
+                    <div className="bg-white rounded-xl border border-gray-200 p-6">
+                        <MedicalConditionsStep
+                            patientId={patient.id}
+                            currentConditions={patient.medical_conditions ?? []}
+                            currentHba1c={patient.hba1c}
+                            onSaved={(conditions) => setActiveConditions(conditions)}
+                        />
+                    </div>
+
+                    {activeConditions.length > 0 && (
+                        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                            <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">
+                                Active Clinical Rules
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                                {activeConditions.map((code) => (
+                                    <span
+                                        key={code}
+                                        className="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs font-medium"
+                                    >
+                                        {code}
+                                    </span>
+                                ))}
+                            </div>
+                            <p className="text-xs text-amber-600 mt-2">
+                                Diet plan will apply Joshi-protocol Pathya/Apathya rules for all active conditions.
+                            </p>
+                        </div>
+                    )}
+                </>
+            )}
         </div>
     );
 }

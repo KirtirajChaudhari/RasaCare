@@ -83,7 +83,7 @@ class PrakritiModel:
             result = inference.predict_prakriti(payload)
             result["mode"] = "ml"
             return result
-        except (FileNotFoundError, ImportError, ModuleNotFoundError):
+        except (FileNotFoundError, ImportError, ModuleNotFoundError, ValueError):
             label, confidence, probabilities = self._stub.predict(payload)
             return {
                 "prediction": label,

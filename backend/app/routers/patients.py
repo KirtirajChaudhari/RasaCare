@@ -107,6 +107,7 @@ def read_patient(
     return patient
 
 
+@router.patch("/{id}", response_model=PatientSchema)
 @router.put("/{id}", response_model=PatientSchema)
 def update_patient(
     *,

@@ -24,6 +24,7 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import LabelEncoder
+from sklearn.utils.class_weight import compute_sample_weight
 from xgboost import XGBClassifier
 
 from app.ml.preprocessing import (
@@ -142,8 +143,14 @@ def train(random_state: int = 42, test_size: float = 0.2) -> Dict[str, object]:
         random_state=random_state,
     )
 
-    LOGGER.info("Training calibrated XGBoost classifier on %d samples", len(X_train))
-    model.fit(X_train, y_train)
+    # Balance classes — training data has 2.3x more Kapha than Vata which causes
+    # the model to systematically misclassify Vata as Kapha (~39% error rate).
+    sample_weights = compute_sample_weight("balanced", y_train)
+    LOGGER.info(
+        "Training calibrated XGBoost classifier on %d samples (balanced class weights)",
+        len(X_train),
+    )
+    model.fit(X_train, y_train, classifier__sample_weight=sample_weights)
 
     LOGGER.info("Evaluating ...")
     y_pred_encoded = model.predict(X_valid)

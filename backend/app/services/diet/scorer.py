@@ -609,6 +609,10 @@ class FoodScorer:
         # Apply soft penalty (floor at 0.75 so even poorly-characterized foods aren't destroyed)
         composite *= max(0.75, penalty_factor)
 
+        # Pathya boost from clinical constraint engine (condition-specific, 0.0–0.3)
+        pathya_boost = getattr(food, '_pathya_boost', 0.0)
+        composite += pathya_boost
+
         return ScoreComponents(
             composite_score=composite,
             kg_score=kg_score,

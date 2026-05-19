@@ -122,7 +122,10 @@ def generate_diet_plan(
     if not patient.prakriti:
         raise HTTPException(status_code=400, detail="Patient Prakriti Not Assessed")
 
-    if RECOMMENDATION_PIPELINE_AVAILABLE:
+    # RecommendationPipeline requires a canonical food registry that is not yet wired
+    # to the DB-backed Food model (Phase 2 excludes all SQLAlchemy rows without canonical_id).
+    # Always use DietGenerator until the pipeline's food_candidates / registry is connected.
+    if False and RECOMMENDATION_PIPELINE_AVAILABLE:  # noqa: SIM210 — disabled pending Phase 2 wiring
         pipeline = RecommendationPipeline(db_session=db)
         pipeline_result = pipeline.run(patient_id=str(patient.id))
         if isinstance(pipeline_result, PipelineError):
@@ -138,7 +141,6 @@ def generate_diet_plan(
         plan = _convert_recommendation_to_diet_plan(pipeline_result, patient)
         plan_status = DietPlanStatus.DRAFT
     else:
-        logger.warning("RecommendationPipeline unavailable — falling back to DietGenerator")
         generator = DietGenerator(db)
         plan = generator.generate_plan(str(patient.id))
         plan_status = DietPlanStatus.PRESCRIBED
