@@ -1,5 +1,5 @@
-from sqlalchemy import Column, String, Integer, ForeignKey, Text, JSON, DateTime, Date
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Column, String, Integer, ForeignKey, Text, JSON, DateTime, Date, Boolean, Float
+from sqlalchemy.dialects.postgresql import UUID, ARRAY
 from sqlalchemy.orm import relationship
 from app.database import Base
 import uuid
@@ -23,6 +23,15 @@ class Patient(Base):
     lifestyle = Column(Text, nullable=True)
     agni = Column(String, nullable=True)
     notes = Column(Text, nullable=True)
+    dietary_preference   = Column(Text, nullable=True)
+    food_restrictions    = Column(ARRAY(Text), nullable=True)
+    medications          = Column(ARRAY(Text), nullable=True)
+    pregnancy_status     = Column(Boolean, default=False)
+    is_lactating         = Column(Boolean, default=False)
+    ckd_stage            = Column(Integer, nullable=True)
+    hba1c                = Column(Float, nullable=True)
+    is_immunocompromised = Column(Boolean, default=False)
+    medical_conditions   = Column(ARRAY(Text), nullable=True, default=list)
     patient_code = Column(String, nullable=False, unique=True, index=True)
     last_visit = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)

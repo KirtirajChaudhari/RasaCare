@@ -335,10 +335,15 @@ def _ayurvedic_analysis(
     dominant_doshas: list[str],
     plan_score: PlanScore,
     all_warnings: list[Warning],
+    apathya_removed: int = 0,
+    kg_vetoed: int = 0,
 ) -> dict:
+    # apathya_food warnings come from the old PathyaEngine on selected foods.
+    # apathya_removed is the count removed from the candidate pool by the Joshi CSV filter.
     apathya_count = sum(1 for w in all_warnings if w.type == "apathya_food")
     viruddha_count = sum(1 for w in all_warnings if w.type == "viruddha_pair")
     kg_conflict_count = sum(1 for w in all_warnings if w.type == "kg_conflict")
+    calorie_shortfall = any(w.type == "calorie_shortfall" for w in all_warnings)
     return {
         "prakriti": prakriti,
         "dominant_doshas": dominant_doshas,
@@ -352,9 +357,15 @@ def _ayurvedic_analysis(
             "balance_score": round(plan_score.balance_score, 4),
         },
         "warning_summary": {
+            # apathya_items_in_plan: selected foods flagged by PathyaEngine (old engine)
             "apathya_items": apathya_count,
+            # apathya_blocked_by_filter: foods removed from candidate pool by Joshi CSV rules
+            "apathya_blocked_by_filter": apathya_removed,
+            # kg_vetoed: foods hard-vetoed because KG confirms they aggravate this prakriti
+            "kg_vetoed": kg_vetoed,
             "viruddha_violations": viruddha_count,
             "kg_conflicts": kg_conflict_count,
+            "calorie_shortfall": calorie_shortfall,
             "total": len(all_warnings),
         },
     }
@@ -370,6 +381,8 @@ def build_plan_response(
     plan_score: PlanScore,
     all_warnings: list[Warning],
     kg_engine: KGRuleEngine,
+    apathya_removed: int = 0,
+    kg_vetoed: int = 0,
 ) -> dict:
     """
     Assemble the final plan dict that the router saves and returns.
@@ -381,7 +394,10 @@ def build_plan_response(
 
     meal_dicts = [breakfast_dict, lunch_dict, dinner_dict]
     nutritional_summary = _nutritional_summary(meal_dicts)
-    ayurvedic_analysis  = _ayurvedic_analysis(prakriti, dominant_doshas, plan_score, all_warnings)
+    ayurvedic_analysis  = _ayurvedic_analysis(
+        prakriti, dominant_doshas, plan_score, all_warnings,
+        apathya_removed=apathya_removed, kg_vetoed=kg_vetoed,
+    )
 
     # Backward-compat: plain-string viruddha_warnings (router reads this list)
     viruddha_str_warnings = [

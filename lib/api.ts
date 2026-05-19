@@ -207,6 +207,16 @@ export interface DoctorPrescriptionItem {
     meal_plan: any;
 }
 
+export interface Condition {
+    code: string;
+    name_en: string;
+    name_mr: string;
+    ayurvedic_name: string;
+    category: string;
+    requires_lab: string | null;
+    display_order: number;
+}
+
 export interface PrakritiQuestionnairePredictionResponse {
     predicted_prakriti: string;
     confidence_score: number;
@@ -221,6 +231,9 @@ export interface PrakritiQuestionnairePredictionResponse {
     secondary_prakriti?: string | null;
     combined_prakriti?: string | null;
     is_dual_constitution?: boolean;
+    decision_source?: "rule_engine_dominant" | "ml_ambiguous_rules" | "ml_only";
+    rule_dominance?: number;
+    ml_raw_prediction?: string | null;
 }
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
@@ -329,6 +342,15 @@ export const api = {
             method: "PUT",
             body: JSON.stringify(payload),
         });
+    },
+    patchPatient: async (id: string, payload: Record<string, unknown>) => {
+        return request(`/patients/${id}`, {
+            method: "PATCH",
+            body: JSON.stringify(payload),
+        });
+    },
+    getConditions: async (): Promise<{ conditions: Condition[]; total: number; source: string }> => {
+        return request("/clinical/conditions");
     },
     getPatientDiet: async (id: string): Promise<PatientDietItem[]> => {
         return request(`/patients/${id}/diet`);

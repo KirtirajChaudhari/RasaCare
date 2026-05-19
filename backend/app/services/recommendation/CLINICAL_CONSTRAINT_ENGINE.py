@@ -21,6 +21,8 @@ from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
 from .CONTRAINDICATION_ENGINE import ContraindicationEngine, ContraindicationResult
+from app.services.pathya_loader import load_rules, get_apathya_names, get_pathya_names
+from app.data.conditions_registry import CONDITION_MAP
 
 # Import the existing (dead-code) engine to activate it
 try:
@@ -197,6 +199,8 @@ class ClinicalConstraintEngine:
         self._contraindication_engine = ContraindicationEngine()
         self._legacy_engine: Optional[Any] = None
         self._db_session = db_session
+        self._rules = load_rules()
+        logger.info("[ClinicalConstraintEngine] PathyaLoader ready: %d condition rule sets", len(self._rules))
 
         if _LEGACY_ENGINE_AVAILABLE and _LegacyCCE is not None:
             try:
@@ -353,6 +357,104 @@ class ClinicalConstraintEngine:
         if caps is None:
             return {}
         return {field_name: getattr(caps, field_name, None) for field_name in self.NUTRIENT_CAP_FIELDS}
+
+    # ------------------------------------------------------------------
+    # Pathya/Apathya clinical filtering (912-rule Joshi knowledge base)
+    # ------------------------------------------------------------------
+
+    def get_patient_conditions(self, patient: Any) -> List[str]:
+        """
+        Returns active condition codes for this patient.
+        Always includes GENERAL + prakriti-based code + any codes in medical_conditions.
+        """
+        conditions: set = {"GENERAL"}
+
+        if patient.prakriti:
+            prakriti_code = patient.prakriti.split()[0].upper()  # "Vata Pitta" → "VATA"
+            if prakriti_code in ("VATA", "PITTA", "KAPHA"):
+                conditions.add(prakriti_code)
+
+        medical = getattr(patient, "medical_conditions", None) or []
+        for cond in medical:
+            cond_upper = cond.strip().upper()
+            if cond_upper in self._rules:
+                conditions.add(cond_upper)
+            else:
+                logger.warning("[ClinicalConstraintEngine] Unknown condition code: %s", cond_upper)
+
+        logger.info(
+            "[ClinicalConstraintEngine] Patient %s: active conditions = %s",
+            getattr(patient, "id", "?"),
+            sorted(conditions),
+        )
+        return list(conditions)
+
+    # Maps Food.category values → CSV food_category tokens that should trigger a match.
+    # This allows a rule with food_category="non_veg" to match any food whose DB
+    # category is "Animal", "Poultry", "Seafood", etc.
+    _CATEGORY_MAP: dict[str, set[str]] = {
+        "Animal":   {"non_veg", "meat", "poultry", "fish", "seafood"},
+        "Poultry":  {"non_veg", "meat", "poultry"},
+        "Seafood":  {"non_veg", "fish", "seafood"},
+        "Dairy":    {"dairy", "milk", "curd"},
+        "Legumes":  {"legume", "pulse"},
+        "Grain":    {"grain", "cereal"},
+        "Grains":   {"grain", "cereal"},
+        "Vegetable":{"vegetable", "leafy_vegetable"},
+        "Fruit":    {"fruit"},
+        "Beverage": {"beverage"},
+        "Spice":    {"condiment", "spice"},
+        "Oil":      {"oil", "fat"},
+    }
+
+    def is_food_apathya(
+        self,
+        food_name: str,
+        conditions: List[str],
+        food_category: str = "",
+    ) -> tuple:
+        """
+        Returns (True, reason) if the food is apathya for ANY active condition.
+
+        Matching is two-dimensional:
+          1. Name match: substring check on food_item_en (existing behaviour).
+          2. Category match (Fix B1): if the CSV rule's food_category maps to the
+             food's DB category via _CATEGORY_MAP, the entire category is apathya.
+             This catches e.g. "non_veg" rules blocking Tandoori Chicken / any meat.
+        """
+        food_lower = food_name.lower()
+        db_cat_tokens: set[str] = self._CATEGORY_MAP.get(food_category, set()) if food_category else set()
+        rules = load_rules()
+
+        for cond in conditions:
+            cond_rules = rules.get(cond, {}).get("apathya", [])
+            for rule in cond_rules:
+                item = rule.get("food_item_en", "").lower()
+                csv_cat = rule.get("food_category", "").lower()
+
+                # Name-based match (original logic)
+                if item and (item in food_lower or food_lower in item):
+                    return True, f"Apathya for {cond}: {item}"
+
+                # Category-based match (new): e.g. csv_cat="non_veg" + food.category="Animal"
+                if csv_cat and db_cat_tokens and csv_cat in db_cat_tokens:
+                    return True, f"Apathya for {cond} (category {csv_cat}): {food_category}"
+
+        return False, ""
+
+    def get_pathya_boost(self, food_name: str, conditions: List[str]) -> float:
+        """
+        Returns a composite score boost (0.0–0.30) when the food is pathya for active conditions.
+        Each matching condition contributes 0.08, capped at 0.30.
+        """
+        food_lower = food_name.lower()
+        matches = 0
+        for cond in conditions:
+            for pathya_item in get_pathya_names(cond):
+                if pathya_item and (pathya_item in food_lower or food_lower in pathya_item):
+                    matches += 1
+                    break  # count each condition at most once
+        return min(0.30, matches * 0.08)
 
     # ------------------------------------------------------------------
     # Main method

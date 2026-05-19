@@ -56,6 +56,10 @@ app.include_router(surgical_history.router, prefix=f"{settings.API_V1_STR}/patie
 from app.routers import doctor_profile
 app.include_router(doctor_profile.router, prefix=f"{settings.API_V1_STR}/doctor", tags=["doctor"])
 
+# Clinical conditions + pathya/apathya rules
+from app.routers.clinical import router as clinical_router
+app.include_router(clinical_router, prefix=f"{settings.API_V1_STR}/clinical", tags=["clinical"])
+
 
 @app.on_event("startup")
 def log_diet_ranking_weights() -> None:

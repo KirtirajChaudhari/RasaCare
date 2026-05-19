@@ -507,11 +507,20 @@ class MealOptimizer:
                     and get_category_group(e.food.category, e.food.name) == rg
                 ][:6]
                 if not extras:
-                    extras = [
+                    # Fix B3: no fresh alternatives for this required group — must reuse.
+                    # Log explicitly so pool-size issues are visible in the logs.
+                    reused_extras = [
                         e for e in scored_pool
                         if e.food.id not in existing_ids
                         and get_category_group(e.food.category, e.food.name) == rg
                     ][:6]
+                    if reused_extras:
+                        logger.warning(
+                            "[Optimizer] %s: no fresh %s foods — reusing %d from "
+                            "previous meals (pool too small; check food DB coverage)",
+                            meal_type, rg, len(reused_extras),
+                        )
+                    extras = reused_extras
                 fresh.extend(extras)
                 existing_ids.update(e.food.id for e in extras)
 

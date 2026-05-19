@@ -1,12 +1,12 @@
 {
-  "accuracy": 0.879,
+  "accuracy": 0.856,
   "cross_val_accuracy_mean": 0.8674,
   "cross_val_accuracy_std": 0.009850888284819809,
   "classification_report": {
     "Kapha": {
-      "precision": 0.8007518796992481,
-      "recall": 0.9659863945578231,
-      "f1-score": 0.8756423432682425,
+      "precision": 0.8100208768267223,
+      "recall": 0.8798185941043084,
+      "f1-score": 0.8434782608695652,
       "support": 441.0
     },
     "Pitta": {
@@ -16,30 +16,30 @@
       "support": 367.0
     },
     "Vata": {
-      "precision": 0.8611111111111112,
-      "recall": 0.484375,
-      "f1-score": 0.62,
+      "precision": 0.6708074534161491,
+      "recall": 0.5625,
+      "f1-score": 0.6118980169971672,
       "support": 192.0
     },
-    "accuracy": 0.879,
+    "accuracy": 0.856,
     "macro avg": {
-      "precision": 0.8872876636034531,
-      "recall": 0.8104292750251781,
-      "f1-score": 0.8286712441797398,
+      "precision": 0.8269427767476238,
+      "recall": 0.8077483415406732,
+      "f1-score": 0.8152492223792364,
       "support": 1000.0
     },
     "weighted avg": {
-      "precision": 0.8854649122807018,
-      "recall": 0.879,
-      "f1-score": 0.8686645732437434,
+      "precision": 0.8530142377364851,
+      "recall": 0.856,
+      "f1-score": 0.8529246321693827,
       "support": 1000.0
     }
   },
   "confusion_matrix": [
     [
-      426,
+      388,
       0,
-      15
+      53
     ],
     [
       7,
@@ -47,9 +47,9 @@
       0
     ],
     [
-      99,
+      84,
       0,
-      93
+      108
     ]
   ],
   "labels": [

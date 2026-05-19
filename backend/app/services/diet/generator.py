@@ -22,6 +22,9 @@ import logging
 from sqlalchemy.orm import Session
 
 from app.models.food import Food
+from app.services.recommendation.CLINICAL_CONSTRAINT_ENGINE import (
+    ClinicalConstraintEngine as PathyaCCE,
+)
 from app.services.diet.optimizer import (
     MealOptimizer,
     ScoredEntry,
@@ -65,6 +68,7 @@ class DietGenerator:
         self._viruddha_engine = ViruddhaEngine()
         self._pathya_engine = PathyaEngine()
         self._kg_engine = KGRuleEngine()
+        self._cce = PathyaCCE(db_session=db)
         self._weights = resolve_weights()
         # FoodScorer is created per-plan (needs patient_age), see generate_plan()
         self._optimizer = MealOptimizer(self._viruddha_engine)
@@ -106,8 +110,40 @@ class DietGenerator:
         # --- 3. Three-tier candidate filtering ---
         candidate_pool = self._filter_candidates(all_foods, patient.allergies or [], prakriti, dominant_doshas)
 
-        # --- 4. Score each candidate ---
+        # --- 3b. Clinical pathya/apathya filter (912-rule Joshi knowledge base) ---
+        # KG aggravating set computed here so it can serve as a hard veto in 3b
         aggravating_set = self._kg_engine.aggravating_foods(prakriti)
+        patient_conditions = self._cce.get_patient_conditions(patient)
+        filtered: list[Food] = []
+        apathya_removed = 0
+        kg_vetoed = 0
+        for food in candidate_pool:
+            # Fix B3: KG hard-veto — foods the knowledge graph confirms aggravate this
+            # prakriti are excluded before scoring, not merely penalised afterwards.
+            if food.name.lower() in aggravating_set:
+                logger.info("[CCE] KG hard-veto: '%s' aggravates %s", food.name, prakriti)
+                kg_vetoed += 1
+                continue
+            is_ap, reason = self._cce.is_food_apathya(food.name, patient_conditions, food.category or "")
+            if is_ap:
+                logger.info("[CCE] Apathya removed '%s': %s", food.name, reason)
+                apathya_removed += 1
+            else:
+                boost = self._cce.get_pathya_boost(food.name, patient_conditions)
+                if boost > 0:
+                    try:
+                        food._pathya_boost = boost
+                    except (AttributeError, TypeError):
+                        pass
+                filtered.append(food)
+        logger.info(
+            "[CCE] Filter summary: KG-vetoed=%d, Apathya-removed=%d, Pool=%d (was %d)",
+            kg_vetoed, apathya_removed, len(filtered), len(candidate_pool),
+        )
+        candidate_pool = filtered
+
+        # --- 4. Score each candidate ---
+        # aggravating_set already computed above
         scored_pool: list[ScoredEntry] = []
         for food in candidate_pool:
             sc = scorer.score(food, prakriti, dominant_doshas, aggravating_set)
@@ -165,6 +201,35 @@ class DietGenerator:
             dominant_doshas,
         )
 
+        # --- 8b. Calorie floor check — Fix B5 ---
+        # Vata patients need ≥ 1600 kcal/day; Pitta/Kapha ≥ 1400 kcal/day.
+        total_eff_cal = sum(
+            sum(
+                (e.food.calories or 0)
+                * _get_serving_grams(e.food)
+                / 100.0
+                * _get_dry_factor(e.food)
+                for e in build.selected
+            )
+            for build in [breakfast_build, lunch_build, dinner_build]
+        )
+        cal_floor = 1600.0 if "vata" in prakriti.lower() else 1400.0
+        if total_eff_cal < cal_floor:
+            logger.warning(
+                "[DietEngine] Calorie shortfall: %.0f kcal vs %.0f kcal floor for %s",
+                total_eff_cal, cal_floor, prakriti,
+            )
+            all_warnings.append(Warning(
+                type="calorie_shortfall",
+                severity="high",
+                message=(
+                    f"Plan delivers ~{round(total_eff_cal)} kcal — below the "
+                    f"{round(cal_floor)} kcal daily floor for {prakriti} constitution. "
+                    "Increase serving sizes of Pathya foods (ghee, soaked almonds, dates) "
+                    "or add a warm mid-meal snack."
+                ),
+            ))
+
         # --- 9. Format output (presenter) ---
         return build_plan_response(
             patient=patient,
@@ -176,6 +241,8 @@ class DietGenerator:
             plan_score=plan_score,
             all_warnings=all_warnings,
             kg_engine=self._kg_engine,
+            apathya_removed=apathya_removed,
+            kg_vetoed=kg_vetoed,
         )
 
     # -----------------------------------------------------------------------
@@ -241,8 +308,11 @@ class DietGenerator:
                 tier2_ids.add(food.id)
                 tier2.append(food)
                 continue
-            if not food.rasa and rule_eff is None:
-                # Missing metadata — treat as neutral
+            if rule_eff is None:
+                # Fix B2: No dosha rule found → treat as neutral regardless of rasa.
+                # Previously required `not food.rasa`, which excluded foods that had any
+                # rasa data but the wrong taste for this dosha — collapsing the pool to
+                # only a handful of foods and causing meal repetition.
                 tier2_ids.add(food.id)
                 tier2.append(food)
 
@@ -287,3 +357,20 @@ def _balancing_viryas(prakriti: str) -> list[str]:
     if "vata" in p or "kapha" in p:
         return ["Hot"]
     return ["Hot", "Cold"]
+
+
+# ---------------------------------------------------------------------------
+# Calorie estimation helpers (used in generator calorie floor check)
+# ---------------------------------------------------------------------------
+
+def _get_serving_grams(food) -> float:
+    """Return serving size in grams for a food using the optimizer lookup table."""
+    from app.services.diet.optimizer import get_serving_grams, get_category_group
+    cg = get_category_group(food.category, food.name)
+    return get_serving_grams(food.name, cg)
+
+
+def _get_dry_factor(food) -> float:
+    """Return dry-to-cooked correction factor for a food."""
+    from app.services.diet.optimizer import _dry_cooked_factor
+    return _dry_cooked_factor(food.name)
