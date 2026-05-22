@@ -34,7 +34,7 @@ def login_access_token(
     if not security.verify_password(form_data.password, user.hashed_password):
         raise HTTPException(status_code=400, detail="Incorrect email or password")
 
-    requested_role = form_data.scopes[0] if form_data.scopes else None
+    requested_role = form_data.scopes[0].upper() if form_data.scopes else None
     if requested_role and requested_role != user.role.value:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
