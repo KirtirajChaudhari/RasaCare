@@ -81,7 +81,7 @@ def login_with_supabase(
 
     # Determine role: prefer explicit payload role → token metadata → default patient
     meta_role = (claims.get("user_metadata") or {}).get("role")
-    raw_role = payload.role or meta_role or "patient"
+    raw_role = (payload.role or meta_role or "PATIENT").upper()
     try:
         user_role = UserRole(raw_role)
     except ValueError:
