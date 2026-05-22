@@ -37,38 +37,38 @@ The doctor reviews, optionally overrides with an audit trail, and prescribes. Th
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │  CLIENT TIER                                                        │
-│  Next.js 14 (App Router) · TypeScript · TailwindCSS                │
-│  Doctor Portal · Patient Portal · Demo Mode · 18 routes            │
-│  Supabase Auth ↔ FastAPI JWT (HS256 + Argon2)                      │
+│  Next.js 14 (App Router) · TypeScript · TailwindCSS                 │
+│  Doctor Portal · Patient Portal · Demo Mode · 18 routes             │
+│  Supabase Auth ↔ FastAPI JWT (HS256 + Argon2)                       │
 └──────────────────────────────┬──────────────────────────────────────┘
                                │ REST / JSON
 ┌──────────────────────────────▼──────────────────────────────────────┐
 │  APPLICATION TIER                                                   │
-│  FastAPI + Uvicorn · 12 routers · ~45 endpoints                    │
+│  FastAPI + Uvicorn · 12 routers · ~45 endpoints                     │
 │  PostgreSQL (Supabase) — SQLAlchemy sync+async · Alembic migrations │
 │                                                                     │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │  STAGE 5 — RECOMMENDATION PIPELINE (11-phase, non-skippable)│   │
-│  │  Prakriti → Constraint → Pathya → Score → Explain → Audit   │   │
-│  │  23/23 safety tests passing · Non-suppressible disclaimer   │   │
-│  └──────────────┬──────────────┬───────────────────────────────┘   │
-│                 │              │                                     │
-│  ┌──────────────▼──┐  ┌────────▼──────────┐  ┌──────────────────┐  │
-│  │  ML PIPELINE    │  │  DIET ENGINE      │  │  CONSTRAINT      │  │
-│  │  XGBoost 88%    │  │  6-layer arch     │  │  ENGINE          │  │
-│  │  Prakriti clf   │  │  7-signal scoring │  │  31 conditions   │  │
-│  │  18 features    │  │  Viruddha Anna    │  │  EU14+FDA9       │  │
-│  │  5-fold CV      │  │  Ritucharya       │  │  CKD/ADA thresh  │  │
-│  └─────────────────┘  └───────────────────┘  └──────────────────┘  │
+│  ┌─────────────────────────────────────────────────────────────┐    │
+│  │  STAGE 5 — RECOMMENDATION PIPELINE (11-phase, non-skippable)│    │
+│  │  Prakriti → Constraint → Pathya → Score → Explain → Audit   │    │
+│  │  23/23 safety tests passing · Non-suppressible disclaimer   │    │
+│  └──────────────┬──────────────┬───────────────────────────────┘    │
+│                 │              │                                    │
+│  ┌──────────────▼──┐  ┌────────▼──────────┐  ┌──────────────────┐   │
+│  │  ML PIPELINE    │  │  DIET ENGINE      │  │  CONSTRAINT      │   │
+│  │  XGBoost 88%    │  │  6-layer arch     │  │  ENGINE          │   │
+│  │  Prakriti clf   │  │  7-signal scoring │  │  31 conditions   │   │
+│  │  18 features    │  │  Viruddha Anna    │  │  EU14+FDA9       │   │
+│  │  5-fold CV      │  │  Ritucharya       │  │  CKD/ADA thresh  │   │
+│  └─────────────────┘  └───────────────────┘  └──────────────────┘   │
 └──────────────────────────────┬──────────────────────────────────────┘
                                │
 ┌──────────────────────────────▼──────────────────────────────────────┐
 │  DATA TIER                                                          │
 │                                                                     │
-│  PostgreSQL (Supabase)     Neo4j KG V2                Audit Logs   │
-│  322 foods + nutrients     23K+ nodes                 Immutable    │
-│  31 disease templates      538 pathya-apathya edges   NDJSON       │
-│  Alembic migrations        10-phase rebuild pipeline  Trail        │
+│  PostgreSQL (Supabase)     Neo4j KG V2                Audit Logs    │
+│  322 foods + nutrients     23K+ nodes                 Immutable     │
+│  31 disease templates      538 pathya-apathya edges   NDJSON        │
+│  Alembic migrations        10-phase rebuild pipeline  Trail         │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
