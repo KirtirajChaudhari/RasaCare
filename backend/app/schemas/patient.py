@@ -1,7 +1,15 @@
 from pydantic import BaseModel, Field, field_validator
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Literal
 from uuid import UUID
 from datetime import date, datetime
+
+# Mirrors the CHECK constraint in migration c3a7d9e1b2f4.
+# Sama / None both mean "no override — use Prakriti in diet generation".
+_VikritiValue = Optional[Literal[
+    "Vata", "Pitta", "Kapha",
+    "Vata-Pitta", "Vata-Kapha", "Pitta-Kapha",
+    "Tridosha", "Sama",
+]]
 
 class PatientBase(BaseModel):
     name: str
@@ -9,7 +17,7 @@ class PatientBase(BaseModel):
     dob: Optional[date] = None
     gender: Optional[str] = None
     prakriti: Optional[str] = None
-    vikriti: Optional[str] = None
+    vikriti: _VikritiValue = None
     phone: Optional[str] = None
     allergies: List[str] = Field(default_factory=list)
     conditions: List[str] = Field(default_factory=list)
@@ -37,7 +45,7 @@ class PatientUpdate(BaseModel):
     dob: Optional[date] = None
     gender: Optional[str] = None
     prakriti: Optional[str] = None
-    vikriti: Optional[str] = None
+    vikriti: _VikritiValue = None
     phone: Optional[str] = None
     allergies: Optional[List[str]] = None
     conditions: Optional[List[str]] = None
@@ -84,7 +92,7 @@ class PatientSelf(BaseModel):
     gender: Optional[str] = None
     doctor_id: Optional[UUID] = None
     prakriti: Optional[str] = None
-    vikriti: Optional[str] = None
+    vikriti: _VikritiValue = None
 
     class Config:
         from_attributes = True

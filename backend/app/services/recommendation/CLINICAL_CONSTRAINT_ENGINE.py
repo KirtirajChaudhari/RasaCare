@@ -15,6 +15,7 @@ The existing engine's 22 condition handlers + 8 surgical handlers are called cor
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
@@ -407,6 +408,19 @@ class ClinicalConstraintEngine:
         "Oil":      {"oil", "fat"},
     }
 
+    @staticmethod
+    def _norm(name: str) -> str:
+        """Normalize a food name for fuzzy matching.
+        Strips parentheticals, punctuation variants, and plurals so that
+        'almond (soaked)' matches 'almonds (badam)' via base word 'almond'.
+        """
+        s = name.lower()
+        s = re.sub(r'\s*\([^)]*\)', '', s)   # remove (...) blocks
+        s = re.sub(r'\s*-.*$', '', s)         # strip trailing dash-suffix  e.g. "apple - limited"
+        s = re.sub(r'[,./].*$', '', s)        # strip after comma/dot/slash
+        s = s.rstrip('s').strip()             # naive depluralize: almonds→almond
+        return s
+
     def is_food_apathya(
         self,
         food_name: str,
@@ -417,12 +431,12 @@ class ClinicalConstraintEngine:
         Returns (True, reason) if the food is apathya for ANY active condition.
 
         Matching is two-dimensional:
-          1. Name match: substring check on food_item_en (existing behaviour).
-          2. Category match (Fix B1): if the CSV rule's food_category maps to the
+          1. Name match: normalized substring check (strips parentheticals/plurals).
+          2. Category match: if the CSV rule's food_category maps to the
              food's DB category via _CATEGORY_MAP, the entire category is apathya.
-             This catches e.g. "non_veg" rules blocking Tandoori Chicken / any meat.
         """
         food_lower = food_name.lower()
+        food_norm = self._norm(food_name)
         db_cat_tokens: set[str] = self._CATEGORY_MAP.get(food_category, set()) if food_category else set()
         rules = load_rules()
 
@@ -432,11 +446,14 @@ class ClinicalConstraintEngine:
                 item = rule.get("food_item_en", "").lower()
                 csv_cat = rule.get("food_category", "").lower()
 
-                # Name-based match (original logic)
-                if item and (item in food_lower or food_lower in item):
-                    return True, f"Apathya for {cond}: {item}"
+                # Name-based match (normalized: strips parentheticals so variants match)
+                if item:
+                    item_norm = self._norm(item)
+                    if (item in food_lower or food_lower in item
+                            or (item_norm and (item_norm in food_norm or food_norm in item_norm))):
+                        return True, f"Apathya for {cond}: {item}"
 
-                # Category-based match (new): e.g. csv_cat="non_veg" + food.category="Animal"
+                # Category-based match: e.g. csv_cat="non_veg" + food.category="Animal"
                 if csv_cat and db_cat_tokens and csv_cat in db_cat_tokens:
                     return True, f"Apathya for {cond} (category {csv_cat}): {food_category}"
 
@@ -446,12 +463,18 @@ class ClinicalConstraintEngine:
         """
         Returns a composite score boost (0.0–0.30) when the food is pathya for active conditions.
         Each matching condition contributes 0.08, capped at 0.30.
+        Uses normalized matching to handle parenthetical variants and plurals.
         """
         food_lower = food_name.lower()
+        food_norm = self._norm(food_name)
         matches = 0
         for cond in conditions:
             for pathya_item in get_pathya_names(cond):
-                if pathya_item and (pathya_item in food_lower or food_lower in pathya_item):
+                if not pathya_item:
+                    continue
+                pat_norm = self._norm(pathya_item)
+                if (pathya_item in food_lower or food_lower in pathya_item
+                        or (pat_norm and (pat_norm in food_norm or food_norm in pat_norm))):
                     matches += 1
                     break  # count each condition at most once
         return min(0.30, matches * 0.08)

@@ -54,11 +54,15 @@ from app.services.diet.optimizer import _dry_cooked_factor
 
 
 def _warning_to_dict(w: Warning) -> dict:
+    # Fix A: kg_conflict warnings are non-overrideable (KG-confirmed dosha aggravation).
+    # Borderline pathya items are overrideable by a clinician; hard KG conflicts are not.
+    is_overrideable = w.type not in ("kg_conflict",)
     return {
         "type": w.type,
         "severity": w.severity,
         "message": w.message,
         "food": w.food,
+        "is_overrideable": is_overrideable,
     }
 
 
@@ -178,20 +182,40 @@ _DIETARY_GUIDANCE: dict[str, dict[str, str]] = {
 }
 
 
-def _get_dietary_guidance(prakriti: str) -> dict[str, str]:
-    """Return dietary guidance for the patient's prakriti type."""
-    p = prakriti.strip()
-    # Direct match
+def _get_dietary_guidance(clinical_label: str) -> dict[str, str]:
+    """Return dietary guidance for the active clinical dosha state.
+
+    clinical_label is derived from dominant_doshas (Vikriti-aware), not constitutional
+    prakriti — so a Vata-prakriti patient with Pitta-Vikriti gets Pitta guidance, and
+    a Vata-Pitta dual state gets the combined Vata-Pitta entry.
+    """
+    p = clinical_label.strip()
+    # Direct match (covers all canonical single and dual keys)
     if p in _DIETARY_GUIDANCE:
         return _DIETARY_GUIDANCE[p]
-    # Normalize dual doshas (e.g., "Pitta-Vata" → "Vata-Pitta")
-    parts = sorted([d.strip() for d in p.replace("/", "-").split("-")])
-    normalized = "-".join(parts)
-    if normalized in _DIETARY_GUIDANCE:
-        return _DIETARY_GUIDANCE[normalized]
-    # Fallback: return guidance for the first dominant dosha
+    # Three-dosha / Tridosha — all three doshas present
+    if all(d.lower() in p.lower() for d in ("vata", "pitta", "kapha")):
+        return {
+            "foods_to_favor": (
+                "Balanced diet with all six tastes in moderation. "
+                "Easy-to-digest, freshly prepared foods. "
+                "Kitchari, warm soups, and dal are ideal staples."
+            ),
+            "foods_to_avoid": "Processed, stale, or excessively spicy, oily, or cold foods.",
+            "lifestyle": (
+                "Maintain a balanced daily routine with regular moderate exercise, "
+                "adequate sleep, and mindful eating."
+            ),
+        }
+    # Handle order swaps (e.g., "Pitta-Vata" → try canonical ordering)
+    parts = [d.strip() for d in p.replace("/", "-").split("-") if d.strip()]
+    for order in [parts, list(reversed(parts))]:
+        candidate = "-".join(order)
+        if candidate in _DIETARY_GUIDANCE:
+            return _DIETARY_GUIDANCE[candidate]
+    # Fallback: first dominant dosha present in the label
     for dosha in ("Vata", "Pitta", "Kapha"):
-        if dosha.lower() in p.lower() and dosha in _DIETARY_GUIDANCE:
+        if dosha.lower() in p.lower():
             return _DIETARY_GUIDANCE[dosha]
     return {
         "foods_to_favor": "Balanced diet with all six tastes in moderation.",
@@ -211,7 +235,10 @@ def _build_item_score_dict(
     cg = get_category_group(food.category, food.name)
     sg = get_serving_grams(food.name, cg)
     dcf = _dry_cooked_factor(food.name)  # compensate raw/dry nutrient data
-    mult = sg / 100.0 * dcf
+    # Fix C: apply portion scale when calorie enforcement expanded the serving size
+    qscale = getattr(entry, 'quantity_scale', 1.0)
+    sg_scaled = sg * qscale
+    mult = sg_scaled / 100.0 * dcf
 
     eff_cal  = round((food.calories or 0) * mult, 1)
     eff_prot = round((food.protein  or 0) * mult, 1)
@@ -231,8 +258,8 @@ def _build_item_score_dict(
         "name": food.name,
         "category": food.category,
         "category_group": cg,
-        # Serving intelligence
-        "serving_grams": sg,
+        # Serving intelligence (scaled up if Fix C calorie enforcement applied)
+        "serving_grams": round(sg_scaled, 1),
         "effective_calories": eff_cal,
         "effective_macros": {
             "protein": eff_prot,
@@ -439,6 +466,9 @@ def build_plan_response(
         # Stored in DietPlanVersion columns
         "nutritional_summary": nutritional_summary,
         "ayurvedic_analysis": ayurvedic_analysis,
-        # Dosha-specific dietary guidance
-        "dietary_guidance": _get_dietary_guidance(prakriti),
+        # Dietary guidance derived from dominant_doshas (Vikriti-aware, not just prakriti).
+        # dominant_doshas already reflects the active clinical state set by the generator.
+        "dietary_guidance": _get_dietary_guidance(
+            "-".join(dominant_doshas) if dominant_doshas else prakriti
+        ),
     }

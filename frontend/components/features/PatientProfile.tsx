@@ -10,6 +10,50 @@ import MedicalConditionsStep from "@/components/features/MedicalConditionsStep";
 
 type PatientProfileView = "profile" | "prakriti";
 
+const VIKRITI_OPTIONS = [
+    { value: "",            label: "Not set" },
+    { value: "Vata",        label: "Vata — dry, anxious, irregular" },
+    { value: "Pitta",       label: "Pitta — inflamed, acidic, irritable" },
+    { value: "Kapha",       label: "Kapha — congested, sluggish, heavy" },
+    { value: "Vata-Pitta",  label: "Vata-Pitta — anxious + inflammatory" },
+    { value: "Vata-Kapha",  label: "Vata-Kapha — irregular + congested" },
+    { value: "Pitta-Kapha", label: "Pitta-Kapha — inflamed + congested" },
+    { value: "Tridosha",    label: "Tridosha — all three imbalanced" },
+    { value: "Sama",        label: "Sama — balanced (no override)" },
+] as const;
+
+function VIkritiDropdown({
+    value,
+    onChange,
+    saving,
+}: {
+    value: string;
+    onChange: (v: string) => void;
+    saving: boolean;
+}) {
+    return (
+        <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 space-y-1.5">
+            <label className="block text-xs font-semibold text-amber-800 uppercase tracking-wide">
+                Vikriti (Current Imbalance)
+            </label>
+            <select
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                disabled={saving}
+                className="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-60"
+            >
+                {VIKRITI_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+            </select>
+            <p className="text-xs text-amber-700">
+                Clinician-observed current dosha imbalance. Overrides Prakriti in diet generation when set.
+            </p>
+            {saving && <p className="text-xs text-amber-500">Saving…</p>}
+        </div>
+    );
+}
+
 export function PatientProfile({ id, view = "profile" }: { id: string; view?: PatientProfileView }) {
     const [patient, setPatient] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -22,6 +66,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
     const [selections, setSelections] = useState<QuestionnaireSelection[]>([]);
     const [scores, setScores] = useState({ Vata_score: 0, Pitta_score: 0, Kapha_score: 0 });
     const [vikriti, setVikriti] = useState("");
+    const [savingVikriti, setSavingVikriti] = useState(false);
     const [showReassessment, setShowReassessment] = useState(false);
     const [activeConditions, setActiveConditions] = useState<string[]>([]);
 
@@ -34,6 +79,10 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
             setActiveConditions(patient.medical_conditions);
         }
     }, [patient?.medical_conditions]);
+
+    useEffect(() => {
+        setVikriti(patient?.vikriti ?? "");
+    }, [patient?.vikriti]);
 
     useEffect(() => {
         const shouldShowQuestionnaire = view === "prakriti" && (!patient?.prakriti || showReassessment);
@@ -84,16 +133,27 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
 
     const handleSaveClinicalProfile = async () => {
         if (!patient) return;
-
         setSaving(true);
         try {
             await api.updatePatient(patient.id, {
                 prakriti: prediction?.predicted_prakriti || patient.prakriti,
-                vikriti: vikriti || undefined,
             });
             await loadPatient();
         } finally {
             setSaving(false);
+        }
+    };
+
+    const handleVikritiChange = async (value: string) => {
+        setVikriti(value);
+        setSavingVikriti(true);
+        try {
+            await api.patchPatient(patient.id, { vikriti: value || null });
+            setPatient((prev: any) => ({ ...prev, vikriti: value || null }));
+        } catch (error) {
+            console.error("Failed to save vikriti", error);
+        } finally {
+            setSavingVikriti(false);
         }
     };
 
@@ -180,6 +240,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                             >
                                 Reassess Prakriti
                             </button>
+                            <VIkritiDropdown value={vikriti} onChange={handleVikritiChange} saving={savingVikriti} />
                         </div>
                     ) : questionnaireLoading ? (
                         <div className="text-gray-600">Loading questionnaire...</div>
@@ -239,18 +300,13 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                                     {prediction.ensemble_warning}
                                 </div>
                             )}
+                            <VIkritiDropdown value={vikriti} onChange={handleVikritiChange} saving={savingVikriti} />
                         </div>
                     )}
 
-                    <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <input
-                            className="border border-gray-300 rounded-lg px-3 py-2 text-gray-900"
-                            placeholder="Current Vikriti (optional)"
-                            value={vikriti}
-                            onChange={(e) => setVikriti(e.target.value)}
-                        />
-                        <button onClick={handleSaveClinicalProfile} disabled={saving} className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-60">
-                            {saving ? "Saving..." : "Save to Patient"}
+                    <div className="mt-4">
+                        <button onClick={handleSaveClinicalProfile} disabled={saving} className="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-60">
+                            {saving ? "Saving..." : "Save Prakriti to Patient"}
                         </button>
                     </div>
                 </div>

@@ -372,6 +372,7 @@ class ScoredEntry:
     # Filled during pick
     pairwise_viruddha_penalty: float = 0.0
     template_bonus_val: float = 0.0
+    quantity_scale: float = 1.0          # Fix C: portion multiplier for calorie enforcement
 
 
 @dataclass
