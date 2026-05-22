@@ -1,7 +1,6 @@
 import { MOCK_PATIENTS, MOCK_DIETS } from "./mockData";
 
-const DEFAULT_API_BASE_URL = "http://localhost:8000/api/v1";
-const CONFIGURED_API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/$/, "");
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "") + "/api/v1";
 const API_BEARER_TOKEN = process.env.NEXT_PUBLIC_API_BEARER_TOKEN || null;
 export const hasStaticBackendToken = Boolean(API_BEARER_TOKEN);
 let runtimeBearerToken: string | null = null;
@@ -10,31 +9,13 @@ const BACKEND_TOKEN_KEY = "rcBackendToken";
 
 const getIsDemo = () => {
     if (typeof window !== "undefined") {
-        // Check localStorage first, then env var
         const local = localStorage.getItem("isDemo");
         if (local !== null) return local === "true";
     }
     return process.env.NEXT_PUBLIC_IS_DEMO === "true";
 };
 
-const getApiBaseUrl = () => {
-    let base = CONFIGURED_API_BASE_URL;
-
-    if (typeof window !== "undefined") {
-        const hostname = window.location.hostname;
-        const isBrowserLocalhost = hostname === "localhost" || hostname === "127.0.0.1";
-        const configuredIsLoopback = /https?:\/\/(localhost|127\.0\.0\.1)/.test(CONFIGURED_API_BASE_URL);
-
-        if ((!CONFIGURED_API_BASE_URL || configuredIsLoopback) && !isBrowserLocalhost) {
-            const protocol = window.location.protocol;
-            const apiPort = process.env.NEXT_PUBLIC_API_PORT || "8000";
-            const apiPath = (process.env.NEXT_PUBLIC_API_PATH || "/api/v1").replace(/\/$/, "");
-            base = `${protocol}//${hostname}:${apiPort}${apiPath}`;
-        }
-    }
-
-    return base;
-};
+const getApiBaseUrl = () => API_BASE_URL;
 
 const buildUrl = (path: string) => {
     const base = getApiBaseUrl();
