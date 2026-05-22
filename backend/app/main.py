@@ -69,10 +69,10 @@ def log_diet_ranking_weights() -> None:
     weights = resolve_weights()
     logger.info("Diet ranking active normalized weights: %s", weights)
 
-@app.get("/")
-def read_root():
-    return {"message": "Welcome to RasaCare Backend API"}
-
-@app.get(f"{settings.API_V1_STR}/health")
+@app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    return {"status": "healthy", "service": "RasaCare API", "version": "1.0.0"}
+
+@app.get("/")
+def root():
+    return {"status": "ok", "message": "RasaCare API is running"}
