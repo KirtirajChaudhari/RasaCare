@@ -7,9 +7,9 @@ import enum
 from datetime import datetime
 
 class UserRole(str, enum.Enum):
-    ADMIN = "admin"
-    DOCTOR = "doctor"
-    PATIENT = "patient"
+    ADMIN = "ADMIN"
+    DOCTOR = "DOCTOR"
+    PATIENT = "PATIENT"
 
 class User(Base):
     __tablename__ = "users"
