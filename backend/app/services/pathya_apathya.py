@@ -97,18 +97,35 @@ class PathyaApathyaEngine:
         for rule in self.rules:
             self._by_dosha.setdefault(rule.dosha, []).append(rule)
     
+    @staticmethod
+    def _base(s: str) -> str:
+        """Extract base food name: strip parentheticals, de-pluralize."""
+        import re as _re
+        s = _re.sub(r'\s*\([^)]*\)', '', s)   # remove (...) blocks
+        s = _re.sub(r'\s*-.*$', '', s)         # strip trailing dash suffix
+        s = _re.sub(r'[,./].*$', '', s)        # strip after comma/dot/slash
+        return s.rstrip('s').strip()
+
     def _matches(self, food_name: str, pattern: str) -> bool:
-        """Check if food name matches the pattern."""
+        """Check if food name matches the pattern using substring + normalized base matching."""
         name = _normalize(food_name)
         # Exact match
         if name == pattern:
             return True
-        # Pattern is a keyword contained in food name
+        # Pattern is a substring of food name (e.g. "amla" in "amla (indian gooseberry)")
         if pattern in name:
             return True
-        # Food name contains the pattern as a word
+        # Food name is a substring of pattern (e.g. "jowar" in "jowar roti (bhakri)")
+        if name in pattern:
+            return True
+        # Word-level: food name as single word in pattern
         words = name.split()
         if pattern in words:
+            return True
+        # Normalized base match: strip parentheticals from both sides
+        name_base = self._base(name)
+        pat_base = self._base(pattern)
+        if name_base and pat_base and (name_base in pat_base or pat_base in name_base):
             return True
         return False
     

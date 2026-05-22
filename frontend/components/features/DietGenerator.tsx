@@ -453,7 +453,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                             {generatedDiet.dietaryGuidance && Object.keys(generatedDiet.dietaryGuidance).length > 0 && (
                                 <div className="space-y-3 pt-3 border-t border-gray-100">
                                     <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-1">
-                                        <Heart size={14} /> Dietary Guidance ({generatedDiet.prakriti})
+                                        <Heart size={14} /> Dietary Guidance ({(generatedDiet.dominantDoshas as string[]).join("-") || generatedDiet.prakriti})
                                     </div>
                                     <div className="space-y-2">
                                         <div className="bg-green-50 border border-green-200 rounded-lg p-2.5">
