@@ -50,29 +50,35 @@ class ModelEvaluator:
     def create_test_patients(self) -> list[tuple[str, Patient]]:
         """Create diverse test patients for comprehensive evaluation."""
         test_configs = [
-            # (name, age, prakriti, allergies, conditions)
-            ("Vata Patient - Young", 25, "Vata", [], []),
-            ("Vata Patient - Middle Aged", 45, "Vata", [], ["Anxiety"]),
-            ("Vata Patient - Senior", 65, "Vata", ["Dairy"], []),
+            # (name, age, prakriti, allergies, conditions, medical_conditions)
+            ("Vata Patient - Young", 25, "Vata", [], [], []),
+            ("Vata Patient - Middle Aged", 45, "Vata", [], ["Anxiety"], []),
+            ("Vata Patient - Senior", 65, "Vata", ["Dairy"], [], []),
 
-            ("Pitta Patient - Young", 28, "Pitta", [], []),
-            ("Pitta Patient - Middle Aged", 42, "Pitta", [], ["Acid Reflux"]),
-            ("Pitta Patient - Senior", 68, "Pitta", ["Spicy"], []),
+            ("Pitta Patient - Young", 28, "Pitta", [], [], []),
+            ("Pitta Patient - Middle Aged", 42, "Pitta", [], ["Acid Reflux"], []),
+            ("Pitta Patient - Senior", 68, "Pitta", ["Spicy"], [], []),
 
-            ("Kapha Patient - Young", 30, "Kapha", [], []),
-            ("Kapha Patient - Middle Aged", 50, "Kapha", [], ["Weight Gain"]),
-            ("Kapha Patient - Senior", 70, "Kapha", ["Heavy Foods"], []),
+            ("Kapha Patient - Young", 30, "Kapha", [], [], []),
+            ("Kapha Patient - Middle Aged", 50, "Kapha", [], ["Weight Gain"], []),
+            ("Kapha Patient - Senior", 70, "Kapha", ["Heavy Foods"], [], []),
 
             # Mixed constitutions
-            ("Vata-Pitta", 35, "Vata-Pitta", [], []),
-            ("Pitta-Kapha", 40, "Pitta-Kapha", [], []),
-            ("Vata-Kapha", 38, "Vata-Kapha", [], []),
+            ("Vata-Pitta", 35, "Vata-Pitta", [], [], []),
+            ("Pitta-Kapha", 40, "Pitta-Kapha", [], [], []),
+            ("Vata-Kapha", 38, "Vata-Kapha", [], [], []),
+
+            # Disease-specific patients (Ayurvedic condition codes in medical_conditions)
+            ("PRAMEHA Patient", 52, "Kapha", [], [], ["PRAMEHA"]),
+            ("VATAVYADHI Patient", 48, "Vata", [], [], ["VATAVYADHI"]),
+            ("KESHAVYADHI Patient", 38, "Pitta", [], [], ["KESHAVYADHI"]),
+            ("AMAVATA Patient", 55, "Vata-Kapha", [], [], ["AMAVATA"]),
         ]
 
         doctor = self._get_or_create_doctor()
         patients = []
 
-        for i, (name, age, prakriti, allergies, conditions) in enumerate(test_configs):
+        for i, (name, age, prakriti, allergies, conditions, medical_conditions) in enumerate(test_configs):
             patient_email = f"eval_patient_{i}@rasacare.com"
             user = self._get_or_create_user(patient_email, "patient")
 
@@ -89,12 +95,19 @@ class ModelEvaluator:
                     prakriti=prakriti,
                     allergies=allergies,
                     conditions=conditions,
+                    medical_conditions=medical_conditions or [],
                     patient_code=f"EVAL-{prakriti.replace('-', '')}-{i:02d}",
                     phone=f"555-{i:04d}",
                 )
                 self.db.add(patient)
                 self.db.commit()
                 self.db.refresh(patient)
+            else:
+                # Update medical_conditions if patient already exists (handles re-runs)
+                if medical_conditions and not patient.medical_conditions:
+                    patient.medical_conditions = medical_conditions
+                    self.db.commit()
+                    self.db.refresh(patient)
 
             patients.append((str(patient.id), patient))
             logger.info(f"Test patient created: {name} (prakriti: {prakriti}, age: {age})")
@@ -390,6 +403,18 @@ class ModelEvaluator:
                     "has_primary_ratio": has_primary / len(successful) if successful else 0,
                 }
 
+            # Per-prakriti/condition Pathya compliance
+            per_condition_pathya: dict[str, list] = {}
+            for e in successful:
+                prakriti = e.get("prakriti", "Unknown")
+                total = e["food_selection_accuracy"].get("total_foods", 0)
+                pathya = e["food_selection_accuracy"].get("pathya_foods", 0)
+                if total:
+                    per_condition_pathya.setdefault(prakriti, []).append(pathya / total)
+            self.results["summary_metrics"]["per_condition_pathya"] = {
+                p: round(mean(vals) * 100, 1) for p, vals in sorted(per_condition_pathya.items())
+            }
+
             # Warnings
             warning_counts = [e["warnings_count"] for e in successful]
             self.results["summary_metrics"]["warnings"] = {
@@ -522,6 +547,17 @@ class ModelEvaluator:
         print(f"  Average Warnings per Plan: {warnings.get('average', 0):.1f}")
         print(f"  Total Warnings: {warnings.get('total', 0)}")
         print(f"  Max in Single Plan: {warnings.get('max', 0)}")
+
+        # Per-condition Pathya compliance
+        print("\nPER-CONDITION PATHYA COMPLIANCE")
+        print("-" * 80)
+        per_cond = summary.get("per_condition_pathya", {})
+        if per_cond:
+            for prakriti, pct in per_cond.items():
+                bar = "#" * int(pct / 5)
+                print(f"  {prakriti:20} {pct:5.1f}%  [{bar:<20}]")
+        else:
+            print("  (no data)")
 
         # Overall Accuracy
         print("\nOVERALL MODEL ACCURACY")
