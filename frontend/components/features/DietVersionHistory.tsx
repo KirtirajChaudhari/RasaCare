@@ -238,7 +238,7 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
                                             ))}
                                         </div>
                                     )}
-                                </>
+                                </div>
                             )}
                         </>
                     )}
