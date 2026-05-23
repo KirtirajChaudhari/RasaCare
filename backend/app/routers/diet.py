@@ -1,12 +1,13 @@
 from typing import Any
-from fastapi import APIRouter, Depends, HTTPException, Body
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Body
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from datetime import datetime, timezone
 from app.api import deps
 from app.models.user import User, UserRole
 from app.models.patient import Patient
-from app.models.diet_plan import DietPlan, DietPlanVersion, DietPlanStatus
-from app.database import get_db
+from app.models.diet_plan import DietPlan, DietPlanVersion, DietPlanStatus, DietJob, DietJobStatus
+from app.database import get_db, SessionLocal
 from app.services.diet import DietGenerator
 from app.services.pdf_service import PdfService
 from app.services.audit_service import log_action
@@ -97,59 +98,34 @@ def _assert_plan_access(db: Session, current_user: User, diet_plan: DietPlan) ->
     if not (is_admin or is_doctor or is_self):
         raise HTTPException(status_code=403, detail="Not enough permissions")
 
-@router.post("/generate/{patient_id}", response_model=Any)
-def generate_diet_plan(
-    *,
-    db: Session = Depends(get_db),
-    patient_id: str,
-    current_user: User = Depends(deps.get_current_active_user),
-) -> Any:
-    """
-    Generate a diet plan for a patient based on Ayurvedic principles.
-    """
+def _run_diet_generation(job_id: str, patient_id: str, doctor_id: str) -> None:
+    """Background task: run generation, persist result, update job status."""
+    db = SessionLocal()
     try:
+        job = db.query(DietJob).filter(DietJob.id == job_id).first()
+        if not job:
+            return
+
+        job.status = DietJobStatus.RUNNING
+        job.updated_at = datetime.now(timezone.utc)
+        db.commit()
+
         patient = db.query(Patient).filter(Patient.id == patient_id).first()
-    except Exception as exc:
-        db.rollback()
-        raise HTTPException(status_code=500, detail="Database error during patient lookup") from exc
-    if not patient:
-        raise HTTPException(status_code=404, detail="Patient not found")
+        if not patient:
+            job.status = DietJobStatus.FAILED
+            job.error = "Patient not found"
+            job.updated_at = datetime.now(timezone.utc)
+            db.commit()
+            return
 
-    # Permission check: admin or the patient's doctor
-    if current_user.role != UserRole.ADMIN and str(patient.doctor_id) != str(current_user.id):
-        raise HTTPException(status_code=403, detail="Not enough permissions")
-
-    if not patient.prakriti:
-        raise HTTPException(status_code=400, detail="Patient Prakriti Not Assessed")
-
-    # RecommendationPipeline requires a canonical food registry that is not yet wired
-    # to the DB-backed Food model (Phase 2 excludes all SQLAlchemy rows without canonical_id).
-    # Always use DietGenerator until the pipeline's food_candidates / registry is connected.
-    if False and RECOMMENDATION_PIPELINE_AVAILABLE:  # noqa: SIM210 — disabled pending Phase 2 wiring
-        pipeline = RecommendationPipeline(db_session=db)
-        pipeline_result = pipeline.run(patient_id=str(patient.id))
-        if isinstance(pipeline_result, PipelineError):
-            db.rollback()
-            logger.error(
-                "Pipeline failed at phase %s: %s",
-                pipeline_result.failed_phase, pipeline_result.error_message,
-            )
-            raise HTTPException(
-                status_code=503,
-                detail="Diet recommendation pipeline failed. Please retry.",
-            )
-        plan = _convert_recommendation_to_diet_plan(pipeline_result, patient)
-        plan_status = DietPlanStatus.DRAFT
-    else:
         generator = DietGenerator(db)
         plan = generator.generate_plan(str(patient.id))
         plan_status = DietPlanStatus.PRESCRIBED
 
-    try:
-        db.rollback()  # clear any aborted transaction state from pipeline or generator queries
+        db.rollback()
         diet_plan = DietPlan(
             patient_id=patient.id,
-            doctor_id=current_user.id,
+            doctor_id=uuid.UUID(doctor_id),
             status=plan_status,
         )
         db.add(diet_plan)
@@ -168,25 +144,119 @@ def generate_diet_plan(
         patient.last_visit = datetime.now(timezone.utc)
         db.add(patient)
 
-        db.commit()
-        log_action(db, user_id=current_user.id, action="diet_plan_generated", details={
-            "patient_id": str(patient.id),
-            "diet_plan_id": str(diet_plan.id),
-        })
-        return {
+        result = {
             **plan,
             "diet_plan_id": str(diet_plan.id),
             "version_id": str(version.id),
             "version_number": version.version_number,
-            "status": diet_plan.status.value if hasattr(diet_plan.status, "value") else str(diet_plan.status),
+            "status": plan_status.value,
             "disclaimer": CLINICAL_DISCLAIMER,
         }
-    except ValueError as e:
+
+        job.status = DietJobStatus.COMPLETE
+        job.result = result
+        job.updated_at = datetime.now(timezone.utc)
+        db.commit()
+
+        log_action(db, user_id=uuid.UUID(doctor_id), action="diet_plan_generated", details={
+            "patient_id": patient_id,
+            "diet_plan_id": str(diet_plan.id),
+        })
+    except Exception as exc:
         db.rollback()
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
+        logger.exception("Diet generation job %s failed", job_id)
+        try:
+            job = db.query(DietJob).filter(DietJob.id == job_id).first()
+            if job:
+                job.status = DietJobStatus.FAILED
+                job.error = str(exc)
+                job.updated_at = datetime.now(timezone.utc)
+                db.commit()
+        except Exception:
+            pass
+    finally:
+        db.close()
+
+
+@router.post("/generate/{patient_id}", status_code=202)
+def generate_diet_plan(
+    *,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+    patient_id: str,
+    current_user: User = Depends(deps.get_current_active_user),
+) -> Any:
+    """
+    Enqueue an async diet plan generation job. Returns 202 with job_id immediately.
+    Poll GET /diet/jobs/{job_id} to check status.
+    """
+    try:
+        patient = db.query(Patient).filter(Patient.id == patient_id).first()
+    except Exception as exc:
         db.rollback()
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Database error during patient lookup") from exc
+    if not patient:
+        raise HTTPException(status_code=404, detail="Patient not found")
+
+    if current_user.role != UserRole.ADMIN and str(patient.doctor_id) != str(current_user.id):
+        raise HTTPException(status_code=403, detail="Not enough permissions")
+
+    if not patient.prakriti:
+        raise HTTPException(status_code=400, detail="Patient Prakriti Not Assessed")
+
+    job = DietJob(
+        patient_id=patient.id,
+        doctor_id=current_user.id,
+        status=DietJobStatus.PENDING,
+    )
+    db.add(job)
+    db.commit()
+    db.refresh(job)
+
+    background_tasks.add_task(
+        _run_diet_generation,
+        job_id=str(job.id),
+        patient_id=str(patient.id),
+        doctor_id=str(current_user.id),
+    )
+
+    return JSONResponse(
+        status_code=202,
+        content={"job_id": str(job.id), "status": "pending"},
+    )
+
+
+@router.get("/jobs/{job_id}")
+def get_diet_job(
+    job_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(deps.get_current_active_user),
+) -> Any:
+    """Poll diet generation job status."""
+    job = db.query(DietJob).filter(DietJob.id == job_id).first()
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+
+    # Verify the caller has access to this patient's jobs.
+    patient = db.query(Patient).filter(Patient.id == job.patient_id).first()
+    if patient:
+        is_admin   = current_user.role == UserRole.ADMIN
+        is_doctor  = current_user.role == UserRole.DOCTOR and str(patient.doctor_id) == str(current_user.id)
+        is_self    = current_user.role == UserRole.PATIENT and str(patient.user_id) == str(current_user.id)
+        if not (is_admin or is_doctor or is_self):
+            raise HTTPException(status_code=403, detail="Not enough permissions")
+
+    resp: dict[str, Any] = {
+        "job_id": str(job.id),
+        "status": job.status.value if hasattr(job.status, "value") else str(job.status),
+        "created_at": job.created_at.isoformat() if job.created_at else None,
+        "updated_at": job.updated_at.isoformat() if job.updated_at else None,
+    }
+    if job.status == DietJobStatus.COMPLETE:
+        resp["result"] = job.result
+    if job.status == DietJobStatus.FAILED:
+        resp["error"] = job.error
+    return resp
 
 
 @router.post("/save-edited", response_model=SaveEditedDietPlanResponse)
