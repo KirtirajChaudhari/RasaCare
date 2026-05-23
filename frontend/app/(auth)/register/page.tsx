@@ -5,14 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import {
-    ClipboardCheck, Eye, EyeOff, Lock, Mail, Phone, Sparkles,
+    Activity, ClipboardCheck, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, Sparkles,
     Stethoscope, User, User2, Calendar, ChevronDown,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { generatePatientCode } from "@/lib/utils";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 
-// ── Field wrapper ───────────────────────────────────────────────────────────
+// Field wrapper
 function Field({
     label, icon: Icon, type = "text", value, onChange,
     placeholder, required, extra,
@@ -56,24 +56,39 @@ function Field({
     );
 }
 
-// ── Step cards used in left panel ──────────────────────────────────────────
-const steps = [
+// Step cards used in left panel
+const stepsData = {
+    doctor: {
+        label: "How it works — Doctor",
+        steps: [
+            { no: "01", title: "Admin onboards your account", desc: "Your clinic administrator registers you and issues your login credentials." },
+            { no: "02", title: "Link patient records", desc: "Enter a patient's RC code to connect their health profile to your portal." },
+            { no: "03", title: "Prescribe & monitor", desc: "Build dosha-aligned diet plans, prescribe, and track patient adherence in real time." },
+        ],
+    },
+    patient: {
+        label: "How it works — Patient",
+        steps: [
+            { no: "01", title: "Create your account", desc: "Register with your details to receive a unique, shareable RC patient code." },
+            { no: "02", title: "Share your RC code", desc: "Provide your RC code to your Ayurvedic doctor so they can link your health record." },
+            { no: "03", title: "Follow your personalised plan", desc: "View your doctor's prescribed diet plan, log daily wellness, and track your progress." },
+        ],
+    },
+};
+
+const roleOptions: Array<{ key: "doctor" | "patient"; label: string; description: string }> = [
     {
-        no: "01",
-        title: "Choose your role",
-        desc: "Select Doctor or Patient — we tailor the form and portal access to match.",
+        key: "doctor",
+        label: "Doctor Portal",
+        description: "Review patients, assign diets, audit.",
     },
     {
-        no: "02",
-        title: "Complete your profile",
-        desc: "Patients receive a secure RC code to share with their practitioner after signup.",
-    },
-    {
-        no: "03",
-        title: "Start your journey",
-        desc: "Doctors link patients via RC codes. Prescriptions and diet plans stay in sync.",
+        key: "patient",
+        label: "Patient Portal",
+        description: "View prescriptions and daily plans.",
     },
 ];
+
 
 export default function RegisterPage() {
     const hcaptchaSiteKey = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
@@ -167,23 +182,28 @@ export default function RegisterPage() {
 
     if (!mounted) return null;
 
-    return (
-        <div className="min-h-screen flex font-sans" style={{ background: "#0b2c1e" }}>
+    const { label: stepsLabel, steps } = stepsData[selectedRole];
 
-            {/* ── Left panel ─────────────────────────────────────────────────── */}
+    return (
+        <div className="min-h-screen bg-[#dce8e0] flex items-center justify-center p-4 sm:p-6 font-sans">
             <div
-                className="hidden lg:flex flex-col justify-between w-[420px] xl:w-[460px] flex-shrink-0 relative overflow-hidden"
-                style={{ background: "#0b2c1e", padding: "48px 44px" }}
+                className="w-full max-w-[980px] rounded-[20px] overflow-hidden grid lg:grid-cols-[1.05fr,0.95fr]"
+                style={{ boxShadow: "0 32px 80px rgba(14,45,30,.28), 0 8px 24px rgba(14,45,30,.14)" }}
+            >
+
+            {/* Left panel */}
+            <div
+                className="bg-[#0b2c1e] p-9 sm:p-10 flex flex-col relative overflow-hidden min-h-[480px]"
             >
                 {/* Glow orbs */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0">
                     <div
-                        className="absolute -top-24 -right-16 w-[340px] h-[340px] rounded-full"
-                        style={{ background: "radial-gradient(circle, rgba(198,90,30,.15) 0%, transparent 62%)" }}
+                        className="absolute -top-20 -right-20 w-[280px] h-[280px] rounded-full"
+                        style={{ background: "radial-gradient(circle, rgba(251,191,36,.16) 0%, transparent 60%)" }}
                     />
                     <div
-                        className="absolute bottom-[-80px] left-[-60px] w-[280px] h-[280px] rounded-full"
-                        style={{ background: "radial-gradient(circle, rgba(34,77,57,.18) 0%, transparent 60%)" }}
+                        className="absolute -bottom-16 -left-10 w-[200px] h-[200px] rounded-full"
+                        style={{ background: "radial-gradient(circle, rgba(45,140,82,.2) 0%, transparent 60%)" }}
                     />
                 </div>
 
@@ -193,32 +213,35 @@ export default function RegisterPage() {
                         <RasaCareLogo size="md" onDark={true} showTagline={false} />
                     </div>
 
-                    <h1
-                        className="font-serif font-bold text-[34px] leading-[1.1] tracking-[-0.025em] mb-3"
-                        style={{ color: "#F5F2EC" }}
-                    >
+                    <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-200 border border-amber-300/25 bg-amber-300/10">
+                        <Activity size={10} />
+                        Secure Ayurvedic Access
+                    </div>
+                    <h1 className="font-serif font-bold text-[28px] sm:text-[30px] leading-[1.12] text-[#fff8ef] mb-2.5">
                         Create your<br/>
-                        <em style={{ color: "#C65A1E", fontStyle: "italic" }}>account.</em>
+                        <span className="text-amber-400">account.</span>
                     </h1>
-                    <p className="text-[14px] leading-relaxed mb-10" style={{ color: "rgba(245,242,236,.45)" }}>
+                    <p className="text-[13px] text-[#d8f0e0]/62 leading-relaxed max-w-[280px] mb-7">
                         Join RasaCare — the Ayurvedic clinical intelligence platform for practitioners and patients.
                     </p>
 
                     {/* Step cards */}
-                    <div className="flex flex-col gap-3">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-white/32 mb-3">
+                        {stepsLabel}
+                    </p>
+                    <div className="flex flex-col gap-2 flex-1 animate-fade-up">
                         {steps.map((step) => (
                             <div
                                 key={step.no}
-                                className="flex gap-3.5 items-start p-4 rounded-xl"
+                                className="flex gap-3.5 items-start p-3.5 rounded-xl border transition-colors hover:bg-white/[0.07]"
                                 style={{
                                     background: "rgba(255,255,255,0.045)",
-                                    border: "1px solid rgba(255,255,255,0.08)",
+                                    borderColor: "rgba(255,255,255,0.08)",
                                 }}
                             >
                                 <div
-                                    className="w-[26px] h-[26px] flex-shrink-0 rounded-[7px] flex items-center justify-center font-mono text-[11px] font-bold"
+                                    className="w-[26px] h-[26px] flex-shrink-0 rounded-[7px] flex items-center justify-center font-mono text-[11px] font-bold text-amber-400"
                                     style={{
-                                        color: "#FBBF24",
                                         background: "rgba(251,191,36,0.15)",
                                         border: "1px solid rgba(251,191,36,0.3)",
                                     }}
@@ -226,10 +249,10 @@ export default function RegisterPage() {
                                     {step.no}
                                 </div>
                                 <div>
-                                    <p className="text-[13px] font-semibold mb-0.5" style={{ color: "rgba(245,242,236,.85)" }}>
+                                    <p className="text-[12px] font-semibold text-white mb-0.5">
                                         {step.title}
                                     </p>
-                                    <p className="text-[12px] leading-relaxed" style={{ color: "rgba(245,242,236,.38)" }}>
+                                    <p className="text-[11px] text-white/42 leading-[1.45]">
                                         {step.desc}
                                     </p>
                                 </div>
@@ -239,14 +262,15 @@ export default function RegisterPage() {
                 </div>
 
                 {/* Footer */}
-                <div className="relative z-10 flex items-center gap-2.5 mt-8">
+                <div
+                    className="mt-6 pt-5 flex items-center gap-2 text-[11px] text-white/28 relative z-10"
+                    style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
+                >
                     <div
                         className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
                         style={{ background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.25)" }}
                     >
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
+                        <ShieldCheck size={13} />
                     </div>
                     <p className="text-[11px]" style={{ color: "rgba(245,242,236,.3)" }}>
                         End-to-end encrypted · HIPAA-aligned · Supabase RLS
@@ -254,33 +278,27 @@ export default function RegisterPage() {
                 </div>
             </div>
 
-            {/* ── Right panel ────────────────────────────────────────────────── */}
-            <div className="flex-1 bg-white overflow-y-auto">
-                <div className="max-w-[560px] mx-auto px-8 py-12">
+            {/* Right panel */}
+            <div className="bg-white p-8 sm:p-9 flex flex-col">
 
-                    {/* Mobile brand */}
-                    <div className="flex items-center gap-2.5 mb-8 lg:hidden">
-                        <RasaCareLogo size="sm" onDark={false} showTagline={false} />
-                    </div>
-
-                    <h2 className="font-serif font-bold text-[26px] text-[#1b2b1f] tracking-[-0.02em] mb-1">
+                    <h2 className="font-serif font-bold text-[22px] text-gray-900 mb-1">
                         Welcome to RasaCare
                     </h2>
-                    <p className="text-[13px] text-gray-400 mb-7">
+                    <p className="text-[13px] text-gray-500 mb-5 leading-relaxed">
                         Select your portal and fill in your details below.
                     </p>
 
                     {/* Role toggle */}
-                    <div className="grid grid-cols-2 gap-2.5 mb-7">
-                        {(["patient", "doctor"] as const).map((role) => {
-                            const active = selectedRole === role;
-                            const Icon = role === "doctor" ? Stethoscope : User2;
+                    <div className="grid grid-cols-2 gap-2 mb-5">
+                        {roleOptions.map((option) => {
+                            const active = selectedRole === option.key;
+                            const Icon = option.key === "doctor" ? Stethoscope : User2;
                             return (
                                 <button
-                                    key={role}
+                                    key={option.key}
                                     type="button"
-                                    onClick={() => setSelectedRole(role)}
-                                    className="relative flex items-center gap-3 px-4 py-3.5 rounded-xl text-left transition-all"
+                                    onClick={() => setSelectedRole(option.key)}
+                                    className="relative flex items-start gap-2.5 p-3 rounded-xl text-left transition-all"
                                     style={{
                                         border: active ? "1.5px solid #224d39" : "1.5px solid #e5e7eb",
                                         background: active ? "rgba(34,77,57,.06)" : "#fff",
@@ -295,11 +313,11 @@ export default function RegisterPage() {
                                         <Icon size={15} style={{ color: active ? "#fff" : "#6b7280" }}/>
                                     </div>
                                     <div>
-                                        <p className="text-[13px] font-semibold capitalize" style={{ color: active ? "#1b2b1f" : "#374151" }}>
-                                            {role === "doctor" ? "Doctor" : "Patient"}
+                                        <p className="text-[13px] font-semibold" style={{ color: active ? "#1b2b1f" : "#374151" }}>
+                                            {option.label}
                                         </p>
-                                        <p className="text-[11px] text-gray-400 mt-0.5">
-                                            {role === "doctor" ? "Practitioner portal" : "Health portal"}
+                                        <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">
+                                            {option.description}
                                         </p>
                                     </div>
                                     {active && (
@@ -318,7 +336,7 @@ export default function RegisterPage() {
                     </div>
 
                     {/* Registration form */}
-                    <form onSubmit={handleRegister} className="space-y-4">
+                    <form onSubmit={handleRegister} className="flex flex-col gap-3.5">
 
                         {/* Full name */}
                         <Field
@@ -331,7 +349,7 @@ export default function RegisterPage() {
                         />
 
                         {/* Email + Phone row */}
-                        <div className={selectedRole === "patient" ? "grid grid-cols-2 gap-3" : ""}>
+                        <div className={selectedRole === "patient" ? "grid sm:grid-cols-2 gap-3" : ""}>
                             <Field
                                 label="Email address"
                                 icon={Mail}
@@ -356,7 +374,7 @@ export default function RegisterPage() {
 
                         {/* Patient-only: DOB + Gender */}
                         {selectedRole === "patient" && (
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid sm:grid-cols-2 gap-3">
                                 {/* DOB */}
                                 <div>
                                     <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-[0.06em] mb-1.5">
@@ -429,7 +447,7 @@ export default function RegisterPage() {
                         )}
 
                         {/* Password row */}
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid sm:grid-cols-2 gap-3">
                             {/* Password */}
                             <div>
                                 <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-[0.06em] mb-1.5">
