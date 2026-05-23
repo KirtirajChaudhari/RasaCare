@@ -1,6 +1,6 @@
 from datetime import timedelta
 from typing import Any, Optional
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -8,6 +8,7 @@ from app.api import deps
 from app.core import security
 from app.core.config import settings
 from app.core.supabase_auth import verify_supabase_token
+from app.middleware.audit import _write_audit
 from app.schemas.token import Token
 from app.schemas.user import UserCreate, User
 from app.models.user import User as UserModel, UserRole
@@ -63,6 +64,7 @@ def login_access_token(
 
 @router.post("/login/supabase", response_model=Token)
 def login_with_supabase(
+    request: Request,
     payload: SupabaseLoginRequest,
     db: Session = Depends(get_db),
 ) -> Any:
@@ -70,9 +72,11 @@ def login_with_supabase(
     Exchange a valid Supabase access token for a RasaCare backend JWT.
     Used by OAuth providers (e.g. Google) where no password is available.
     """
+    ip_address = request.client.host if request.client else None
     try:
         claims = verify_supabase_token(payload.access_token)
     except ValueError as e:
+        _write_audit(None, None, "LOGIN_FAILURE", "AUTH", None, ip_address)
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(e))
 
     email: str = claims.get("email") or ""
@@ -110,10 +114,12 @@ def login_with_supabase(
     if patient_code:
         token_claims["patient_code"] = patient_code
 
+    rasacare_token = security.create_access_token(
+        user.id, expires_delta=access_token_expires, claims=token_claims
+    )
+    _write_audit(str(user.id), user.role.value, "LOGIN_SUCCESS", "AUTH", None, ip_address)
     return {
-        "access_token": security.create_access_token(
-            user.id, expires_delta=access_token_expires, claims=token_claims
-        ),
+        "access_token": rasacare_token,
         "token_type": "bearer",
         "user_id": user.id,
         "role": user.role,

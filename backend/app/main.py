@@ -18,6 +18,7 @@ from app.routers import (
     surgical_history,
     users,
 )
+from app.middleware.audit import PhiAuditMiddleware
 from app.services.diet.scorer import resolve_weights
 
 logger = logging.getLogger(__name__)
@@ -27,6 +28,8 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     redirect_slashes=False,
 )
+
+app.add_middleware(PhiAuditMiddleware)
 
 # Set all CORS enabled origins
 if settings.BACKEND_CORS_ORIGINS:
