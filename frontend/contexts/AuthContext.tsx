@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { User, Session, AuthChangeEvent } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
@@ -74,7 +74,41 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [patientCode, setPatientCode] = useState<string | null>(null);
     const [hasBackendToken, setHasBackendToken] = useState(hasStaticBackendToken);
     const [patientSyncSignature, setPatientSyncSignature] = useState<string | null>(null);
+    const [showTimeoutWarning, setShowTimeoutWarning] = useState(false);
+    const inactivityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const warningTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const router = useRouter();
+
+    const INACTIVITY_MS = 14 * 60 * 1000; // 14 min → show warning
+    const WARNING_MS    =      60 * 1000; //  1 min → sign out
+
+    const clearTimers = () => {
+        if (inactivityTimerRef.current) clearTimeout(inactivityTimerRef.current);
+        if (warningTimerRef.current)    clearTimeout(warningTimerRef.current);
+    };
+
+    const scheduleInactivity = () => {
+        clearTimers();
+        setShowTimeoutWarning(false);
+        inactivityTimerRef.current = setTimeout(() => {
+            setShowTimeoutWarning(true);
+            warningTimerRef.current = setTimeout(async () => {
+                setShowTimeoutWarning(false);
+                await supabase.auth.signOut();
+                setUser(null);
+                setSession(null);
+                setRole(null);
+                setPatientCode(null);
+                persistBackendToken(null);
+                router.push("/login");
+            }, WARNING_MS);
+        }, INACTIVITY_MS);
+    };
+
+    const resetInactivityTimer = () => {
+        if (showTimeoutWarning) setShowTimeoutWarning(false);
+        scheduleInactivity();
+    };
 
     const updateBackendTokenState = (tokenPresent: boolean) => {
         setHasBackendToken(hasStaticBackendToken || tokenPresent);
@@ -377,6 +411,26 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         }
     };
 
+    // ── Session inactivity timeout ────────────────────────────────────────────
+    useEffect(() => {
+        if (!user) {
+            clearTimers();
+            setShowTimeoutWarning(false);
+            return;
+        }
+
+        const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keypress", "touchstart", "scroll"] as const;
+        const handleActivity = () => resetInactivityTimer();
+
+        scheduleInactivity();
+        ACTIVITY_EVENTS.forEach((e) => window.addEventListener(e, handleActivity, { passive: true }));
+
+        return () => {
+            clearTimers();
+            ACTIVITY_EVENTS.forEach((e) => window.removeEventListener(e, handleActivity));
+        };
+    }, [user]);
+
     useEffect(() => {
         if (!user || role !== "patient" || !hasBackendToken) {
             return;
@@ -432,6 +486,44 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             }}
         >
             {children}
+            {showTimeoutWarning && (
+                <div
+                    style={{
+                        position: "fixed",
+                        bottom: "1.5rem",
+                        left: "50%",
+                        transform: "translateX(-50%)",
+                        zIndex: 9999,
+                        background: "#1e293b",
+                        color: "#f8fafc",
+                        borderRadius: "0.75rem",
+                        padding: "1rem 1.5rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "1rem",
+                        boxShadow: "0 4px 24px rgba(0,0,0,0.4)",
+                        fontSize: "0.9rem",
+                        maxWidth: "90vw",
+                    }}
+                >
+                    <span>You&apos;ll be signed out in 60 seconds due to inactivity.</span>
+                    <button
+                        onClick={resetInactivityTimer}
+                        style={{
+                            background: "#3b82f6",
+                            color: "#fff",
+                            border: "none",
+                            borderRadius: "0.5rem",
+                            padding: "0.4rem 1rem",
+                            cursor: "pointer",
+                            fontWeight: 600,
+                            whiteSpace: "nowrap",
+                        }}
+                    >
+                        Stay signed in
+                    </button>
+                </div>
+            )}
         </AuthContext.Provider>
     );
 };

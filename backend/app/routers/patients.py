@@ -103,7 +103,7 @@ def read_patient(
     is_doctor = patient.doctor_id == current_user.id
     is_self = patient.user_id == current_user.id
     if not (is_admin or is_doctor or is_self):
-        raise HTTPException(status_code=400, detail="Not enough permissions")
+        raise HTTPException(status_code=403, detail="Not enough permissions")
     return patient
 
 
