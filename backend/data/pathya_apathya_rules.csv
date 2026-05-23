@@ -911,3 +911,173 @@ d5b06fea-aa5f-4b08-9b6c-61af7211acd8,PEDIATRIC,Pediatric Diet (Children's Nutrit
 d69f1182-496e-48b5-8392-13aedada5134,PEDIATRIC,Pediatric Diet (Children's Nutrition),लहान मुलांसाठी आहार,Bala Ahara,apathya,behavior,Force feeding / scaring to eat,जबरदस्ती/भीती दाखवून खाऊ घालणे,,,mental health impact,Joshi_PDF_SAH,clinical_expert,2026-05-18
 dd2cd6b0-e4f8-4886-bbd6-74ff0fb8b524,PEDIATRIC,Pediatric Diet (Children's Nutrition),लहान मुलांसाठी आहार,Bala Ahara,apathya,behavior,Scolding excessively,अति प्रमाणात रागवणे/चिडणे,,,"stress, digestion impact",Joshi_PDF_SAH,clinical_expert,2026-05-18
 cbb8db19-7a23-417c-b9d1-4d3522e21c78,PEDIATRIC,Pediatric Diet (Children's Nutrition),लहान मुलांसाठी आहार,Bala Ahara,apathya,lifestyle,Eating alone / while using gadgets,एकट्याने/गॅजेट वापरत खाणे,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+bb497acb-e9db-4f83-927d-41a32e603f37,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,grain,Wheat roti,गहूचे फुलके,"thin, soft",daily,universal base grain,Joshi_PDF_SAH,clinical_expert,2026-05-18
+6476ebb7-afc4-4bb9-9812-7b24f08759bf,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,grain,Chapati,गहूचे फुलके,"thin, soft",daily,universal base grain,Joshi_PDF_SAH,clinical_expert,2026-05-18
+81966bf9-7854-4ab8-8843-b724cc5a078e,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,grain,Roti,गहूचे फुलके,"thin, soft",daily,universal base grain,Joshi_PDF_SAH,clinical_expert,2026-05-18
+8c4264b3-6819-4687-92bb-5adbc596203d,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,grain,Phulka,गहूचे फुलके,"thin, soft",daily,universal base grain,Joshi_PDF_SAH,clinical_expert,2026-05-18
+80366dec-e625-4bf3-a31e-e37c707a6069,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,legume,Green gram (whole),मूगाचे वरण,in meal,daily,lightest dal; Laghu Pathya,Joshi_PDF_SAH,clinical_expert,2026-05-18
+90000a33-3915-4e69-b805-f1b97b0b2d7e,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,legume,Green gram,मूगाचे वरण,in meal,daily,lightest dal; Laghu Pathya,Joshi_PDF_SAH,clinical_expert,2026-05-18
+6a1d27a3-c820-4ba0-b1e5-d37edc42bffb,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,legume,Mung bean,मूगाचे वरण,in meal,daily,lightest dal; Laghu Pathya,Joshi_PDF_SAH,clinical_expert,2026-05-18
+7e1fd9dd-6cc6-42b9-b059-0c5c8b31d8f7,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,legume,Mung dal,मूगाचे वरण,in meal,daily,lightest dal; Laghu Pathya,Joshi_PDF_SAH,clinical_expert,2026-05-18
+19f8833f-4ae6-4e81-b8c9-627a6de0b050,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,vegetable,Bottle gourd (lauki),दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+1faa635a-5860-445e-a4f9-036fe2423030,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,vegetable,Lauki,दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3737a26e-5e7f-492a-92f5-3cd557356874,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,vegetable,Doodhi,दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+7e5a3f11-c0f6-45ec-bf2b-eaf8af6d7bee,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,vegetable,Ridge gourd,दोडका,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+50752691-e332-4b64-90d0-339d5e24ff10,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,vegetable,Cabbage,कोबी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+35964587-6094-412b-bcd5-251d12d409b0,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,vegetable,Okra,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+689a6c34-da9f-42a6-8dfc-1ef4f4f14dd3,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,vegetable,Bhindi,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+94cca4f6-400e-4126-82ee-6a1a073911cb,GENERAL,General Diet Plan,सामान्य पथ्य आहार,Svastha Ahara,pathya,vegetable,Lady finger,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+e49533a9-14ee-49cc-a180-36b2e428e92a,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,grain,Wheat roti,गहूची चपाती,"soft, with ghee",daily,"snigdha, warm",Joshi_PDF_SAH,clinical_expert,2026-05-18
+4c366fc4-6baf-4626-9e30-d7e2cae6c9f0,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,grain,Roti,गहूची चपाती,"soft, with ghee",daily,"snigdha, warm",Joshi_PDF_SAH,clinical_expert,2026-05-18
+a7227682-627e-4dad-ad5d-a110bc7149df,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,grain,Chapati,गहूची चपाती,"soft, with ghee",daily,"snigdha, warm",Joshi_PDF_SAH,clinical_expert,2026-05-18
+ed3fd73b-c4c6-4db8-a5ec-dd666924797a,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,legume,Green gram,मुगडाळ,fried with hing-ginger-cumin,,vata-pacifying,Joshi_PDF_SAH,clinical_expert,2026-05-18
+caf132d4-6762-45e5-aa68-87aff696f0e4,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,legume,Mung dal,मुगडाळ,fried with hing-ginger-cumin,,vata-pacifying,Joshi_PDF_SAH,clinical_expert,2026-05-18
+b7aa8c7b-36b1-4043-9203-921984ab2c0b,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Bottle gourd (lauki),दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3b512488-28a2-478d-b2c3-05b798239adf,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Lauki,दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+bf2cf7d9-5ae2-469a-a9fb-898f59f5aa2f,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Doodhi,दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+07ce257b-f502-4df1-b075-9f6172cb3e82,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Ridge gourd,तुरई,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+cde1514a-2829-4dc3-b51c-413410cb40d8,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Turai,तुरई,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+fd5bd66e-d4a1-4657-82b2-1d46d02775ce,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Gavar,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+8d151dfa-f0d2-4149-9eae-d61d81badbcf,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Cluster beans,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+f7f083ea-fc4c-45ff-b1c1-ee2415e9d308,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Gawar beans,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+57a13100-1577-401a-985c-1fd88c391bff,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Moringa,शेवगा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+a520abd9-730b-47e4-87d0-87b93a898d7b,VATA,Vata Prakriti Diet,वातज पथ्य आहार,Vata Prakriti,pathya,vegetable,Drumstick,शेवगा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+c29ed943-8b74-480c-b4b5-87b1bf08c371,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,legume,Green gram,मुगडाळ,light dal with hing-cumin,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3acbc0ac-66fb-4d25-b9b7-bd50ecb3d353,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,legume,Mung dal,मुगडाळ,light dal with hing-cumin,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3823315a-184d-4e01-a814-833ec18499d8,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Ridge gourd,दोडका,,,pitta-shaman,Joshi_PDF_SAH,clinical_expert,2026-05-18
+0f251b86-a018-4399-86d7-ed6d597e13cf,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Bottle gourd (lauki),दुधी,,,cooling,Joshi_PDF_SAH,clinical_expert,2026-05-18
+e0fe10e2-cc6c-4004-a89e-f8a2094f9efb,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Lauki,दुधी,,,cooling,Joshi_PDF_SAH,clinical_expert,2026-05-18
+733f6520-11ca-4d84-b3cd-7a957b913106,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Doodhi,दुधी,,,cooling,Joshi_PDF_SAH,clinical_expert,2026-05-18
+a289577a-9f07-44f4-8d23-fabd1ea45cc5,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Gavar,गवार,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+fcec69b5-3f3d-45d6-a960-2dd5690546fa,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Cluster beans,गवार,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+7e979b3e-7d22-4d6b-886c-8b07e5929527,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Gawar beans,गवार,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+ecbfad91-b093-4754-8adc-c0e4a79389d9,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Karela,कारले,,,pitta-nashak,Joshi_PDF_SAH,clinical_expert,2026-05-18
+e10d9e65-54c1-4c54-a318-679305768487,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Bitter melon,कारले,,,pitta-nashak,Joshi_PDF_SAH,clinical_expert,2026-05-18
+9221dd40-bb13-47af-96b4-9dbcfbb40655,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Bitter gourd,कारले,,,pitta-nashak,Joshi_PDF_SAH,clinical_expert,2026-05-18
+d7a6e94b-1463-49d4-816b-6b5a00ddaa30,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Okra,भेंडी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+14fccbb8-eef2-4d66-bc1e-ba6c1e32bd33,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Bhindi,भेंडी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+a7fbe5d7-04d0-4184-8765-89d72c9cd4a7,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Lady finger,भेंडी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+13aa2ec8-3fc7-469f-adae-ae5271fd48d4,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,vegetable,Cabbage,कोबी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+78486038-d9ed-415a-833b-de8c6b4681d2,PITTA,Pitta Prakriti Diet,व्यपित्तज पथ्य आहार,Pitta Prakriti,pathya,leafy_vegetable,Cabbage leaf,पत्ता कोबी,,limited,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+c4e8f18d-0620-4f68-854c-47e52bd8d35e,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,grain,Wheat roti,गहूची पोळी/भाकरी,thin,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3de67d16-b736-4e2d-8fab-6e12ccc5288a,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,grain,Roti,गहूची पोळी/भाकरी,thin,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+a6257550-6490-4bf9-9088-9b3432d1013b,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,grain,Chapati,गहूची पोळी/भाकरी,thin,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+1e55fb8d-0935-4477-9645-3246874af003,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,legume,Green gram,मूगडाळ,with hing-ginger-pepper amti,,laghu,Joshi_PDF_SAH,clinical_expert,2026-05-18
+d3680c00-d0a8-441a-acfe-061afeab547c,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,legume,Mung dal,मूगडाळ,with hing-ginger-pepper amti,,laghu,Joshi_PDF_SAH,clinical_expert,2026-05-18
+b6b099a3-1ab6-44b0-a9d7-be4329f53dbb,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Ridge gourd,दोडका,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+5331015a-88a5-4545-80a1-4548defda1d8,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Gavar,गवार,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+d650a5d0-3e38-413b-9f96-880410538419,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Cluster beans,गवार,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+66342939-e4b3-4e82-80b0-74d7fe3d8a2d,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Gawar beans,गवार,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+31fd0955-2f4a-45fa-837f-c0e212886e2c,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Cabbage,कोबी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+8f6d0240-0645-42f6-91a8-a45992ec2af4,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Moringa,शेंगा,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+95da350f-c51a-433d-b38a-d3515060df59,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Drumstick,शेंगा,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+96b6e86a-b651-48a8-a946-903dac437444,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Drumstick pods,शेंगा,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3ce2db9b-a6b6-402c-bf8a-3a404574eced,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Okra,भेंडी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+98667d82-75cd-4ecc-9c0e-7aa1a2d66b56,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Bhindi,भेंडी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+445fb5a8-3415-479a-b9db-d681b1c6ef5b,KAPHA,Kapha Prakriti Diet,कफज पथ्य आहार,Kapha Prakriti,pathya,vegetable,Lady finger,भेंडी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+d6c73147-da8a-4734-8afc-5bd7d86f7a8b,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,legume,Green gram,मूग,"well cooked, thin",,"laghu, Amavata-hita",Joshi_PDF_SAH,clinical_expert,2026-05-18
+f68e9d73-24cf-4e79-85b5-63958d546d53,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,legume,Mung dal,मूग,"well cooked, thin",,"laghu, Amavata-hita",Joshi_PDF_SAH,clinical_expert,2026-05-18
+4eb1365d-8d52-4e83-b5bd-5ebd134ae496,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,legume,Horse gram,कुळीथ,thin broth/kadhan,,excellent for Amavata,Joshi_PDF_SAH,clinical_expert,2026-05-18
+5459ada4-85cc-4a3d-8bfc-f37a1bbfee84,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,legume,Horsegram,कुळीथ,thin broth/kadhan,,excellent for Amavata,Joshi_PDF_SAH,clinical_expert,2026-05-18
+7cadaea5-d79f-4f97-bed5-ef9a2735110a,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,legume,Kulith,कुळीथ,thin broth/kadhan,,excellent for Amavata,Joshi_PDF_SAH,clinical_expert,2026-05-18
+4cb4ff86-e055-4a68-b589-421b4ab37557,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Bottle gourd (lauki),दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+aee25a1e-a927-4159-9f8f-305991dc9b4d,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Lauki,दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+79e94fad-5eae-4a07-a2ab-937516934614,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Doodhi,दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+7ad336ee-a510-474e-acbd-d88dc354291a,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Okra,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+edbc046f-1541-4c45-977a-735679a3c5c0,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Bhindi,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+a44e7018-ef35-4b64-b5df-16fef7030294,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Lady finger,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3f5b9014-ef32-4f1d-b2ed-cbda7667ed7c,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Ridge gourd,दोडका,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+5bace8bf-5eb4-466d-9cec-c9d7e87caf32,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Gavar,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+db914ed3-3ba4-4cc4-a15a-5f79e7f98d31,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Cluster beans,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+c94a8327-711c-4d21-bdbc-8c85a6cf1f1c,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Gawar beans,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+30fa8f4e-3044-4b73-9275-704119452f0e,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Moringa,शेवगा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+d4277d0b-124b-4a36-b86e-4a428953c0cc,AMAVATA,Rheumatoid Arthritis,आमवात,Amavata,pathya,vegetable,Drumstick,शेवगा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+f4075d8c-87e3-4c34-9845-c6174ba4da36,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,grain,Horse gram,कुळीथ,,,"anti-prameha, key",Joshi_PDF_SAH,clinical_expert,2026-05-18
+ba8849ae-356d-48e5-aa59-7e5b2ac0bc71,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,grain,Horsegram,कुळीथ,,,"anti-prameha, key",Joshi_PDF_SAH,clinical_expert,2026-05-18
+f0ca06b1-14ff-46bf-8906-1915ce3f2d7b,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,grain,Kulith,कुळीथ,,,"anti-prameha, key",Joshi_PDF_SAH,clinical_expert,2026-05-18
+d33bdc2f-9778-4f7b-ad83-1fcd2f37486c,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Karela,कारले,,,best anti-diabetic veg,Joshi_PDF_SAH,clinical_expert,2026-05-18
+5d750230-45a4-4383-8f83-5bcf883c3e71,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Bitter melon,कारले,,,best anti-diabetic veg,Joshi_PDF_SAH,clinical_expert,2026-05-18
+b9f2c555-8a72-4861-b9d8-ca95e0fec2ca,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Bitter gourd,कारले,,,best anti-diabetic veg,Joshi_PDF_SAH,clinical_expert,2026-05-18
+a550ccd0-a671-48c1-be73-f9a85ce5d2d5,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Ridge gourd,दोडका,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+4c57585e-27fa-4eee-8a8d-d08f3accee3b,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Moringa,शेवगा,,,anti-diabetic,Joshi_PDF_SAH,clinical_expert,2026-05-18
+860efbff-6cf2-41cb-9842-d30af6910b3e,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Drumstick,शेवगा,,,anti-diabetic,Joshi_PDF_SAH,clinical_expert,2026-05-18
+9174705a-314c-4a29-b92a-919719de39c8,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Bottle gourd (lauki),दुधी भोपळा,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+97aa5aa1-2039-4a2d-a9d0-4e885ddf700a,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Lauki,दुधी भोपळा,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+36a6e495-46f7-4a04-bfea-b583790d2c83,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,vegetable,Doodhi,दुधी भोपळा,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+286fc08b-4034-49de-ab50-016693aa41e4,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,legume,Green gram,मूग डाळ,thin/kadhan,,"laghu, anti-prameha",Joshi_PDF_SAH,clinical_expert,2026-05-18
+2dd17944-ba24-421e-afc2-0f9956fe7040,PRAMEHA,Type 2 Diabetes Mellitus,मधुमेह / प्रमेह,Prameha (Madhumeha),pathya,legume,Mung dal,मूग डाळ,thin/kadhan,,"laghu, anti-prameha",Joshi_PDF_SAH,clinical_expert,2026-05-18
+099a98cc-6186-4461-b83e-ce123cfb9e5e,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,grain,Horse gram,कुळीथ,,,vata-nashak,Joshi_PDF_SAH,clinical_expert,2026-05-18
+a968a008-88fc-4600-842c-07c507f37a71,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,grain,Horsegram,कुळीथ,,,vata-nashak,Joshi_PDF_SAH,clinical_expert,2026-05-18
+7c5f6088-1ab5-4b41-9da8-398150322a83,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,grain,Kulith,कुळीथ,,,vata-nashak,Joshi_PDF_SAH,clinical_expert,2026-05-18
+7ba648dc-f87f-4dd1-93b9-f8cdc20a0afd,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Bottle gourd (lauki),दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+d87a2e78-648d-4062-aedc-1c055dfd8a00,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Lauki,दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+32614c1f-fdf0-4a2a-a7aa-f7c162dae377,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Doodhi,दुधी भोपळा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+71e16f32-fe9c-4e8e-8cf2-187c0e8450a0,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Ridge gourd,दोडका,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3f282b82-0544-4a72-b4d0-eb6cd78d537c,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Moringa,शेवगा शेंगा,cooked,,anti-vata,Joshi_PDF_SAH,clinical_expert,2026-05-18
+bdd85c5f-3352-4dac-91ba-f65ce1706fc3,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Drumstick,शेवगा शेंगा,cooked,,anti-vata,Joshi_PDF_SAH,clinical_expert,2026-05-18
+86da2470-0bd3-407e-9714-e7ce05702f8c,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Drumstick pods,शेवगा शेंगा,cooked,,anti-vata,Joshi_PDF_SAH,clinical_expert,2026-05-18
+4152b9e9-8a8a-4327-9991-c3301370a63b,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Bitter gourd,करटोली,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+05801714-5509-461b-9ee0-850753e58dbd,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Karela,करटोली,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+4556dc2c-8adf-41a6-8d36-556d2570edc2,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,pathya,vegetable,Bitter melon,कारले,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+0a3bdf63-a5f6-4eeb-a7b4-ec2bd180c74d,VATAVYADHI,Vata Disorders (Joint/Knee/Back/Spine),वातव्याधी,Vatavyadhi,apathya,vegetable,Cabbage,कोबी,,,gas-forming,Joshi_PDF_SAH,clinical_expert,2026-05-18
+b5f4b5f3-61fd-4b56-a488-7f9760718459,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,grain,Wheat roti,भाकरी/फुलका तुपासह,"with ghee, low salt",,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+f2947720-02fe-42f3-a08a-a99c468a2425,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,grain,Roti,भाकरी/फुलका तुपासह,"with ghee, low salt",,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+fec55e57-3eab-47c2-bb88-f2523bab695f,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,grain,Chapati,भाकरी/फुलका तुपासह,"with ghee, low salt",,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+9512b787-b533-4e1b-99e4-bbf2598a386f,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,legume,Green gram,मूग कढण,thin,,easy digest,Joshi_PDF_SAH,clinical_expert,2026-05-18
+fe556f90-c96d-4423-a6fa-2612791c969d,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,legume,Mung dal,मूग कढण,thin,,easy digest,Joshi_PDF_SAH,clinical_expert,2026-05-18
+ce5fc941-a900-4793-b15f-8ccd279c5fc3,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,legume,Horse gram broth,कुळीथ कढण,thin,,anti-artavadosha,Joshi_PDF_SAH,clinical_expert,2026-05-18
+efff4d91-f1a6-4e71-b65b-03421ab75a38,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,legume,Horsegram,कुळीथ कढण,thin,,anti-artavadosha,Joshi_PDF_SAH,clinical_expert,2026-05-18
+2fd32a48-c740-436e-a90d-7fd256a9735a,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,legume,Kulith,कुळीथ कढण,thin,,anti-artavadosha,Joshi_PDF_SAH,clinical_expert,2026-05-18
+9a38141b-d130-40d7-b9b3-24d241fd87fa,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,legume,Horse gram,कुळीथ कढण,thin,,anti-artavadosha,Joshi_PDF_SAH,clinical_expert,2026-05-18
+5b56f84d-6360-46d6-82c9-e5908e5d259d,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,vegetable,Bottle gourd (lauki),दुधी भोपळा,cooked,,"shita, snigdha",Joshi_PDF_SAH,clinical_expert,2026-05-18
+09dbf089-44c5-4150-ad29-6637782f838d,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,vegetable,Lauki,दुधी भोपळा,cooked,,"shita, snigdha",Joshi_PDF_SAH,clinical_expert,2026-05-18
+93f2760e-6453-482d-a006-ef7f347f1db1,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,vegetable,Doodhi,दुधी भोपळा,cooked,,"shita, snigdha",Joshi_PDF_SAH,clinical_expert,2026-05-18
+01a47ed2-1dc8-4168-ac31-f9963ec446b3,ARTAVADOSHA,Uterine/Menstrual/PCOS/Fibroid Disorders,आर्तवदोष / रक्तप्रदर / गर्भाशय विकार,Artavadosha / Raktapradar,pathya,vegetable,Ridge gourd,दोडका,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+a8fcab72-2b1f-42d2-b7ba-05601e11e26d,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,legume,Green gram,मूग,as kadhan/varan,,laghu,Joshi_PDF_SAH,clinical_expert,2026-05-18
+939912dc-842d-4e93-8407-a091dfc2fe83,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,legume,Mung dal,मूग,as kadhan/varan,,laghu,Joshi_PDF_SAH,clinical_expert,2026-05-18
+4af3330e-8403-4672-8bc5-0bf014d4b779,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,legume,Horse gram,कुळीथ,,,blood-purifying,Joshi_PDF_SAH,clinical_expert,2026-05-18
+b84e423f-78be-4807-a721-8b6d3f959c39,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,legume,Horsegram,कुळीथ,,,blood-purifying,Joshi_PDF_SAH,clinical_expert,2026-05-18
+9bbe68cd-96d1-4477-b9a9-7d6ee408ce98,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Bottle gourd (lauki),दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+daa0cdea-e0fc-4e64-b758-c3fba62ae341,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Lauki,दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3701da02-c966-418c-be81-6b7c193ebfbb,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Doodhi,दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+6ccba43e-914a-4593-9f08-4ded64e7306b,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Ridge gourd,दोडका,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+6a159bdd-e0c1-4e77-bf57-a3b3b8bf118f,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Gavar,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+50407af5-690f-4222-8b38-f9ecac185e3e,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Cluster beans,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+7d085e08-91b7-4e1d-9558-a3c0af39ed03,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Gawar beans,गवार,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+56bd36fa-5bf6-41f8-bdbc-5d2e277aafe4,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Cabbage,कोबी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+2b76a99f-47ae-4855-afe8-3061c33f0314,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Moringa,शेवगा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+d0bc54df-bffc-4109-8fd5-d873ed29cc1f,TVCHAROGA,Skin Diseases (Psoriasis/Eczema/Dermatitis),त्वचारोग,Tvcharoga / Kushtha,pathya,vegetable,Drumstick,शेवगा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3f703ca0-aa48-49d1-9f62-1437b91f14f7,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,legume,Green gram,मूग,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+27aef2f3-1b7b-4c36-9d50-f1fb76387ff2,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,legume,Mung dal,मूग,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+c09dca43-71e6-42d6-bdb1-174df32a4dad,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,legume,Horse gram,कुळीथ,,limited,not excess,Joshi_PDF_SAH,clinical_expert,2026-05-18
+706a521a-0dd4-4e86-b064-cb727adca954,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,legume,Horsegram,कुळीथ,,limited,not excess,Joshi_PDF_SAH,clinical_expert,2026-05-18
+d56bd820-b8ea-41c1-add3-e6979649a35d,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,legume,Kulith,कुळीथ,,limited,not excess,Joshi_PDF_SAH,clinical_expert,2026-05-18
+16ee6352-192a-42ad-a7a9-78d3c11e27a4,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,vegetable,Bottle gourd (lauki),दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+5336a0b3-7978-42b1-9d56-a703a9c79bc8,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,vegetable,Lauki,दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+8d7aa5c8-8cb1-4d1e-950c-a87c87cc7fad,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,vegetable,Doodhi,दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+8d115451-b890-49c0-8d7d-e269b72792ec,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,vegetable,Ridge gourd,दोडका,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+3f68ea9b-d2ae-4efe-b742-4e621726c0d1,KESHAVYADHI,Hair & Scalp Disorders,केसांचे विकार,Keshavyadhi,pathya,vegetable,Cabbage,कोबी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+9724da70-b202-4155-8d67-620740d188fa,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,legume,Green gram,मूग डाळ,with dhane-jire-halad-ghee tadka,no masala/mirchi,"laghu, easy digest",Joshi_PDF_SAH,clinical_expert,2026-05-18
+2622eabe-f888-430a-b95b-b54b2fd98cad,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,legume,Mung dal,मूग डाळ,with dhane-jire-halad-ghee tadka,no masala/mirchi,"laghu, easy digest",Joshi_PDF_SAH,clinical_expert,2026-05-18
+090fa6b4-140f-4923-a853-cef5e6ec63de,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,vegetable,Bottle gourd (lauki),दुधी भोपळा,"lightly cooked, low masala",,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+b33096d3-5e72-4a41-b796-3282015772cf,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,vegetable,Lauki,दुधी भोपळा,"lightly cooked, low masala",,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+b98371c1-fd7c-4923-91a8-19fed8088f26,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,vegetable,Doodhi,दुधी भोपळा,"lightly cooked, low masala",,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+1db81bb1-539b-4631-87d1-27cbf7d6d209,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,vegetable,Ridge gourd,दोडका,lightly cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+61b5c3bb-919b-4613-b854-cec9533427d9,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,vegetable,Karela,कारले,,,"anti-arsha, digestive",Joshi_PDF_SAH,clinical_expert,2026-05-18
+ab7fe7dc-f61d-4a5d-bbf9-07b39b0dd167,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,vegetable,Bitter melon,कारले,,,"anti-arsha, digestive",Joshi_PDF_SAH,clinical_expert,2026-05-18
+9ca392ea-183a-4b18-bfa2-84a5e1897f20,ARSHA,Hemorrhoids / Piles / Fistula,मूळव्याध / भगंदर,Arsha / Bhagandara,pathya,vegetable,Bitter gourd,कारले,,,"anti-arsha, digestive",Joshi_PDF_SAH,clinical_expert,2026-05-18
+248bb2e7-7284-4511-8c73-aa9d576efa4a,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,legume,Green gram,मूग,cooked/kadhan,,"laghu, shwasahita",Joshi_PDF_SAH,clinical_expert,2026-05-18
+c04b8209-8767-4afe-91de-ca75bd74e18c,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,legume,Mung dal,मूग,cooked/kadhan,,"laghu, shwasahita",Joshi_PDF_SAH,clinical_expert,2026-05-18
+b06014a0-a627-4abb-9855-9483b60fa503,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,legume,Horse gram,कुळीथ,kadhan,,"kapha-nashak, key",Joshi_PDF_SAH,clinical_expert,2026-05-18
+3f80dd04-2dd8-48cc-9c6d-f270e85ff6cf,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,legume,Horsegram,कुळीथ,kadhan,,"kapha-nashak, key",Joshi_PDF_SAH,clinical_expert,2026-05-18
+2ae7f04b-4d9b-420b-9e3a-8668f92801d8,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,legume,Kulith,कुळीथ,kadhan,,"kapha-nashak, key",Joshi_PDF_SAH,clinical_expert,2026-05-18
+ff01d821-2472-437c-8d9d-41b519fc270e,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,vegetable,Bottle gourd (lauki),दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+47ea7b11-a47c-45e3-bf0b-40a8a489032f,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,vegetable,Lauki,दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+b8fa34c4-e17a-4140-a4e3-d6850d2f2af4,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,vegetable,Doodhi,दुधी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+c69a6ffe-a694-4e8c-af85-b22c99aaa9c5,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,vegetable,Okra,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+61e27d11-87b7-4f77-a3bf-6929c57a0b7c,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,vegetable,Bhindi,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+904ab30e-0a1a-41be-aeaa-0a62263a29a1,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,vegetable,Lady finger,भेंडी,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+89fc271b-1749-4f2e-90ec-44a514ac87b1,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,vegetable,Moringa,शेवगा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+5547832d-0375-4e0e-b3c2-57377b5e4d64,SHWASAROGA,Respiratory Disorders (Cold/Cough/Asthma/Bronchitis),श्वसन समस्या,Shwasaroga / Kasa / Tamaka Shwasa,pathya,vegetable,Drumstick,शेवगा,cooked,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+79ca7fb8-4a9b-42f9-b778-9cb074641b89,PEDIATRIC,Pediatric Diet (Children's Nutrition),लहान मुलांसाठी आहार,Bala Ahara,pathya,snack,Green gram,मूग डाळ खिचडी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
+f1c003b2-8b66-49e0-b6cc-30578fc2bfbd,PEDIATRIC,Pediatric Diet (Children's Nutrition),लहान मुलांसाठी आहार,Bala Ahara,pathya,snack,Mung dal,मूग डाळ खिचडी,,,,Joshi_PDF_SAH,clinical_expert,2026-05-18
