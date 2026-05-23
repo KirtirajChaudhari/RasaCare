@@ -213,7 +213,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }, []);
 
     const login = async (email: string, password: string, expectedRole?: AuthRole) => {
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data: signInData, error } = await supabase.auth.signInWithPassword({
             email,
             password,
         });
@@ -230,9 +230,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             }
         }
 
-        if (!error) {
+        if (!error && signInData.session?.access_token) {
             try {
-                const tokenResponse = await backendAuth.login(email, password, expectedRole);
+                const tokenResponse = await backendAuth.loginWithSupabase(
+                    signInData.session.access_token,
+                    expectedRole,
+                );
                 persistBackendToken(tokenResponse.access_token);
                 if (isAuthRole(tokenResponse.role)) {
                     setRole(tokenResponse.role);
