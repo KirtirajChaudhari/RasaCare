@@ -25,6 +25,7 @@ interface AuthContextType {
     ) => Promise<{ error: any; data: any }>;
     updateProfile: (data: { displayName?: string; email?: string }) => Promise<{ user: User | null; error: any }>;
     reauthenticateBackend: (password: string) => Promise<{ error: any }>;
+    reauthenticateWithSupabase: () => Promise<{ error: any }>;
     role: AuthRole | null;
     patientCode: string | null;
 }
@@ -40,6 +41,7 @@ const AuthContext = createContext<AuthContextType>({
     register: async () => ({ error: null, data: null }),
     updateProfile: async () => ({ user: null, error: null }),
     reauthenticateBackend: async () => ({ error: null }),
+    reauthenticateWithSupabase: async () => ({ error: null }),
     role: null,
     patientCode: null,
 });
@@ -357,6 +359,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         }
     };
 
+    const reauthenticateWithSupabase = async () => {
+        try {
+            const { data } = await supabase.auth.getSession();
+            const accessToken = data.session?.access_token;
+            if (!accessToken) {
+                return { error: new Error("No active Supabase session. Please sign in again.") };
+            }
+            const tokenResponse = await backendAuth.loginWithSupabase(accessToken, role ?? undefined);
+            persistBackendToken(tokenResponse.access_token);
+            return { error: null };
+        } catch (backendError: any) {
+            return { error: backendError };
+        }
+    };
+
     useEffect(() => {
         if (!user || role !== "patient" || !hasBackendToken) {
             return;
@@ -406,6 +423,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 register,
                 updateProfile,
                 reauthenticateBackend,
+                reauthenticateWithSupabase,
                 role,
                 patientCode,
             }}
