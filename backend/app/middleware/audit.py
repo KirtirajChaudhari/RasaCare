@@ -7,6 +7,7 @@ are never rolled back if the main request fails.
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 import re
 import uuid
@@ -23,7 +24,7 @@ from app.core.security import ALGORITHM
 from app.database import SessionLocal
 from app.models.phi_audit import PhiAuditLog
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("audit")
 
 # ── Which route prefixes carry PHI ────────────────────────────────────────────
 _PHI_PREFIXES = (
@@ -66,12 +67,10 @@ _ACTION_RULES: list[tuple[str, re.Pattern, str]] = [
     ("POST",   re.compile(r"/prescriptions"),           "CREATE_PRESCRIPTION"),
 ]
 
-# UUID segment pattern
 _UUID_RE = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.IGNORECASE
 )
 
-# Resource type derived from path prefix after /api/v1/
 _RESOURCE_TYPE_MAP = {
     "patients":      "PATIENT",
     "diet":          "DIET_PLAN",
@@ -89,9 +88,7 @@ def _resolve_action(method: str, path: str) -> str:
 
 
 def _extract_resource_type(path: str) -> str:
-    # e.g. /api/v1/patients/... → PATIENT
     parts = path.strip("/").split("/")
-    # parts[0]=api, parts[1]=v1, parts[2]=<resource>
     segment = parts[2] if len(parts) > 2 else ""
     return _RESOURCE_TYPE_MAP.get(segment, segment.upper())
 
@@ -113,7 +110,9 @@ def _decode_actor(authorization: str | None) -> tuple[str | None, str | None]:
             algorithms=[ALGORITHM],
             options={"verify_exp": False},
         )
-        return str(payload.get("sub", "")), str(payload.get("role", ""))
+        sub  = payload.get("sub")
+        role = payload.get("role")
+        return (str(sub) if sub else None), (str(role) if role else None)
     except JWTError:
         return None, None
 
@@ -141,18 +140,20 @@ def _write_audit(
         )
         db.add(entry)
         db.commit()
+        logger.debug("[AUDIT] wrote row: action=%s actor=%s resource=%s/%s",
+                     action, actor_id, resource_type, resource_id)
     except Exception as exc:
         db.rollback()
-        logger.warning("[AuditMiddleware] Failed to write audit row: %s", exc)
+        logger.error(
+            "[AUDIT] DB write failed — action=%s actor=%s error=%s",
+            action, actor_id, exc, exc_info=True,
+        )
     finally:
         db.close()
 
 
 class PhiAuditMiddleware(BaseHTTPMiddleware):
-    """
-    Logs every PHI-touching request to audit_log after the response is sent.
-    Uses BackgroundTasks so audit writes never add latency to the request path.
-    """
+    """Logs every PHI-touching request to audit_log after the response is sent."""
 
     def __init__(self, app: ASGIApp) -> None:
         super().__init__(app)
@@ -160,33 +161,30 @@ class PhiAuditMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
         path = request.url.path
 
-        # Fast-path: skip non-PHI routes immediately
         if not any(path.startswith(p) for p in _PHI_PREFIXES):
             return await call_next(request)
 
-        # Capture context before awaiting response (headers are immutable after)
         method        = request.method
         authorization = request.headers.get("Authorization")
         ip_address    = request.client.host if request.client else None
 
+        logger.info("[AUDIT] intercepted %s %s", method, path)
+
         response = await call_next(request)
 
-        # Fire-and-forget: schedule audit write in a background thread
-        # so the response is flushed to the client first.
         try:
-            import asyncio
             actor_id, actor_role = _decode_actor(authorization)
             action        = _resolve_action(method, path)
             resource_type = _extract_resource_type(path)
             resource_id   = _extract_resource_id(path)
 
-            loop = asyncio.get_event_loop()
+            loop = asyncio.get_running_loop()
             loop.run_in_executor(
                 None,
                 _write_audit,
                 actor_id, actor_role, action, resource_type, resource_id, ip_address,
             )
         except Exception as exc:
-            logger.warning("[AuditMiddleware] Scheduling audit write failed: %s", exc)
+            logger.error("[AUDIT] failed to schedule write for %s %s: %s", method, path, exc, exc_info=True)
 
         return response
