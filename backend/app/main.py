@@ -36,6 +36,7 @@ if settings.BACKEND_CORS_ORIGINS:
             "https://rasacare.app",
             "https://www.rasacare.app",
             "https://rasa-care.vercel.app",
+            "https://rasacare-production.up.railway.app",
             "http://localhost:3000",
         ],
         allow_credentials=True,
