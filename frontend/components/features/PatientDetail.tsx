@@ -149,7 +149,7 @@ export function PatientDetail({ id }: { id: string }) {
                 <div>
                     <h1 className="text-2xl font-bold text-gray-900">{patient.name}</h1>
                     <p className="text-sm text-gray-500 mt-0.5">
-                        {patient.patient_code} · {patient.age} yrs · {patient.gender}
+                        {patient.patient_code} · {patient.age != null ? `${patient.age} yrs` : "—"} · {patient.gender}
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -187,7 +187,7 @@ export function PatientDetail({ id }: { id: string }) {
                         <InfoRow
                             icon={Calendar}
                             label="Age / Gender"
-                            value={`${patient.age} years · ${patient.gender}`}
+                            value={`${patient.age != null ? `${patient.age} years` : "—"} · ${patient.gender}`}
                         />
                         <InfoRow
                             icon={ClipboardList}

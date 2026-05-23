@@ -164,7 +164,7 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                                             <div className="text-xs text-gray-500">{patient.phone}</div>
                                         </td>
                                         <td className="px-6 py-4 text-sm text-gray-600">
-                                            {patient.age} / {patient.gender}
+                                            {patient.age != null ? patient.age : "—"} / {patient.gender}
                                         </td>
                                         <td className="px-6 py-4 text-sm">
                                             <span className="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
