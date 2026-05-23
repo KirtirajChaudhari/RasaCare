@@ -52,6 +52,7 @@ export function PatientDetail({ id }: { id: string }) {
     const [generating, setGenerating] = useState(false);
     const [generateError, setGenerateError] = useState<string | null>(null);
     const [generateSuccess, setGenerateSuccess] = useState(false);
+    const [jobStatus, setJobStatus] = useState<string | null>(null);
 
     useEffect(() => {
         if (authLoading || !hasBackendToken) return;
@@ -77,16 +78,33 @@ export function PatientDetail({ id }: { id: string }) {
         setGenerating(true);
         setGenerateError(null);
         setGenerateSuccess(false);
+        setJobStatus("pending");
         try {
-            await api.generateDietPlan(id);
-            setGenerateSuccess(true);
-            // Refresh history
-            const h = await api.getPatientDiet(id);
-            setHistory(h ?? []);
+            const { job_id } = await api.generateDietPlan(id);
+
+            // Poll until complete or failed (max ~10 min)
+            const maxAttempts = 120;
+            for (let i = 0; i < maxAttempts; i++) {
+                await new Promise((r) => setTimeout(r, 5000));
+                const job = await api.getDietJob(job_id);
+                setJobStatus(job.status);
+                if (job.status === "complete") {
+                    setGenerateSuccess(true);
+                    const h = await api.getPatientDiet(id);
+                    setHistory(h ?? []);
+                    return;
+                }
+                if (job.status === "failed") {
+                    setGenerateError(job.error || "Diet plan generation failed.");
+                    return;
+                }
+            }
+            setGenerateError("Generation timed out. Please try again.");
         } catch (err: any) {
             setGenerateError(err.message || "Failed to generate diet plan");
         } finally {
             setGenerating(false);
+            setJobStatus(null);
         }
     };
 
@@ -252,7 +270,10 @@ export function PatientDetail({ id }: { id: string }) {
                                 className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-semibold rounded-lg hover:bg-green-700 disabled:opacity-60 disabled:cursor-not-allowed transition"
                             >
                                 {generating ? (
-                                    <><Loader2 size={14} className="animate-spin" /> Generating…</>
+                                    <>
+                                        <Loader2 size={14} className="animate-spin" />
+                                        {jobStatus === "running" ? "Running…" : "Queued…"}
+                                    </>
                                 ) : (
                                     <><Sparkles size={14} /> Generate Diet Plan</>
                                 )}

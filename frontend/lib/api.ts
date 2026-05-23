@@ -460,14 +460,22 @@ export const api = {
             body: JSON.stringify(payload),
         });
     },
-    generateDietPlan: async (patientId: string) => {
+    generateDietPlan: async (patientId: string): Promise<{ job_id: string; status: string }> => {
         if (getIsDemo()) {
-            const { MOCK_DIETS } = require("./mockData");
-            return Promise.resolve(MOCK_DIETS[0] || {});
+            return Promise.resolve({ job_id: "demo-job", status: "complete" });
         }
-        return request(`/diet/generate/${patientId}`, {
-            method: "POST",
-        });
+        return request(`/diet/generate/${patientId}`, { method: "POST" });
+    },
+    getDietJob: async (jobId: string): Promise<{
+        job_id: string;
+        status: string;
+        result?: any;
+        error?: string;
+    }> => {
+        if (getIsDemo()) {
+            return Promise.resolve({ job_id: jobId, status: "complete", result: {} });
+        }
+        return request(`/diet/jobs/${jobId}`);
     },
     saveEditedDietPlan: async (payload: {
         patient_id: string;
