@@ -5,8 +5,10 @@ nixPkgs = [
   "glib",
   "pango",
   "cairo",
+  "gdk-pixbuf",
   "gobject-introspection",
   "libffi",
+  "shared-mime-info",
 ]
 [phases.install]
 cmds = [
