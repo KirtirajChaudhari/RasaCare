@@ -5,31 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { ArrowRight, Mail, Lock, Stethoscope, User2, Eye, EyeOff, Activity, ShieldCheck } from "lucide-react";
-
-function LogoMark() {
-    return (
-        <svg width="32" height="32" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-            <defs>
-                <linearGradient id="lp1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#C65A1E"/>
-                    <stop offset="100%" stopColor="#E07B39"/>
-                </linearGradient>
-                <linearGradient id="lp2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#E07B39"/>
-                    <stop offset="100%" stopColor="#C65A1E"/>
-                </linearGradient>
-                <radialGradient id="lg" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#C65A1E" stopOpacity=".22"/>
-                    <stop offset="100%" stopColor="#C65A1E" stopOpacity="0"/>
-                </radialGradient>
-            </defs>
-            <circle cx="48" cy="48" r="44" fill="url(#lg)"/>
-            <path d="M 20 48 C 20 24, 36 14, 52 20 C 40 30, 30 36, 20 48 Z" fill="url(#lp1)" opacity=".95"/>
-            <path d="M 20 48 C 20 72, 36 82, 52 76 C 40 66, 30 60, 20 48 Z" fill="url(#lp2)" opacity=".85"/>
-            <circle cx="20" cy="48" r="3.5" fill="#FAF7F2"/>
-        </svg>
-    );
-}
+import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 
 function GoogleIcon() {
     return (
@@ -156,13 +132,7 @@ export default function LoginPage() {
 
                     {/* Brand */}
                     <div className="flex items-center gap-3 mb-10 relative z-10">
-                        <LogoMark />
-                        <span
-                            className="font-serif font-bold text-[22px] tracking-[-0.025em] leading-none"
-                            style={{ color: "#F5F2EC" }}
-                        >
-                            Rasa<span style={{ color: "#C65A1E" }}>Care</span>
-                        </span>
+                        <RasaCareLogo size="md" onDark={true} showTagline={false} />
                     </div>
 
                     {/* Hero text */}
