@@ -1,15 +1,6 @@
 ﻿[phases.setup]
-nixPkgs = [
-  "python311",
-  "gcc",
-  "glib",
-  "pango",
-  "cairo",
-  "gdk-pixbuf",
-  "gobject-introspection",
-  "libffi",
-  "shared-mime-info",
-]
+nixPkgs = ["python311", "gcc", "glib", "pango", "cairo", "gdk-pixbuf", "gobject-introspection", "libffi", "shared-mime-info"]
+aptPkgs = ["libpango-1.0-0", "libpangocairo-1.0-0", "libgdk-pixbuf2.0-0", "libcairo2", "libffi-dev", "shared-mime-info", "fontconfig", "fonts-dejavu"]
 [phases.install]
 cmds = [
   "pip install -r requirements.txt",
