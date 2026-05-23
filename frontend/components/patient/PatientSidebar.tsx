@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { ClipboardList, User, HelpCircle, LogOut, Menu, X } from "lucide-react";
 import { clsx } from "clsx";
+import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 
 const mainNavItems = [
     { name: "Diet Chart", href: "/patient/diet-chart", icon: ClipboardList },
@@ -100,21 +101,8 @@ export function PatientSidebar() {
 
                 {/* Header / Brand */}
                 <div className="p-5 border-b border-white/8 flex-shrink-0">
-                    <div className="flex items-center gap-2.5">
-                        <div
-                            className="w-[34px] h-[34px] rounded-[9px] flex items-center justify-center font-serif font-bold text-[16px] text-[#0e2d1e] flex-shrink-0"
-                            style={{
-                                background: "linear-gradient(135deg, #FBBF24, #d4a017)",
-                                boxShadow: "0 2px 8px rgba(251,191,36,.3)",
-                            }}
-                        >
-                            R
-                        </div>
-                        <div>
-                            <p className="font-serif font-bold text-[20px] text-[#fff8ef] tracking-[-0.02em] leading-none">RasaCare</p>
-                            <p className="text-[10px] text-white/38 uppercase tracking-[0.06em] font-sans mt-0.5">Patient Portal</p>
-                        </div>
-                    </div>
+                    <RasaCareLogo size="sm" onDark showTagline={false} />
+                    <p className="text-[10px] text-white/38 uppercase tracking-[0.06em] font-sans mt-2">Patient Portal</p>
                 </div>
 
                 {/* Avatar card */}
