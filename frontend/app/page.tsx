@@ -2,32 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Leaf, ShieldCheck, FlaskConical, BookOpenText, Stethoscope, User2, Database, Activity } from "lucide-react";
-
-// ── Logo mark — petal SVG, matches auth pages exactly ──────────────────────
-function LogoMark({ size = 32 }: { size?: number }) {
-    return (
-        <svg width={size} height={size} viewBox="0 0 96 96" fill="none" aria-hidden="true">
-            <defs>
-                <linearGradient id="lmp1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#C65A1E"/>
-                    <stop offset="100%" stopColor="#E07B39"/>
-                </linearGradient>
-                <linearGradient id="lmp2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#E07B39"/>
-                    <stop offset="100%" stopColor="#C65A1E"/>
-                </linearGradient>
-                <radialGradient id="lmg" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#C65A1E" stopOpacity=".22"/>
-                    <stop offset="100%" stopColor="#C65A1E" stopOpacity="0"/>
-                </radialGradient>
-            </defs>
-            <circle cx="48" cy="48" r="44" fill="url(#lmg)"/>
-            <path d="M 20 48 C 20 24, 36 14, 52 20 C 40 30, 30 36, 20 48 Z" fill="url(#lmp1)" opacity=".95"/>
-            <path d="M 20 48 C 20 72, 36 82, 52 76 C 40 66, 30 60, 20 48 Z" fill="url(#lmp2)" opacity=".85"/>
-            <circle cx="20" cy="48" r="3.5" fill="#FAF7F2"/>
-        </svg>
-    );
-}
+import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 
 // ── Triskelion — three dosha arcs ──────────────────────────────────────────
 function Triskelion({ size = 14 }: { size?: number }) {
@@ -327,13 +302,7 @@ export default function Home() {
             >
                 {/* Logo */}
                 <div className="flex items-center gap-2.5">
-                    <LogoMark size={30}/>
-                    <span
-                        className="font-serif font-bold text-[21px] tracking-[-0.025em] leading-none"
-                        style={{ color: "#F5F2EC" }}
-                    >
-                        Rasa<span style={{ color: "#C65A1E" }}>Care</span>
-                    </span>
+                    <RasaCareLogo size="md" onDark={true} showTagline={false} />
                 </div>
 
                 {/* Nav actions */}
@@ -598,15 +567,10 @@ export default function Home() {
             >
                 <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                        <LogoMark size={20}/>
-                        <div>
-                            <p className="font-serif font-bold text-[15px] tracking-[-0.02em]" style={{ color: "#F5F2EC" }}>
-                                Rasa<span style={{ color: "#C65A1E" }}>Care</span>
-                            </p>
-                            <p className="text-[10px] font-serif italic" style={{ color: "rgba(245,242,236,.28)" }}>
-                                Bridging Classical Wisdom with Clinical AI.
-                            </p>
-                        </div>
+                        <RasaCareLogo size="sm" onDark={true} showTagline={false} />
+                        <p className="text-[10px] font-serif italic mt-0.5" style={{ color: "rgba(245,242,236,.28)" }}>
+                            Bridging Classical Wisdom with Clinical AI.
+                        </p>
                     </div>
                     <div className="flex items-center gap-5 text-[12px]" style={{ color: "rgba(245,242,236,.3)" }}>
                         <Link href="/login"    className="hover:text-white/55 transition-colors">Sign In</Link>
