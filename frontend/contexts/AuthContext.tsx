@@ -287,16 +287,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             },
         });
 
-        if (!error) {
+        // Only attempt backend sync if Supabase returned a session (i.e. email confirmation is disabled).
+        // If email confirmation is required, data.session is null — user gets a backend token on first login.
+        if (!error && data.session?.access_token) {
             try {
                 const targetRole = (metadata?.role ?? "patient") as AuthRole | "admin";
-                await backendAuth.ensureUser({
-                    email,
-                    password,
-                    role: targetRole,
-                });
 
-                const backendToken = await backendAuth.login(email, password, targetRole);
+                // Exchange Supabase token for a backend JWT.
+                // /login/supabase upserts the user row, so this is safe even if the webhook hasn't fired yet.
+                const backendToken = await backendAuth.loginWithSupabase(data.session.access_token, targetRole);
                 persistBackendToken(backendToken.access_token);
 
                 const phoneMeta = metadata?.phone;
