@@ -36,8 +36,42 @@ try:
     HAS_XGBOOST = True
 except ImportError:
     HAS_XGBOOST = False
+    XGBoostFoodScorer = None  # type: ignore
 
 logger = logging.getLogger(__name__)
+
+# ── XGBoost singleton ─────────────────────────────────────────────────────────
+# Loaded once at startup (or on first use); reused across all FoodScorer instances
+# so pickle.load() runs exactly once instead of once per diet generation.
+_ML_SCORER: "XGBoostFoodScorer | None" = None
+_ML_SCORER_LOADED: bool = False
+
+
+def _ensure_ml_scorer() -> "XGBoostFoodScorer | None":
+    """Load the XGBoost model once and cache it module-level."""
+    global _ML_SCORER, _ML_SCORER_LOADED
+    if _ML_SCORER_LOADED:
+        return _ML_SCORER
+    _ML_SCORER_LOADED = True
+    if not HAS_XGBOOST:
+        return None
+    try:
+        import glob as _glob
+        model_dir = Path(__file__).resolve().parents[3] / "models"
+        real_models = sorted(_glob.glob(str(model_dir / "xgboost_diet_model_realdata_*.pkl")))
+        if real_models:
+            model_path = real_models[-1]
+            base_name = Path(model_path).stem
+            timestamp_str = "_".join(base_name.split("_")[-2:])
+            scaler_path = model_dir / f"xgboost_scaler_realdata_{timestamp_str}.pkl"
+            if scaler_path.exists():
+                scorer = XGBoostFoodScorer(str(model_path), str(scaler_path))
+                if scorer.is_initialized:
+                    logger.info("[Scorer] XGBoost singleton loaded from %s", model_path)
+                    _ML_SCORER = scorer
+    except Exception as exc:
+        logger.warning("[Scorer] Could not load XGBoost singleton: %s", exc)
+    return _ML_SCORER
 
 # Daily caloric targets per dominant dosha
 _DAILY_CAL_TARGETS: dict[str, tuple[float, float]] = {
@@ -248,45 +282,8 @@ class FoodScorer:
         self._age_elevated = _age_elevated_doshas(patient_age)
         self._season_elevated = _season_elevated_doshas()
 
-        # Initialize XGBoost scorer if available
-        self._ml_scorer = None
-        if HAS_XGBOOST:
-            try:
-                from pathlib import Path as PathlibPath
-                import glob
-                model_dir = PathlibPath(__file__).resolve().parents[3] / "models"
-                logger.debug(f"[Scorer] ML init: model_dir = {model_dir}, exists = {model_dir.exists()}")
-
-                # Try to load the latest real-data-trained model first
-                real_models = sorted(glob.glob(str(model_dir / "xgboost_diet_model_realdata_*.pkl")))
-                logger.debug(f"[Scorer] Found {len(real_models)} real-data models")
-
-                if real_models:
-                    model_path = real_models[-1]
-                    logger.debug(f"[Scorer] Using model: {model_path}")
-
-                    # Extract timestamp from model path (e.g., 20260326_184212)
-                    base_name = PathlibPath(model_path).stem  # "xgboost_diet_model_realdata_20260326_184212"
-                    timestamp = base_name.split("_")[-2::]  # Get last 2 parts
-                    timestamp_str = "_".join(timestamp)  # "20260326_184212"
-                    logger.debug(f"[Scorer] Timestamp: {timestamp_str}")
-
-                    scaler_path = model_dir / f"xgboost_scaler_realdata_{timestamp_str}.pkl"
-                    logger.debug(f"[Scorer] Scaler path: {scaler_path}, exists = {scaler_path.exists()}")
-
-                    if scaler_path.exists():
-                        logger.debug(f"[Scorer] Initializing XGBoostFoodScorer...")
-                        self._ml_scorer = XGBoostFoodScorer(str(model_path), str(scaler_path))
-                        if self._ml_scorer.is_initialized:
-                            logger.info("[Scorer] ML model ready - Real Ayurvedic data (27% weight)")
-                        else:
-                            logger.debug(f"[Scorer] XGBoostFoodScorer created but not initialized")
-                    else:
-                        logger.debug(f"[Scorer] Scaler not found: {scaler_path}")
-                else:
-                    logger.debug(f"[Scorer] No real-data models found in {model_dir}")
-            except Exception as e:
-                logger.debug(f"[Scorer] Could not load XGBoost model: {e}", exc_info=True)
+        # Use the module-level singleton — no pickle.load() on repeated calls.
+        self._ml_scorer = _ensure_ml_scorer()
 
     def _parse_food_properties_for_ml(self, food: Food) -> dict[str, float]:
         """

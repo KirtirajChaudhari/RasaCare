@@ -12,18 +12,21 @@ from sqlalchemy.orm import Session
 
 from app.models.food import Food
 from app.models.patient import Patient
+from app.services.dosha_rules import warm_dosha_cache
 
 # Module-level food cache: populated at startup, invalidated on writes.
 _food_cache: Optional[list[Food]] = None
 
 
 def warm_food_cache(db: Session) -> None:
-    """Load all foods from DB into the module-level cache. Call once at startup."""
+    """Load all foods from DB and warm dependent caches. Call once at startup."""
     global _food_cache
     _food_cache = db.query(Food).all()
     # Expunge so objects survive after the startup session closes.
     for f in _food_cache:
         db.expunge(f)
+    # Build the dosha-effect lookup so DoshaRulesEngine skips per-food DB queries.
+    warm_dosha_cache(_food_cache)
 
 
 def invalidate_food_cache() -> None:

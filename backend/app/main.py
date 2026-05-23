@@ -80,6 +80,17 @@ def on_startup() -> None:
     except Exception as exc:
         logger.warning("Could not pre-load Prakriti model at startup: %s", exc)
 
+    # Pre-load XGBoost diet scorer singleton (pickle.load once, reused every generation).
+    try:
+        from app.services.diet.scorer import _ensure_ml_scorer
+        ml = _ensure_ml_scorer()
+        if ml:
+            logger.info("XGBoost diet scorer singleton loaded.")
+        else:
+            logger.info("XGBoost diet scorer not available (model files absent).")
+    except Exception as exc:
+        logger.warning("Could not pre-load XGBoost diet scorer: %s", exc)
+
     # Warm the in-memory food cache from DB.
     try:
         from app.database import SessionLocal
