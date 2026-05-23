@@ -68,9 +68,30 @@ app.include_router(clinical_router, prefix=f"{settings.API_V1_STR}/clinical", ta
 
 
 @app.on_event("startup")
-def log_diet_ranking_weights() -> None:
+def on_startup() -> None:
     weights = resolve_weights()
     logger.info("Diet ranking active normalized weights: %s", weights)
+
+    # Pre-load Prakriti ML model so the first prediction request isn't slow.
+    try:
+        from app.ml.inference import _ensure_model
+        _ensure_model()
+        logger.info("Prakriti ML model loaded into memory.")
+    except Exception as exc:
+        logger.warning("Could not pre-load Prakriti model at startup: %s", exc)
+
+    # Warm the in-memory food cache from DB.
+    try:
+        from app.database import SessionLocal
+        from app.services.diet.repository import warm_food_cache
+        db = SessionLocal()
+        try:
+            warm_food_cache(db)
+            logger.info("Food cache warmed.")
+        finally:
+            db.close()
+    except Exception as exc:
+        logger.warning("Could not warm food cache at startup: %s", exc)
 
 @app.get("/health")
 def health_check():

@@ -6,6 +6,7 @@ from app.models.food import Food
 from app.models.user import User, UserRole
 from app.schemas.food import Food as FoodSchema, FoodCreate
 from app.database import get_db
+from app.services.diet.repository import invalidate_food_cache
 
 router = APIRouter()
 
@@ -43,4 +44,5 @@ def create_food(
     db.add(food)
     db.commit()
     db.refresh(food)
+    invalidate_food_cache()
     return food
