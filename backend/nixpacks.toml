@@ -1,5 +1,5 @@
 ﻿[phases.setup]
-nixPkgs = ["python311", "gcc", "glib", "pango", "harfbuzz", "cairo", "gdk-pixbuf", "gtk3", "gobject-introspection", "libffi", "shared-mime-info", "hicolor-icon-theme"]
+nixPkgs = ["python311", "gcc"]
 [phases.install]
 cmds = [
   "pip install -r requirements.txt",
