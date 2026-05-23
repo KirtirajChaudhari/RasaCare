@@ -17,4 +17,4 @@ class PhiAuditLog(Base):
     resource_id   = Column(String, nullable=True)
     ip_address    = Column(String, nullable=True)
     timestamp     = Column(DateTime(timezone=True), nullable=True)
-    metadata      = Column(JSONB, nullable=True)
+    extra_data    = Column(JSONB, nullable=True)
