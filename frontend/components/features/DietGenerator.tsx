@@ -87,6 +87,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const [patientInfo, setPatientInfo] = useState<any>(null);
     const [patientLoading, setPatientLoading] = useState(true);
     const [loading, setLoading] = useState(false);
+    const [jobStatus, setJobStatus] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
     const [pdfUrl, setPdfUrl] = useState<string | null>(null);
     const [doctorNotes, setDoctorNotes] = useState("");
@@ -116,8 +117,26 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             return;
         }
         setLoading(true);
+        setJobStatus("pending");
         try {
-            const data = await api.generateDietPlan(patientId);
+            const { job_id } = await api.generateDietPlan(patientId);
+
+            // Poll until complete or failed (max ~10 min)
+            let data: any = null;
+            const maxAttempts = 120;
+            for (let i = 0; i < maxAttempts; i++) {
+                await new Promise((r) => setTimeout(r, 5000));
+                const job = await api.getDietJob(job_id);
+                setJobStatus(job.status);
+                if (job.status === "complete") {
+                    data = job.result;
+                    break;
+                }
+                if (job.status === "failed") {
+                    throw new Error(job.error || "Diet plan generation failed.");
+                }
+            }
+            if (!data) throw new Error("Generation timed out. Please try again.");
 
             const mealKeys = ["breakfast", "lunch", "dinner"] as const;
             const mealLabels = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
@@ -159,11 +178,12 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             setExpandedScores({});
             setSuccess(false);
             setPdfUrl(null);
-        } catch (error) {
+        } catch (error: any) {
             console.error(error);
-            alert("Failed to generate diet plan. Please try again.");
+            alert(error?.message || "Failed to generate diet plan. Please try again.");
         } finally {
             setLoading(false);
+            setJobStatus(null);
         }
     };
 
@@ -379,7 +399,10 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                         className="w-full flex items-center justify-center gap-2 py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 transition"
                     >
                         {loading ? <RefreshCw className="animate-spin" size={20} /> : <UtensilsCrossed size={20} />}
-                        {loading ? "Generating..." : "Generate Diet Plan"}
+                        {loading
+                            ? (jobStatus === "running" ? "Running…" : "Queued…")
+                            : "Generate Diet Plan"
+                        }
                     </button>
 
                     {/* ─── Ayurvedic Analysis (sidebar) ─── */}
