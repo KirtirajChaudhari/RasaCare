@@ -5,8 +5,7 @@ from app.database import get_db
 from app.models.user import User, UserRole
 from app.core.config import settings
 
-router = APIRouter(prefix="/internal", tags=["internal"])
-
+router = APIRouter(tags=["internal"])
 
 @router.post("/sync-user")
 def sync_user(
