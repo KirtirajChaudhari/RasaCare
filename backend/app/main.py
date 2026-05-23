@@ -9,6 +9,7 @@ from app.routers import (
     diet,
     foods,
     herbs,
+    internal,
     kg,
     medical_history,
     ml,
@@ -42,6 +43,7 @@ if settings.BACKEND_CORS_ORIGINS:
         allow_headers=["*"],
     )
 app.include_router(auth.router, prefix=f"{settings.API_V1_STR}/auth", tags=["auth"])
+app.include_router(internal.router, prefix=f"{settings.API_V1_STR}/internal", tags=["internal"])
 app.include_router(users.router, prefix=f"{settings.API_V1_STR}/users", tags=["users"])
 app.include_router(patients.router, prefix=f"{settings.API_V1_STR}/patients", tags=["patients"])
 app.include_router(foods.router, prefix=f"{settings.API_V1_STR}/foods", tags=["foods"])

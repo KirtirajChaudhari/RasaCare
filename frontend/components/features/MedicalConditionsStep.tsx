@@ -13,7 +13,6 @@ interface MedicalConditionsStepProps {
 
 const CATEGORY_LABELS: Record<string, string> = {
     general:          "General",
-    prakriti:         "Prakriti / Constitution",
     endocrine:        "Endocrine & Metabolic",
     joint:            "Joint & Musculoskeletal",
     reproductive:     "Women's Health",
@@ -24,7 +23,6 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const CATEGORY_ORDER = [
-    "prakriti",
     "endocrine",
     "joint",
     "reproductive",

@@ -68,6 +68,9 @@ class Settings(BaseSettings):
     SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
     SUPABASE_JWT_AUD: str = os.getenv("SUPABASE_JWT_AUD", "authenticated")
 
+    # Internal webhook secret — shared with Supabase Database Webhook
+    INTERNAL_WEBHOOK_SECRET: str = os.getenv("INTERNAL_WEBHOOK_SECRET", "")
+
     # CORS
     BACKEND_CORS_ORIGINS: list[str] = _parse_cors_origins()
 

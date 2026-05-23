@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import Link from "next/link";
-import { ArrowLeft, Edit } from "lucide-react";
+import { ArrowLeft, Edit, Check } from "lucide-react";
 import { PrakritiQuestionnaire } from "@/components/PrakritiQuestionnaire";
 import { QuestionnaireSelection } from "@/utils/doshaScoring";
 import MedicalConditionsStep from "@/components/features/MedicalConditionsStep";
 
 type PatientProfileView = "profile" | "prakriti";
+type WizardStep = 1 | 2 | 3 | 4;
 
 const VIKRITI_OPTIONS = [
     { value: "",            label: "Not set" },
@@ -21,6 +22,13 @@ const VIKRITI_OPTIONS = [
     { value: "Tridosha",    label: "Tridosha — all three imbalanced" },
     { value: "Sama",        label: "Sama — balanced (no override)" },
 ] as const;
+
+const WIZARD_STEPS: { id: WizardStep; label: string }[] = [
+    { id: 1, label: "Assessment" },
+    { id: 2, label: "Results" },
+    { id: 3, label: "Conditions" },
+    { id: 4, label: "Ready" },
+];
 
 function VIkritiDropdown({
     value,
@@ -54,6 +62,52 @@ function VIkritiDropdown({
     );
 }
 
+function WizardStepper({ current }: { current: WizardStep }) {
+    return (
+        <div className="flex items-center justify-between gap-2 border-b border-gray-200 pb-4 mb-4">
+            {WIZARD_STEPS.map((step, idx) => {
+                const isCompleted = current > step.id;
+                const isCurrent = current === step.id;
+                return (
+                    <div key={step.id} className="flex items-center flex-1">
+                        <div className="flex items-center gap-2">
+                            <div
+                                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold ${
+                                    isCompleted
+                                        ? "bg-green-600 text-white"
+                                        : isCurrent
+                                        ? "bg-green-100 text-green-700 ring-2 ring-green-600"
+                                        : "bg-gray-100 text-gray-400"
+                                }`}
+                            >
+                                {isCompleted ? <Check size={14} /> : step.id}
+                            </div>
+                            <span
+                                className={`text-xs font-medium hidden sm:inline ${
+                                    isCompleted
+                                        ? "text-green-700"
+                                        : isCurrent
+                                        ? "text-gray-900"
+                                        : "text-gray-400"
+                                }`}
+                            >
+                                {step.label}
+                            </span>
+                        </div>
+                        {idx < WIZARD_STEPS.length - 1 && (
+                            <div
+                                className={`flex-1 h-px mx-2 ${
+                                    isCompleted ? "bg-green-600" : "bg-gray-200"
+                                }`}
+                            />
+                        )}
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+
 export function PatientProfile({ id, view = "profile" }: { id: string; view?: PatientProfileView }) {
     const [patient, setPatient] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -69,6 +123,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
     const [savingVikriti, setSavingVikriti] = useState(false);
     const [showReassessment, setShowReassessment] = useState(false);
     const [activeConditions, setActiveConditions] = useState<string[]>([]);
+    const [wizardStep, setWizardStep] = useState<WizardStep>(1);
 
     useEffect(() => {
         loadPatient();
@@ -90,6 +145,20 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
             loadQuestionnaire();
         }
     }, [view, patient?.prakriti, showReassessment]);
+
+    // Initialize wizard step based on prakriti presence
+    useEffect(() => {
+        if (view === "prakriti" && patient) {
+            setWizardStep(patient.prakriti && !showReassessment ? 2 : 1);
+        }
+    }, [view, patient?.prakriti, showReassessment]);
+
+    // Auto-advance to step 2 when prediction fires
+    useEffect(() => {
+        if (prediction && wizardStep === 1) {
+            setWizardStep(2);
+        }
+    }, [prediction]);
 
     const loadPatient = async () => {
         try {
@@ -160,6 +229,231 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
     if (loading) return <div>Loading...</div>;
     if (!patient) return <div>Patient not found</div>;
 
+    const renderWizardStep = () => {
+        switch (wizardStep) {
+            case 1:
+                return (
+                    <div>
+                        <h2 className="text-lg font-semibold text-gray-900 mb-4">Prakriti Assessment (20 MCQs)</h2>
+                        {patient?.prakriti && !showReassessment ? (
+                            <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
+                                <div className="text-sm text-gray-700">
+                                    Prakriti is already assessed as <strong>{patient.prakriti}</strong>.
+                                </div>
+                                <button
+                                    onClick={() => {
+                                        setShowReassessment(true);
+                                        setPrediction(null);
+                                        setAnswers({});
+                                    }}
+                                    className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100"
+                                >
+                                    Reassess Prakriti
+                                </button>
+                            </div>
+                        ) : questionnaireLoading ? (
+                            <div className="text-gray-600">Loading questionnaire...</div>
+                        ) : (
+                            <PrakritiQuestionnaire
+                                questions={questions}
+                                answers={answers}
+                                onAnswerChange={(questionId, optionValue) => {
+                                    setAnswers((prev) => ({ ...prev, [questionId]: optionValue }));
+                                }}
+                                onSubmit={handlePredictPrakriti}
+                                loading={predicting}
+                            />
+                        )}
+                    </div>
+                );
+            case 2:
+                return (
+                    <div>
+                        <h2 className="text-lg font-semibold text-gray-900 mb-4">Prediction Results</h2>
+                        {prediction ? (
+                            <div className="space-y-2 rounded-lg bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-900">
+                                <div>
+                                    Predicted Prakriti: <strong>{prediction.predicted_prakriti}</strong> (confidence {Math.round(prediction.confidence_score * 100)}%)
+                                </div>
+                                {prediction.is_dual_constitution && prediction.combined_prakriti && (
+                                    <div className="rounded bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-2">
+                                        Dual Constitution: <strong>{prediction.combined_prakriti}</strong>
+                                        {prediction.secondary_prakriti && (
+                                            <span className="ml-1 text-xs opacity-75">(secondary: {prediction.secondary_prakriti})</span>
+                                        )}
+                                    </div>
+                                )}
+                                <div>
+                                    Rule Score Profile: <strong>{prediction.score_profile}</strong> (Vata {scores.Vata_score}, Pitta {scores.Pitta_score}, Kapha {scores.Kapha_score})
+                                </div>
+
+                                {prediction.decision_source === "rule_engine_dominant" && !prediction.ensemble_warning && (
+                                    <div className="rounded bg-green-100 border border-green-300 text-green-800 px-3 py-2">
+                                        Rule engine indicates <strong>{prediction.predicted_prakriti}</strong> with strong dominance ({Math.round((prediction.rule_dominance ?? 0) * 100)}%). This is the clinical assessment.
+                                    </div>
+                                )}
+                                {prediction.decision_source === "rule_engine_dominant" && prediction.ensemble_warning && (
+                                    <div className="rounded bg-amber-100 border border-amber-300 text-amber-900 px-3 py-2">
+                                        <span className="font-semibold">Clinical rules overrode ML.</span> {prediction.ensemble_warning}
+                                    </div>
+                                )}
+                                {prediction.decision_source === "ml_ambiguous_rules" && prediction.ensemble_warning && (
+                                    <div className="rounded bg-blue-50 border border-blue-200 text-blue-800 px-3 py-2">
+                                        {prediction.ensemble_warning}
+                                    </div>
+                                )}
+                                {prediction.decision_source === "ml_only" && (
+                                    <div className="rounded bg-gray-100 border border-gray-200 text-gray-700 px-3 py-2">
+                                        No rule scores available — ML prediction only.
+                                    </div>
+                                )}
+                                {!prediction.decision_source && prediction.ensemble_warning && (
+                                    <div className="rounded bg-amber-100 border border-amber-200 text-amber-800 px-3 py-2">
+                                        {prediction.ensemble_warning}
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
+                                Current Prakriti on record: <strong>{patient.prakriti || "Not set"}</strong>.
+                                {!patient.prakriti && " Go back to Step 1 to run the assessment."}
+                            </div>
+                        )}
+                        <VIkritiDropdown value={vikriti} onChange={handleVikritiChange} saving={savingVikriti} />
+                    </div>
+                );
+            case 3:
+                return (
+                    <div>
+                        <h2 className="text-lg font-semibold text-gray-900 mb-4">Medical Conditions</h2>
+                        <MedicalConditionsStep
+                            patientId={patient.id}
+                            currentConditions={patient.medical_conditions ?? []}
+                            currentHba1c={patient.hba1c}
+                            onSaved={(conditions) => {
+                                setActiveConditions(conditions);
+                                setPatient((prev: any) => ({ ...prev, medical_conditions: conditions }));
+                            }}
+                        />
+                    </div>
+                );
+            case 4:
+                return (
+                    <div>
+                        <h2 className="text-lg font-semibold text-gray-900 mb-4">Ready to Generate Diet Plan</h2>
+                        <div className="rounded-lg border border-green-200 bg-green-50 p-5 space-y-4">
+                            <div>
+                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">Prakriti</p>
+                                <span className="inline-block px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-medium">
+                                    {patient.prakriti || "Not set"}
+                                </span>
+                            </div>
+                            {patient.vikriti && (
+                                <div>
+                                    <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">Vikriti</p>
+                                    <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-medium">
+                                        {patient.vikriti}
+                                    </span>
+                                </div>
+                            )}
+                            <div>
+                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">Active Conditions</p>
+                                {activeConditions.length > 0 ? (
+                                    <div className="flex flex-wrap gap-2">
+                                        {activeConditions.map((code) => (
+                                            <span key={code} className="px-2 py-1 bg-white border border-amber-200 text-amber-800 rounded text-xs font-medium">
+                                                {code}
+                                            </span>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <span className="text-sm text-gray-500">None</span>
+                                )}
+                            </div>
+                        </div>
+                        <Link
+                            href={`/doctor/patient/${id}/diet/new`}
+                            className="mt-4 block w-full text-center px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold transition"
+                        >
+                            Create Diet Plan →
+                        </Link>
+                        <Link
+                            href={`/doctor/patient/${id}`}
+                            className="mt-2 block w-full text-center px-4 py-2 text-sm text-gray-600 hover:text-gray-900"
+                        >
+                            Back to Patient Profile
+                        </Link>
+                    </div>
+                );
+        }
+    };
+
+    const renderWizardNav = () => {
+        switch (wizardStep) {
+            case 1:
+                return (
+                    <div className="flex justify-end">
+                        <button
+                            onClick={() => setWizardStep(2)}
+                            disabled={!patient.prakriti && !prediction}
+                            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            Continue →
+                        </button>
+                    </div>
+                );
+            case 2:
+                return (
+                    <div className="flex justify-between">
+                        <button
+                            onClick={() => setWizardStep(1)}
+                            className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                        >
+                            ← Back
+                        </button>
+                        <button
+                            onClick={async () => {
+                                await handleSaveClinicalProfile();
+                                setWizardStep(3);
+                            }}
+                            disabled={saving}
+                            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-60"
+                        >
+                            {saving ? "Saving..." : "Save Prakriti & Continue →"}
+                        </button>
+                    </div>
+                );
+            case 3:
+                return (
+                    <div className="flex justify-between">
+                        <button
+                            onClick={() => setWizardStep(2)}
+                            className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                        >
+                            ← Back
+                        </button>
+                        <button
+                            onClick={() => setWizardStep(4)}
+                            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                        >
+                            Save & Finish →
+                        </button>
+                    </div>
+                );
+            case 4:
+                return (
+                    <div className="flex justify-start">
+                        <button
+                            onClick={() => setWizardStep(3)}
+                            className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                        >
+                            ← Back
+                        </button>
+                    </div>
+                );
+        }
+    };
+
     return (
         <div className="space-y-6">
             <Link href="/doctor/dashboard" className="flex items-center text-gray-500 hover:text-green-600">
@@ -227,89 +521,17 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                 </div>
 
                 {view === "prakriti" && (
-                <div id="prakriti-assessment" className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 md:col-span-2 md:h-full md:overflow-y-auto">
-                    <h2 className="text-lg font-semibold text-gray-900 mb-4">Prakriti Assessment (20 MCQs)</h2>
-                    {patient?.prakriti && !showReassessment ? (
-                        <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
-                            <div className="text-sm text-gray-700">
-                                Prakriti is already assessed as <strong>{patient.prakriti}</strong>. Questionnaire is hidden for subsequent sessions.
-                            </div>
-                            <button
-                                onClick={() => setShowReassessment(true)}
-                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100"
-                            >
-                                Reassess Prakriti
-                            </button>
-                            <VIkritiDropdown value={vikriti} onChange={handleVikritiChange} saving={savingVikriti} />
+                    <div className="md:col-span-2 md:h-full bg-white rounded-xl shadow-sm border border-gray-200 flex flex-col">
+                        <div className="p-6 pb-0">
+                            <WizardStepper current={wizardStep} />
                         </div>
-                    ) : questionnaireLoading ? (
-                        <div className="text-gray-600">Loading questionnaire...</div>
-                    ) : (
-                        <PrakritiQuestionnaire
-                            questions={questions}
-                            answers={answers}
-                            onAnswerChange={(questionId, optionValue) => {
-                                setAnswers((prev) => ({ ...prev, [questionId]: optionValue }));
-                            }}
-                            onSubmit={handlePredictPrakriti}
-                            loading={predicting}
-                        />
-                    )}
-
-                    {prediction && (
-                        <div className="mt-4 space-y-2 rounded-lg bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-900">
-                            <div>
-                                Predicted Prakriti: <strong>{prediction.predicted_prakriti}</strong> (confidence {Math.round(prediction.confidence_score * 100)}%)
-                            </div>
-                            {prediction.is_dual_constitution && prediction.combined_prakriti && (
-                                <div className="rounded bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-2">
-                                    Dual Constitution: <strong>{prediction.combined_prakriti}</strong>
-                                    {prediction.secondary_prakriti && (
-                                        <span className="ml-1 text-xs opacity-75">(secondary: {prediction.secondary_prakriti})</span>
-                                    )}
-                                </div>
-                            )}
-                            <div>
-                                Rule Score Profile: <strong>{prediction.score_profile}</strong> (Vata {scores.Vata_score}, Pitta {scores.Pitta_score}, Kapha {scores.Kapha_score})
-                            </div>
-
-                            {/* Source-aware decision banner */}
-                            {prediction.decision_source === "rule_engine_dominant" && !prediction.ensemble_warning && (
-                                <div className="rounded bg-green-100 border border-green-300 text-green-800 px-3 py-2">
-                                    Rule engine indicates <strong>{prediction.predicted_prakriti}</strong> with strong dominance ({Math.round((prediction.rule_dominance ?? 0) * 100)}%). This is the clinical assessment.
-                                </div>
-                            )}
-                            {prediction.decision_source === "rule_engine_dominant" && prediction.ensemble_warning && (
-                                <div className="rounded bg-amber-100 border border-amber-300 text-amber-900 px-3 py-2">
-                                    <span className="font-semibold">Clinical rules overrode ML.</span> {prediction.ensemble_warning}
-                                </div>
-                            )}
-                            {prediction.decision_source === "ml_ambiguous_rules" && prediction.ensemble_warning && (
-                                <div className="rounded bg-blue-50 border border-blue-200 text-blue-800 px-3 py-2">
-                                    {prediction.ensemble_warning}
-                                </div>
-                            )}
-                            {prediction.decision_source === "ml_only" && (
-                                <div className="rounded bg-gray-100 border border-gray-200 text-gray-700 px-3 py-2">
-                                    No rule scores available — ML prediction only.
-                                </div>
-                            )}
-                            {/* Legacy fallback for responses without decision_source */}
-                            {!prediction.decision_source && prediction.ensemble_warning && (
-                                <div className="rounded bg-amber-100 border border-amber-200 text-amber-800 px-3 py-2">
-                                    {prediction.ensemble_warning}
-                                </div>
-                            )}
-                            <VIkritiDropdown value={vikriti} onChange={handleVikritiChange} saving={savingVikriti} />
+                        <div className="flex-1 overflow-y-auto px-6 pb-4">
+                            {renderWizardStep()}
                         </div>
-                    )}
-
-                    <div className="mt-4">
-                        <button onClick={handleSaveClinicalProfile} disabled={saving} className="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-60">
-                            {saving ? "Saving..." : "Save Prakriti to Patient"}
-                        </button>
+                        <div className="border-t border-gray-200 bg-gray-50 px-6 py-3 rounded-b-xl">
+                            {renderWizardNav()}
+                        </div>
                     </div>
-                </div>
                 )}
             </div>
 
