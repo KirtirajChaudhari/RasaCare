@@ -13,6 +13,7 @@ from app.schemas.token import Token
 from app.schemas.user import UserCreate, User
 from app.models.user import User as UserModel, UserRole
 from app.models.patient import Patient
+from app.models.doctor_profile import DoctorProfile
 from app.database import get_db
 
 router = APIRouter()
@@ -46,7 +47,12 @@ def login_access_token(
     if user.role == UserRole.PATIENT:
         patient = db.query(Patient).filter(Patient.user_id == user.id).first()
         patient_code = patient.patient_code if patient else None
-    
+
+    profile_needs_update = None
+    if user.role == UserRole.DOCTOR:
+        dp = db.query(DoctorProfile).filter(DoctorProfile.user_id == user.id).first()
+        profile_needs_update = dp is None or not dp.profile_complete
+
     access_token_expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     claims = {"role": user.role.value, "email": user.email}
     if patient_code:
@@ -59,6 +65,7 @@ def login_access_token(
         "user_id": user.id,
         "role": user.role,
         "patient_code": patient_code,
+        "profile_needs_update": profile_needs_update,
     }
 
 
@@ -109,6 +116,11 @@ def login_with_supabase(
         patient = db.query(Patient).filter(Patient.user_id == user.id).first()
         patient_code = patient.patient_code if patient else None
 
+    profile_needs_update = None
+    if user.role == UserRole.DOCTOR:
+        dp = db.query(DoctorProfile).filter(DoctorProfile.user_id == user.id).first()
+        profile_needs_update = dp is None or not dp.profile_complete
+
     access_token_expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     token_claims = {"role": user.role.value, "email": user.email}
     if patient_code:
@@ -124,4 +136,5 @@ def login_with_supabase(
         "user_id": user.id,
         "role": user.role,
         "patient_code": patient_code,
+        "profile_needs_update": profile_needs_update,
     }

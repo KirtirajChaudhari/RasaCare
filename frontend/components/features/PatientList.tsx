@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import Link from "next/link";
-import { Search, Plus, UserRound, ClipboardList, Info } from "lucide-react";
+import { Search, Plus, UserRound, ClipboardList, Info, AlertTriangle } from "lucide-react";
 import { CreatePatientModal } from "@/components/features/CreatePatientModal";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 import { useAuth } from "@/contexts/AuthContext";
@@ -18,7 +18,14 @@ export function PatientList({ mode = "default" }: PatientListProps) {
     const [search, setSearch] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+    const [profileIncomplete, setProfileIncomplete] = useState(false);
     const { role, loading: authLoading, hasBackendToken } = useAuth();
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            setProfileIncomplete(!!window.localStorage.getItem("rcDoctorProfileIncomplete"));
+        }
+    }, []);
 
     useEffect(() => {
         if (authLoading || !hasBackendToken) return;
@@ -89,6 +96,20 @@ export function PatientList({ mode = "default" }: PatientListProps) {
 
     return (
         <div className="space-y-6">
+            {profileIncomplete && mode === "default" && (
+                <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                    <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-600" />
+                    <span className="flex-1">
+                        <strong>Your profile is incomplete.</strong> Add your medical qualifications to enable complete clinical PDF generation.
+                    </span>
+                    <Link
+                        href="/doctor/profile"
+                        className="shrink-0 rounded-lg bg-amber-600 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700"
+                    >
+                        Complete Profile →
+                    </Link>
+                </div>
+            )}
             <div className="flex justify-between items-center">
                 <h1 className="text-2xl font-bold text-gray-900">
                     {mode === "select-diet" ? "Select Patient for Diet" : "Patients"}

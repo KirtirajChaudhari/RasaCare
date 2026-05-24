@@ -2,7 +2,7 @@ from typing import Any
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Body
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 from app.api import deps
 from app.models.user import User, UserRole
 from app.models.patient import Patient
@@ -515,14 +515,44 @@ def generate_pdf(
             .filter(DoctorProfile.user_id == current_user.id)
             .first()
         )
-        doctor_info = {"name": doctor_profile.name} if doctor_profile else {}
+        doctor_info: dict = {}
+        if doctor_profile:
+            doctor_info = {
+                "name": doctor_profile.name,
+                "ug_degree": doctor_profile.ug_degree,
+                "pg_degree": doctor_profile.pg_degree,
+                "pg_specialisation": doctor_profile.pg_specialisation,
+                "registration_number": doctor_profile.registration_number,
+                "state_of_registration": doctor_profile.state_of_registration,
+                "clinic_name": doctor_profile.clinic_name,
+            }
 
         patient_id = str(diet_plan.get("patient_id") or "")
         prescription_id = str(uuid.uuid4())
 
+        patient_info: dict = {}
+        if patient_id:
+            patient = db.query(Patient).filter(Patient.id == patient_id).first()
+            if patient:
+                age = "—"
+                if patient.dob:
+                    today = date.today()
+                    age = str(
+                        today.year - patient.dob.year
+                        - ((today.month, today.day) < (patient.dob.month, patient.dob.day))
+                    )
+                conditions = ", ".join(patient.medical_conditions or []) or "—"
+                patient_info = {
+                    "patient_code": patient.patient_code or "—",
+                    "age": age,
+                    "conditions": conditions,
+                    "vikriti": getattr(patient, "vikriti", None) or "—",
+                }
+
         pdf_bytes = pdf_service.generate_diet_pdf(
             diet_plan,
             doctor_info=doctor_info,
+            patient_info=patient_info,
             patient_id=patient_id,
             prescription_id=prescription_id,
         )
