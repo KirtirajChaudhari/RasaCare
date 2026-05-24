@@ -7,6 +7,7 @@ from app.api import deps
 from app.models.user import User, UserRole
 from app.models.patient import Patient
 from app.models.diet_plan import DietPlan, DietPlanVersion, DietPlanStatus, DietJob, DietJobStatus
+from app.models.doctor_profile import DoctorProfile
 from app.database import get_db, SessionLocal
 from app.services.diet import DietGenerator
 from app.services.pdf_service import PdfService
@@ -498,26 +499,40 @@ def compare_diet_plan_versions(
 @router.post("/utils/generate-pdf", response_model=Any)
 def generate_pdf(
     *,
+    db: Session = Depends(get_db),
     diet_plan: dict = Body(...),
     current_user: User = Depends(deps.get_current_active_user),
 ) -> Any:
     """
-    Generate a PDF from a diet plan object and upload it to Supabase Storage.
-    Returns the public URL of the generated PDF.
+    Generate a clinical PDF from a diet plan and upload it to Supabase Storage.
+    Returns a signed URL valid for 1 hour.
     """
     pdf_service = PdfService()
     try:
-        # Generate PDF bytes
-        pdf_bytes = pdf_service.generate_diet_pdf(diet_plan)
-        
-        # Create a unique filename
-        filename = f"diet_plan_{uuid.uuid4()}.pdf"
-        
-        # Upload
-        url = pdf_service.upload_pdf(pdf_bytes, filename)
-        
-        return {"url": url}
+        # Fetch the prescribing doctor's profile for the PDF header
+        doctor_profile = (
+            db.query(DoctorProfile)
+            .filter(DoctorProfile.user_id == current_user.id)
+            .first()
+        )
+        doctor_info = {"name": doctor_profile.name} if doctor_profile else {}
+
+        patient_id = str(diet_plan.get("patient_id") or "")
+        prescription_id = str(uuid.uuid4())
+
+        pdf_bytes = pdf_service.generate_diet_pdf(
+            diet_plan,
+            doctor_info=doctor_info,
+            patient_id=patient_id,
+            prescription_id=prescription_id,
+        )
+
+        path = f"diet-pdfs/{patient_id or 'unknown'}/{prescription_id}.pdf"
+        signed_url, expires_in = pdf_service.upload_pdf(pdf_bytes, path)
+
+        return {"pdf_url": signed_url, "url": signed_url, "expires_in": expires_in}
     except Exception as e:
+        logger.exception("PDF generation failed")
         raise HTTPException(status_code=500, detail=f"PDF generation failed: {str(e)}")
 
 
