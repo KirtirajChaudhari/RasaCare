@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
     ArrowLeft, RefreshCw, Save, CheckCircle, FileText, AlertTriangle, Info,
     Flame, Droplets, Leaf, Zap, ChevronDown, ChevronUp, Activity, Apple,
-    UtensilsCrossed, Moon, Sun, Sunrise, Shield, Heart, Scale, BarChart3
+    UtensilsCrossed, Moon, Sun, Sunrise, Shield, Heart, Scale, BarChart3,
+    Search, Plus, X
 } from "lucide-react";
 import Link from "next/link";
 import { api, Food } from "@/lib/api";
@@ -96,8 +97,9 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const [foods, setFoods] = useState<Food[]>([]);
     const [foodsLoading, setFoodsLoading] = useState(false);
     const [foodsError, setFoodsError] = useState<string | null>(null);
-    const [foodSelections, setFoodSelections] = useState<Record<number, string>>({});
-    const foodsDatalistId = "diet-foods-list";
+    const [foodSearchQuery, setFoodSearchQuery] = useState<Record<number, string>>({});
+    const [showFoodDropdown, setShowFoodDropdown] = useState<Record<number, boolean>>({});
+    const dropdownRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
     // Confirmation states
     const [reviewed, setReviewed] = useState(false);
@@ -260,9 +262,16 @@ export function DietGenerator({ patientId }: { patientId: string }) {
         }
         try {
             const response = await api.generateDietPDF(generatedDiet._original) as any;
-            if (response.url) {
-                window.open(response.url, "_blank");
-                setPdfUrl(response.url);
+            const url = response.pdf_url || response.url;
+            if (url) {
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "diet-prescription.pdf";
+                a.rel = "noopener noreferrer";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setPdfUrl(url);
             }
         } catch (error) {
             console.error(error);
@@ -312,28 +321,69 @@ export function DietGenerator({ patientId }: { patientId: string }) {
         setGeneratedDiet({ ...generatedDiet, meals: nextMeals });
     };
 
-    const updateFoodSelection = (mealIndex: number, value: string) => {
-        setFoodSelections((prev) => ({ ...prev, [mealIndex]: value }));
-    };
-
-    const addMealItem = (mealIndex: number) => {
+    const addMealItem = (mealIndex: number, foodName?: string) => {
         if (!generatedDiet) return;
-        const candidate = (foodSelections[mealIndex] ?? "").trim() || (foods[0]?.name ?? "");
+        const candidate = (foodName ?? (foodSearchQuery[mealIndex] ?? "")).trim();
         if (!candidate) return;
         const nextMeals = [...generatedDiet.meals];
         nextMeals[mealIndex] = { ...nextMeals[mealIndex] };
         nextMeals[mealIndex].items = [...nextMeals[mealIndex].items, candidate];
+        // Track extra item calories if food data is available
+        const foodData = foods.find((f) => f.name.toLowerCase() === candidate.toLowerCase());
+        if (foodData && nextMeals[mealIndex].extraItems === undefined) {
+            nextMeals[mealIndex].extraItems = [];
+        }
+        if (foodData) {
+            nextMeals[mealIndex].extraItems = [
+                ...(nextMeals[mealIndex].extraItems || []),
+                { name: candidate, calories: foodData.calories ?? 0, protein: foodData.protein ?? 0, carbs: foodData.carbs ?? 0, fats: foodData.fats ?? 0 },
+            ];
+        }
         setGeneratedDiet({ ...generatedDiet, meals: nextMeals });
-        setFoodSelections((prev) => ({ ...prev, [mealIndex]: "" }));
+        setFoodSearchQuery((prev) => ({ ...prev, [mealIndex]: "" }));
+        setShowFoodDropdown((prev) => ({ ...prev, [mealIndex]: false }));
     };
 
     const removeMealItem = (mealIndex: number, itemIndex: number) => {
         if (!generatedDiet) return;
         const nextMeals = [...generatedDiet.meals];
         nextMeals[mealIndex] = { ...nextMeals[mealIndex] };
-        nextMeals[mealIndex].items = nextMeals[mealIndex].items.filter((_: string, idx: number) => idx !== itemIndex);
+        const meal = nextMeals[mealIndex];
+        const scoreCount = meal.itemScores?.length ?? 0;
+        if (itemIndex < scoreCount) {
+            // Removing a generated item — strip it from both items and itemScores
+            meal.itemScores = meal.itemScores.filter((_: any, idx: number) => idx !== itemIndex);
+        } else {
+            // Removing a manually added item — strip from extraItems
+            const extraIdx = itemIndex - scoreCount;
+            if (meal.extraItems) {
+                meal.extraItems = meal.extraItems.filter((_: any, idx: number) => idx !== extraIdx);
+            }
+        }
+        meal.items = meal.items.filter((_: string, idx: number) => idx !== itemIndex);
         setGeneratedDiet({ ...generatedDiet, meals: nextMeals });
     };
+
+    const getFoodSearchResults = (mealIndex: number): Food[] => {
+        const q = (foodSearchQuery[mealIndex] ?? "").trim().toLowerCase();
+        if (!q) return foods.slice(0, 20);
+        return foods.filter((f) => f.name.toLowerCase().includes(q)).slice(0, 20);
+    };
+
+    // Close dropdowns when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            const target = e.target as Node;
+            const anyOpen = Object.keys(showFoodDropdown).some((k) => showFoodDropdown[Number(k)]);
+            if (!anyOpen) return;
+            const inside = Object.values(dropdownRefs.current).some(
+                (ref) => ref && ref.contains(target)
+            );
+            if (!inside) setShowFoodDropdown({});
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, [showFoodDropdown]);
 
     if (!mounted) {
         return <div className="p-6">Loading...</div>;
@@ -346,11 +396,6 @@ export function DietGenerator({ patientId }: { patientId: string }) {
 
     return (
         <div className="space-y-6">
-            <datalist id={foodsDatalistId}>
-                {foods.map((f) => (
-                    <option key={f.id} value={f.name} />
-                ))}
-            </datalist>
 
             <Link href={`/doctor/patient/${patientId}`} className="flex items-center text-gray-500 hover:text-green-600">
                 <ArrowLeft size={20} className="mr-2" />
@@ -808,26 +853,133 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                 ))
                                             )}
 
-                                            {/* Add new item */}
-                                            <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center pt-2 border-t border-gray-100">
-                                                <input
-                                                    list={foodsDatalistId}
-                                                    value={foodSelections[mealIdx] ?? ""}
-                                                    onChange={(e) => updateFoodSelection(mealIdx, e.target.value)}
-                                                    placeholder="Add food from database..."
-                                                    className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm bg-gray-50 focus:bg-white focus:border-green-300 transition"
-                                                />
-                                                <button
-                                                    type="button"
-                                                    onClick={() => addMealItem(mealIdx)}
-                                                    className="px-3 py-1.5 text-xs font-medium border border-green-200 text-green-700 bg-green-50 rounded-lg hover:bg-green-100 transition"
-                                                    disabled={foodsLoading || foods.length === 0}
+                                            {/* Manually added items (beyond itemScores range) */}
+                                            {meal.itemScores?.length > 0 &&
+                                                meal.items.slice(meal.itemScores.length).map((item: string, relIdx: number) => {
+                                                    const absIdx = meal.itemScores.length + relIdx;
+                                                    const extra = meal.extraItems?.[relIdx];
+                                                    return (
+                                                        <div key={`extra-${absIdx}`} className="border border-dashed border-green-200 rounded-lg p-3 flex items-center gap-3 bg-green-50/40">
+                                                            <div className="flex-1 min-w-0">
+                                                                <input
+                                                                    value={item}
+                                                                    onChange={(e) => updateMealItem(mealIdx, absIdx, e.target.value)}
+                                                                    className="font-medium text-gray-800 text-sm bg-transparent border-b border-transparent hover:border-gray-300 focus:border-green-500 focus:outline-none w-full"
+                                                                />
+                                                                {extra && (
+                                                                    <div className="flex gap-3 text-xs text-gray-500 mt-1">
+                                                                        <span className="flex items-center gap-1"><Flame size={11} />{Math.round(extra.calories)} kcal/100g</span>
+                                                                        <span>P: {extra.protein.toFixed(1)}g</span>
+                                                                        <span>C: {extra.carbs.toFixed(1)}g</span>
+                                                                        <span>F: {extra.fats.toFixed(1)}g</span>
+                                                                    </div>
+                                                                )}
+                                                            </div>
+                                                            <span className="text-[10px] font-medium text-green-700 bg-green-100 px-1.5 py-0.5 rounded">Added</span>
+                                                            <button type="button" onClick={() => removeMealItem(mealIdx, absIdx)} className="p-1 text-gray-400 hover:text-red-500 rounded" title="Remove">
+                                                                <X size={14} />
+                                                            </button>
+                                                        </div>
+                                                    );
+                                                })
+                                            }
+
+                                            {/* Updated meal totals */}
+                                            {(() => {
+                                                const baseCal = meal.effectiveCalories || meal.calories || 0;
+                                                const extraCal = (meal.extraItems || []).reduce((s: number, e: any) => s + (e.calories || 0), 0);
+                                                const removedCal = (meal.itemScores?.length != null && meal._originalItemScores?.length != null)
+                                                    ? 0 : 0;
+                                                const total = baseCal + extraCal;
+                                                if (!(meal.extraItems?.length > 0)) return null;
+                                                return (
+                                                    <div className="text-xs text-gray-500 bg-gray-50 rounded px-3 py-1.5 flex gap-4">
+                                                        <span className="font-semibold text-gray-700">Updated meal total:</span>
+                                                        <span className="flex items-center gap-1"><Flame size={11} />{Math.round(total)} kcal</span>
+                                                    </div>
+                                                );
+                                            })()}
+
+                                            {/* Food search + Add item */}
+                                            <div className="pt-2 border-t border-gray-100">
+                                                <div
+                                                    className="relative"
+                                                    ref={(el) => { dropdownRefs.current[mealIdx] = el; }}
                                                 >
-                                                    + Add Item
-                                                </button>
+                                                    <div className="flex gap-2">
+                                                        <div className="relative flex-1">
+                                                            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                                                            <input
+                                                                value={foodSearchQuery[mealIdx] ?? ""}
+                                                                onChange={(e) => {
+                                                                    setFoodSearchQuery((prev) => ({ ...prev, [mealIdx]: e.target.value }));
+                                                                    setShowFoodDropdown((prev) => ({ ...prev, [mealIdx]: true }));
+                                                                }}
+                                                                onFocus={() => setShowFoodDropdown((prev) => ({ ...prev, [mealIdx]: true }))}
+                                                                placeholder={foodsLoading ? "Loading foods…" : "Search food to add…"}
+                                                                className="w-full pl-8 pr-3 py-1.5 border border-gray-200 rounded-lg text-sm bg-gray-50 focus:bg-white focus:border-green-300 focus:outline-none transition"
+                                                                disabled={foodsLoading || foods.length === 0}
+                                                            />
+                                                        </div>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => addMealItem(mealIdx)}
+                                                            className="px-3 py-1.5 text-xs font-medium border border-green-200 text-green-700 bg-green-50 rounded-lg hover:bg-green-100 transition flex items-center gap-1"
+                                                            disabled={foodsLoading || !foodSearchQuery[mealIdx]?.trim()}
+                                                        >
+                                                            <Plus size={13} /> Add
+                                                        </button>
+                                                    </div>
+
+                                                    {/* Dropdown */}
+                                                    {showFoodDropdown[mealIdx] && foods.length > 0 && (
+                                                        <div className="absolute z-20 left-0 right-12 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden max-h-56 overflow-y-auto">
+                                                            {getFoodSearchResults(mealIdx).length === 0 ? (
+                                                                <div className="px-3 py-2 text-xs text-gray-400">No matches</div>
+                                                            ) : (
+                                                                getFoodSearchResults(mealIdx).map((food) => {
+                                                                    const doshaEntries = Object.entries(food.dosha_effect || {}).slice(0, 2);
+                                                                    return (
+                                                                        <button
+                                                                            key={food.id}
+                                                                            type="button"
+                                                                            className="w-full text-left px-3 py-2 hover:bg-green-50 flex items-start gap-3 border-b border-gray-50 last:border-0"
+                                                                            onMouseDown={(e) => {
+                                                                                e.preventDefault();
+                                                                                addMealItem(mealIdx, food.name);
+                                                                            }}
+                                                                        >
+                                                                            <div className="flex-1 min-w-0">
+                                                                                <div className="text-sm font-medium text-gray-800 truncate">{food.name}</div>
+                                                                                <div className="flex gap-2 text-xs text-gray-500 mt-0.5">
+                                                                                    {food.calories != null && (
+                                                                                        <span className="flex items-center gap-0.5"><Flame size={10} />{food.calories} kcal/100g</span>
+                                                                                    )}
+                                                                                    {food.category && <span className="text-gray-400">{food.category}</span>}
+                                                                                </div>
+                                                                            </div>
+                                                                            <div className="flex gap-1 flex-wrap justify-end shrink-0">
+                                                                                {doshaEntries.map(([dosha, effect]) => (
+                                                                                    <span key={dosha} className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
+                                                                                        String(effect).toLowerCase().includes("decrease") || String(effect).toLowerCase().includes("pacif")
+                                                                                            ? "bg-green-100 text-green-700"
+                                                                                            : String(effect).toLowerCase().includes("increase") || String(effect).toLowerCase().includes("aggrav")
+                                                                                            ? "bg-red-100 text-red-700"
+                                                                                            : "bg-gray-100 text-gray-600"
+                                                                                    }`}>
+                                                                                        {dosha}: {String(effect)}
+                                                                                    </span>
+                                                                                ))}
+                                                                            </div>
+                                                                        </button>
+                                                                    );
+                                                                })
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                {foodsError && <div className="text-xs text-red-600 mt-1">{foodsError}</div>}
                                             </div>
-                                            {foodsError && <div className="text-xs text-red-600">{foodsError}</div>}
-                                            {foodsLoading && <div className="text-xs text-gray-500">Loading foods dataset…</div>}
                                         </div>
                                     </div>
                                 );
