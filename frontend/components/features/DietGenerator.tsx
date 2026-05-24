@@ -58,7 +58,7 @@ function MacroRing({ label, value, unit, color }: { label: string; value: number
     return (
         <div className="flex flex-col items-center">
             <div className={`w-14 h-14 rounded-full border-4 ${color} flex items-center justify-center`}>
-                <span className="text-sm font-bold">{Math.round(value)}</span>
+                <span className="text-sm font-bold text-gray-900">{Math.round(value)}</span>
             </div>
             <span className="text-xs text-gray-500 mt-1">{label}</span>
             <span className="text-[10px] text-gray-400">{unit}</span>
@@ -325,24 +325,38 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     };
 
     const addMealItem = (mealIndex: number, foodName?: string) => {
-        if (!generatedDiet) return;
         const candidate = (foodName ?? (foodSearchQuery[mealIndex] ?? "")).trim();
         if (!candidate) return;
-        const nextMeals = [...generatedDiet.meals];
-        nextMeals[mealIndex] = { ...nextMeals[mealIndex] };
-        nextMeals[mealIndex].items = [...nextMeals[mealIndex].items, candidate];
-        // Track extra item calories if food data is available
         const foodData = foods.find((f) => f.name.toLowerCase() === candidate.toLowerCase());
-        if (foodData && nextMeals[mealIndex].extraItems === undefined) {
-            nextMeals[mealIndex].extraItems = [];
-        }
-        if (foodData) {
-            nextMeals[mealIndex].extraItems = [
-                ...(nextMeals[mealIndex].extraItems || []),
-                { name: candidate, calories: foodData.calories ?? 0, protein: foodData.protein ?? 0, carbs: foodData.carbs ?? 0, fats: foodData.fats ?? 0 },
-            ];
-        }
-        setGeneratedDiet({ ...generatedDiet, meals: nextMeals });
+        const extraEntry = foodData
+            ? {
+                  name: candidate,
+                  // calories is stored as kcal/100g; default serving = 100g
+                  calories: ((foodData.calories ?? 0) * 100) / 100,
+                  protein:  ((foodData.protein  ?? 0) * 100) / 100,
+                  carbs:    ((foodData.carbs    ?? 0) * 100) / 100,
+                  fats:     ((foodData.fats     ?? 0) * 100) / 100,
+                  fiber:    ((foodData.fiber    ?? 0) * 100) / 100,
+              }
+            : null;
+
+        setGeneratedDiet((prev) => {
+            if (!prev) return prev;
+            return {
+                ...prev,
+                meals: prev.meals.map((meal: any, i: number) =>
+                    i !== mealIndex
+                        ? meal
+                        : {
+                              ...meal,
+                              items: [...meal.items, candidate],
+                              extraItems: extraEntry
+                                  ? [...(meal.extraItems || []), extraEntry]
+                                  : (meal.extraItems || []),
+                          }
+                ),
+            };
+        });
         setFoodSearchQuery((prev) => ({ ...prev, [mealIndex]: "" }));
         setShowFoodDropdown((prev) => ({ ...prev, [mealIndex]: false }));
     };
@@ -423,23 +437,46 @@ export function DietGenerator({ patientId }: { patientId: string }) {
 
     const liveNutrition = useMemo(() => {
         if (!generatedDiet) return null;
-        let cal = 0, protein = 0, carbs = 0, fats = 0, fiber = 0;
+        const nsBase = generatedDiet.nutritionalSummary || {};
+
+        // Sum scored items' effective_calories (populated when scores have nutrient data)
+        let scoredCal = 0, scoredProtein = 0, scoredCarbs = 0, scoredFats = 0, scoredFiber = 0;
+        let hasScoreData = false;
         for (const meal of generatedDiet.meals) {
             for (const score of meal.itemScores || []) {
-                cal     += score.effective_calories            || 0;
-                protein += score.effective_macros?.protein     || 0;
-                carbs   += score.effective_macros?.carbs       || 0;
-                fats    += score.effective_macros?.fats        || 0;
-                fiber   += score.effective_macros?.fiber       || 0;
-            }
-            for (const extra of meal.extraItems || []) {
-                cal     += extra.calories || 0;
-                protein += extra.protein  || 0;
-                carbs   += extra.carbs    || 0;
-                fats    += extra.fats     || 0;
+                if ((score.effective_calories ?? 0) > 0) hasScoreData = true;
+                scoredCal     += score.effective_calories            || 0;
+                scoredProtein += score.effective_macros?.protein     || 0;
+                scoredCarbs   += score.effective_macros?.carbs       || 0;
+                scoredFats    += score.effective_macros?.fats        || 0;
+                scoredFiber   += score.effective_macros?.fiber       || 0;
             }
         }
-        return { calories: cal, protein, carbs, fats, fiber };
+        // Use backend-computed ns totals as base when itemScores lack effective_calories
+        const baseCal     = hasScoreData ? scoredCal     : (nsBase.total_daily_calories    || 0);
+        const baseProtein = hasScoreData ? scoredProtein : (nsBase.total_macros?.protein   || 0);
+        const baseCarbs   = hasScoreData ? scoredCarbs   : (nsBase.total_macros?.carbs     || 0);
+        const baseFats    = hasScoreData ? scoredFats    : (nsBase.total_macros?.fats      || 0);
+        const baseFiber   = hasScoreData ? scoredFiber   : (nsBase.total_macros?.fiber     || 0);
+
+        // Add manually appended extra items
+        let extraCal = 0, extraProtein = 0, extraCarbs = 0, extraFats = 0, extraFiber = 0;
+        for (const meal of generatedDiet.meals) {
+            for (const extra of meal.extraItems || []) {
+                extraCal     += extra.calories || 0;
+                extraProtein += extra.protein  || 0;
+                extraCarbs   += extra.carbs    || 0;
+                extraFats    += extra.fats     || 0;
+                extraFiber   += extra.fiber    || 0;
+            }
+        }
+        return {
+            calories: baseCal + extraCal,
+            protein:  baseProtein + extraProtein,
+            carbs:    baseCarbs   + extraCarbs,
+            fats:     baseFats    + extraFats,
+            fiber:    baseFiber   + extraFiber,
+        };
     }, [generatedDiet]);
 
     const liveConfidence = useMemo(() => {
@@ -466,23 +503,26 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const ws = aa.warning_summary || {};
 
     return (
-        <div className="space-y-6">
+        <div className="-m-8 flex flex-col" style={{ height: "100vh" }}>
 
-            <Link href={`/doctor/patient/${patientId}`} className="flex items-center text-gray-500 hover:text-green-600">
-                <ArrowLeft size={20} className="mr-2" />
-                Back to Patient
-            </Link>
-
-            <div className="flex justify-between items-center">
-                <div>
-                    <h1 className="text-2xl font-bold text-gray-900">RasaCare Clinical Diet Planner</h1>
-                    <p className="text-sm text-gray-500">Ayurveda-focused practice management and nutrient analysis workflow</p>
+            {/* ── Static header ── */}
+            <div className="flex-shrink-0 px-8 py-4 bg-white border-b border-gray-200 shadow-sm">
+                <Link href={`/doctor/patient/${patientId}`} className="flex items-center text-gray-500 hover:text-green-600 mb-2">
+                    <ArrowLeft size={20} className="mr-2" />
+                    Back to Patient
+                </Link>
+                <div className="flex justify-between items-center">
+                    <div>
+                        <h1 className="text-2xl font-bold text-gray-900">RasaCare Clinical Diet Planner</h1>
+                        <p className="text-sm text-gray-500">Ayurveda-focused practice management and nutrient analysis workflow</p>
+                    </div>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Clinical Inputs */}
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-4 h-fit lg:sticky lg:top-6">
+            {/* ── Dual-scroll body ── */}
+            <div className="flex flex-1 min-h-0 overflow-hidden">
+                {/* Clinical panel — independent scroll */}
+                <div className="w-80 flex-shrink-0 overflow-y-auto border-r border-gray-200 bg-white p-6 space-y-4">
                     <h2 className="font-semibold text-lg text-gray-900">Clinical Inputs</h2>
                     <div className="rounded-lg border border-gray-200 p-3 bg-gray-50">
                         <div className="text-xs uppercase tracking-wide text-gray-500">Stored Prakriti (Source of Truth)</div>
@@ -570,13 +610,13 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                             )}
 
                             {/* Nutritional Summary */}
-                            {ns.total_daily_calories != null && (
+                            {(liveNutrition !== null || ns.total_daily_calories != null) && (
                                 <div className="space-y-3">
                                     <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-1">
                                         <Zap size={14} /> Daily Nutrition
                                     </div>
                                     <div className="text-center">
-                                        <div className="text-3xl font-bold text-gray-900">{Math.round(liveNutrition?.calories ?? ns.total_daily_calories)}</div>
+                                        <div className="text-3xl font-bold text-gray-900">{Math.round(liveNutrition?.calories || ns.total_daily_calories || 0)}</div>
                                         <div className="text-xs text-gray-500">Total kcal</div>
                                     </div>
                                     <div className="flex justify-around">
@@ -614,8 +654,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                     )}
                 </div>
 
-                {/* ─── Generator Output ─── */}
-                <div className="lg:col-span-2 space-y-6">
+                {/* ─── Diet Plan — independent scroll ─── */}
+                <div className="flex-1 overflow-y-auto min-w-0 p-6 bg-gray-50 space-y-6">
                     {!generatedDiet ? (
                         <div className="bg-white p-12 rounded-xl shadow-sm border border-gray-200 text-center">
                             <UtensilsCrossed size={48} className="mx-auto text-gray-300 mb-4" />
@@ -831,29 +871,29 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                 <div className="border-t border-gray-100 bg-gray-50/50 px-3 py-2.5 space-y-2">
                                                                     <div className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">Score Decomposition</div>
                                                                     <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
-                                                                        <div className="flex justify-between">
+                                                                                        <div className="flex justify-between">
                                                                             <span className="text-gray-500">Base composite</span>
-                                                                            <span className="font-mono font-medium">{(score.base_composite_score ?? 0).toFixed(4)}</span>
+                                                                            <span className="font-mono font-medium text-gray-800">{(score.base_composite_score ?? 0).toFixed(4)}</span>
                                                                         </div>
                                                                         <div className="flex justify-between">
                                                                             <span className="text-gray-500">Template bonus</span>
-                                                                            <span className="font-mono font-medium">{(score.template_bonus ?? 0).toFixed(4)}</span>
+                                                                            <span className="font-mono font-medium text-gray-800">{(score.template_bonus ?? 0).toFixed(4)}</span>
                                                                         </div>
                                                                         <div className="flex justify-between">
                                                                             <span className="text-gray-500">KG score</span>
-                                                                            <span className="font-mono font-medium">{(score.kg_score ?? 0).toFixed(4)}</span>
+                                                                            <span className="font-mono font-medium text-gray-800">{(score.kg_score ?? 0).toFixed(4)}</span>
                                                                         </div>
                                                                         <div className="flex justify-between">
                                                                             <span className="text-gray-500">KG component</span>
-                                                                            <span className="font-mono font-medium">{(score.kg_component ?? 0).toFixed(4)}</span>
+                                                                            <span className="font-mono font-medium text-gray-800">{(score.kg_component ?? 0).toFixed(4)}</span>
                                                                         </div>
                                                                         <div className="flex justify-between">
                                                                             <span className="text-gray-500">Dosha rule</span>
-                                                                            <span className="font-mono font-medium">{score.dosha_rule_effect} ({(score.dosha_rule_score ?? 0).toFixed(2)})</span>
+                                                                            <span className="font-mono font-medium text-gray-800">{score.dosha_rule_effect} ({(score.dosha_rule_score ?? 0).toFixed(2)})</span>
                                                                         </div>
                                                                         <div className="flex justify-between">
                                                                             <span className="text-gray-500">Dosha component</span>
-                                                                            <span className="font-mono font-medium">{(score.dosha_rule_component ?? 0).toFixed(4)}</span>
+                                                                            <span className="font-mono font-medium text-gray-800">{(score.dosha_rule_component ?? 0).toFixed(4)}</span>
                                                                         </div>
                                                                         <div className="flex justify-between">
                                                                             <span className="text-gray-500">Taste-dosha (rasa)</span>
