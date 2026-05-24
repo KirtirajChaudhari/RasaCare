@@ -363,10 +363,40 @@ class ClinicalConstraintEngine:
     # Pathya/Apathya clinical filtering (912-rule Joshi knowledge base)
     # ------------------------------------------------------------------
 
+    # Medical code (MedicalHistory.condition_code) → Ayurvedic pathya rule code
+    _MEDICAL_TO_AYURVEDIC: Dict[str, str] = {
+        "T2DM":      "PRAMEHA",
+        "T1DM":      "PRAMEHA",
+        "DIABETES":  "PRAMEHA",
+        "HTN":       "RAKTACHAPA",
+        "HYPERTENSION": "RAKTACHAPA",
+        "RA":        "AMAVATA",
+        "AMAVATA":   "AMAVATA",
+        "GOUT":      "VATAVYADHI",
+        "ARTHRITIS": "VATAVYADHI",
+        "PCOS":      "ARTAVADOSHA",
+        "PCOD":      "ARTAVADOSHA",
+        "HYPOTHYROIDISM": "GALAGANDA",
+        "THYROID":   "GALAGANDA",
+        "IBS":       "GRAHANI",
+        "IBD":       "GRAHANI",
+        "CKD":       "MUTRAKRICCHA",
+        "CKD_3":     "MUTRAKRICCHA",
+        "CKD_4":     "MUTRAKRICCHA",
+        "CKD_5":     "MUTRAKRICCHA",
+        "OBESITY":   "STHAULYA",
+        "ANEMIA":    "PANDU",
+        "ASTHMA":    "TAMAKA_SHWASA",
+        "PSORIASIS": "KUSHTHA",
+        "ECZEMA":    "KUSHTHA",
+    }
+
     def get_patient_conditions(self, patient: Any) -> List[str]:
         """
         Returns active condition codes for this patient.
-        Always includes GENERAL + prakriti-based code + any codes in medical_conditions.
+        Always includes GENERAL + prakriti-based code.
+        Checks both patient.medical_conditions (Ayurvedic codes) and
+        patient.medical_histories (medical codes e.g. T2DM) mapped via _MEDICAL_TO_AYURVEDIC.
         """
         conditions: set = {"GENERAL"}
 
@@ -375,13 +405,46 @@ class ClinicalConstraintEngine:
             if prakriti_code in ("VATA", "PITTA", "KAPHA"):
                 conditions.add(prakriti_code)
 
+        # Ayurvedic codes stored directly on the patient (e.g. PRAMEHA)
         medical = getattr(patient, "medical_conditions", None) or []
         for cond in medical:
             cond_upper = cond.strip().upper()
             if cond_upper in self._rules:
                 conditions.add(cond_upper)
             else:
-                logger.warning("[ClinicalConstraintEngine] Unknown condition code: %s", cond_upper)
+                # Try mapping as medical code
+                mapped = self._MEDICAL_TO_AYURVEDIC.get(cond_upper)
+                if mapped and mapped in self._rules:
+                    conditions.add(mapped)
+                    logger.info(
+                        "[ClinicalConstraintEngine] Mapped medical_conditions code %s → %s",
+                        cond_upper, mapped,
+                    )
+                else:
+                    logger.warning("[ClinicalConstraintEngine] Unknown condition code: %s", cond_upper)
+
+        # Medical codes from the MedicalHistory relationship (e.g. T2DM, HTN, RA)
+        histories = getattr(patient, "medical_histories", None) or []
+        for history in histories:
+            code = getattr(history, "condition_code", None)
+            if not code:
+                continue
+            code_upper = code.strip().upper()
+            mapped = self._MEDICAL_TO_AYURVEDIC.get(code_upper)
+            if mapped and mapped in self._rules:
+                if mapped not in conditions:
+                    conditions.add(mapped)
+                    logger.info(
+                        "[ClinicalConstraintEngine] Mapped medical_history %s → %s",
+                        code_upper, mapped,
+                    )
+            elif code_upper in self._rules:
+                conditions.add(code_upper)
+            else:
+                logger.debug(
+                    "[ClinicalConstraintEngine] medical_history code %s has no pathya mapping",
+                    code_upper,
+                )
 
         logger.info(
             "[ClinicalConstraintEngine] Patient %s: active conditions = %s",

@@ -536,6 +536,63 @@ def generate_pdf(
         raise HTTPException(status_code=500, detail=f"PDF generation failed: {str(e)}")
 
 
+@router.post("/utils/debug/kg-score")
+def debug_kg_score(
+    *,
+    db: Session = Depends(get_db),
+    body: dict = Body(...),
+    current_user: User = Depends(deps.get_current_active_user),
+) -> Any:
+    """
+    Debug endpoint: show what conditions + pathya rules the CCE resolves for a patient.
+    Body: { "patient_id": "<uuid>" }
+    Returns active conditions, matched rule counts per condition, and sample pathya/apathya lists.
+    """
+    patient_id = body.get("patient_id")
+    if not patient_id:
+        raise HTTPException(status_code=400, detail="patient_id required")
+
+    patient = db.query(Patient).filter(Patient.id == patient_id).first()
+    if not patient:
+        raise HTTPException(status_code=404, detail="Patient not found")
+
+    try:
+        from app.services.recommendation.CLINICAL_CONSTRAINT_ENGINE import ClinicalConstraintEngine
+        from app.services.pathya_loader import load_rules, get_pathya_names, get_apathya_names
+
+        cce = ClinicalConstraintEngine(db_session=db)
+        all_rules = load_rules()
+        conditions = cce.get_patient_conditions(patient)
+
+        condition_details = {}
+        for code in conditions:
+            rules = all_rules.get(code, {})
+            condition_details[code] = {
+                "pathya_count":  len(rules.get("pathya", [])),
+                "apathya_count": len(rules.get("apathya", [])),
+                "sample_pathya":  get_pathya_names(code)[:10],
+                "sample_apathya": get_apathya_names(code)[:10],
+            }
+
+        medical_histories = [
+            {"condition_code": getattr(h, "condition_code", None)}
+            for h in (getattr(patient, "medical_histories", None) or [])
+        ]
+
+        return {
+            "patient_id": str(patient_id),
+            "prakriti": patient.prakriti,
+            "medical_conditions": getattr(patient, "medical_conditions", None) or [],
+            "medical_histories": medical_histories,
+            "active_conditions": sorted(conditions),
+            "total_rules_available": len(all_rules),
+            "condition_details": condition_details,
+        }
+    except Exception as exc:
+        logger.exception("debug_kg_score failed")
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
 @router.get("/prescriptions")
 def list_doctor_prescriptions(
     *,

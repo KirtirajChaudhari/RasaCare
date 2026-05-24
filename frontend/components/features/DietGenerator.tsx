@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { createPortal } from "react-dom";
 import {
     ArrowLeft, RefreshCw, Save, CheckCircle, FileText, AlertTriangle, Info,
     Flame, Droplets, Leaf, Zap, ChevronDown, ChevronUp, Activity, Apple,
@@ -99,7 +100,9 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const [foodsError, setFoodsError] = useState<string | null>(null);
     const [foodSearchQuery, setFoodSearchQuery] = useState<Record<number, string>>({});
     const [showFoodDropdown, setShowFoodDropdown] = useState<Record<number, boolean>>({});
-    const dropdownRefs = useRef<Record<number, HTMLDivElement | null>>({});
+    const [dropdownPos, setDropdownPos] = useState<Record<number, { top: number; left: number; width: number }>>({});
+    const inputRefs = useRef<Record<number, HTMLInputElement | null>>({});
+    const portalRef = useRef<HTMLDivElement | null>(null);
 
     // Confirmation states
     const [reviewed, setReviewed] = useState(false);
@@ -370,20 +373,88 @@ export function DietGenerator({ patientId }: { patientId: string }) {
         return foods.filter((f) => f.name.toLowerCase().includes(q)).slice(0, 20);
     };
 
+    const openDropdown = (mealIdx: number) => {
+        const input = inputRefs.current[mealIdx];
+        if (!input) return;
+        const rect = input.getBoundingClientRect();
+        setDropdownPos((prev) => ({ ...prev, [mealIdx]: { top: rect.bottom + 4, left: rect.left, width: rect.width } }));
+        setShowFoodDropdown((prev) => ({ ...prev, [mealIdx]: true }));
+    };
+
     // Close dropdowns when clicking outside
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
             const target = e.target as Node;
             const anyOpen = Object.keys(showFoodDropdown).some((k) => showFoodDropdown[Number(k)]);
             if (!anyOpen) return;
-            const inside = Object.values(dropdownRefs.current).some(
-                (ref) => ref && ref.contains(target)
-            );
-            if (!inside) setShowFoodDropdown({});
+            const insideInput = Object.values(inputRefs.current).some((ref) => ref && ref.contains(target));
+            const insidePortal = portalRef.current && portalRef.current.contains(target);
+            if (!insideInput && !insidePortal) setShowFoodDropdown({});
         };
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, [showFoodDropdown]);
+
+    // Update portal position on scroll / resize
+    useEffect(() => {
+        const update = () => {
+            const anyOpen = Object.keys(showFoodDropdown).some((k) => showFoodDropdown[Number(k)]);
+            if (!anyOpen) return;
+            setDropdownPos((prev) => {
+                const next = { ...prev };
+                Object.keys(showFoodDropdown).forEach((k) => {
+                    const idx = Number(k);
+                    if (!showFoodDropdown[idx]) return;
+                    const input = inputRefs.current[idx];
+                    if (!input) return;
+                    const rect = input.getBoundingClientRect();
+                    next[idx] = { top: rect.bottom + 4, left: rect.left, width: rect.width };
+                });
+                return next;
+            });
+        };
+        window.addEventListener("scroll", update, true);
+        window.addEventListener("resize", update);
+        return () => {
+            window.removeEventListener("scroll", update, true);
+            window.removeEventListener("resize", update);
+        };
+    }, [showFoodDropdown]);
+
+    const liveNutrition = useMemo(() => {
+        if (!generatedDiet) return null;
+        let cal = 0, protein = 0, carbs = 0, fats = 0, fiber = 0;
+        for (const meal of generatedDiet.meals) {
+            for (const score of meal.itemScores || []) {
+                cal     += score.effective_calories            || 0;
+                protein += score.effective_macros?.protein     || 0;
+                carbs   += score.effective_macros?.carbs       || 0;
+                fats    += score.effective_macros?.fats        || 0;
+                fiber   += score.effective_macros?.fiber       || 0;
+            }
+            for (const extra of meal.extraItems || []) {
+                cal     += extra.calories || 0;
+                protein += extra.protein  || 0;
+                carbs   += extra.carbs    || 0;
+                fats    += extra.fats     || 0;
+            }
+        }
+        return { calories: cal, protein, carbs, fats, fiber };
+    }, [generatedDiet]);
+
+    const liveConfidence = useMemo(() => {
+        if (!generatedDiet) return null;
+        const base = generatedDiet.dietConfidence ?? 0;
+        const origCount = generatedDiet._original?.meals
+            ? Object.values(generatedDiet._original.meals as Record<string, any>)
+                  .reduce((s: number, m: any) => s + (m?.item_scores?.length || 0), 0)
+            : 0;
+        if (!origCount) return base;
+        const currentScored = generatedDiet.meals.reduce(
+            (s: number, m: any) => s + (m.itemScores?.length || 0), 0
+        );
+        return Math.max(0, Math.min(base * (currentScored / origCount), 1));
+    }, [generatedDiet]);
 
     if (!mounted) {
         return <div className="p-6">Loading...</div>;
@@ -455,7 +526,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                         <div className="space-y-4 pt-4 border-t border-gray-100">
                             {/* Confidence */}
                             {generatedDiet.dietConfidence !== undefined && (
-                                <ConfidenceMeter score={generatedDiet.dietConfidence} level={generatedDiet.confidenceLevel || "n/a"} />
+                                <ConfidenceMeter score={liveConfidence ?? generatedDiet.dietConfidence} level={generatedDiet.confidenceLevel || "n/a"} />
                             )}
 
                             {/* Score breakdown */}
@@ -505,14 +576,14 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                         <Zap size={14} /> Daily Nutrition
                                     </div>
                                     <div className="text-center">
-                                        <div className="text-3xl font-bold text-gray-900">{Math.round(ns.total_daily_calories)}</div>
+                                        <div className="text-3xl font-bold text-gray-900">{Math.round(liveNutrition?.calories ?? ns.total_daily_calories)}</div>
                                         <div className="text-xs text-gray-500">Total kcal</div>
                                     </div>
                                     <div className="flex justify-around">
-                                        <MacroRing label="Protein" value={ns.total_macros?.protein || 0} unit="g" color="border-blue-400" />
-                                        <MacroRing label="Carbs" value={ns.total_macros?.carbs || 0} unit="g" color="border-amber-400" />
-                                        <MacroRing label="Fats" value={ns.total_macros?.fats || 0} unit="g" color="border-pink-400" />
-                                        <MacroRing label="Fiber" value={ns.total_macros?.fiber || 0} unit="g" color="border-green-400" />
+                                        <MacroRing label="Protein" value={liveNutrition?.protein ?? ns.total_macros?.protein ?? 0} unit="g" color="border-blue-400" />
+                                        <MacroRing label="Carbs"   value={liveNutrition?.carbs   ?? ns.total_macros?.carbs   ?? 0} unit="g" color="border-amber-400" />
+                                        <MacroRing label="Fats"    value={liveNutrition?.fats    ?? ns.total_macros?.fats    ?? 0} unit="g" color="border-pink-400" />
+                                        <MacroRing label="Fiber"   value={liveNutrition?.fiber   ?? ns.total_macros?.fiber   ?? 0} unit="g" color="border-green-400" />
                                     </div>
                                 </div>
                             )}
@@ -902,20 +973,18 @@ export function DietGenerator({ patientId }: { patientId: string }) {
 
                                             {/* Food search + Add item */}
                                             <div className="pt-2 border-t border-gray-100">
-                                                <div
-                                                    className="relative"
-                                                    ref={(el) => { dropdownRefs.current[mealIdx] = el; }}
-                                                >
+                                                <div className="relative">
                                                     <div className="flex gap-2">
                                                         <div className="relative flex-1">
                                                             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                                                             <input
+                                                                ref={(el) => { inputRefs.current[mealIdx] = el; }}
                                                                 value={foodSearchQuery[mealIdx] ?? ""}
                                                                 onChange={(e) => {
                                                                     setFoodSearchQuery((prev) => ({ ...prev, [mealIdx]: e.target.value }));
-                                                                    setShowFoodDropdown((prev) => ({ ...prev, [mealIdx]: true }));
+                                                                    openDropdown(mealIdx);
                                                                 }}
-                                                                onFocus={() => setShowFoodDropdown((prev) => ({ ...prev, [mealIdx]: true }))}
+                                                                onFocus={() => openDropdown(mealIdx)}
                                                                 placeholder={foodsLoading ? "Loading foods…" : "Search food to add…"}
                                                                 className="w-full pl-8 pr-3 py-1.5 border border-gray-200 rounded-lg text-sm bg-gray-50 focus:bg-white focus:border-green-300 focus:outline-none transition"
                                                                 disabled={foodsLoading || foods.length === 0}
@@ -931,9 +1000,19 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                         </button>
                                                     </div>
 
-                                                    {/* Dropdown */}
-                                                    {showFoodDropdown[mealIdx] && foods.length > 0 && (
-                                                        <div className="absolute z-20 left-0 right-12 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden max-h-56 overflow-y-auto">
+                                                    {/* Dropdown — rendered as a portal to escape overflow:hidden parents */}
+                                                    {mounted && showFoodDropdown[mealIdx] && foods.length > 0 && dropdownPos[mealIdx] && createPortal(
+                                                        <div
+                                                            ref={portalRef}
+                                                            style={{
+                                                                position: "fixed",
+                                                                top: dropdownPos[mealIdx].top,
+                                                                left: dropdownPos[mealIdx].left,
+                                                                width: dropdownPos[mealIdx].width,
+                                                                zIndex: 9999,
+                                                            }}
+                                                            className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden max-h-56 overflow-y-auto"
+                                                        >
                                                             {getFoodSearchResults(mealIdx).length === 0 ? (
                                                                 <div className="px-3 py-2 text-xs text-gray-400">No matches</div>
                                                             ) : (
@@ -975,7 +1054,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                     );
                                                                 })
                                                             )}
-                                                        </div>
+                                                        </div>,
+                                                        document.body
                                                     )}
                                                 </div>
                                                 {foodsError && <div className="text-xs text-red-600 mt-1">{foodsError}</div>}
