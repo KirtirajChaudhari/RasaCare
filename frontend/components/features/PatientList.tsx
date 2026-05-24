@@ -12,6 +12,17 @@ interface PatientListProps {
     mode?: "default" | "select-diet";
 }
 
+function calculateAge(dob: string | null | undefined): string {
+    if (!dob) return "—";
+    const birth = new Date(dob);
+    if (isNaN(birth.getTime())) return "—";
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const m = today.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+    return age > 0 ? String(age) : "—";
+}
+
 export function PatientList({ mode = "default" }: PatientListProps) {
     const [patients, setPatients] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
@@ -185,7 +196,7 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                                             <div className="text-xs text-gray-500">{patient.phone}</div>
                                         </td>
                                         <td className="px-6 py-4 text-sm text-gray-600">
-                                            {patient.age != null ? patient.age : "—"} / {patient.gender}
+                                            {patient.age != null ? patient.age : calculateAge(patient.dob)} / {patient.gender}
                                         </td>
                                         <td className="px-6 py-4 text-sm">
                                             <span className="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">

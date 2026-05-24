@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Eye, EyeOff, Loader2, ClipboardList, GitCompare } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Loader2, ClipboardList, GitCompare, FileText } from "lucide-react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
@@ -14,10 +14,12 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
     const [loading, setLoading]           = useState(true);
     const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
     const [versions, setVersions]         = useState<any[]>([]);
+    const [versionsLoading, setVersionsLoading] = useState(false);
     const [versionA, setVersionA]         = useState("");
     const [versionB, setVersionB]         = useState("");
     const [compareData, setCompareData]   = useState<any>(null);
     const [compareLoading, setCompareLoading] = useState(false);
+    const [pdfLoading, setPdfLoading]     = useState<string | null>(null);
 
     useEffect(() => {
         if (authLoading || !hasBackendToken) return;
@@ -38,6 +40,7 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
     useEffect(() => {
         if (!selectedPlanId) return;
         const load = async () => {
+            setVersionsLoading(true);
             try {
                 const data = await api.getDietPlanVersions(selectedPlanId);
                 const list = data?.versions ?? [];
@@ -47,10 +50,36 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
                 setCompareData(null);
             } catch (err) {
                 console.error("Failed to load versions", err);
+            } finally {
+                setVersionsLoading(false);
             }
         };
         load();
     }, [selectedPlanId]);
+
+    const handleViewVersionPdf = async (versionId: string) => {
+        setPdfLoading(versionId);
+        try {
+            const version = versions.find((v) => v.id === versionId);
+            if (version?.pdf_url) {
+                window.open(version.pdf_url, "_blank");
+                return;
+            }
+            const plan = plans.find((p) => p.diet_plan_id === selectedPlanId);
+            const mealPlan = plan?.meal_plan || {};
+            const response = await api.generateDietPDF({
+                ...mealPlan,
+                patient_id: patientId,
+                version_id: versionId,
+            }) as any;
+            const url = response.pdf_url || response.url;
+            if (url) window.open(url, "_blank");
+        } catch (err) {
+            console.error("PDF generation failed", err);
+        } finally {
+            setPdfLoading(null);
+        }
+    };
 
     const runCompare = async () => {
         if (!selectedPlanId || !versionA || !versionB) return;
@@ -167,22 +196,89 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
                         Plan Versions
                     </h2>
 
-                    {versions.length === 0 ? (
+                    {/* Meal content for the selected plan (BUG 3) */}
+                    {(() => {
+                        const plan = plans.find((p) => p.diet_plan_id === selectedPlanId);
+                        const mp = plan?.meal_plan || {};
+                        const meals: [string, any][] = Object.entries(mp).filter(
+                            ([, v]) => v && typeof v === "object" && (v as any).items?.length
+                        );
+                        if (!meals.length) return null;
+                        return (
+                            <div className="space-y-4">
+                                <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Diet Contents</h3>
+                                {meals.map(([slot, meal]: [string, any]) => (
+                                    <div key={slot}>
+                                        <p className="text-sm font-semibold text-gray-800 capitalize mb-1">{slot}</p>
+                                        <table className="w-full text-xs border-collapse">
+                                            <thead>
+                                                <tr className="bg-gray-50 text-gray-500">
+                                                    <th className="text-left px-2 py-1.5 border border-gray-200">Food Item</th>
+                                                    <th className="text-left px-2 py-1.5 border border-gray-200">Qty</th>
+                                                    <th className="text-left px-2 py-1.5 border border-gray-200">Ayurvedic Basis</th>
+                                                    <th className="text-right px-2 py-1.5 border border-gray-200">kcal</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {(meal.items as string[]).map((foodName: string, idx: number) => {
+                                                    const score = meal.item_scores?.[idx] || {};
+                                                    return (
+                                                        <tr key={idx} className="border-b border-gray-100">
+                                                            <td className="px-2 py-1.5 border border-gray-200 font-medium text-gray-900">{foodName}</td>
+                                                            <td className="px-2 py-1.5 border border-gray-200 text-gray-500">{score.serving_grams ? `${Math.round(score.serving_grams)} g` : "100 g"}</td>
+                                                            <td className="px-2 py-1.5 border border-gray-200 text-gray-500">{score.explanation || score.dosha_effect || "—"}</td>
+                                                            <td className="px-2 py-1.5 border border-gray-200 text-right text-gray-600">{score.effective_calories ? Math.round(score.effective_calories) : "—"}</td>
+                                                        </tr>
+                                                    );
+                                                })}
+                                            </tbody>
+                                        </table>
+                                        {meal.effective_calories > 0 && (
+                                            <p className="text-right text-[11px] text-gray-400 mt-0.5">
+                                                Meal total: {Math.round(meal.effective_calories)} kcal
+                                            </p>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        );
+                    })()}
+
+                    {versionsLoading ? (
+                        <div className="flex items-center gap-2 py-4 text-gray-400 text-sm">
+                            <Loader2 size={14} className="animate-spin" /> Loading versions…
+                        </div>
+                    ) : versions.length === 0 ? (
                         <p className="text-sm text-gray-400">No version history for this plan.</p>
                     ) : (
                         <>
                             <div className="space-y-2">
-                                {versions.map((v) => (
-                                    <div key={v.id} className="border border-gray-100 rounded-lg px-4 py-3 text-sm">
-                                        <div className="font-medium text-gray-900">{v.version_number}</div>
-                                        <div className="text-gray-500 text-xs mt-0.5">
-                                            {new Date(v.created_at).toLocaleString()}
-                                        </div>
-                                        {v.clinical_edit_audit?.edited_by_doctor_id && (
-                                            <div className="text-xs text-gray-400 mt-0.5">
-                                                Edited by doctor: {v.clinical_edit_audit.edited_by_doctor_id}
+                                {versions.map((v, idx) => (
+                                    <div key={v.id} className="flex items-start justify-between gap-3 border border-gray-100 rounded-lg px-4 py-3 text-sm">
+                                        <div className="min-w-0">
+                                            <div className="font-medium text-gray-900">
+                                                v{idx + 1}{v.version_number ? ` — ${v.version_number}` : ""}
                                             </div>
-                                        )}
+                                            <div className="text-gray-500 text-xs mt-0.5">
+                                                {new Date(v.created_at).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
+                                            </div>
+                                            {v.clinical_edit_audit?.edited_by_doctor_id && (
+                                                <div className="text-xs text-gray-400 mt-0.5">
+                                                    Edited by doctor: {v.clinical_edit_audit.edited_by_doctor_id}
+                                                </div>
+                                            )}
+                                        </div>
+                                        <button
+                                            onClick={() => handleViewVersionPdf(v.id)}
+                                            disabled={pdfLoading === v.id}
+                                            className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition disabled:opacity-50"
+                                        >
+                                            {pdfLoading === v.id
+                                                ? <Loader2 size={12} className="animate-spin" />
+                                                : <FileText size={12} />
+                                            }
+                                            View PDF
+                                        </button>
                                     </div>
                                 ))}
                             </div>

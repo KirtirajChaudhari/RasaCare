@@ -537,16 +537,27 @@ def generate_pdf(
                 age = "—"
                 if patient.dob:
                     today = date.today()
-                    age = str(
+                    computed = (
                         today.year - patient.dob.year
                         - ((today.month, today.day) < (patient.dob.month, patient.dob.day))
                     )
-                conditions = ", ".join(patient.medical_conditions or []) or "—"
+                    age = str(computed) if computed > 0 else "—"
+                elif patient.age:
+                    age = str(patient.age)
+
+                # medical_conditions is ARRAY(Text); conditions is JSON — use whichever has data
+                mc = [c for c in (patient.medical_conditions or []) if c]
+                cj = patient.conditions if isinstance(patient.conditions, list) else []
+                conditions_list = mc if mc else cj
+                conditions = ", ".join(str(c) for c in conditions_list) if conditions_list else "—"
+
                 patient_info = {
+                    "name": patient.name or "—",
                     "patient_code": patient.patient_code or "—",
                     "age": age,
                     "conditions": conditions,
-                    "vikriti": getattr(patient, "vikriti", None) or "—",
+                    "vikriti": patient.vikriti or "—",
+                    "prakriti": patient.prakriti or "—",
                 }
 
         pdf_bytes = pdf_service.generate_diet_pdf(
