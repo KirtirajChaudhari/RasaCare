@@ -731,7 +731,7 @@ export const backendAuth = {
             throw new Error(message);
         }
 
-        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null }>;
+        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null; profile_needs_update?: boolean }>;
     },
     async loginWithSupabase(accessToken: string, role?: string) {
         const response = await fetch(buildUrl("/auth/login/supabase"), {
@@ -754,6 +754,6 @@ export const backendAuth = {
             throw new Error(message);
         }
 
-        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null }>;
+        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null; profile_needs_update?: boolean }>;
     },
 };
