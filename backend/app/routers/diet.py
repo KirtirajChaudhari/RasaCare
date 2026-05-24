@@ -148,6 +148,7 @@ def _run_diet_generation(job_id: str, patient_id: str, doctor_id: str) -> None:
         result = {
             **plan,
             "diet_plan_id": str(diet_plan.id),
+            "patient_id": patient_id,
             "version_id": str(version.id),
             "version_number": version.version_number,
             "status": plan_status.value,

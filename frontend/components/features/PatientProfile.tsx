@@ -465,7 +465,15 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                 <div>
                     <h1 className="text-3xl font-bold text-gray-900">{patient.name}</h1>
                     <p className="text-gray-500">
-                        {patient.patient_code} • {patient.age != null ? `${patient.age} years` : "—"} • {patient.gender}
+                        {patient.patient_code} • {(() => {
+                            if (patient.age != null) return `${patient.age} years`;
+                            if (!patient.dob) return "—";
+                            const b = new Date(patient.dob);
+                            const t = new Date();
+                            let a = t.getFullYear() - b.getFullYear();
+                            if (t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) a--;
+                            return a > 0 ? `${a} years` : "—";
+                        })()} • {patient.gender}
                     </p>
                 </div>
                 <div className="flex gap-2">
