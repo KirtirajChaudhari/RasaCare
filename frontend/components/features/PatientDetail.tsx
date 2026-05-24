@@ -133,6 +133,18 @@ export function PatientDetail({ id }: { id: string }) {
     const prakritiColor = PRAKRITI_COLORS[patient.prakriti] ?? "bg-gray-100 text-gray-700";
     const conditions: string[] = patient.medical_conditions ?? [];
 
+    const calculateAge = (dob: string | null | undefined): string => {
+        if (!dob) return "—";
+        const birth = new Date(dob);
+        if (isNaN(birth.getTime())) return "—";
+        const today = new Date();
+        let age = today.getFullYear() - birth.getFullYear();
+        const m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+        return age > 0 ? String(age) : "—";
+    };
+    const displayAge = patient.age != null ? String(patient.age) : calculateAge(patient.dob);
+
     return (
         <div className="space-y-6 max-w-5xl">
             {/* Back nav */}
@@ -149,7 +161,7 @@ export function PatientDetail({ id }: { id: string }) {
                 <div>
                     <h1 className="text-2xl font-bold text-gray-900">{patient.name}</h1>
                     <p className="text-sm text-gray-500 mt-0.5">
-                        {patient.patient_code} · {patient.age != null ? `${patient.age} yrs` : "—"} · {patient.gender}
+                        {patient.patient_code} · {displayAge !== "—" ? `${displayAge} yrs` : "—"} · {patient.gender}
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -187,7 +199,7 @@ export function PatientDetail({ id }: { id: string }) {
                         <InfoRow
                             icon={Calendar}
                             label="Age / Gender"
-                            value={`${patient.age != null ? `${patient.age} years` : "—"} · ${patient.gender}`}
+                            value={`${displayAge !== "—" ? `${displayAge} years` : "—"} · ${patient.gender}`}
                         />
                         <InfoRow
                             icon={ClipboardList}

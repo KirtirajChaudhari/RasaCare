@@ -163,13 +163,20 @@ def _meal_table(items: list[str], prakriti: str, item_scores: list[dict] | None 
     rows = [header]
     for i, item in enumerate(items):
         grams = "100 g"
+        notes_text = f"Based on {prakriti} dosha"
         if item_scores and i < len(item_scores):
-            sg = item_scores[i].get("serving_grams")
+            score = item_scores[i]
+            sg = score.get("serving_grams")
             if sg:
                 grams = f"{int(sg)} g"
+            notes_text = (
+                score.get("explanation")
+                or score.get("dosha_effect")
+                or f"Based on {prakriti} dosha"
+            )
         rows.append([
             _td(str(item)),
-            _td(f"Based on {prakriti} dosha", color=_GRAY_TEXT),
+            _td(notes_text, color=_GRAY_TEXT),
             _td(grams),
         ])
 
