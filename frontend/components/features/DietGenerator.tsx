@@ -340,7 +340,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
               }
             : null;
 
-        setGeneratedDiet((prev) => {
+        setGeneratedDiet((prev: any) => {
             if (!prev) return prev;
             return {
                 ...prev,

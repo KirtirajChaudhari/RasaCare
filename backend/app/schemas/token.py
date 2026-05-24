@@ -9,6 +9,7 @@ class Token(BaseModel):
     user_id: UUID
     role: UserRole
     patient_code: Optional[str] = None
+    profile_needs_update: Optional[bool] = None
 
 class TokenData(BaseModel):
     id: Optional[str] = None

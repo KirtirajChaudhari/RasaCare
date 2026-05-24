@@ -508,13 +508,37 @@ export const api = {
         }
         return request("/doctor/profile");
     },
-    createDoctorProfile: async (payload: { name: string; gender?: string; contact_details?: string }) => {
+    createDoctorProfile: async (payload: {
+        name: string;
+        gender?: string;
+        contact_details?: string;
+        ug_degree?: string;
+        pg_degree?: string;
+        pg_specialisation?: string;
+        university?: string;
+        state_of_registration?: string;
+        registration_number?: string;
+        clinic_name?: string;
+        clinic_address?: string;
+    }) => {
         return request("/doctor/profile", {
             method: "POST",
             body: JSON.stringify(payload),
         });
     },
-    updateDoctorProfile: async (payload: { name?: string; gender?: string; contact_details?: string }) => {
+    updateDoctorProfile: async (payload: {
+        name?: string;
+        gender?: string;
+        contact_details?: string;
+        ug_degree?: string;
+        pg_degree?: string;
+        pg_specialisation?: string;
+        university?: string;
+        state_of_registration?: string;
+        registration_number?: string;
+        clinic_name?: string;
+        clinic_address?: string;
+    }) => {
         return request("/doctor/profile", {
             method: "PUT",
             body: JSON.stringify(payload),

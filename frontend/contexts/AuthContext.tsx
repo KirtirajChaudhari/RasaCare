@@ -271,6 +271,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                     expectedRole,
                 );
                 persistBackendToken(tokenResponse.access_token);
+                if (typeof window !== "undefined") {
+                    if (tokenResponse.profile_needs_update) {
+                        window.localStorage.setItem("rcDoctorProfileIncomplete", "1");
+                    } else {
+                        window.localStorage.removeItem("rcDoctorProfileIncomplete");
+                    }
+                }
                 if (isAuthRole(tokenResponse.role)) {
                     setRole(tokenResponse.role);
                     setPatientCode(tokenResponse.patient_code ?? null);
@@ -379,6 +386,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setRole(null);
         setPatientCode(null);
         persistBackendToken(null);
+        if (typeof window !== "undefined") {
+            window.localStorage.removeItem("rcDoctorProfileIncomplete");
+        }
         router.push("/");
     };
 
