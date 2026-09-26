@@ -4,6 +4,7 @@ import type { MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Leaf, ShieldCheck, FlaskConical, BookOpenText, Stethoscope, User2, Database, Activity } from "lucide-react";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
+import { PAPER_LABELS } from "@/lib/paperFacts";
 
 // ── Triskelion — three dosha arcs ──────────────────────────────────────────
 function Triskelion({ size = 14 }: { size?: number }) {
@@ -228,11 +229,10 @@ const features = [
 ];
 
 const stats = [
-    { val: "89.1%", label: "Overall Clinical Accuracy" },
-    { val: "700", label: "Herbs Encoded" },
-    { val: "741", label: "Ayurvedic Recipes Preparation" },
-    { val: "10",    label: "Clinical Conditions" },
-    { val: "25k+",  label: "Knowledge Graph Triples" },
+    { val: PAPER_LABELS.dietPlanAgreement, label: "Diet-Plan Agreement (Internal Evaluation)" },
+    { val: PAPER_LABELS.herbs, label: "Herbs in Corpus" },
+    { val: PAPER_LABELS.constraintHandlers, label: "Medical + Surgical Constraint Handlers" },
+    { val: PAPER_LABELS.kgRelationships, label: "Knowledge-Graph Relationships" },
 ];
 
 const howItWorks = [
@@ -246,7 +246,7 @@ const howItWorks = [
         icon: Database,
         no: "02",
         title: "AI Diet Generation",
-        desc: "700-herb and 741 Ayurvedic recipe preparation knowledge base with Rasa, Guna, Virya & Vipaka rules generates the personalised plan.",
+        desc: `${PAPER_LABELS.herbs}-herb knowledge base with Rasa, Guna, Virya & Vipaka rules generates the personalised plan.`,
     },
     {
         icon: Activity,
@@ -291,13 +291,13 @@ const intelligenceModules = [
         no: "02",
         title: "Ayurvedic Knowledge Base",
         desc: "Connects herbs, recipes, Rasa, Guna, Virya, Vipaka, and contraindication rules into one decision layer.",
-        signal: "700 Herbs · 741 Recipes",
+        signal: `${PAPER_LABELS.herbs} Herbs · ${PAPER_LABELS.kgRelationships} KG Relationships`,
     },
     {
         no: "03",
         title: "Diet Generation Engine",
-        desc: "Produces condition-aware plans with 89.1% overall clinical accuracy across 10 supported clinical conditions.",
-        signal: "89.1% Accuracy",
+        desc: `Produces condition-aware plans, screened by ${PAPER_LABELS.constraintHandlersLong}. ${PAPER_LABELS.dietPlanAgreementLong}.`,
+        signal: `${PAPER_LABELS.dietPlanAgreement} Agreement (Internal)`,
     },
     {
         no: "04",
@@ -374,7 +374,7 @@ const footerGroups = [
     {
         title: "Trust",
         links: [
-            { label: "89.1% Accuracy", href: "#evidence" },
+            { label: `${PAPER_LABELS.dietPlanAgreement} Plan Agreement`, href: "#evidence" },
             { label: "HIPAA-aligned", href: "#trust" },
             { label: "Audit Trail", href: "#trust" },
         ],
@@ -514,7 +514,7 @@ export default function Home() {
                             animation: "heroFadeUp .55s .14s ease both",
                         }}
                     >
-                        RasaCare fuses classical Ayurvedic wisdom with modern AI — empowering practitioners with a HIPAA-aligned diet generation engine that achieved 89.1% overall clinical accuracy for precise,{" "}
+                        RasaCare fuses classical Ayurvedic wisdom with modern AI — empowering practitioners with a HIPAA-aligned diet generation engine ({PAPER_LABELS.dietPlanAgreementLong}) for precise,{" "}
                         <em className="font-serif not-italic" style={{ color: "rgba(198,90,30,.85)", fontStyle: "italic" }}>
                             Prakriti
                         </em>
@@ -571,7 +571,7 @@ export default function Home() {
                                 boxShadow: "0 8px 24px rgba(198,90,30,.22)",
                             }}
                         >
-                            89.1% clinical accuracy
+                            {PAPER_LABELS.dietPlanAgreement} plan agreement (internal eval)
                         </span>
                         <span
                             className="inline-flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[11px] font-mono uppercase"
@@ -1052,7 +1052,7 @@ export default function Home() {
                                 Doctor-prescribable Ayurvedic clinical diet intelligence for Prakriti-aware nutrition, condition-sensitive plans, and patient follow-up.
                             </p>
                             <div className="flex flex-wrap gap-2 mt-5">
-                                {["89.1% accuracy", "10 conditions", "HIPAA-aligned", "v1"].map((item) => (
+                                {[`${PAPER_LABELS.dietPlanAgreement} plan agreement`, `${PAPER_LABELS.constraintHandlers} handlers`, "HIPAA-aligned", "v1"].map((item) => (
                                     <span
                                         key={item}
                                         className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em]"
