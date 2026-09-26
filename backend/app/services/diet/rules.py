@@ -44,6 +44,14 @@ class Warning:
     food: str | None = None
 
 
+# KG soft-fail is surfaced instead of silently scoring the KG signal as 0.
+KG_UNAVAILABLE_WARNING = Warning(
+    type="kg_unavailable",
+    severity="low",
+    message="KG unavailable — signal skipped",
+)
+
+
 @dataclass
 class ConstraintResult:
     """Result from a single rule engine check on one food item."""
@@ -285,12 +293,12 @@ class KGRuleEngine:
     def get_warnings(self, food_names: list[str], prakriti: str) -> list[Warning]:
         """Return structured warnings for a composed meal from the KG."""
         if not self._kg:
-            return []
+            return [KG_UNAVAILABLE_WARNING]
         try:
             raw: list[KGWarning] = self._kg.get_kg_warnings_for_foods(food_names, prakriti)
         except Exception as exc:
             logger.warning("KG warnings query failed: %s", exc)
-            return []
+            return [KG_UNAVAILABLE_WARNING]
 
         seen: set[tuple[str, str, str]] = set()
         warnings: list[Warning] = []

@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { api, Food } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
+import { SEVERITY_ICON, VIRUDDHA_WARNING_TYPES, severitySummary } from "@/lib/warnings";
 
 type SavedDietVersion = {
     version_number?: string | number;
@@ -66,6 +67,17 @@ function MacroRing({ label, value, unit, color }: { label: string; value: number
     );
 }
 
+// One-line definitions (formulas: backend/app/services/diet/scorer.py, AUDIT.md Issue 3c).
+const DIET_CONFIDENCE_DEF =
+    "Plan-level score, 0–100%: 0.35·(composite avg+1)/2 + 0.25·(KG avg+1)/2 + 0.15·viruddha pair safety + 0.15·calorie adequacy + 0.10·meal balance; capped at 49% if the calorie floor is missed, and scaled down when items are removed.";
+const PLAN_CHECK_DEFS: Record<string, string> = {
+    composite_avg: "Mean per-food composite score of the selected foods, raw scale −1…+1 (not a percentage). Enters Diet Confidence as (value+1)/2.",
+    viruddha_safety: "1 − mean incompatible-pair penalty per food. Counts viruddha pairs only; virya (potency) conflicts appear as warnings, not here.",
+    calorie_adequacy: "Daily kcal vs the dosha calorie target range: 100% inside the range, lower when under or over.",
+    balance_score: "Meal structure: each meal with a staple (+0.33) and a protein or vegetable (+0.17).",
+    kg_avg: "Mean knowledge-graph component of the selected foods, raw scale −1…+1. Enters Diet Confidence as (value+1)/2.",
+};
+
 function ConfidenceMeter({ score, level }: { score: number; level: string }) {
     const pct = Math.round(score * 100);
     const color = pct >= 70 ? "text-green-600" : pct >= 50 ? "text-amber-600" : "text-red-600";
@@ -76,7 +88,10 @@ function ConfidenceMeter({ score, level }: { score: number; level: string }) {
                 <span className={`text-lg font-bold ${color}`}>{pct}%</span>
             </div>
             <div>
-                <div className="text-sm font-semibold text-gray-700">Diet Confidence</div>
+                <div className="text-sm font-semibold text-gray-700 flex items-center gap-1">
+                    Diet Confidence
+                    <span title={DIET_CONFIDENCE_DEF} aria-label={DIET_CONFIDENCE_DEF} className="cursor-help text-gray-400"><Info size={12} /></span>
+                </div>
                 <div className={`text-xs font-medium ${color}`}>{level}</div>
             </div>
         </div>
@@ -501,6 +516,10 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const aa = generatedDiet?.ayurvedicAnalysis || {};
     const sb = aa.score_breakdown || {};
     const ws = aa.warning_summary || {};
+    // Same filter and order as the backend's viruddha_warnings strings, so idx lines up.
+    const viruddhaItems: any[] = (generatedDiet?.structuredWarnings || []).filter(
+        (w: any) => VIRUDDHA_WARNING_TYPES.includes(w.type)
+    );
 
     return (
         <div className="-m-8 flex flex-col" style={{ height: "100vh" }}>
@@ -576,19 +595,22 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                         <BarChart3 size={14} /> Score Breakdown
                                     </div>
                                     {[
-                                        { key: "composite_avg", label: "Composite Avg", color: "bg-blue-500" },
-                                        { key: "viruddha_safety", label: "Viruddha Safety", color: "bg-green-500" },
-                                        { key: "calorie_adequacy", label: "Calorie Adequacy", color: "bg-amber-500" },
-                                        { key: "balance_score", label: "Balance", color: "bg-purple-500" },
-                                        { key: "kg_avg", label: "KG Score", color: "bg-cyan-500" },
-                                    ].map(({ key, label, color }) =>
+                                        { key: "composite_avg", label: "Composite avg (raw, −1…+1)", color: "bg-blue-500", raw: true },
+                                        { key: "viruddha_safety", label: "Viruddha pair safety", color: "bg-green-500", raw: false },
+                                        { key: "calorie_adequacy", label: "Calorie adequacy", color: "bg-amber-500", raw: false },
+                                        { key: "balance_score", label: "Meal balance", color: "bg-purple-500", raw: false },
+                                        { key: "kg_avg", label: "KG avg (raw, −1…+1)", color: "bg-cyan-500", raw: true },
+                                    ].map(({ key, label, color, raw }) =>
                                         sb[key] !== undefined ? (
                                             <div key={key}>
                                                 <div className="flex justify-between text-xs text-gray-600 mb-0.5">
-                                                    <span>{label}</span>
-                                                    <span className="font-medium">{(sb[key] * 100).toFixed(0)}%</span>
+                                                    <span className="flex items-center gap-1">
+                                                        {label}
+                                                        <span title={PLAN_CHECK_DEFS[key]} aria-label={PLAN_CHECK_DEFS[key]} className="cursor-help text-gray-400"><Info size={11} /></span>
+                                                    </span>
+                                                    <span className="font-medium">{raw ? sb[key].toFixed(2) : `${(sb[key] * 100).toFixed(0)}%`}</span>
                                                 </div>
-                                                <ScoreBar value={sb[key]} color={color} />
+                                                <ScoreBar value={raw ? (sb[key] + 1) / 2 : sb[key]} color={color} />
                                             </div>
                                         ) : null
                                     )}
@@ -603,8 +625,11 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                     </div>
                                     <div className="grid grid-cols-2 gap-1 text-xs text-amber-800">
                                         <span>Apathya items:</span><span className="font-semibold">{ws.apathya_items}</span>
-                                        <span>Viruddha violations:</span><span className="font-semibold">{ws.viruddha_violations}</span>
-                                        <span>KG conflicts:</span><span className="font-semibold">{ws.kg_conflicts}</span>
+                                        <span>Viruddha warnings:</span><span className="font-semibold">{severitySummary(ws.viruddha_by_severity)}</span>
+                                        <span>Knowledge graph:</span>
+                                        <span className="font-semibold">
+                                            {ws.kg_unavailable ? "unavailable — signal skipped" : `${ws.kg_conflicts ?? 0} conflicts · ${ws.kg_info ?? 0} info`}
+                                        </span>
                                     </div>
                                 </div>
                             )}
@@ -668,18 +693,15 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                             {generatedDiet.kgWarnings.length > 0 && (
                                 <div className="bg-orange-50 border border-orange-200 rounded-xl p-5 space-y-2">
                                     <div className="flex items-center text-orange-700 font-semibold text-sm">
-                                        <AlertTriangle className="mr-2" size={18} /> KG Warnings (dosha alignment)
+                                        <AlertTriangle className="mr-2" size={18} /> Knowledge Graph (dosha alignment)
                                     </div>
                                     <div className="space-y-2 text-sm text-orange-800">
                                         {generatedDiet.kgWarnings.map((w: any, idx: number) => (
                                             <div key={idx} className="flex items-start gap-2">
-                                                <span className="mt-0.5">
-                                                    {w.severity === "CRITICAL" ? "🚫" : w.severity === "WARNING" ? "⚠️" : "ℹ️"}
-                                                </span>
+                                                <span className="mt-0.5">{SEVERITY_ICON[w.severity] || "ℹ️"}</span>
                                                 <div>
-                                                    <div className="font-medium">{w.food} — {w.relation} {w.dosha}</div>
-                                                    <div className="text-xs text-orange-700">{w.explanation}</div>
-                                                    {w.source && <div className="text-xs text-orange-600">Source: {w.source}</div>}
+                                                    {w.food && <div className="font-medium">{w.food}</div>}
+                                                    <div className="text-xs text-orange-700">{w.message}</div>
                                                     <label className="text-xs text-orange-700 inline-flex items-center gap-2 mt-1">
                                                         <input type="checkbox" checked={Boolean(overriddenKgWarnings[idx])} onChange={(e) => setOverriddenKgWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
                                                         Doctor override
@@ -700,7 +722,12 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                     <div className="text-sm text-yellow-700 space-y-1">
                                         {generatedDiet.warnings.map((w: string, idx: number) => (
                                             <div key={idx} className="flex items-start justify-between gap-2">
-                                                <span>• {w}</span>
+                                                <span>
+                                                    • {w}
+                                                    {viruddhaItems[idx]?.severity && (
+                                                        <span className="ml-1 text-xs uppercase opacity-75">[{viruddhaItems[idx].severity}]</span>
+                                                    )}
+                                                </span>
                                                 <label className="text-xs text-yellow-700 inline-flex items-center gap-2 shrink-0">
                                                     <input type="checkbox" checked={Boolean(overriddenViruddhaWarnings[idx])} onChange={(e) => setOverriddenViruddhaWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
                                                     Override

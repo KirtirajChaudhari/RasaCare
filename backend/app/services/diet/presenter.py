@@ -53,6 +53,26 @@ from app.services.diet.scorer import PlanScore
 from app.services.diet.optimizer import _dry_cooked_factor
 
 
+# The rendered warning lists and the summary counters both filter with these,
+# so a counter can never disagree with the list it summarises.
+VIRUDDHA_WARNING_TYPES = ("viruddha_pair", "virya_conflict", "honey_heat")
+KG_WARNING_TYPES = ("kg_conflict", "kg_info", "kg_unavailable")
+
+
+def _warning_message(w: Warning) -> str:
+    """Every warning carries a reason; an engine that emits none is named, not blanked."""
+    msg = (w.message or "").strip()
+    return msg or f"{w.type.replace('_', ' ')}: no reason provided by the rule engine"
+
+
+def _severity_counts(warnings: list[Warning], types: tuple[str, ...]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for w in warnings:
+        if w.type in types:
+            counts[w.severity] = counts.get(w.severity, 0) + 1
+    return counts
+
+
 def _warning_to_dict(w: Warning) -> dict:
     # Fix A: kg_conflict warnings are non-overrideable (KG-confirmed dosha aggravation).
     # Borderline pathya items are overrideable by a clinician; hard KG conflicts are not.
@@ -60,7 +80,7 @@ def _warning_to_dict(w: Warning) -> dict:
     return {
         "type": w.type,
         "severity": w.severity,
-        "message": w.message,
+        "message": _warning_message(w),
         "food": w.food,
         "is_overrideable": is_overrideable,
     }
@@ -368,8 +388,9 @@ def _ayurvedic_analysis(
     # apathya_food warnings come from the old PathyaEngine on selected foods.
     # apathya_removed is the count removed from the candidate pool by the Joshi CSV filter.
     apathya_count = sum(1 for w in all_warnings if w.type == "apathya_food")
-    viruddha_count = sum(1 for w in all_warnings if w.type == "viruddha_pair")
+    viruddha_count = sum(1 for w in all_warnings if w.type in VIRUDDHA_WARNING_TYPES)
     kg_conflict_count = sum(1 for w in all_warnings if w.type == "kg_conflict")
+    kg_info_count = sum(1 for w in all_warnings if w.type == "kg_info")
     calorie_shortfall = any(w.type == "calorie_shortfall" for w in all_warnings)
     return {
         "prakriti": prakriti,
@@ -390,8 +411,12 @@ def _ayurvedic_analysis(
             "apathya_blocked_by_filter": apathya_removed,
             # kg_vetoed: foods hard-vetoed because KG confirms they aggravate this prakriti
             "kg_vetoed": kg_vetoed,
+            # Same filter as the rendered viruddha_warnings list (all three viruddha types).
             "viruddha_violations": viruddha_count,
+            "viruddha_by_severity": _severity_counts(all_warnings, VIRUDDHA_WARNING_TYPES),
             "kg_conflicts": kg_conflict_count,
+            "kg_info": kg_info_count,
+            "kg_unavailable": any(w.type == "kg_unavailable" for w in all_warnings),
             "calorie_shortfall": calorie_shortfall,
             "total": len(all_warnings),
         },
@@ -428,12 +453,12 @@ def build_plan_response(
 
     # Backward-compat: plain-string viruddha_warnings (router reads this list)
     viruddha_str_warnings = [
-        w.message for w in all_warnings if w.type in ("viruddha_pair", "virya_conflict", "honey_heat")
+        _warning_message(w) for w in all_warnings if w.type in VIRUDDHA_WARNING_TYPES
     ]
 
     # Backward-compat: kg_warnings as list of dicts (router stores in DietPlanVersion.warnings)
     kg_raw_warnings = [
-        _warning_to_dict(w) for w in all_warnings if w.type in ("kg_conflict", "kg_info")
+        _warning_to_dict(w) for w in all_warnings if w.type in KG_WARNING_TYPES
     ]
 
     return {
