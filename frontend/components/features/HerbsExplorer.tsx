@@ -552,7 +552,7 @@ export function HerbsExplorer() {
                     }`}
                 >
                     <Leaf size={16} />
-                    Herbs Library
+                    Herbs &amp; Formulations
                     {herbs.length > 0 && (
                         <span className="ml-1 rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700">
                             {herbs.length}
@@ -591,6 +591,11 @@ export function HerbsExplorer() {
                             />
                         </div>
                     </div>
+
+                    <p className="text-xs text-gray-500">
+                        Single herbs, classical formulations (e.g. arishtas) and bhasmas are listed together: the
+                        source data has no category field, so entries are not separated by type.
+                    </p>
 
                     {herbError && <div className="text-sm text-red-600">{herbError}</div>}
 
