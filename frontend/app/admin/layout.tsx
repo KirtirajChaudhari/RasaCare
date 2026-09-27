@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { AuthProvider } from '@/contexts/admin/AuthContext';
-import { Navigation } from '@/components/admin/Navigation';
 import { ProtectedRoute } from './protected-route';
+import { AdminShell } from './admin-shell';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'RasaCare Admin Portal',
-  description: 'Clinical admin dashboard for RasaCare',
+  title: 'RasaCare Admin Portal | Clinical Intelligence',
+  description: 'Clinical administrative dashboard and telemetry for RasaCare',
 };
 
 export default function AdminLayout({
@@ -17,12 +17,7 @@ export default function AdminLayout({
   return (
     <AuthProvider>
       <ProtectedRoute>
-        <div className="bg-gray-50 min-h-screen">
-          <Navigation />
-          <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-            {children}
-          </main>
-        </div>
+        <AdminShell>{children}</AdminShell>
       </ProtectedRoute>
     </AuthProvider>
   );

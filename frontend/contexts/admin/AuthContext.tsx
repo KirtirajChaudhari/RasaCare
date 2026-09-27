@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase, ADMIN_EMAIL } from '@/lib/admin/supabase';
-import { setAuthToken, clearAuthToken } from '@/lib/admin/api';
+import { setAuthToken, clearAuthToken, exchangeSupabaseToken } from '@/lib/admin/api';
 
 interface AuthContextType {
   user: User | null;
@@ -27,6 +27,30 @@ const AuthContext = createContext<AuthContextType>({
 
 export const useAuth = () => useContext(AuthContext);
 
+/**
+ * Exchange the Supabase access token for a backend JWT and store it.
+ * The backend's /auth/login/supabase endpoint verifies the Supabase JWT,
+ * upserts the user with role=ADMIN, then issues a RasaCare backend JWT
+ * that deps.get_current_user / deps.require_admin can validate.
+ */
+async function exchangeAndStoreToken(supabaseToken: string): Promise<void> {
+  try {
+    const backendJwt = await exchangeSupabaseToken(supabaseToken, 'ADMIN');
+    setAuthToken(backendJwt);
+    // Persist so the token survives page refreshes within the session
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('rcAdminBackendToken', backendJwt);
+    }
+  } catch (err) {
+    console.warn('[Admin] Token exchange failed:', err);
+    // Clear stale token so subsequent requests fail cleanly rather than with a stale 403
+    clearAuthToken();
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('rcAdminBackendToken');
+    }
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -34,15 +58,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
+    // Restore persisted backend token from sessionStorage on mount
+    if (typeof window !== 'undefined') {
+      const saved = sessionStorage.getItem('rcAdminBackendToken');
+      if (saved) setAuthToken(saved);
+    }
+
     // Check if already logged in
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
       setSession(session);
       setUser(session?.user || null);
       const userIsAdmin = session?.user?.email === ADMIN_EMAIL;
       setIsAdmin(userIsAdmin);
 
-      if (session?.access_token) {
-        setAuthToken(session.access_token);
+      if (session?.access_token && userIsAdmin) {
+        // Always re-exchange on mount to get a fresh backend token
+        await exchangeAndStoreToken(session.access_token);
       }
       setLoading(false);
     });
@@ -50,16 +81,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Listen for auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange(async (_event, session) => {
       setSession(session);
       setUser(session?.user || null);
       const userIsAdmin = session?.user?.email === ADMIN_EMAIL;
       setIsAdmin(userIsAdmin);
 
-      if (session?.access_token) {
-        setAuthToken(session.access_token);
+      if (session?.access_token && userIsAdmin) {
+        await exchangeAndStoreToken(session.access_token);
       } else {
         clearAuthToken();
+        if (typeof window !== 'undefined') {
+          sessionStorage.removeItem('rcAdminBackendToken');
+        }
       }
       setLoading(false);
     });
@@ -83,8 +117,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { error };
       }
 
+      // Exchange Supabase token for backend JWT
       if (data.session?.access_token) {
-        setAuthToken(data.session.access_token);
+        await exchangeAndStoreToken(data.session.access_token);
       }
 
       return { error: null };
@@ -114,6 +149,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = async () => {
     await supabase.auth.signOut();
     clearAuthToken();
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('rcAdminBackendToken');
+    }
     setUser(null);
     setSession(null);
     setIsAdmin(false);
