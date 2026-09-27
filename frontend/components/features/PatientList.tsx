@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { formatDate, formatDateTime } from "@/lib/formatDate";
 import Link from "next/link";
 import { Search, Plus, UserRound, ClipboardList, Info, AlertTriangle } from "lucide-react";
 import { CreatePatientModal } from "@/components/features/CreatePatientModal";
@@ -181,7 +182,7 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                                     <th className="px-6 py-3">Name</th>
                                     <th className="px-6 py-3">Age/Gender</th>
                                     <th className="px-6 py-3">Prakriti</th>
-                                    <th className="px-6 py-3">Last Visit</th>
+                                    <th className="px-6 py-3" title="Last profile edit or plan generation">Last updated</th>
                                     <th className="px-6 py-3 text-right">Actions</th>
                                 </tr>
                             </thead>
@@ -204,7 +205,7 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                                             </span>
                                         </td>
                                         <td className="px-6 py-4 text-sm text-gray-500">
-                                            {patient.last_visit || "Never"}
+                                            {formatDateTime(patient.last_visit, "Never")}
                                         </td>
                                         <td className="px-6 py-4 text-right">
                                             <div className="flex justify-end gap-2">

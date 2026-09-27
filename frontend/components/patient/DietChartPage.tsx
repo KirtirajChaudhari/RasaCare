@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { Calendar, ClipboardList, Download, Info, Moon, Sun, Sunrise } from "lucide-react";
 import { api, PatientDietItem, PatientSelfProfile } from "@/lib/api";
+import { formatDate } from "@/lib/formatDate";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
@@ -29,14 +30,6 @@ const DEFAULT_MEAL_TIMES: Record<string, string> = {
 
 const MEAL_ORDER = ["breakfast", "lunch", "dinner"];
 
-const formatDate = (value?: string) => {
-    if (!value) return "";
-    return new Date(value).toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-    });
-};
 
 const formatMealLabel = (key: string) =>
     key

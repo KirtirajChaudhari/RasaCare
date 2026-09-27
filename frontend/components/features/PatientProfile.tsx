@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { formatDate, formatDateTime } from "@/lib/formatDate";
 import Link from "next/link";
 import { ArrowLeft, Edit, Check } from "lucide-react";
 import { PrakritiQuestionnaire } from "@/components/PrakritiQuestionnaire";
@@ -536,8 +537,8 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                             <div className="text-gray-900">{patient.phone}</div>
                         </div>
                         <div>
-                            <label className="text-xs text-gray-500 uppercase font-semibold">Last Visit</label>
-                            <div className="text-gray-900">{patient.last_visit ? new Date(patient.last_visit).toLocaleString() : "N/A"}</div>
+                            <label className="text-xs text-gray-500 uppercase font-semibold" title="Last profile edit or plan generation">Last updated</label>
+                            <div className="text-gray-900">{formatDateTime(patient.last_visit, "N/A")}</div>
                         </div>
                     </div>
                 </div>
