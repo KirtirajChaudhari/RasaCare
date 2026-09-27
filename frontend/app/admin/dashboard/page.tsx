@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   TrendingUp,
   Loader,
+  RefreshCw,
 } from 'lucide-react';
 import { getLiveStats, checkHealth, getSystemStatus, getUsers, getPatients } from '@/lib/admin/api';
 
@@ -149,9 +150,19 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600 mt-1">Welcome back, {user?.email}</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+          <p className="text-gray-600 mt-1">Welcome back, {user?.email}</p>
+        </div>
+        <button
+          onClick={() => loadDashboardData(true)}
+          disabled={loading}
+          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+        >
+          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+          Refresh
+        </button>
       </div>
 
       {/* System Health */}
