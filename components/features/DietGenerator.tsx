@@ -573,26 +573,26 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const observations = otherObservations(generatedDiet?.structuredWarnings || []);
 
     return (
-        <div className="-m-8 flex flex-col" style={{ height: "100vh" }}>
+        <div className="-m-4 sm:-m-6 md:-m-8 flex flex-col" style={{ minHeight: "100vh" }}>
 
             {/* ── Static header ── */}
-            <div className="flex-shrink-0 px-8 py-4 bg-white border-b border-gray-200 shadow-sm">
+            <div className="flex-shrink-0 px-4 sm:px-8 py-3 sm:py-4 bg-white border-b border-gray-200 shadow-sm">
                 <Link href={`/doctor/patient/${patientId}`} className="flex items-center text-gray-500 hover:text-green-600 mb-2">
                     <ArrowLeft size={20} className="mr-2" />
                     Back to Patient
                 </Link>
-                <div className="flex justify-between items-center">
-                    <div>
-                        <h1 className="text-2xl font-bold text-gray-900">RasaCare Clinical Diet Planner</h1>
-                        <p className="text-sm text-gray-500">Ayurveda-focused practice management and nutrient analysis workflow</p>
+                <div className="flex flex-wrap gap-2 items-start justify-between">
+                    <div className="min-w-0">
+                        <h1 className="text-lg sm:text-2xl font-bold text-gray-900 leading-tight">RasaCare Clinical Diet Planner</h1>
+                        <p className="text-xs sm:text-sm text-gray-500">Ayurveda-focused practice management and nutrient analysis workflow</p>
                     </div>
                 </div>
             </div>
 
             {/* ── Dual-scroll body ── */}
-            <div className="flex flex-1 min-h-0 overflow-hidden">
+            <div className="flex flex-col md:flex-row flex-1 min-h-0 overflow-hidden">
                 {/* Clinical panel — independent scroll */}
-                <div className="w-80 flex-shrink-0 overflow-y-auto border-r border-gray-200 bg-white p-6 space-y-4">
+                <div className="w-full md:w-80 flex-shrink-0 overflow-y-auto border-b md:border-b-0 md:border-r border-gray-200 bg-white p-4 md:p-6 space-y-4">
                     <h2 className="font-semibold text-lg text-gray-900">Clinical Inputs</h2>
                     <div className="rounded-lg border border-gray-200 p-3 bg-gray-50">
                         <div className="text-xs uppercase tracking-wide text-gray-500">Stored Prakriti (Source of Truth)</div>

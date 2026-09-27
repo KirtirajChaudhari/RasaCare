@@ -759,4 +759,27 @@ export const backendAuth = {
 
         return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null; profile_needs_update?: boolean }>;
     },
+    async setPassword(password: string) {
+        const response = await fetch(buildUrl("/auth/set-password"), {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+            },
+            body: JSON.stringify({ password }),
+        });
+
+        if (!response.ok) {
+            let message = "Failed to set password";
+            try {
+                const body = await response.json();
+                message = body?.detail || body?.message || message;
+            } catch {
+                // ignore
+            }
+            throw new Error(message);
+        }
+
+        return response.json() as Promise<{ message: string }>;
+    },
 };

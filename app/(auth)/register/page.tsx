@@ -187,13 +187,13 @@ export default function RegisterPage() {
     return (
         <div className="min-h-screen bg-[#dce8e0] flex items-center justify-center p-4 sm:p-6 font-sans">
             <div
-                className="w-full max-w-[980px] rounded-[20px] overflow-hidden grid lg:grid-cols-[1.05fr,0.95fr]"
+                className="w-full max-w-[980px] rounded-[20px] overflow-hidden grid grid-cols-1 lg:grid-cols-[1.05fr,0.95fr]"
                 style={{ boxShadow: "0 32px 80px rgba(14,45,30,.28), 0 8px 24px rgba(14,45,30,.14)" }}
             >
 
             {/* Left panel */}
             <div
-                className="bg-[#0b2c1e] p-9 sm:p-10 flex flex-col relative overflow-hidden min-h-[480px]"
+                className="hidden lg:flex bg-[#0b2c1e] p-9 sm:p-10 flex-col relative overflow-hidden min-h-[480px]"
             >
                 {/* Glow orbs */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -279,7 +279,7 @@ export default function RegisterPage() {
             </div>
 
             {/* Right panel */}
-            <div className="bg-white p-8 sm:p-9 flex flex-col">
+            <div className="bg-white p-6 sm:p-8 lg:p-9 flex flex-col overflow-y-auto max-h-screen lg:max-h-none">
 
                     <h2 className="font-serif font-bold text-[22px] text-gray-900 mb-1">
                         Welcome to RasaCare
