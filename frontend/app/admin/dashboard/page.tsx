@@ -11,11 +11,9 @@ import {
   Heart,
   AlertCircle,
   CheckCircle2,
-  TrendingUp,
-  Loader,
   RefreshCw,
 } from 'lucide-react';
-import { getLiveStats, checkHealth, getSystemStatus, getUsers, getPatients } from '@/lib/admin/api';
+import { getLiveStats, getSystemStatus, getUsers, getPatients } from '@/lib/admin/api';
 
 interface Metric {
   label: string;
@@ -80,9 +78,11 @@ export default function DashboardPage() {
         setSystemHealth('down');
       }
 
-      // Build metrics
-      const doctorCount = users?.data?.filter((u: any) => u.role === 'doctor').length || 0;
-      const patientCount = patients?.data?.length || patients?.length || 0;
+      // Build metrics — handle both { data: [...] } and plain array responses
+      const usersArr = Array.isArray(users) ? users : (users?.data ?? []);
+      const patientsArr = Array.isArray(patients) ? patients : (patients?.data ?? []);
+      const doctorCount = usersArr.filter((u: any) => u.role === 'DOCTOR' || u.role === 'doctor').length;
+      const patientCount = patientsArr.length;
 
       const newMetrics: Metric[] = [
         {
@@ -156,9 +156,9 @@ export default function DashboardPage() {
           <p className="text-gray-600 mt-1">Welcome back, {user?.email}</p>
         </div>
         <button
-          onClick={() => loadDashboardData(true)}
+          onClick={() => loadDashboardData()}
           disabled={loading}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm text-white bg-[#224d39] hover:bg-[#1b3c2c] disabled:opacity-50 transition-all shadow-sm"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           Refresh
@@ -275,13 +275,13 @@ export default function DashboardPage() {
       {/* Refresh Button */}
       <div className="flex justify-center">
         <button
-          onClick={loadDashboardData}
+          onClick={() => loadDashboardData()}
           disabled={loading}
           className="btn-secondary disabled:opacity-50"
         >
           {loading ? (
             <>
-              <Loader className="w-4 h-4 animate-spin" />
+              <RefreshCw className="w-4 h-4 animate-spin" />
               Refreshing...
             </>
           ) : (
