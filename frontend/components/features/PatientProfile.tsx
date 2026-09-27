@@ -7,6 +7,7 @@ import { ArrowLeft, Edit, Check } from "lucide-react";
 import { PrakritiQuestionnaire } from "@/components/PrakritiQuestionnaire";
 import { QuestionnaireSelection } from "@/utils/doshaScoring";
 import MedicalConditionsStep from "@/components/features/MedicalConditionsStep";
+import { TALLY_LABEL, decisionSourceText, headlineMeasure, modelProbabilities } from "@/lib/prakritiDisplay";
 
 type PatientProfileView = "profile" | "prakriti";
 type WizardStep = 1 | 2 | 3 | 4;
@@ -273,28 +274,39 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                         {prediction ? (
                             <div className="space-y-2 rounded-lg bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-900">
                                 <div>
-                                    Predicted Prakriti: <strong>{prediction.predicted_prakriti}</strong> (confidence {Math.round(prediction.confidence_score * 100)}%)
+                                    Predicted Prakriti: <strong>{prediction.predicted_prakriti}</strong> ({Math.round(prediction.confidence_score * 100)}% {headlineMeasure(prediction)})
                                 </div>
+                                {decisionSourceText(prediction) && (
+                                    <div className="text-xs text-green-800">{decisionSourceText(prediction)}</div>
+                                )}
+                                {modelProbabilities(prediction).length > 0 && (
+                                    <div className="rounded bg-white border border-green-200 px-3 py-2 text-gray-800">
+                                        <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                            {prediction.inference_mode === "heuristic" ? "Heuristic fallback (model not loaded)" : "XGBoost model — calibrated probabilities"}
+                                        </div>
+                                        <div className="mt-1">
+                                            {modelProbabilities(prediction).map(({ label, pct }) => `${label} ${pct}%`).join(" · ")}
+                                        </div>
+                                        {prediction.ml_raw_prediction && (
+                                            <div className="text-xs text-gray-500 mt-1">Model&apos;s top class: {prediction.ml_raw_prediction}</div>
+                                        )}
+                                    </div>
+                                )}
                                 {prediction.is_dual_constitution && prediction.combined_prakriti && (
                                     <div className="rounded bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-2">
-                                        Dual Constitution: <strong>{prediction.combined_prakriti}</strong>
+                                        Dual (Dvandvaja) constitution from the model: <strong>{prediction.combined_prakriti}</strong>
                                         {prediction.secondary_prakriti && (
                                             <span className="ml-1 text-xs opacity-75">(secondary: {prediction.secondary_prakriti})</span>
                                         )}
                                     </div>
                                 )}
                                 <div>
-                                    Rule Score Profile: <strong>{prediction.score_profile}</strong> (Vata {scores.Vata_score}, Pitta {scores.Pitta_score}, Kapha {scores.Kapha_score})
+                                    {TALLY_LABEL}: <strong>{prediction.score_profile}</strong> (Vata {scores.Vata_score}, Pitta {scores.Pitta_score}, Kapha {scores.Kapha_score})
                                 </div>
 
-                                {prediction.decision_source === "rule_engine_dominant" && !prediction.ensemble_warning && (
-                                    <div className="rounded bg-green-100 border border-green-300 text-green-800 px-3 py-2">
-                                        Rule engine indicates <strong>{prediction.predicted_prakriti}</strong> with strong dominance ({Math.round((prediction.rule_dominance ?? 0) * 100)}%). This is the clinical assessment.
-                                    </div>
-                                )}
                                 {prediction.decision_source === "rule_engine_dominant" && prediction.ensemble_warning && (
                                     <div className="rounded bg-amber-100 border border-amber-300 text-amber-900 px-3 py-2">
-                                        <span className="font-semibold">Clinical rules overrode ML.</span> {prediction.ensemble_warning}
+                                        <span className="font-semibold">Questionnaire tally overrode the model.</span> {prediction.ensemble_warning}
                                     </div>
                                 )}
                                 {prediction.decision_source === "ml_ambiguous_rules" && prediction.ensemble_warning && (
