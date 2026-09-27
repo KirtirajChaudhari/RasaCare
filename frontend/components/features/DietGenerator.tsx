@@ -46,6 +46,17 @@ const CATEGORY_GROUP_COLORS: Record<string, string> = {
     DAIRY: "bg-cyan-100 text-cyan-800",
 };
 
+const ATWATER_NOTE = "Stated kcal differs from 4×protein + 4×carbs + 9×fat by more than 15%: the source nutrient row is implausible (AUDIT.md D1).";
+
+function AtwaterFlag({ ok, atwater }: { ok?: boolean; atwater?: number }) {
+    if (ok !== false) return null;
+    return (
+        <span title={`${ATWATER_NOTE} Macros imply ≈${Math.round(atwater ?? 0)} kcal.`} className="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[10px] font-medium cursor-help">
+            kcal ≠ macros
+        </span>
+    );
+}
+
 function ScoreBar({ value, max = 1, color = "bg-green-500" }: { value: number; max?: number; color?: string }) {
     const pct = Math.min(Math.max((value / max) * 100, 0), 100);
     return (
@@ -176,6 +187,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                 effectiveMacros: data.meals?.[key]?.effective_macros || {},
                 groupComposition: data.meals?.[key]?.group_composition || {},
                 whyThisMeal: data.meals?.[key]?.why_this_meal || "",
+                _atwaterOk: data.meals?.[key]?.atwater_ok,
+                _atwaterKcal: data.meals?.[key]?.atwater_kcal,
             }));
 
             const adapted = {
@@ -653,6 +666,11 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                     <div className="text-center">
                                         <div className="text-3xl font-bold text-gray-900">{Math.round(liveNutrition?.calories || ns.total_daily_calories || 0)}</div>
                                         <div className="text-xs text-gray-500">Total kcal</div>
+                                        {ns.atwater_ok === false && (
+                                            <div className="mt-1 text-[11px] text-red-700" title={ATWATER_NOTE}>
+                                                Macros imply ≈{Math.round(ns.atwater_kcal)} kcal — see flagged items
+                                            </div>
+                                        )}
                                     </div>
                                     <div className="flex justify-around">
                                         <MacroRing label="Protein" value={liveNutrition?.protein ?? ns.total_macros?.protein ?? 0} unit="g" color="border-blue-400" />
@@ -817,6 +835,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                         <h3 className="font-semibold text-gray-900 text-lg">{meal.type}</h3>
                                                         <div className="flex items-center gap-3 text-xs text-gray-500 mt-0.5">
                                                             <span className="flex items-center gap-1"><Flame size={12} />{Math.round(mealCal)} kcal</span>
+                                                            <AtwaterFlag ok={meal._atwaterOk} atwater={meal._atwaterKcal} />
                                                             {mealMacros.protein && <span>P: {mealMacros.protein.toFixed(1)}g</span>}
                                                             {mealMacros.carbs && <span>C: {mealMacros.carbs.toFixed(1)}g</span>}
                                                             {mealMacros.fats && <span>F: {mealMacros.fats.toFixed(1)}g</span>}
@@ -893,6 +912,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                     <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
                                                                         <span className="flex items-center gap-1"><Apple size={11} />{score.serving_grams}g</span>
                                                                         <span className="flex items-center gap-1"><Flame size={11} />{Math.round(score.effective_calories)} kcal</span>
+                                                                        <AtwaterFlag ok={score.atwater_ok} atwater={score.atwater_kcal} />
                                                                         {score.effective_macros && (
                                                                             <>
                                                                                 <span>P: {score.effective_macros.protein?.toFixed(1)}g</span>
