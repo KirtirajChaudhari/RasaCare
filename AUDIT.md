@@ -94,8 +94,9 @@ and the label-sum vs total check). Offline evidence for the 699-node gap:
 - **Root cause:** no rule for where a number may come from; copy was edited by hand.
 - **Fix:** `paperFacts.ts` holds paper figures and the only formatted labels. Live counts
   (herbs, recipes) come from new public `GET /stats/counts` and show "—" until loaded — no
-  fallback number. Labels follow the brief. The constraint-handler count is **not** shown as a
-  landing claim while the engine is not in `/diet/generate` (Decision D-4). Below-the-fold
+  fallback number. Labels follow the brief, including "22 + 6 constraint handlers" (true: the
+  handlers exist). The false "screened by 22+6 handlers" sentence is removed (D-4). README's 88%,
+  "~87%", "~98%", "2,238 triples" and "23K+" were corrected to paper figures. Below-the-fold
   sections checked: Signals, Platform, Stack, Capabilities, Process (`#workflow`), Portals,
   Evidence, Trust. "15-minute inactivity timeout" verified (`AuthContext.tsx`: 14 min + 1 min
   warning). "after the practitioner has approved the plan" and "suitable for review before
@@ -157,8 +158,9 @@ and the label-sum vs total check). Offline evidence for the 699-node gap:
   constants**, not missing values — `nails="Pinkish"`, `size_and_color_of_the_teeth=
   "Medium,Yellowish"`, `pace_of_performing_work="Medium"`, `memory="Good Memory"`,
   `mood="Changes Slowly"`, `nature="Forgiving,Grateful"`, `dreams="Water"`,
-  `social_relations="Ambivert"` (and `color_of_hair="Brown"` when Q5 does not set it). The
-  pipeline also has a `SimpleImputer(most_frequent)`. So XGBoost never sees NaN for these.
+  `social_relations="Ambivert"` (and `color_of_hair="Brown"` when Q5 does not set it).
+  `body_temperature` is left missing when Q7 option 1 is chosen and is filled by the pipeline's
+  `SimpleImputer(most_frequent)`. Pinned by `backend/tests/test_questionnaire_mapping.py`.
 - **Decision:** copy left at 20 (it is true). Logged (D-7, erratum E-2).
 
 ### B2 — Live tally vs model output
@@ -239,11 +241,13 @@ and the label-sum vs total check). Offline evidence for the 699-node gap:
 | per-100 g × grams applied twice | No. `presenter._build_item_score_dict`: `per100g × serving_g/100 × dry_factor × quantity_scale`, once |
 | raw vs cooked | Not the cause for these rows — they are dish-level rows, not raw grain |
 | composite dish rows by name | **Yes, but the rows themselves are fake.** `Dataset/ayurvedic_food_dishes_dataset_large.csv` (loaded by `backend/scripts/load_large_food_dataset.py`) has 2,000 rows for 271 names with unrelated values per repeat: Beetroot 327/394/74/268 kcal with 4–34 g protein; Rice 152 kcal with 32 g protein and 27 g fat; Naan "Tikta, Shita". 120 g × 327 = 392 kcal, P 40.5 reproduces the screen |
-| condiment portioned like a staple | Black Cardamom is portioned 10 g (condiment size); the issue is it being picked as a meal item (optimizer selection — out of scope) and its row (331 kcal, 25 g protein vs IFCT 270.6 / 6.69) |
+| condiment portioned like a staple | **Yes, a code bug.** The IFCT loader stores lowercase categories (`spice`); `CATEGORY_GROUPS` compared case-sensitively (`Spice`), so every IFCT spice fell to OTHER at 100 g. "Mango ginger" matched `mango` → 150 g. Black Cardamom in the screenshot (synthetic row, keyword-grouped as CONDIMENT) was already 10 g; its row is wrong (331 kcal, 25 g protein vs IFCT 270.6 / 6.69) and it was selected as a meal item (optimizer selection — out of scope) |
 | kJ stored as kcal | No — loaders read `energy_kcal` |
 | **substring name matching** | **Yes, a code bug.** `get_serving_grams` / `_dry_cooked_factor` matched substrings: "Classic club sandwich" → `lassi` 200 g, "Cucumber raita (Kheere ka raita)" → `kheer`, "Wheatgrass Juice" → wheat dry factor 0.35, "Cornflakes" → corn 0.40 |
-- **Fix:** whole-word matching (`optimizer._lookup_by_name`). Data rows: see DATA_CORRECTIONS.md
-  (DB paused, nothing written).
+- **Fix:** whole-word matching for serving, dry-factor and role lookups (`f5bcff4`);
+  case-insensitive category grouping and a 15 g CONDIMENT cap (`23f3654`). Data rows: see
+  DATA_CORRECTIONS.md (DB paused, nothing written). The repo's IFCT transcription itself has broken
+  rows (boiled egg 3.1 kcal, chicken filed as `tuber`) — D-13.
 - **Test:** `backend/tests/test_serving_lookup.py`.
 
 ### D2 — Totals
@@ -253,7 +257,7 @@ and the label-sum vs total check). Offline evidence for the 699-node gap:
   Fibre 11 g/day: the synthetic dataset has no fibre column → `fiber` is NULL for those rows.
 - **Fix:** none to aggregation (it is right). Each item and total now carries an Atwater check
   in the response (`atwater_kcal`, `atwater_ok`) and the planner flags rows outside ±15% —
-  display only. **Test:** `backend/tests/test_food_plausibility.py::test_meal_totals_sum_items`.
+  display only. **Test:** `backend/tests/test_plan_totals.py`.
 
 ### D3 — Plausibility test
 - `backend/tests/test_food_plausibility.py`: Atwater ±15%, per-category kcal/100 g bounds,
@@ -268,7 +272,8 @@ and the label-sum vs total check). Offline evidence for the 699-node gap:
 1. **Patient self-registers** (`/register`, patient role) → gets an RC code → doctor links it
    (`CreatePatientModal.tsx` "Link patient via RC code", button label "Add Patient").
 2. There is **no doctor-side "register a new patient" form**: "Add Patient" opens the RC-code
-   link modal. `POST /patients` exists but requires a `user_id` (an existing account).
+   link modal. `POST /patients` marks `user_id` optional in its schema, but `patients.user_id` is
+   NOT NULL, so a patient without an account cannot be created.
 - The paper's "a physician registers a patient" does not match (erratum E-4).
 
 ### E2 — Clinical-constraint inputs (most important finding)
@@ -311,7 +316,12 @@ and the label-sum vs total check). Offline evidence for the 699-node gap:
   patient would show neither. The response carries no per-food exclusion reasons (only
   counts `apathya_blocked_by_filter`, `kg_vetoed`).
 - **Done:** `backend/scripts/seed_demo_patients.py` seeds the CKD-5 + milk-allergy demo
-  patient (G1). The planner shows an "Excluded by clinical constraints" panel when a response
+  patient (G1). The CKD handler reads a `CKD_5` **medical-history row** (eGFR), not
+  `patients.ckd_stage`, so the seed writes one.
+- **Found:** importing `CLINICAL_CONSTRAINT_ENGINE` before `app.services.diet` hits a circular
+  import and the wrapper silently falls back to CONTRAINDICATION_ONLY (no CKD/HbA1c/fat
+  handlers). `app.main` imports in the safe order; the safety suite also runs with handlers
+  active. Reported as D-14, not changed. The planner shows an "Excluded by clinical constraints" panel when a response
   contains `excluded_foods` — it will stay hidden until the engine emits them (D-4).
   `backend/tests/test_demo_ckd_patient.py` proves the **engine itself** caps protein and
   excludes ghee for that patient.
@@ -329,7 +339,7 @@ and the label-sum vs total check). Offline evidence for the 699-node gap:
 - **Test:** `backend/tests/test_pdf_fields.py`.
 
 ### F2 — "Prescribed by Your practitioner"
-- `GET /patients/me/prescriptions` did not send the doctor's name. Now includes
+- `GET /patients/{id}/diet` (the Diet Chart's source) did not send the doctor's name. Now includes
   `doctor_name` from `DoctorProfile.name` (fallback `User.email` local part is **not** used — no
   guessing); the Diet Chart shows it, or "Prescribing doctor not on record".
 
@@ -376,7 +386,7 @@ when the DB is back):
 
 ### H2 — Biomedical-condition recipes
 `seed_recipes.py::load_ayurgenixai_recipes` creates one `Formulation` per row of
-`Dataset/AyurGenixAI_Dataset/AyurGenixAI_Dataset_2_csv.csv` (446 diseases, e.g. Acute Kidney
+`Dataset/AyurGenixAI_Dataset/AyurGenixAI_Dataset_2_csv.csv` (441 formulations, e.g. Acute Kidney
 Injury, Acromegaly, Addison's disease, Adrenal insufficiency). Full list:
 `docs/talk-audit/recipes_for_clinician_review.csv`. Label "For clinician reference only" added to
 recipes with `source == "AyurGenixAI"` or a non-empty `disease_context`. Nothing edited or
@@ -403,6 +413,43 @@ See PAPER_ERRATA.md.
 | D-10 | Composite has metadata factor + pathya_boost (+ template bonus, pairwise penalty in the shown score) beyond Eq. 3. Build the per-signal view showing those extra terms, or change the scorer? |
 | D-11 | Quarantine `Dataset/ayurvedic_food_dishes_dataset_large.csv` rows in `foods` (and the dosha/properties/pathya CSVs derived from it)? It is synthetic. |
 | D-12 | Restore Supabase and Aura to run live counts, seeds and the end-to-end check. |
+| D-13 | `backend/data/ifct2017_foods.csv` has mis-parsed rows (see failures CSV, source IFCT2017). Re-transcribe from the printed IFCT 2017 before using it to correct anything. |
+| D-14 | Fix the circular import between `recommendation/CLINICAL_CONSTRAINT_ENGINE.py` and `services/diet/__init__.py` so the 22+6 handlers cannot be silently disabled by import order. |
+| D-15 | The 9 KG "condition templates" (dosha × meal) and README code-derived counts (routers, endpoints, 322 foods, 31 conditions) need a live check before any slide uses them. |
+
+## Issue → commit map
+
+| Issue | Commits | Status |
+|---|---|---|
+| A1 | `beaf389` (earlier), `c91ae0f`, `1d99ebb` (README), `a4e2224` | Fixed |
+| A2 | `5fd753c` | Fixed (login captcha: D-2) |
+| A3 | `c21d9b7` | Fixed (role gap: D-5) |
+| A4 | `bb05ee2` | Fixed |
+| A5 | `f3a6939` | Fixed |
+| A6 | `0c33f66` | Fixed (no category field exists) |
+| B1 | `5cbe122` (test only) | Needs decision D-7 |
+| B2 | `0cbc408` | Fixed display; override logic D-8 |
+| C1 | `79b400d` (earlier), `4a6f259` | Fixed |
+| C2 | `79b400d` (earlier), `a92e193` | Fixed |
+| C3 | — (tooltips from `79b400d`) | Needs decision D-9 |
+| C4 | `dbd0846` | Fixed |
+| C5 | `5d32d68` (rename only) | Needs decision D-10 |
+| D1 | `f5bcff4`, `d7f160c` | Code fixed; rows need decision D-11 |
+| D2 | `8612341` | Fixed (aggregation was correct; flags added) |
+| D3 | `23f3654` | Fixed |
+| E1 | — | Report only (erratum E-7) |
+| E2 | `d46ca79` | Partly fixed; D-4 |
+| E3 | `65b696d` | Fixed |
+| E4 | `1425ce9` | Fixed |
+| E5 | `3cf4998` | Engine proven by test; UI shows nothing until D-4 |
+| F1 | `61b357b` | Fixed |
+| F2 | `2496b25` | Fixed |
+| F3 | `d39f5df` | Fixed |
+| F4 | `e2c6610` | Fixed |
+| G1 | `e5e4185` | Script ready; not run (DB paused) |
+| H1 | `65cfdc6` (scripts) | Report only |
+| H2 | `c7ba356` | Label added; content untouched |
+| H3 | `736723b` | Report only |
 
 ## How to finish once Supabase and Aura are back
 1. `python backend/scripts/kg_label_counts.py` → fill the KG table above.
