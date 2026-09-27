@@ -12,6 +12,8 @@ function AuthCallbackContent() {
     const [errorMsg, setErrorMsg] = useState("");
 
     useEffect(() => {
+        console.log("useEffect fired");  // ADD THIS LINE HERE
+
         // Read role from localStorage (primary, set before OAuth redirect)
         // Fall back to query param for backwards compatibility
         const storedRole = typeof window !== "undefined"

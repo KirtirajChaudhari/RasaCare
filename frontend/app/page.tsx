@@ -12,35 +12,23 @@ import { api } from "@/lib/api";
 const features = [
     {
         icon: Leaf,
-        title: "Dosha Intelligence",
-        desc: "AI-driven Prakriti analysis balancing Vata, Pitta & Kapha for every patient.",
-        color: "text-emerald-300",
-        bg: "bg-emerald-300/10",
-        border: "rgba(52,211,153,.18)",
+        title: "Prakriti Assessment",
+        desc: "Capture constitutional type and clinical conditions in seconds.",
     },
     {
         icon: FlaskConical,
-        title: "Nutrient Analytics",
-        desc: "Deep nutritional profiling fused with classical Ayurvedic food properties.",
-        color: "text-amber-300",
-        bg: "bg-amber-300/10",
-        border: "rgba(251,191,36,.18)",
+        title: "AI Diet Generation",
+        desc: "Ranked food recommendations aligned with Ayurvedic principles.",
     },
     {
         icon: BookOpenText,
-        title: "Personalised Plans",
-        desc: "Printable, season-aware diet prescriptions tailored to individual constitutions.",
-        color: "text-sky-300",
-        bg: "bg-sky-300/10",
-        border: "rgba(125,211,252,.18)",
+        title: "Prescription & PDFs",
+        desc: "Printable plans patients can take home and follow immediately.",
     },
     {
         icon: ShieldCheck,
-        title: "Clinical-Grade Records",
-        desc: "Secure patient management, prescription logs, and audit-ready history.",
-        color: "text-violet-300",
-        bg: "bg-violet-300/10",
-        border: "rgba(196,181,253,.18)",
+        title: "Audit-Ready Records",
+        desc: "HIPAA-aligned prescription history and patient follow-up tracking.",
     },
 ];
 
@@ -59,144 +47,61 @@ const howItWorks = [
     {
         icon: Stethoscope,
         no: "01",
-        title: "Prakriti Assessment",
-        desc: "Practitioner captures the patient's constitutional type — Vata, Pitta, or Kapha — and maps clinical conditions.",
+        title: "Assess",
+        desc: "Practitioner captures constitution and clinical conditions.",
     },
     {
         icon: Database,
         no: "02",
-        title: "AI Diet Generation",
-        desc: `Foods are screened by Pathya–Apathya rules, checked by dosha, Viruddha and knowledge-graph rule engines, then ranked by a seven-signal score in which the ML model carries ${PAPER_LABELS.mlWeightPct}.`,
+        title: "Generate",
+        desc: "AI produces ranked diet prescriptions in seconds.",
     },
     {
         icon: Activity,
         no: "03",
-        title: "Prescription & Tracking",
-        desc: "Patient views their plan, logs daily wellness, and the practitioner refines it over time.",
-    },
-];
-
-const clarityQuestions = [
-    {
-        no: "01",
-        question: "Which diet rules match this patient's Prakriti?",
-        title: "Constitution-Aware Reasoning",
-        desc: "Dosha balance, clinical condition, season, and food properties are evaluated together before a prescription is shown.",
-        tag: "Prakriti Context",
-    },
-    {
-        no: "02",
-        question: "What should be recommended first?",
-        title: "Prioritised Diet Guidance",
-        desc: "The engine ranks food choices and preparations by suitability instead of leaving practitioners with a flat ingredient list.",
-        tag: "Ranked Output",
-    },
-    {
-        no: "03",
-        question: "Can the recommendation be reviewed later?",
-        title: "Traceable Clinical History",
-        desc: "Versioned prescriptions, patient logs, and audit-ready records make each diet plan easier to monitor and refine.",
-        tag: "Audit Trail",
-    },
-];
-
-const intelligenceModules = [
-    {
-        no: "01",
-        title: "Patient Intelligence",
-        desc: "Profiles constitution, symptoms, allergies, history, and preferences before diet generation begins.",
-        signal: "Clinical Intake",
-    },
-    {
-        no: "02",
-        title: "Ayurvedic Knowledge Base",
-        desc: "Connects herbs, recipes, Rasa, Guna, Virya, Vipaka, and contraindication rules into one decision layer.",
-        signal: `${PAPER_LABELS.kgHerbNodes} KG herb nodes · ${PAPER_LABELS.kgRelationships} KG relationships`,
-    },
-    {
-        no: "03",
-        title: "Diet Generation Engine",
-        desc: `Produces Pathya–Apathya-aware plans for the selected protocol conditions. ${PAPER_LABELS.dietPlanAccuracyLong}; not a clinical validation.`,
-        signal: `${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal)`,
-    },
-    {
-        no: "04",
-        title: "Care Continuity",
-        desc: "Keeps prescriptions, version history, and patient progress aligned for follow-up consultations.",
-        signal: "v1 Workflow",
+        title: "Prescribe",
+        desc: "Generate PDF and patient tracking begins.",
     },
 ];
 
 const portalJourneys = [
     {
         audience: "Doctor Portal",
-        title: "Manage patients and generate clinically aligned diet charts.",
-        desc: "Doctors link patients by RC code, complete the Prakriti assessment, select Pathya–Apathya protocols, generate diet charts, explore herbs and recipes, manage prescriptions, and review audit logs.",
-        steps: ["Patient linking", "Prakriti assessment", "Medical conditions alignment", "Diet chart generation"],
+        title: "Generate & manage prescriptions.",
+        desc: "Link patients, complete Prakriti assessment, generate ranked diet charts, and track follow-up visits.",
+        steps: ["Patient linking", "Prakriti assessment", "Diet chart generation", "Prescription tracking"],
     },
     {
         audience: "Patient Portal",
-        title: "Give patients access to prescribed diet documents.",
-        desc: "Patients can view the diet chart and prescriptions their doctor has generated, and download PDFs of both for offline reference.",
-        steps: ["Diet Chart", "Prescriptions", "Download Diet Chart PDF", "Download Prescription PDF"],
+        title: "Access prescribed diet plans.",
+        desc: "View the diet chart your doctor generated and download it as a PDF for offline reference.",
+        steps: ["View Diet Chart", "Download PDF", "Track Progress", "Schedule Follow-up"],
     },
-];
-
-const evidencePillars = [
-    {
-        title: "Evidence-first knowledge",
-        desc: "Food, herb, recipe, dosha, condition, and preparation signals are treated as structured clinical knowledge rather than free-form suggestions.",
-        tag: "Provenance",
-    },
-    {
-        title: "Explainable scoring",
-        desc: "Recommendations combine Prakriti, Rasa, Guna, Virya, Vipaka, condition fit, nutrient targets, and incompatibility checks.",
-        tag: "Scoring",
-    },
-    {
-        title: "Clinician-controlled output",
-        desc: "Diet plans are versioned; the doctor can edit items and override warnings with a recorded rationale.",
-        tag: "Review",
-    },
-    {
-        title: "Audit-ready care",
-        desc: "Prescription changes, generated plans, patient history, and clinical actions are designed to remain traceable across follow-up visits.",
-        tag: "Audit",
-    },
-];
-
-const safetySignals = [
-    "HIPAA-aligned: audit logging live",
-    "Minimum necessary access controls",
-    "15-minute inactivity timeout",
-    "Doctor/patient role separation",
-    "Encrypted transit over HTTPS",
-    "Doctor-reviewed prescriptions",
 ];
 
 const footerGroups = [
     {
         title: "Product",
         links: [
-            { label: "Clinical Platform", href: "#platform" },
-            { label: "Care Workflow", href: "#workflow" },
-            { label: "Evidence Layer", href: "#evidence" },
+            { label: "Features", href: "#capabilities" },
+            { label: "How It Works", href: "#workflow" },
+            { label: "Portals", href: "#portals" },
         ],
     },
     {
-        title: "Portals",
+        title: "Access",
         links: [
             { label: "Doctor Login", href: "/login" },
-            { label: "Patient Access", href: "/login" },
+            { label: "Patient Login", href: "/login" },
             { label: "Create Account", href: "/register" },
         ],
     },
     {
-        title: "Trust",
+        title: "About",
         links: [
-            { label: `${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal)`, href: "#evidence" },
-            { label: "HIPAA-aligned", href: "#trust" },
-            { label: "Audit Trail", href: "#trust" },
+            { label: `${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy`, href: "#signals" },
+            { label: "HIPAA-compliant", href: "#signals" },
+            { label: "Clinical Support", href: "#signals" },
         ],
     },
 ];
@@ -358,23 +263,14 @@ export default function Home() {
                     <RasaCareLogo size="md" onDark={true} showTagline={false} />
                 </Link>
 
-                <div className="hidden xl:flex items-center gap-5 2xl:gap-6 text-[11px] font-semibold" style={{ color: "rgba(245,242,236,.48)" }}>
-                    <a href="#signals" className="px-1 hover:text-white/80 transition-colors">Signals</a>
-                    <a href="#capabilities" className="px-1 hover:text-white/80 transition-colors">Platform</a>
-                    <a href="#workflow" className="px-1 hover:text-white/80 transition-colors">Workflow</a>
-                    <a href="#trust" className="px-1 hover:text-white/80 transition-colors">Evidence</a>
-                </div>
-
                 <div className="flex items-center gap-2.5">
-                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                        <Link
-                            href="/login"
-                            className="rounded-full border border-white/20 px-5 py-2 text-[13px] font-medium transition-all hover:bg-white/8 hover:border-white/35"
-                            style={{ color: "rgba(245,242,236,.8)" }}
-                        >
-                            Sign In
-                        </Link>
-                    </motion.div>
+                    <Link
+                        href="/login"
+                        className="rounded-full border border-white/20 px-5 py-2 text-[13px] font-medium transition-all hover:bg-white/8 hover:border-white/35"
+                        style={{ color: "rgba(245,242,236,.8)" }}
+                    >
+                        Sign In
+                    </Link>
                     <CTAButton href="/register" label="Register" variant="primary" />
                 </div>
             </nav>
@@ -401,7 +297,7 @@ export default function Home() {
                     </motion.div>
 
                     <motion.h1
-                        className="font-serif font-bold leading-[1.03] tracking-[-0.03em] mb-5"
+                        className="font-serif font-bold leading-[1.03] tracking-[-0.03em] mb-2"
                         style={{
                             fontSize: "clamp(40px, 5.5vw, 68px)",
                             color: "#F5F2EC",
@@ -410,11 +306,21 @@ export default function Home() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, type: "spring", stiffness: 80 }}
                     >
-                        The Future of<br/>
+                        Ranked diet prescriptions<br/>
                         <span style={{ color: "#C65A1E", fontStyle: "italic" }}>
-                            Ayurvedic Nutrition.
+                            in seconds.
                         </span>
                     </motion.h1>
+
+                    <motion.p
+                        className="text-[14px] font-medium mb-5"
+                        style={{ color: "#8CD6A8" }}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.25, type: "spring", stiffness: 80 }}
+                    >
+                        Ayurvedic diet intelligence for practitioners
+                    </motion.p>
 
                     <motion.p
                         className="text-[16px] sm:text-[17px] leading-relaxed mb-8 max-w-[520px]"
@@ -425,7 +331,7 @@ export default function Home() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3, type: "spring", stiffness: 80 }}
                     >
-                        Generate precise, Prakriti-aligned diet prescriptions. HIPAA-aligned clinical decision support for Ayurvedic practitioners.
+                        Clinical decision support for Prakriti-aligned nutrition. HIPAA-compliant prescriptions and patient tracking.
                     </motion.p>
 
                     <motion.div
@@ -475,146 +381,6 @@ export default function Home() {
                 </div>
             </div>
 
-            {/* ── Clinical Clarity ────────────────────────────────────────────── */}
-            <section id="platform" className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 py-20 scroll-mt-24">
-                <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.25fr] gap-8 lg:gap-12 items-start">
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ type: "spring", stiffness: 100 }}
-                        viewport={{ once: true }}
-                    >
-                        <div
-                            className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
-                            style={{ background: "rgba(45,140,82,.1)", border: "1px solid rgba(45,140,82,.24)", color: "#8CD6A8" }}
-                        >
-                            Clinical Clarity
-                        </div>
-                        <h2
-                            className="font-serif font-bold tracking-[-0.02em] leading-tight mb-4"
-                            style={{
-                                fontSize: "clamp(28px, 4vw, 42px)",
-                                color: "#F5F2EC",
-                            }}
-                        >
-                            From patient context to diet decisions.
-                        </h2>
-                        <p className="text-[15px] leading-relaxed max-w-lg" style={{ color: "rgba(245,242,236,.44)" }}>
-                            RasaCare turns constitution, symptoms, food properties, and preparation rules into a single clinical view so practitioners can move from assessment to prescription with less guesswork.
-                        </p>
-                    </motion.div>
-
-                    <motion.div
-                        className="grid grid-cols-1 gap-3"
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ staggerChildren: 0.1, delayChildren: 0.1 }}
-                        viewport={{ once: true }}
-                    >
-                        {clarityQuestions.map(({ no, question, title, desc, tag }, idx) => (
-                            <CardVariantA key={no} delay={idx * 0.1}>
-                                <div className="grid grid-cols-[44px_1fr] gap-4">
-                                    <div
-                                        className="h-11 w-11 rounded-2xl flex items-center justify-center font-mono text-[12px] font-bold"
-                                        style={{ color: "#F5F2EC", background: "rgba(198,90,30,.16)", border: "1px solid rgba(198,90,30,.24)" }}
-                                    >
-                                        {no}
-                                    </div>
-                                    <div className="min-w-0">
-                                        <p className="text-[12px] font-semibold mb-1" style={{ color: "rgba(245,230,179,.72)" }}>{question}</p>
-                                        <div className="flex flex-wrap items-center gap-2 mb-2">
-                                            <h3 className="font-serif font-bold text-[19px]" style={{ color: "#F5F2EC" }}>{title}</h3>
-                                            <span
-                                                className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]"
-                                                style={{ color: "#8CD6A8", background: "rgba(45,140,82,.12)", border: "1px solid rgba(45,140,82,.2)" }}
-                                            >
-                                                {tag}
-                                            </span>
-                                        </div>
-                                        <p className="text-[13px] leading-relaxed" style={{ color: "rgba(245,242,236,.42)" }}>{desc}</p>
-                                    </div>
-                                </div>
-                            </CardVariantA>
-                        ))}
-                    </motion.div>
-                </div>
-            </section>
-
-            {/* ── Intelligence Stack ──────────────────────────────────────────── */}
-            <section
-                id="stack"
-                className="relative z-10 py-20 scroll-mt-24"
-                style={{ borderTop: "1px solid rgba(255,255,255,.07)", borderBottom: "1px solid rgba(255,255,255,.07)", background: "rgba(0,0,0,.13)" }}
-            >
-                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16">
-                    <motion.div
-                        className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-12"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ type: "spring", stiffness: 100 }}
-                        viewport={{ once: true }}
-                    >
-                        <div>
-                            <div
-                                className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
-                                style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
-                            >
-                                Intelligence Stack
-                            </div>
-                            <h2
-                                className="font-serif font-bold tracking-[-0.02em] leading-tight"
-                                style={{
-                                    fontSize: "clamp(28px, 4vw, 42px)",
-                                    color: "#F5F2EC",
-                                }}
-                            >
-                                Four layers. One clinical diet workflow.
-                            </h2>
-                        </div>
-                        <motion.div
-                            className="flex flex-wrap gap-2"
-                            initial={{ opacity: 0, x: 20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.2 }}
-                            viewport={{ once: true }}
-                        >
-                            {["HIPAA-aligned", "Audit-ready", "Versioned prescriptions"].map((item) => (
-                                <span
-                                    key={item}
-                                    className="rounded-full px-3 py-1 text-[11px] font-semibold"
-                                    style={{ color: "rgba(245,242,236,.72)", background: "rgba(255,255,255,.055)", border: "1px solid rgba(255,255,255,.1)" }}
-                                >
-                                    {item}
-                                </span>
-                            ))}
-                        </motion.div>
-                    </motion.div>
-
-                    <motion.div
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ staggerChildren: 0.08, delayChildren: 0.1 }}
-                        viewport={{ once: true }}
-                    >
-                        {intelligenceModules.map(({ no, title, desc, signal }, idx) => (
-                            <CardVariantB key={no} delay={idx * 0.08}>
-                                <div className="flex items-center justify-between gap-3 mb-5">
-                                    <span className="font-mono text-[12px] font-bold" style={{ color: "rgba(198,90,30,.72)" }}>{no}</span>
-                                    <span
-                                        className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]"
-                                        style={{ color: "#F5E6B3", background: "rgba(245,230,179,.08)", border: "1px solid rgba(245,230,179,.16)" }}
-                                    >
-                                        {signal}
-                                    </span>
-                                </div>
-                                <h3 className="font-serif font-bold text-[20px] mb-2" style={{ color: "#F5F2EC" }}>{title}</h3>
-                                <p className="text-[13px] leading-relaxed" style={{ color: "rgba(245,242,236,.42)" }}>{desc}</p>
-                            </CardVariantB>
-                        ))}
-                    </motion.div>
-                </div>
-            </section>
 
             {/* ── Platform Capabilities ───────────────────────────────────────── */}
             <section id="capabilities" className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 py-20 scroll-mt-24">
@@ -652,7 +418,7 @@ export default function Home() {
                     transition={{ staggerChildren: 0.06, delayChildren: 0.1 }}
                     viewport={{ once: true }}
                 >
-                    {features.map(({ icon: Icon, title, desc, color, bg, border }, idx) => (
+                    {features.map(({ icon: Icon, title, desc }, idx) => (
                         <motion.div
                             key={title}
                             className="group rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5"
@@ -660,18 +426,16 @@ export default function Home() {
                                 background: "rgba(255,255,255,.045)",
                                 border: `1px solid rgba(255,255,255,.1)`,
                             }}
-                            onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = border; }}
-                            onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,.1)"; }}
                             initial={{ opacity: 0, y: 15 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: idx * 0.06, type: "spring", stiffness: 100 }}
                             viewport={{ once: true }}
                             whileHover={{ boxShadow: "0 12px 24px rgba(198,90,30,.15)" }}
                         >
-                            <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${bg} ${color}`}>
-                                <Icon size={18}/>
+                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "rgba(198,90,30,.1)" }}>
+                                <Icon size={18} style={{ color: "#C65A1E" }}/>
                             </div>
-                            <p className="font-serif font-semibold text-[17px] text-amber-100 mb-2 leading-snug">{title}</p>
+                            <p className="font-serif font-semibold text-[17px] mb-2 leading-snug" style={{ color: "#F5F2EC" }}>{title}</p>
                             <p className="text-[12.5px] leading-relaxed" style={{ color: "rgba(245,242,236,.45)" }}>{desc}</p>
                         </motion.div>
                     ))}
@@ -837,127 +601,6 @@ export default function Home() {
                 </motion.div>
             </section>
 
-            {/* ── Evidence Layer ──────────────────────────────────────────────── */}
-            <section
-                id="evidence"
-                className="relative z-10 py-20 scroll-mt-24"
-                style={{ borderTop: "1px solid rgba(255,255,255,.07)", borderBottom: "1px solid rgba(255,255,255,.07)", background: "linear-gradient(180deg, rgba(34,77,57,.13), rgba(0,0,0,.16))" }}
-            >
-                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16">
-                    <div className="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-10 lg:gap-14 items-start">
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ type: "spring", stiffness: 100 }}
-                            viewport={{ once: true }}
-                        >
-                            <div
-                                className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
-                                style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
-                            >
-                                Evidence Layer
-                            </div>
-                            <h2 className="font-serif font-bold tracking-[-0.02em] leading-tight mb-4" style={{
-                                fontSize: "clamp(28px, 4vw, 42px)",
-                                color: "#F5F2EC",
-                            }}>
-                                Built around explainable Ayurvedic clinical reasoning.
-                            </h2>
-                            <p className="text-[15px] leading-relaxed" style={{ color: "rgba(245,242,236,.44)" }}>
-                                The product is structured around diet intelligence for practitioners, grounded in Ayurvedic properties, clinical conditions, prescriptions, and patient follow-up.
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch"
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            transition={{ staggerChildren: 0.08, delayChildren: 0.1 }}
-                            viewport={{ once: true }}
-                        >
-                            {evidencePillars.map(({ title, desc, tag }, idx) => (
-                                <CardVariantB key={title} delay={idx * 0.08}>
-                                    <span
-                                        className="inline-flex self-start rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] mb-5 h-[26px] items-center"
-                                        style={{ color: "#8CD6A8", background: "rgba(45,140,82,.12)", border: "1px solid rgba(45,140,82,.2)" }}
-                                    >
-                                        {tag}
-                                    </span>
-                                    <h3 className="font-serif font-bold text-[20px] leading-snug mb-3 min-h-[52px]" style={{ color: "#F5F2EC" }}>{title}</h3>
-                                    <p className="text-[13px] leading-relaxed flex-1" style={{ color: "rgba(245,242,236,.42)" }}>{desc}</p>
-                                </CardVariantB>
-                            ))}
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ── Clinical Trust ──────────────────────────────────────────────── */}
-            <section id="trust" className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 py-20 scroll-mt-24">
-                <motion.div
-                    className="rounded-3xl p-6 sm:p-8 lg:p-10"
-                    style={{ background: "linear-gradient(135deg, rgba(198,90,30,.12), rgba(45,140,82,.1))", border: "1px solid rgba(255,255,255,.1)" }}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ type: "spring", stiffness: 100 }}
-                    viewport={{ once: true }}
-                >
-                    <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-8 lg:gap-12 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.1, type: "spring", stiffness: 100 }}
-                            viewport={{ once: true }}
-                        >
-                            <div
-                                className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
-                                style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)", color: "#F5E6B3" }}
-                            >
-                                Clinical Trust
-                            </div>
-                            <h2 className="font-serif font-bold tracking-[-0.02em] mb-4" style={{
-                                fontSize: "clamp(28px, 4vw, 44px)",
-                                lineHeight: 1.2,
-                                color: "#F5F2EC",
-                            }}>
-                                A safer posture for practitioner-led nutrition.
-                            </h2>
-                            <p className="text-[15px] leading-relaxed" style={{ color: "rgba(245,242,236,.46)" }}>
-                                RasaCare is positioned as clinical decision support with HIPAA-aligned controls including live audit logging, role-based doctor/patient access, minimum necessary access, 15-minute inactivity timeout, and encrypted transit.
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            className="grid grid-cols-1 sm:grid-cols-2 gap-3"
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            transition={{ staggerChildren: 0.06, delayChildren: 0.15 }}
-                            viewport={{ once: true }}
-                        >
-                            {safetySignals.map((signal, idx) => (
-                                <motion.div
-                                    key={signal}
-                                    className="flex items-center gap-3 rounded-2xl p-4"
-                                    style={{ background: "rgba(0,0,0,.2)", border: "1px solid rgba(255,255,255,.08)" }}
-                                    initial={{ opacity: 0, x: -10 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.15 + idx * 0.06 }}
-                                    viewport={{ once: true }}
-                                >
-                                    <motion.span
-                                        className="h-2 w-2 rounded-full flex-shrink-0"
-                                        style={{ background: "#8CD6A8", boxShadow: "0 0 12px rgba(140,214,168,.75)" }}
-                                        animate={{ scale: [1, 1.3, 1] }}
-                                        transition={{ duration: 2, repeat: Infinity, delay: idx * 0.2 }}
-                                        aria-hidden="true"
-                                    />
-                                    <span className="text-[13px] font-semibold" style={{ color: "rgba(245,242,236,.7)" }}>{signal}</span>
-                                </motion.div>
-                            ))}
-                        </motion.div>
-                    </div>
-                </motion.div>
-            </section>
 
             {/* ── Final CTA ───────────────────────────────────────────────────── */}
             <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pb-20">
