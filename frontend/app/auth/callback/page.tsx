@@ -56,6 +56,7 @@ function AuthCallbackContent() {
             // Regular user - only allow Google OAuth (must have role in localStorage)
             if (!storedRole) {
               // No role stored = not coming from proper Google OAuth flow
+              await supabase.auth.signOut();
               setErrorMsg("Invalid authentication flow. Please use the login or register page.");
               setStatus("error");
               return;
