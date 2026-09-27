@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext';
-import { getSystemStatus } from '@/lib/api';
+import { useAuth } from '@/contexts/admin/AuthContext';
+import { getSystemStatus } from '@/lib/admin/api';
 import {
   Settings,
   Server,

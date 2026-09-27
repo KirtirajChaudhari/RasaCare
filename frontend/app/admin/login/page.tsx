@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/contexts/admin/AuthContext';
 import { Mail, Lock, Eye, EyeOff, ShieldAlert, Loader } from 'lucide-react';
 
 export default function LoginPage() {

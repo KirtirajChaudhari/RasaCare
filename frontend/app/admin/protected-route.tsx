@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/contexts/admin/AuthContext';
 import { Loader } from 'lucide-react';
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
