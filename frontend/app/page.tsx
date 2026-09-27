@@ -7,192 +7,6 @@ import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 import { PAPER_LABELS, liveCount } from "@/lib/paperFacts";
 import { api } from "@/lib/api";
 
-// ── Triskelion — three dosha arcs ──────────────────────────────────────────
-function Triskelion({ size = 14 }: { size?: number }) {
-    return (
-        <svg width={size} height={size} viewBox="0 0 64 64" fill="none" strokeLinecap="round">
-            <g transform="translate(32 32)">
-                <path d="M 0 -20 A 20 20 0 0 1 17.3 10" stroke="#3B9BD4" fill="none" strokeWidth="3"/>
-                <circle cx="0" cy="-20" r="5" fill="#3B9BD4"/>
-                <path d="M 17.3 10 A 20 20 0 0 1 -17.3 10" stroke="#E05A25" fill="none" strokeWidth="3"/>
-                <circle cx="17.3" cy="10" r="5" fill="#E05A25"/>
-                <path d="M -17.3 10 A 20 20 0 0 1 0 -20" stroke="#2D8C52" fill="none" strokeWidth="3"/>
-                <circle cx="-17.3" cy="10" r="5" fill="#2D8C52"/>
-                <circle cx="0" cy="0" r="5" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.25)" strokeWidth="1.5"/>
-            </g>
-        </svg>
-    );
-}
-
-// ── Lotus eight-petal SVG ──────────────────────────────────────────────────
-function LotusOrbit({ size = 30, opacity = 0.72 }: { size?: number; opacity?: number }) {
-    return (
-        <svg width={size} height={size} viewBox="0 0 64 64" fill="none"
-            stroke="rgba(198,90,30,.6)" strokeWidth="1.5"
-            strokeLinecap="round" strokeLinejoin="round" opacity={opacity}>
-            <circle cx="32" cy="32" r="3" fill="rgba(198,90,30,.6)"/>
-            <path d="M32 32 C 32 18, 22 12, 18 16 C 14 20, 18 28, 32 32 Z"/>
-            <path d="M32 32 C 32 18, 42 12, 46 16 C 50 20, 46 28, 32 32 Z"/>
-            <path d="M32 32 C 46 32, 52 22, 48 18 C 44 14, 36 18, 32 32 Z"/>
-            <path d="M32 32 C 46 32, 52 42, 48 46 C 44 50, 36 46, 32 32 Z"/>
-            <path d="M32 32 C 32 46, 42 52, 46 48 C 50 44, 46 36, 32 32 Z"/>
-            <path d="M32 32 C 32 46, 22 52, 18 48 C 14 44, 18 36, 32 32 Z"/>
-            <path d="M32 32 C 18 32, 12 42, 16 46 C 20 50, 28 46, 32 32 Z"/>
-            <path d="M32 32 C 18 32, 12 22, 16 18 C 20 14, 28 18, 32 32 Z"/>
-        </svg>
-    );
-}
-
-// ── Animated mandala hero visual ───────────────────────────────────────────
-function HeroVisual() {
-    const doshaPoints = [
-        { angle: -90, color: "#3B9BD4", label: "Vata",  glow: "rgba(59,155,212,.8)"  },
-        { angle:  30, color: "#E05A25", label: "Pitta", glow: "rgba(224,90,37,.8)"   },
-        { angle: 150, color: "#2D8C52", label: "Kapha", glow: "rgba(45,140,82,.8)"   },
-    ];
-    const rasaPetals = [
-        { angle: 0, fill: "#F5E6B3" }, { angle: 60,  fill: "#DDE8B8" },
-        { angle: 120, fill: "#C9D9E8" }, { angle: 180, fill: "#F0C8C0" },
-        { angle: 240, fill: "#D9C8E0" }, { angle: 300, fill: "#D9C8B0" },
-    ];
-
-    return (
-        <div
-            className="relative flex-shrink-0 hidden lg:block"
-            style={{ width: 420, height: 420 }}
-            aria-hidden="true"
-        >
-            {/* Orbit ring 1 — saffron solid, glowing dots — top/left = (420-400)/2 */}
-            <div style={{
-                position: "absolute", width: 400, height: 400, top: 10, left: 10, borderRadius: "50%",
-                border: "1px solid rgba(198,90,30,.15)",
-                animation: "heroOrbit 30s linear infinite",
-            }}>
-                <span style={{
-                    position: "absolute", width: 7, height: 7, borderRadius: "50%",
-                    background: "#C65A1E", boxShadow: "0 0 10px rgba(198,90,30,.9)",
-                    top: -3.5, left: "50%", marginLeft: -3.5,
-                }}/>
-                <span style={{
-                    position: "absolute", width: 7, height: 7, borderRadius: "50%",
-                    background: "#E07B39", boxShadow: "0 0 10px rgba(224,123,57,.9)",
-                    bottom: -3.5, left: "50%", marginLeft: -3.5,
-                }}/>
-            </div>
-
-            {/* Orbit ring 2 — dashed white, counter-rotating — top/left = (420-310)/2 */}
-            <div style={{
-                position: "absolute", width: 310, height: 310, top: 55, left: 55, borderRadius: "50%",
-                border: "1px dashed rgba(255,255,255,.06)",
-                animation: "heroOrbitRv 20s linear infinite",
-            }}>
-                <span style={{
-                    position: "absolute", width: 5, height: 5, borderRadius: "50%",
-                    background: "rgba(255,255,255,.3)", boxShadow: "0 0 6px rgba(255,255,255,.4)",
-                    top: -2.5, left: "50%", marginLeft: -2.5,
-                }}/>
-            </div>
-
-            {/* Orbit ring 3 — faint saffron — top/left = (420-220)/2 */}
-            <div style={{
-                position: "absolute", width: 220, height: 220, top: 100, left: 100, borderRadius: "50%",
-                border: "1px solid rgba(198,90,30,.07)",
-                animation: "heroOrbit 44s linear infinite",
-            }}/>
-
-            {/* Dosha constellation dots on outer orbit */}
-            {doshaPoints.map(({ angle, color, label, glow }) => {
-                const r = 155;
-                const rad = (angle * Math.PI) / 180;
-                const x = 210 + r * Math.cos(rad);
-                const y = 210 + r * Math.sin(rad);
-                return (
-                    <div key={label} style={{
-                        position: "absolute", left: x, top: y,
-                        transform: "translate(-50%, -50%)",
-                        display: "flex", flexDirection: "column", alignItems: "center", gap: 5,
-                    }}>
-                        <div style={{
-                            width: 13, height: 13, borderRadius: "50%", background: color,
-                            boxShadow: `0 0 16px ${glow}, 0 0 32px ${glow.replace(".8", ".3")}`,
-                        }}/>
-                        <span style={{
-                            fontFamily: "'Playfair Display', serif", fontStyle: "italic",
-                            fontSize: 12, color: "rgba(255,255,255,.5)", letterSpacing: ".03em",
-                        }}>{label}</span>
-                    </div>
-                );
-            })}
-
-            {/* Rasa petals — six ellipses counter-rotating on inner ring — top/left = (420-220)/2 */}
-            <div style={{
-                position: "absolute", width: 220, height: 220, top: 100, left: 100,
-                animation: "heroOrbitRv 62s linear infinite",
-            }}>
-                {rasaPetals.map(({ angle, fill }) => {
-                    const r = 95;
-                    const rad = (angle * Math.PI) / 180;
-                    const x = 110 + r * Math.cos(rad);
-                    const y = 110 + r * Math.sin(rad);
-                    return (
-                        <div key={angle} style={{
-                            position: "absolute", left: x, top: y,
-                            width: 17, height: 34,
-                            borderRadius: "50% 50% 50% 50% / 30% 30% 70% 70%",
-                            background: fill, opacity: .6,
-                            transform: `translate(-50%, -50%) rotate(${angle}deg)`,
-                        }}/>
-                    );
-                })}
-            </div>
-
-            {/* Center — pulse ring + concentric spinner + lotus — absolutely centered (88px cluster) */}
-            <div style={{ position: "absolute", left: 166, top: 166, zIndex: 10 }}>
-                {/* Pulse ring */}
-                <div style={{
-                    width: 88, height: 88, borderRadius: "50%",
-                    border: "1.5px solid rgba(198,90,30,.3)",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    position: "relative",
-                    animation: "heroPulse 2.8s ease-in-out infinite",
-                }}>
-                    {/* Tri-arc spinner container */}
-                    <div style={{ width: 58, height: 58, position: "relative", flexShrink: 0 }}>
-                        <div style={{
-                            position: "absolute", inset: 0, border: "2.5px solid transparent",
-                            borderTopColor: "#3B9BD4", borderRadius: "50%",
-                            animation: "heroSpin 1.4s linear infinite",
-                        }}/>
-                        <div style={{
-                            position: "absolute", inset: 6, border: "2.5px solid transparent",
-                            borderTopColor: "#E05A25", borderRadius: "50%",
-                            animation: "heroSpin 1.4s linear infinite",
-                            animationDelay: "-.47s",
-                        }}/>
-                        <div style={{
-                            position: "absolute", inset: 12, border: "2.5px solid transparent",
-                            borderTopColor: "#2D8C52", borderRadius: "50%",
-                            animation: "heroSpin 1.4s linear infinite",
-                            animationDelay: "-.93s",
-                        }}/>
-                    </div>
-                    {/* Lotus — outer div centers, inner div animates (avoids transform conflict) */}
-                    <div style={{
-                        position: "absolute", top: "50%", left: "50%",
-                        transform: "translate(-50%, -50%)",
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        pointerEvents: "none",
-                    }}>
-                        <div style={{ animation: "heroFloat 5s ease-in-out infinite" }}>
-                            <LotusOrbit size={30} opacity={0.75}/>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-}
-
 // ── Feature cards ──────────────────────────────────────────────────────────
 const features = [
     {
@@ -451,13 +265,9 @@ export default function Home() {
 
                 <div className="hidden xl:flex items-center gap-5 2xl:gap-6 text-[11px] font-semibold" style={{ color: "rgba(245,242,236,.48)" }}>
                     <a href="#signals" className="px-1 hover:text-white/80 transition-colors">Signals</a>
-                    <a href="#platform" className="px-1 hover:text-white/80 transition-colors">Platform</a>
-                    <a href="#stack" className="px-1 hover:text-white/80 transition-colors">Stack</a>
-                    <a href="#capabilities" className="px-1 hover:text-white/80 transition-colors">Capabilities</a>
-                    <a href="#workflow" className="px-1 hover:text-white/80 transition-colors">Process</a>
-                    <a href="#portals" className="px-1 hover:text-white/80 transition-colors">Portals</a>
-                    <a href="#evidence" className="px-1 hover:text-white/80 transition-colors">Evidence</a>
-                    <a href="#trust" className="px-1 hover:text-white/80 transition-colors">Trust</a>
+                    <a href="#capabilities" className="px-1 hover:text-white/80 transition-colors">Platform</a>
+                    <a href="#workflow" className="px-1 hover:text-white/80 transition-colors">Workflow</a>
+                    <a href="#trust" className="px-1 hover:text-white/80 transition-colors">Evidence</a>
                 </div>
 
                 {/* Nav actions */}
@@ -483,22 +293,19 @@ export default function Home() {
             </nav>
 
             {/* ── Hero ─────────────────────────────────────────────────────── */}
-            <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pt-32 pb-20 flex items-center gap-12 lg:gap-16">
+            <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pt-32 pb-20">
 
-                {/* Left: copy */}
-                <div className="flex-1 min-w-0">
-                    {/* Eyebrow shimmer badge */}
+                {/* Copy only — hero-driven layout */}
+                <div className="max-w-2xl">
+                    {/* Eyebrow badge */}
                     <div
-                        className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-6 text-[11px] font-bold uppercase tracking-[0.1em]"
+                        className="inline-flex items-center gap-1.5 rounded-full px-4 py-[5px] mb-6 text-[11px] font-bold uppercase tracking-[0.1em]"
                         style={{
-                            border: "1px solid rgba(198,90,30,.3)",
+                            border: "1px solid rgba(198,90,30,.25)",
                             color: "#E07B39",
-                            background: "linear-gradient(90deg, rgba(198,90,30,.12) 0%, rgba(224,123,57,.22) 50%, rgba(198,90,30,.12) 100%)",
-                            backgroundSize: "200% 100%",
-                            animation: "heroShimmer 3s linear infinite",
+                            background: "rgba(198,90,30,.08)",
                         }}
                     >
-                        <Triskelion size={13}/>
                         Ayurvedic Clinical Intelligence
                     </div>
 
@@ -525,11 +332,7 @@ export default function Home() {
                             animation: "heroFadeUp .55s .14s ease both",
                         }}
                     >
-                        RasaCare fuses classical Ayurvedic wisdom with modern AI — empowering practitioners with a HIPAA-aligned diet generation engine ({PAPER_LABELS.dietPlanAccuracyLong}) for precise,{" "}
-                        <em className="font-serif not-italic" style={{ color: "rgba(198,90,30,.85)", fontStyle: "italic" }}>
-                            Prakriti
-                        </em>
-                        -aligned diet prescriptions.
+                        Generate precise, Prakriti-aligned diet prescriptions. HIPAA-aligned clinical decision support for Ayurvedic practitioners.
                     </p>
 
                     {/* CTA row */}
@@ -556,55 +359,7 @@ export default function Home() {
                         </Link>
                     </div>
 
-                    {/* Role chips */}
-                    <div
-                        className="flex flex-wrap gap-2.5"
-                        style={{ animation: "heroFadeUp .55s .30s ease both" }}
-                    >
-                        {[
-                            { Icon: Stethoscope, label: "For Doctors",  color: "#E05A25", bg: "rgba(224,90,37,.12)",  border: "rgba(224,90,37,.28)"  },
-                            { Icon: User2,       label: "For Patients", color: "#2D8C52", bg: "rgba(45,140,82,.12)", border: "rgba(45,140,82,.28)"  },
-                        ].map(({ Icon, label, color, bg, border }) => (
-                            <span
-                                key={label}
-                                className="inline-flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[12px] font-semibold"
-                                style={{ color, background: bg, border: `1px solid ${border}` }}
-                            >
-                                <Icon size={12}/>{label}
-                            </span>
-                        ))}
-                        <span
-                            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[11px] font-bold"
-                            style={{
-                                color: "#FFF7ED",
-                                background: "linear-gradient(135deg, rgba(198,90,30,.92), rgba(45,140,82,.72))",
-                                border: "1px solid rgba(255,230,190,.34)",
-                                boxShadow: "0 8px 24px rgba(198,90,30,.22)",
-                            }}
-                        >
-                            {PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal eval)
-                        </span>
-                        <span
-                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[11px] font-mono uppercase"
-                            style={{
-                                color: "#F5E6B3",
-                                background: "linear-gradient(135deg, rgba(245,230,179,.12), rgba(198,90,30,.16))",
-                                border: "1px solid rgba(245,230,179,.24)",
-                                boxShadow: "inset 0 0 18px rgba(245,230,179,.06)",
-                            }}
-                        >
-                            <span
-                                className="h-1.5 w-1.5 rounded-full"
-                                style={{ background: "#F5E6B3", boxShadow: "0 0 10px rgba(245,230,179,.85)" }}
-                                aria-hidden="true"
-                            />
-                            v1
-                        </span>
-                    </div>
                 </div>
-
-                {/* Right: animated mandala (desktop only) */}
-                <HeroVisual />
             </section>
 
             {/* ── Stats strip ──────────────────────────────────────────────── */}
@@ -618,7 +373,6 @@ export default function Home() {
                         className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                         style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.22)", color: "#E07B39" }}
                     >
-                        <Triskelion size={12}/>
                         Key figures
                     </div>
                 </div>
@@ -646,7 +400,6 @@ export default function Home() {
                             className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "rgba(45,140,82,.1)", border: "1px solid rgba(45,140,82,.24)", color: "#8CD6A8" }}
                         >
-                            <Triskelion size={12}/>
                             Clinical Clarity
                         </div>
                         <h2
@@ -704,7 +457,6 @@ export default function Home() {
                                 className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
                                 style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
                             >
-                                <Triskelion size={12}/>
                                 Intelligence Stack
                             </div>
                             <h2
@@ -758,7 +510,6 @@ export default function Home() {
                         className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
                         style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
                     >
-                        <Triskelion size={12}/>
                         Platform Capabilities
                     </div>
                     <h2
@@ -806,7 +557,6 @@ export default function Home() {
                             className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
                         >
-                            <Triskelion size={12}/>
                             The Process
                         </div>
                         <h2
@@ -866,7 +616,6 @@ export default function Home() {
                         className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
                         style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
                     >
-                        <Triskelion size={12}/>
                         Care Portals
                     </div>
                     <h2
@@ -886,7 +635,7 @@ export default function Home() {
                             className="min-h-[388px] rounded-2xl p-6 sm:p-7 transition-all duration-200 hover:-translate-y-0.5 flex flex-col"
                             style={{ background: "rgba(255,255,255,.045)", border: "1px solid rgba(255,255,255,.1)" }}
                         >
-                            <div className="flex items-center justify-between gap-3 mb-6 min-h-[32px]">
+                            <div className="flex items-center gap-3 mb-6 min-h-[32px]">
                                 <span
                                     className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] whitespace-nowrap"
                                     style={{ color: audience === "Doctor Portal" ? "#E07B39" : "#8CD6A8", background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.1)" }}
@@ -894,7 +643,6 @@ export default function Home() {
                                     {audience === "Doctor Portal" ? <Stethoscope size={12}/> : <User2 size={12}/>}
                                     {audience}
                                 </span>
-                                <span className="font-mono text-[10px] whitespace-nowrap" style={{ color: "rgba(245,242,236,.34)" }}>RasaCare v1</span>
                             </div>
                             <h2 className="font-serif font-bold text-[28px] sm:text-[32px] leading-tight mb-3 min-h-[82px]" style={{ color: "#F5F2EC" }}>
                                 {title}
@@ -928,27 +676,14 @@ export default function Home() {
                                 className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
                                 style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
                             >
-                                <Triskelion size={12}/>
                                 Evidence Layer
                             </div>
                             <h2 className="font-serif font-bold text-[34px] sm:text-[42px] tracking-[-0.02em] leading-tight mb-4" style={{ color: "#F5F2EC" }}>
                                 Built around explainable Ayurvedic clinical reasoning.
                             </h2>
-                            <p className="text-[15px] leading-relaxed mb-6" style={{ color: "rgba(245,242,236,.44)" }}>
+                            <p className="text-[15px] leading-relaxed" style={{ color: "rgba(245,242,236,.44)" }}>
                                 The product is structured around diet intelligence for practitioners, grounded in Ayurvedic properties, clinical conditions, prescriptions, and patient follow-up.
                             </p>
-                            <div className="grid grid-cols-2 gap-3">
-                                {stats.slice(0, 4).map(({ val, label }) => (
-                                    <div
-                                        key={label}
-                                        className="rounded-2xl p-4"
-                                        style={{ background: "rgba(0,0,0,.2)", border: "1px solid rgba(255,255,255,.08)" }}
-                                    >
-                                        <p className="font-serif font-bold text-[25px] leading-none mb-1" style={{ color: "#C65A1E" }}>{val}</p>
-                                        <p className="text-[10.5px] leading-snug" style={{ color: "rgba(245,242,236,.42)" }}>{label}</p>
-                                    </div>
-                                ))}
-                            </div>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
@@ -984,7 +719,6 @@ export default function Home() {
                                 className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
                                 style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)", color: "#F5E6B3" }}
                             >
-                                <Triskelion size={12}/>
                                 Clinical Trust
                             </div>
                             <h2 className="font-serif font-bold text-[34px] sm:text-[44px] leading-tight tracking-[-0.02em] mb-4" style={{ color: "#F5F2EC" }}>
@@ -1025,7 +759,6 @@ export default function Home() {
                             className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
                         >
-                            <Triskelion size={12}/>
                             Start with the first clinical version
                         </div>
                         <h2 className="font-serif font-bold text-[30px] sm:text-[38px] leading-tight" style={{ color: "#F5F2EC" }}>
