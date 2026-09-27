@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import logging
 import math
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -106,11 +107,11 @@ def get_category_group(category: str | None, food_name: str | None = None) -> st
             continue
         if category in categories:
             return group_name
-    # Regional cuisine — classify by food name keywords
+    # Regional cuisine — classify by food name keywords (whole words: "Eggplant" is not "egg")
     if category in CATEGORY_GROUPS["DISH"] and food_name:
         name_lower = food_name.lower()
         for keywords, role in _KEYWORD_ROLE_MAP:
-            if any(kw in name_lower for kw in keywords):
+            if any(_has_word(name_lower, kw) for kw in keywords):
                 return role
         return "PRIMARY"
     return "OTHER"
@@ -215,15 +216,30 @@ _DRY_TO_COOKED_FACTOR: dict[str, float] = {
 }
 
 
+def _has_word(name_lower: str, key: str) -> bool:
+    """True when *key* appears in *name_lower* as a whole word, allowing a plural s/es."""
+    return re.search(rf"(?<![a-z0-9]){re.escape(key)}(?:s|es)?(?![a-z0-9])", name_lower) is not None
+
+
+def _lookup_by_name(table: dict[str, float], food_name: str) -> float | None:
+    """Exact name first, then a table key appearing as a whole word (optional plural).
+
+    Raw substring matching gave "Classic club sandwich" the 200 g "lassi" serving,
+    "Wheatgrass Juice" the dry-wheat factor and "Cornflakes" the dry-corn factor.
+    """
+    name_lower = food_name.strip().lower()
+    if name_lower in table:
+        return table[name_lower]
+    for key, value in table.items():
+        if _has_word(name_lower, key):
+            return value
+    return None
+
+
 def _dry_cooked_factor(food_name: str) -> float:
     """Return calorie correction factor for dry-state nutrient data."""
-    name_lower = food_name.strip().lower()
-    if name_lower in _DRY_TO_COOKED_FACTOR:
-        return _DRY_TO_COOKED_FACTOR[name_lower]
-    for key, factor in _DRY_TO_COOKED_FACTOR.items():
-        if key in name_lower:
-            return factor
-    return 1.0  # assume data is already cooked-state
+    factor = _lookup_by_name(_DRY_TO_COOKED_FACTOR, food_name)
+    return 1.0 if factor is None else factor  # default: data is already cooked-state
 
 
 _GROUP_SERVING_GRAMS: dict[str, float] = {
@@ -234,13 +250,8 @@ _GROUP_SERVING_GRAMS: dict[str, float] = {
 
 def get_serving_grams(food_name: str, category_group: str) -> float:
     """Return typical single-meal portion in grams."""
-    name_lower = food_name.lower()
-    if name_lower in _FOOD_SERVING_GRAMS:
-        return _FOOD_SERVING_GRAMS[name_lower]
-    for key, grams in _FOOD_SERVING_GRAMS.items():
-        if key in name_lower:
-            return grams
-    return _GROUP_SERVING_GRAMS.get(category_group, 100.0)
+    grams = _lookup_by_name(_FOOD_SERVING_GRAMS, food_name)
+    return grams if grams is not None else _GROUP_SERVING_GRAMS.get(category_group, 100.0)
 
 
 # ---------------------------------------------------------------------------
