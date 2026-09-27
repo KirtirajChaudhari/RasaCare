@@ -27,12 +27,19 @@ function AuthCallbackContent() {
         }
 
         const finish = async () => {
-            // Wait for Supabase to write session (small delay helps)
-            await new Promise(r => setTimeout(r, 500));
+            // Retry session retrieval (Supabase needs time to process OAuth callback)
+            let sessionError, session;
+            for (let i = 0; i < 10; i++) {
+                const { data, error } = await supabase.auth.getSession();
+                if (data.session) {
+                    session = data.session;
+                    break;
+                }
+                sessionError = error;
+                if (i < 9) await new Promise(r => setTimeout(r, 100));
+            }
 
-            const { data, error: sessionError } = await supabase.auth.getSession();
-
-            if (sessionError || !data.session) {
+            if (sessionError || !session) {
                 setErrorMsg("Could not retrieve session after Google sign-in. Please try again.");
                 setStatus("error");
                 // Clean up stored role on error
@@ -41,8 +48,6 @@ function AuthCallbackContent() {
                 }
                 return;
             }
-
-            const { session } = data;
 
             // Exchange the Supabase access token for a RasaCare backend JWT.
             try {
