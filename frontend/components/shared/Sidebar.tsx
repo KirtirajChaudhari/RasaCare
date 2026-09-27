@@ -47,20 +47,22 @@ export function Sidebar() {
                     "relative flex items-center gap-[11px] px-3 py-2.5 rounded-[10px] text-[13px] font-medium transition-all",
                     "border",
                     isActive
-                        ? "bg-white/9 border-white/10 text-white font-semibold"
-                        : "border-transparent text-white/55 hover:bg-white/6 hover:text-white/80"
+                        ? "bg-white/10 border-white/20 text-white font-semibold"
+                        : "border-transparent text-white/60 hover:bg-white/8 hover:text-white/85"
                 )}
             >
                 {/* Active left-bar indicator */}
                 {isActive && (
                     <span
-                        className="absolute left-0 top-[20%] bottom-[20%] w-[3px] rounded-r-full bg-amber-400"
+                        className="absolute left-0 top-[20%] bottom-[20%] w-[3px] rounded-r-full"
+                        style={{ background: "var(--rc-accent)" }}
                         aria-hidden="true"
                     />
                 )}
                 <Icon
                     size={17}
-                    className={clsx("flex-shrink-0 transition-colors", isActive ? "text-amber-400" : "text-white/40")}
+                    className={clsx("flex-shrink-0 transition-colors", isActive ? "text-amber-500" : "text-white/45")}
+                    style={isActive ? { color: "var(--rc-accent)" } : {}}
                 />
                 <span>{name}</span>
             </Link>
@@ -71,7 +73,11 @@ export function Sidebar() {
         <>
             {/* Mobile toggle */}
             <button
-                className="md:hidden fixed top-4 left-4 z-50 p-2 bg-[#0e2d1e] rounded-lg shadow-lg border border-white/15 text-white/80 focus:outline-none"
+                className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-lg shadow-lg border text-white/80 focus:outline-none"
+                style={{
+                    background: "var(--rc-brand)",
+                    borderColor: "rgba(255,255,255,0.2)",
+                }}
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Toggle sidebar"
             >
@@ -92,12 +98,12 @@ export function Sidebar() {
                     "rc-sidebar fixed inset-y-0 left-0 z-40 w-64 flex flex-col transition-transform duration-200 ease-in-out md:translate-x-0",
                     isOpen ? "translate-x-0" : "-translate-x-full"
                 )}
-                style={{ background: "#0e2d1e" }}
+                style={{ background: "linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%)" }}
             >
                 {/* Decorative glow */}
                 <div
                     className="absolute -top-16 -right-16 w-[180px] h-[180px] rounded-full pointer-events-none"
-                    style={{ background: "radial-gradient(circle, rgba(251,191,36,.13) 0%, transparent 65%)" }}
+                    style={{ background: "radial-gradient(circle, rgba(13,123,90,.1) 0%, transparent 65%)" }}
                     aria-hidden="true"
                 />
 
@@ -116,7 +122,7 @@ export function Sidebar() {
                     >
                         <div
                             className="w-9 h-9 rounded-full flex items-center justify-center font-sans font-bold text-[13px] text-white flex-shrink-0 border border-white/15"
-                            style={{ background: "linear-gradient(135deg, #224d39, #3A7D44)" }}
+                            style={{ background: "linear-gradient(135deg, var(--rc-brand), var(--rc-accent))" }}
                         >
                             {initials}
                         </div>
@@ -126,7 +132,7 @@ export function Sidebar() {
                                 {user?.email?.split("@")[0] ?? "doctor"}
                             </p>
                         </div>
-                        <div className="w-[7px] h-[7px] rounded-full bg-green-400 border border-[#0e2d1e] flex-shrink-0" />
+                        <div className="w-[7px] h-[7px] rounded-full flex-shrink-0" style={{ background: "var(--rc-accent)", border: "2px solid #0f0f0f" }} />
                     </Link>
                 </div>
 
