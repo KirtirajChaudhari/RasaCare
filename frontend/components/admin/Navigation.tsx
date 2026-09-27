@@ -2,23 +2,22 @@
 
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/contexts/admin/AuthContext';
 import {
   LayoutDashboard,
   Users,
   LogOut,
   Settings,
   Activity,
-  LogIn,
   Menu,
 } from 'lucide-react';
 import { useState } from 'react';
 
 const navItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/users', label: 'Users', icon: Users },
-  { href: '/audit', label: 'Audit Logs', icon: Activity },
-  { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/users', label: 'Users', icon: Users },
+  { href: '/admin/audit', label: 'Audit Logs', icon: Activity },
+  { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
 export function Navigation() {
@@ -29,7 +28,7 @@ export function Navigation() {
 
   const handleLogout = async () => {
     await logout();
-    router.push('/login');
+    router.push('/admin/login');
   };
 
   if (loading) {
@@ -51,7 +50,7 @@ export function Navigation() {
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/dashboard" className="flex items-center gap-2 font-bold text-lg">
+          <Link href="/admin/dashboard" className="flex items-center gap-2 font-bold text-lg">
             <div className="w-8 h-8 rounded bg-brand-green text-white flex items-center justify-center text-sm font-bold">
               RC
             </div>
