@@ -28,3 +28,9 @@ test("C5: the five-item block is 'Plan checks' and no view claims to be the seve
     assert.doesNotMatch(planner, /Score Breakdown|Score Decomposition/);
     assert.match(planner, /They do not sum to the score/);
 });
+
+test("D2: items, meals and the day total show the backend's Atwater flag", () => {
+    assert.match(planner, /<AtwaterFlag ok=\{score\.atwater_ok\}/);
+    assert.match(planner, /<AtwaterFlag ok=\{meal\._atwaterOk\}/);
+    assert.match(planner, /ns\.atwater_ok === false/);
+});

@@ -51,6 +51,7 @@ from app.services.diet.optimizer import (
 from app.services.diet.rules import KGRuleEngine, ViruddhaEngine, Warning
 from app.services.diet.scorer import PlanScore
 from app.services.diet.optimizer import _dry_cooked_factor
+from app.services.diet.nutrition_checks import annotate_atwater
 
 
 # The rendered warning lists and the summary counters both filter with these,
@@ -274,7 +275,7 @@ def _build_item_score_dict(
         dominant_doshas,
     )
 
-    return {
+    return annotate_atwater({
         "name": food.name,
         "category": food.category,
         "category_group": cg,
@@ -312,7 +313,7 @@ def _build_item_score_dict(
         "pathya_reason": entry.pathya_apathya_reason,
         "pathya_component": round(entry.pathya_component, 4),
         "explanation": explanation,
-    }
+    }, "effective_calories", "effective_macros")
 
 
 def _format_meal(
@@ -336,7 +337,7 @@ def _format_meal(
     eff_fat   = sum(d["effective_macros"]["fats"] for d in item_scores)
     eff_fib   = sum(d["effective_macros"]["fiber"] for d in item_scores)
 
-    return {
+    return annotate_atwater({
         "type": build.meal_type,
         "items": selected_names,
         "item_scores": item_scores,
@@ -357,7 +358,7 @@ def _format_meal(
             "fiber":   round(eff_fib, 1),
         },
         "why_this_meal": build.why_this_meal,
-    }
+    }, "effective_calories", "effective_macros")
 
 
 def _nutritional_summary(meal_dicts: list[dict]) -> dict:
@@ -366,7 +367,7 @@ def _nutritional_summary(meal_dicts: list[dict]) -> dict:
     total_carb = sum(m["effective_macros"]["carbs"] for m in meal_dicts)
     total_fat  = sum(m["effective_macros"]["fats"] for m in meal_dicts)
     total_fib  = sum(m["effective_macros"]["fiber"] for m in meal_dicts)
-    return {
+    return annotate_atwater({
         "total_daily_calories": round(total_cal, 1),
         "total_macros": {
             "protein": round(total_prot, 1),
@@ -374,7 +375,7 @@ def _nutritional_summary(meal_dicts: list[dict]) -> dict:
             "fats":    round(total_fat, 1),
             "fiber":   round(total_fib, 1),
         },
-    }
+    }, "total_daily_calories", "total_macros")
 
 
 def _ayurvedic_analysis(
