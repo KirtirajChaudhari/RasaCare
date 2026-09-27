@@ -273,7 +273,7 @@ export default function RegisterPage() {
                         <ShieldCheck size={13} />
                     </div>
                     <p className="text-[11px]" style={{ color: "rgba(245,242,236,.3)" }}>
-                        End-to-end encrypted · HIPAA-aligned · Supabase RLS
+                        Encrypted in transit (TLS) · HIPAA-aligned
                     </p>
                 </div>
             </div>
