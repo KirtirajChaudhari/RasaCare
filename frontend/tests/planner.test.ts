@@ -40,3 +40,9 @@ test("E3: override payload carries the typed rationale, not a fixed string", () 
     assert.match(planner, /overrideReasons\[`kg-\$\{idx\}`\]/);
     assert.match(planner, /disabled=\{!reviewed \|\| !consent \|\| missingRationale\}/);
 });
+
+test("E5: an 'Excluded by clinical constraints' panel renders food + reason when the API sends them", () => {
+    assert.match(planner, /Excluded by clinical constraints/);
+    assert.match(planner, /data\.excluded_foods/);
+    assert.match(planner, /\{x\.food\}[\s\S]*\{x\.reason\}/);
+});

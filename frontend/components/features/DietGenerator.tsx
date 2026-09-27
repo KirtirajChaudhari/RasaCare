@@ -225,6 +225,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                 ayurvedicAnalysis: data.ayurvedic_analysis || {},
                 dietaryGuidance: data.dietary_guidance || {},
                 disclaimer: data.disclaimer || "",
+                // Per-food exclusions with reasons. The live engine does not emit these yet (AUDIT.md E5, D-4).
+                excludedFoods: Array.isArray(data.excluded_foods) ? data.excluded_foods : [],
                 _original: data,
             };
 
@@ -746,6 +748,25 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                         </div>
                     ) : (
                         <>
+                            {/* ─── Excluded by clinical constraints ─── */}
+                            {generatedDiet.excludedFoods?.length > 0 && (
+                                <div className="bg-red-50 border border-red-200 rounded-xl p-5 space-y-2">
+                                    <div className="flex items-center text-red-700 font-semibold text-sm">
+                                        <Shield className="mr-2" size={18} /> Excluded by clinical constraints
+                                    </div>
+                                    <table className="w-full text-sm text-red-900">
+                                        <tbody>
+                                            {generatedDiet.excludedFoods.map((x: { food: string; reason: string }, i: number) => (
+                                                <tr key={i} className="align-top">
+                                                    <td className="pr-4 py-0.5 font-medium whitespace-nowrap">{x.food}</td>
+                                                    <td className="py-0.5 text-xs">{x.reason}</td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+
                             {/* ─── KG conflicts (warnings) ─── */}
                             {kg.conflicts.length > 0 && (
                                 <div className="bg-orange-50 border border-orange-200 rounded-xl p-5 space-y-2">
