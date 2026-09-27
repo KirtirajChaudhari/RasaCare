@@ -12,3 +12,33 @@ test("severity summary shows counts per severity instead of a flat 0", () => {
 test("virya conflicts count as viruddha warnings", () => {
     assert.ok(VIRUDDHA_WARNING_TYPES.includes("virya_conflict"));
 });
+
+import { otherObservations, routeKgWarnings, splitKgSource } from "../lib/warnings.ts";
+
+test("C2: KG info items are not warnings and keep their override index", () => {
+    const items = [
+        { type: "kg_info", severity: "low", message: "'Jeera Rice' pacifies Kapha (source: dosha_food_rules_v2)", food: "Jeera Rice" },
+        { type: "kg_conflict", severity: "high", message: "Avoid 'Curd' because it aggravates Kapha (source: KG)", food: "Curd" },
+    ];
+    const r = routeKgWarnings(items);
+    assert.deepEqual(r.conflicts.map((w) => w.idx), [1]);
+    assert.deepEqual(r.info.map((w) => w.food), ["Jeera Rice"]);
+    assert.equal(r.unavailable, false);
+    assert.equal(routeKgWarnings([{ type: "kg_unavailable", severity: "low", message: "KG unavailable" }]).unavailable, true);
+});
+
+test("C2: no rendered KG body is empty; provenance is split out", () => {
+    assert.deepEqual(splitKgSource("'Jeera Rice' pacifies Kapha (source: dosha_food_rules_v2)"), {
+        body: "'Jeera Rice' pacifies Kapha", source: "dosha_food_rules_v2",
+    });
+    assert.deepEqual(splitKgSource("no provenance"), { body: "no provenance", source: null });
+});
+
+test("C2: clinical observations do not repeat viruddha or KG items", () => {
+    const obs = otherObservations([
+        { type: "virya_conflict", severity: "medium", message: "x" },
+        { type: "kg_info", severity: "low", message: "y" },
+        { type: "apathya_food", severity: "medium", message: "z" },
+    ]);
+    assert.deepEqual(obs.map((w) => w.type), ["apathya_food"]);
+});
