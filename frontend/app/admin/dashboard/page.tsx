@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/admin/AuthContext';
+import { useAuth as useAdminAuth } from '@/contexts/admin/AuthContext';
 import Link from 'next/link';
 import {
   Users,
@@ -29,12 +29,12 @@ export default function DashboardPage() {
   const [systemHealth, setSystemHealth] = useState<'healthy' | 'degraded' | 'down'>('down');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin } = useAdminAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (!user || !isAdmin) {
-      router.push('/login');
+      router.push('/admin/login');
       return;
     }
 
@@ -203,19 +203,19 @@ export default function DashboardPage() {
           </div>
           <div className="card-body space-y-2">
             <Link
-              href="/users"
+              href="/admin/users"
               className="block px-4 py-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm font-medium text-gray-700"
             >
               → Manage Users
             </Link>
             <Link
-              href="/audit"
+              href="/admin/audit"
               className="block px-4 py-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm font-medium text-gray-700"
             >
               → View Audit Logs
             </Link>
             <Link
-              href="/settings"
+              href="/admin/settings"
               className="block px-4 py-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm font-medium text-gray-700"
             >
               → System Settings
