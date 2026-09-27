@@ -224,6 +224,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                 nutritionalSummary: data.nutritional_summary || {},
                 ayurvedicAnalysis: data.ayurvedic_analysis || {},
                 dietaryGuidance: data.dietary_guidance || {},
+                disclaimer: data.disclaimer || "",
                 _original: data,
             };
 
@@ -1240,6 +1241,13 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                     ))}
                                 </div>
                             </div>
+
+                            {/* ─── Disclaimer (backend text; every recommendation carries one) ─── */}
+                            {generatedDiet.disclaimer && (
+                                <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-xs text-gray-600">
+                                    <span className="font-semibold text-gray-700">Disclaimer: </span>{generatedDiet.disclaimer}
+                                </div>
+                            )}
 
                             {/* ─── Actions & Confirmation ─── */}
                             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 space-y-4">

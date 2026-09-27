@@ -18,6 +18,7 @@ from app.schemas.patient import (
 )
 from app.database import get_db
 from app.services.patient_code import generate_unique_patient_code
+from app.services.recommendation.EXPLAINABILITY_ENGINE import RECOMMENDATION_DISCLAIMER
 from app.services.audit_service import log_action
 
 router = APIRouter()
@@ -179,7 +180,9 @@ def read_patient_diet(
             diet_plan_id=plan.id,
             created_at=plan.created_at,
             status=plan.status.value if hasattr(plan.status, "value") else str(plan.status),
-            meal_plan=latest_version.meal_plan if latest_version else {}
+            meal_plan=latest_version.meal_plan if latest_version else {},
+            # Versions saved before the disclaimer was stored in meal_plan still get it here.
+            disclaimer=RECOMMENDATION_DISCLAIMER,
         ))
         
     return result
