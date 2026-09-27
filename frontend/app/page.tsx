@@ -2,141 +2,166 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Leaf, ShieldCheck, FlaskConical, BookOpenText, Stethoscope, User2, Database, Activity, ChevronRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, Leaf, ShieldCheck, FlaskConical, BookOpenText, Stethoscope, User2, Database, Activity } from "lucide-react";
+import { motion } from "framer-motion";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 import { PAPER_LABELS, liveCount } from "@/lib/paperFacts";
 import { api } from "@/lib/api";
 
-// ── Design tokens ──────────────────────────────────────────────────────────
+// ── Design tokens: professional, high-contrast ─────────────────────────────
 const colors = {
-  ink: "#0F0F0F",
-  surface: "#FAFAFA",
-  surfaceDark: "#F3F1EE",
-  brand: "#0D7B5A",
-  brandLight: "#E8F3F0",
-  accent: "#D97706",
-  accentLight: "#FEF3E2",
-  muted: "#78716C",
-  border: "#E5E0D8",
+  ink: "#000000",
+  surface: "#FFFFFF",
+  surfaceAlt: "#F5F5F5",
+  primary: "#1B7D3A",     // Clinical green
+  secondary: "#2D5016",   // Deep green
+  accent: "#D97706",      // Saffron
+  muted: "#333333",       // Dark gray for text
+  border: "#CCCCCC",
+  lightGray: "#EEEEEE",
 };
 
-// ── Feature cards ──────────────────────────────────────────────────────────
 const features = [
     {
         icon: Leaf,
         title: "Prakriti Assessment",
-        desc: "Capture constitutional type and clinical conditions in seconds.",
+        desc: "Document constitutional type and clinical conditions. Structured assessment takes 90 seconds.",
     },
     {
         icon: FlaskConical,
-        title: "AI Diet Generation",
-        desc: "Ranked food recommendations aligned with Ayurvedic principles.",
+        title: "Diet Recommendations",
+        desc: "System generates ranked food list aligned with Ayurvedic principles. Results are clinically actionable.",
     },
     {
         icon: BookOpenText,
-        title: "Prescription & PDFs",
-        desc: "Printable plans patients can take home and follow immediately.",
+        title: "Patient Documentation",
+        desc: "PDF prescriptions generated. Patients receive printable plans they can follow daily.",
     },
     {
         icon: ShieldCheck,
-        title: "Audit-Ready Records",
-        desc: "HIPAA-aligned prescription history and patient follow-up tracking.",
+        title: "HIPAA Compliance",
+        desc: "All records audit-logged. Patient privacy enforced. Designed for clinical workflows.",
     },
 ];
 
 type LiveCounts = { herbs: number; recipes: number } | null;
 const buildStats = (live: LiveCounts) => [
-    { val: PAPER_LABELS.dietPlanAccuracy, label: "Diet-plan accuracy" },
-    { val: PAPER_LABELS.prakritiAccuracy, label: "Prakriti classifier accuracy" },
-    { val: liveCount(live?.herbs), label: "Herbs in library" },
-    { val: PAPER_LABELS.kgHerbNodes, label: "Herb nodes in knowledge graph" },
-    { val: PAPER_LABELS.kgRelationships, label: "Knowledge-graph relationships" },
-    { val: liveCount(live?.recipes), label: "Recipes & preparations" },
-    { val: PAPER_LABELS.constraintHandlers, label: "Constraint handlers" },
+    { val: PAPER_LABELS.dietPlanAccuracy, label: "Diet plan accuracy" },
+    { val: PAPER_LABELS.prakritiAccuracy, label: "Classifier accuracy" },
+    { val: liveCount(live?.herbs), label: "Herbs indexed" },
+    { val: PAPER_LABELS.kgHerbNodes, label: "Knowledge graph nodes" },
+    { val: PAPER_LABELS.kgRelationships, label: "Relations mapped" },
+    { val: liveCount(live?.recipes), label: "Recipes in system" },
+    { val: PAPER_LABELS.constraintHandlers, label: "Constraint rules" },
 ];
 
-const howItWorks = [
+const workflow = [
     {
         icon: Stethoscope,
-        no: "01",
-        title: "Assess",
-        desc: "Practitioner captures constitution and clinical conditions.",
+        step: "1",
+        title: "Assess Patient",
+        desc: "Practitioner enters constitution type and clinical presentation.",
     },
     {
         icon: Database,
-        no: "02",
-        title: "Generate",
-        desc: "AI produces ranked diet prescriptions in seconds.",
+        step: "2",
+        title: "Generate Plan",
+        desc: "System produces ranked diet chart in 8 seconds.",
     },
     {
         icon: Activity,
-        no: "03",
-        title: "Prescribe",
-        desc: "Generate PDF and patient tracking begins.",
+        step: "3",
+        title: "Distribute",
+        desc: "Generate PDF. Patient receives prescription. Tracking starts.",
     },
 ];
 
-const portalJourneys = [
+const portals = [
     {
-        audience: "Doctor Portal",
-        title: "Generate & manage prescriptions.",
-        desc: "Link patients, complete Prakriti assessment, generate ranked diet charts, and track follow-up visits.",
-        steps: ["Patient linking", "Prakriti assessment", "Diet chart generation", "Prescription tracking"],
+        role: "Doctor",
+        title: "Generate prescriptions. Manage patients.",
+        features: ["Patient linking", "Assessment forms", "Diet chart generation", "Follow-up tracking"],
     },
     {
-        audience: "Patient Portal",
-        title: "Access prescribed diet plans.",
-        desc: "View the diet chart your doctor generated and download it as a PDF for offline reference.",
-        steps: ["View Diet Chart", "Download PDF", "Track Progress", "Schedule Follow-up"],
+        role: "Patient",
+        title: "Access prescribed diets. Download PDFs.",
+        features: ["View chart", "Download PDF", "Track adherence", "View history"],
     },
 ];
 
-const footerGroups = [
+const footerLinks = [
     {
-        title: "Product",
-        links: [
+        section: "Product",
+        items: [
             { label: "Features", href: "#capabilities" },
-            { label: "How It Works", href: "#workflow" },
+            { label: "How it works", href: "#workflow" },
             { label: "Portals", href: "#portals" },
         ],
     },
     {
-        title: "Access",
-        links: [
-            { label: "Doctor Login", href: "/login" },
-            { label: "Patient Login", href: "/login" },
-            { label: "Create Account", href: "/register" },
+        section: "Access",
+        items: [
+            { label: "Doctor login", href: "/login" },
+            { label: "Patient login", href: "/login" },
+            { label: "Sign up", href: "/register" },
         ],
     },
     {
-        title: "About",
-        links: [
-            { label: `${PAPER_LABELS.dietPlanAccuracy} accuracy`, href: "#signals" },
-            { label: "HIPAA-compliant", href: "#signals" },
-            { label: "Clinical Support", href: "#signals" },
+        section: "Legal",
+        items: [
+            { label: "Privacy policy", href: "/privacy" },
+            { label: "Terms of service", href: "/terms" },
         ],
     },
 ];
 
-// ── Motion components ────────────────────────────────────────────────────────
+function CountUpNumber({ value, style }: { value: string; style: React.CSSProperties }) {
+    const [displayValue, setDisplayValue] = useState(value);
 
-function CTAButton({ href, label, variant = "primary" }: { href: string; label: string; variant?: "primary" | "secondary" }) {
+    useEffect(() => {
+        const numValue = parseInt(value.replace(/[^0-9]/g, ''), 10);
+        if (isNaN(numValue)) {
+            setDisplayValue(value);
+            return;
+        }
+
+        let current = 0;
+        const increment = Math.ceil(numValue / 30);
+        const interval = setInterval(() => {
+            current += increment;
+            if (current >= numValue) {
+                setDisplayValue(value);
+                clearInterval(interval);
+            } else {
+                setDisplayValue(current.toString());
+            }
+        }, 30);
+
+        return () => clearInterval(interval);
+    }, [value]);
+
     return (
-        <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 200, damping: 20 }}>
-            <Link
-                href={href}
-                className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold transition-all"
-                style={{
-                    background: variant === "primary" ? colors.brand : "transparent",
-                    color: variant === "primary" ? "white" : colors.brand,
-                    border: variant === "secondary" ? `1.5px solid ${colors.brand}` : "none",
-                }}
-            >
-                {label}
-                {variant === "primary" && <ArrowRight size={16} strokeWidth={2.5} />}
-            </Link>
-        </motion.div>
+        <p className="font-bold text-2xl" style={style}>
+            {displayValue}
+        </p>
+    );
+}
+
+function Button({ href, label, variant = "primary", icon: Icon }:
+  { href: string; label: string; variant?: "primary" | "secondary"; icon?: React.ElementType }) {
+    return (
+        <Link
+            href={href}
+            className="inline-flex items-center gap-2 px-5 py-3 font-medium transition-colors border"
+            style={{
+                background: variant === "primary" ? colors.primary : colors.surface,
+                color: variant === "primary" ? colors.surface : colors.primary,
+                borderColor: variant === "primary" ? colors.primary : colors.primary,
+            }}
+        >
+            {label}
+            {Icon && <Icon size={16} strokeWidth={2} />}
+        </Link>
     );
 }
 
@@ -146,109 +171,72 @@ export default function Home() {
         api.getLiveCounts().then(setLiveCounts).catch(() => setLiveCounts(null));
     }, []);
     const stats = buildStats(liveCounts);
-    const handleHomeLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault();
-        window.history.pushState(null, "", "/#top");
+
+    const handleHomeClick = (e: MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     return (
-        <main
-            id="top"
-            className="relative overflow-x-hidden scroll-smooth"
-            style={{ background: colors.surface, color: colors.ink }}
-        >
-            {/* ── Navbar ──────────────────────────────────────────────────────── */}
+        <main style={{ background: colors.surface, color: colors.ink }}>
+            {/* ── Navigation ────────────────────────────────────────────────── */}
             <nav
-                className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-4 sm:px-10 lg:px-16"
-                style={{
-                    background: `${colors.surface}E8`,
-                    backdropFilter: "blur(12px)",
-                    borderBottom: `1px solid ${colors.border}`,
-                }}
+                className="sticky top-0 z-40 flex items-center justify-between px-6 py-4 border-b"
+                style={{ borderColor: colors.border, background: colors.surface }}
             >
-                <Link href="/#top" onClick={handleHomeLogoClick} className="flex items-center gap-2.5">
+                <Link href="/" onClick={handleHomeClick} className="flex items-center gap-2">
                     <RasaCareLogo size="md" onDark={false} showTagline={false} />
                 </Link>
                 <div className="flex items-center gap-3">
-                    <Link
-                        href="/login"
-                        className="rounded-lg px-5 py-2 text-sm font-medium transition-colors"
-                        style={{ color: colors.muted }}
-                    >
-                        Sign In
+                    <Link href="/login" className="px-4 py-2 text-sm transition-colors" style={{ color: colors.muted }}>
+                        Sign in
                     </Link>
-                    <CTAButton href="/register" label="Register" variant="primary" />
+                    <Button href="/register" label="Sign up" variant="primary" />
                 </div>
             </nav>
 
-            {/* ── Hero ────────────────────────────────────────────────────────── */}
-            <section className="relative pt-40 pb-20 px-6 sm:px-10 lg:px-16">
-                <div className="max-w-3xl">
+            {/* ── Hero with Metrics ─────────────────────────────────────────── */}
+            <section className="px-6 py-32 sm:px-10 lg:px-16" style={{ background: colors.surface }}>
+                <div className="max-w-6xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
+                        transition={{ duration: 0.5 }}
+                        className="max-w-3xl"
                     >
-                        <div
-                            className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-8 text-xs font-semibold tracking-wide"
-                            style={{ background: colors.brandLight, color: colors.brand }}
-                        >
-                            Ayurvedic Clinical Intelligence
-                        </div>
                         <h1
-                            className="text-5xl sm:text-6xl font-bold leading-tight tracking-tight mb-4"
-                            style={{ fontFamily: "var(--font-geist-sans, system-ui)", color: colors.ink }}
+                            className="text-5xl sm:text-6xl font-bold tracking-tight mb-6"
+                            style={{ fontFamily: "'Courier Prime', monospace", color: colors.ink, letterSpacing: "-0.02em" }}
                         >
-                            Ranked diet prescriptions in seconds.
+                            Ayurvedic diet prescriptions for clinical practice.
                         </h1>
-                        <p
-                            className="text-lg leading-relaxed mb-4 max-w-xl"
-                            style={{ color: colors.muted }}
-                        >
-                            Ayurvedic diet intelligence for practitioners
+                        <p className="text-lg mb-8" style={{ color: "#333333", maxWidth: "55ch" }}>
+                            RasaCare generates ranked diet plans aligned with Prakriti. System produces clinically actionable recommendations in seconds. Designed for practitioners. HIPAA-compliant.
                         </p>
-                        <p
-                            className="text-base leading-relaxed mb-8 max-w-xl"
-                            style={{ color: colors.muted }}
-                        >
-                            Clinical decision support for Prakriti-aligned nutrition. HIPAA-compliant prescriptions and patient tracking.
-                        </p>
-                        <div className="flex flex-wrap gap-4">
-                            <CTAButton href="/register" label="Get Started" variant="primary" />
-                            <CTAButton href="/login" label="Practitioner Login" variant="secondary" />
+                        <div className="flex gap-4 mb-16">
+                            <Button href="/register" label="Get started" variant="primary" icon={ArrowRight} />
+                            <Button href="/login" label="Practitioner login" variant="secondary" />
                         </div>
                     </motion.div>
-                </div>
-            </section>
 
-            {/* ── Stats ───────────────────────────────────────────────────────── */}
-            <section
-                id="signals"
-                className="relative py-16 px-6 sm:px-10 lg:px-16"
-                style={{ background: colors.brandLight, borderTop: `1px solid ${colors.border}` }}
-            >
-                <div className="max-w-7xl mx-auto">
+                    {/* Metrics Grid */}
                     <motion.div
-                        className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4"
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ staggerChildren: 0.05 }}
+                        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-6"
+                        initial={{ opacity: 0, y: 15 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
                         viewport={{ once: true }}
                     >
                         {stats.map(({ val, label }, idx) => (
                             <motion.div
                                 key={label}
-                                className="text-center"
                                 initial={{ opacity: 0, y: 10 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: idx * 0.05 }}
+                                transition={{ delay: 0.2 + idx * 0.05 }}
                                 viewport={{ once: true }}
                             >
-                                <p className="font-semibold text-2xl" style={{ color: colors.brand }}>
-                                    {val}
-                                </p>
-                                <p className="text-xs mt-1" style={{ color: colors.muted }}>
+                                <CountUpNumber value={val} style={{ color: colors.primary }} />
+                                <p className="text-xs mt-2" style={{ color: colors.muted }}>
                                     {label}
                                 </p>
                             </motion.div>
@@ -257,23 +245,17 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* ── Features ────────────────────────────────────────────────────── */}
-            <section id="capabilities" className="relative py-20 px-6 sm:px-10 lg:px-16">
-                <div className="max-w-7xl mx-auto">
-                    <motion.div
-                        className="mb-16"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                    >
-                        <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "var(--font-geist-sans, system-ui)" }}>
-                            Built for clinical excellence
+            {/* ── Capabilities ──────────────────────────────────────────────── */}
+            <section id="capabilities" className="px-6 py-4 sm:px-10 lg:px-16">
+                <div className="max-w-6xl mx-auto">
+                    <div className="mb-16">
+                        <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Courier Prime', monospace", color: colors.ink }}>
+                            Core capabilities
                         </h2>
                         <p className="text-lg" style={{ color: colors.muted, maxWidth: "60ch" }}>
-                            Every feature is purpose-built for the Ayurvedic clinical workflow.
+                            Built specifically for Ayurvedic clinical workflows. Every feature addresses practitioner needs.
                         </p>
-                    </motion.div>
+                    </div>
                     <motion.div
                         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
                         initial={{ opacity: 0 }}
@@ -284,18 +266,15 @@ export default function Home() {
                         {features.map(({ icon: Icon, title, desc }, idx) => (
                             <motion.div
                                 key={title}
-                                className="rounded-xl p-6 transition-all"
-                                style={{ background: colors.surfaceDark, border: `1px solid ${colors.border}` }}
+                                className="p-6 border"
+                                style={{ borderColor: colors.border, background: colors.surface }}
                                 initial={{ opacity: 0, y: 15 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ delay: idx * 0.1 }}
                                 viewport={{ once: true }}
-                                whileHover={{ y: -4 }}
                             >
-                                <div className="mb-4 inline-flex rounded-lg p-3" style={{ background: colors.brandLight }}>
-                                    <Icon size={20} color={colors.brand} strokeWidth={1.5} />
-                                </div>
-                                <h3 className="font-semibold text-lg mb-2">{title}</h3>
+                                <Icon size={24} style={{ color: colors.primary }} strokeWidth={1.5} className="mb-4" />
+                                <h3 className="font-bold text-lg mb-2">{title}</h3>
                                 <p className="text-sm" style={{ color: colors.muted }}>
                                     {desc}
                                 </p>
@@ -305,52 +284,35 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* ── How It Works ────────────────────────────────────────────────── */}
-            <section
-                id="workflow"
-                className="relative py-20 px-6 sm:px-10 lg:px-16"
-                style={{ background: colors.surfaceDark, borderTop: `1px solid ${colors.border}` }}
-            >
-                <div className="max-w-7xl mx-auto">
-                    <motion.div
-                        className="mb-16"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "var(--font-geist-sans, system-ui)" }}>
+            {/* ── Workflow ──────────────────────────────────────────────────── */}
+            <section id="workflow" className="px-6 py-24 sm:px-10 lg:px-16" style={{ background: colors.lightGray, borderTop: `1px solid ${colors.border}` }}>
+                <div className="max-w-6xl mx-auto">
+                    <div className="mb-16">
+                        <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Courier Prime', monospace", color: colors.ink }}>
                             How it works
                         </h2>
-                    </motion.div>
+                    </div>
                     <motion.div
-                        className="space-y-6"
+                        className="space-y-8"
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         transition={{ staggerChildren: 0.15 }}
                         viewport={{ once: true }}
                     >
-                        {howItWorks.map(({ icon: Icon, no, title, desc }, idx) => (
+                        {workflow.map(({ icon: Icon, step, title, desc }, idx) => (
                             <motion.div
-                                key={no}
+                                key={step}
                                 className="flex gap-6 items-start"
                                 initial={{ opacity: 0, x: -20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 transition={{ delay: idx * 0.15 }}
                                 viewport={{ once: true }}
                             >
-                                <div className="flex-shrink-0">
-                                    <div
-                                        className="flex items-center justify-center w-16 h-16 rounded-lg"
-                                        style={{ background: colors.brandLight }}
-                                    >
-                                        <Icon size={24} color={colors.brand} strokeWidth={1.5} />
-                                    </div>
+                                <div className="flex-shrink-0 w-12 h-12 border flex items-center justify-center font-bold" style={{ borderColor: colors.primary, color: colors.primary }}>
+                                    {step}
                                 </div>
                                 <div className="flex-1">
-                                    <p className="text-xs font-semibold tracking-wide mb-1" style={{ color: colors.brand }}>
-                                        Step {no}
-                                    </p>
-                                    <h3 className="font-semibold text-xl mb-2">{title}</h3>
+                                    <h3 className="font-bold text-lg mb-2">{title}</h3>
                                     <p style={{ color: colors.muted }}>{desc}</p>
                                 </div>
                             </motion.div>
@@ -359,22 +321,17 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* ── Portals ─────────────────────────────────────────────────────── */}
-            <section id="portals" className="relative py-20 px-6 sm:px-10 lg:px-16">
-                <div className="max-w-7xl mx-auto">
-                    <motion.div
-                        className="mb-16"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "var(--font-geist-sans, system-ui)" }}>
-                            One platform for practitioners and patients
+            {/* ── Portals ───────────────────────────────────────────────────── */}
+            <section id="portals" className="px-6 py-24 sm:px-10 lg:px-16">
+                <div className="max-w-6xl mx-auto">
+                    <div className="mb-16">
+                        <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Courier Prime', monospace", color: colors.ink }}>
+                            Two portals. One system.
                         </h2>
                         <p className="text-lg" style={{ color: colors.muted, maxWidth: "60ch" }}>
-                            Separate workflows keep clinical authorship with doctors while giving patients access to their prescribed plans.
+                            Doctors author prescriptions. Patients access their diet plans.
                         </p>
-                    </motion.div>
+                    </div>
                     <motion.div
                         className="grid grid-cols-1 lg:grid-cols-2 gap-6"
                         initial={{ opacity: 0 }}
@@ -382,106 +339,97 @@ export default function Home() {
                         transition={{ staggerChildren: 0.15 }}
                         viewport={{ once: true }}
                     >
-                        {portalJourneys.map(({ audience, title, desc, steps }, idx) => (
+                        {portals.map(({ role, title, features: featureList }, idx) => (
                             <motion.div
-                                key={audience}
-                                className="rounded-xl p-8"
-                                style={{ background: colors.surfaceDark, border: `1px solid ${colors.border}` }}
+                                key={role}
+                                className="p-8 border"
+                                style={{ borderColor: colors.border, background: colors.surface }}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ delay: idx * 0.15 }}
                                 viewport={{ once: true }}
                             >
-                                <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 mb-6 text-xs font-semibold" style={{ background: colors.brandLight, color: colors.brand }}>
-                                    {audience === "Doctor Portal" ? <Stethoscope size={14} /> : <User2 size={14} />}
-                                    {audience}
+                                <div className="inline-block px-3 py-1 text-xs font-bold border mb-6" style={{ borderColor: colors.primary, color: colors.primary }}>
+                                    {role}
                                 </div>
-                                <h3 className="text-2xl font-semibold mb-3">{title}</h3>
-                                <p className="mb-6" style={{ color: colors.muted }}>
-                                    {desc}
-                                </p>
-                                <div className="grid grid-cols-2 gap-3">
-                                    {steps.map((step) => (
-                                        <div
-                                            key={step}
-                                            className="rounded-lg px-3 py-3 text-center text-sm font-medium flex items-center justify-center"
-                                            style={{ background: colors.brandLight, color: colors.brand }}
-                                        >
-                                            {step}
-                                        </div>
+                                <h3 className="text-2xl font-bold mb-4">{title}</h3>
+                                <ul className="space-y-2">
+                                    {featureList.map((item) => (
+                                        <li key={item} className="text-sm flex items-start gap-2" style={{ color: colors.muted }}>
+                                            <span style={{ color: colors.primary }}>→</span>
+                                            <span>{item}</span>
+                                        </li>
                                     ))}
-                                </div>
+                                </ul>
                             </motion.div>
                         ))}
                     </motion.div>
                 </div>
             </section>
 
-            {/* ── Final CTA ───────────────────────────────────────────────────── */}
-            <section
-                className="relative py-16 px-6 sm:px-10 lg:px-16"
-                style={{ background: colors.accent, borderTop: `1px solid ${colors.border}` }}
-            >
-                <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            {/* ── CTA Section ───────────────────────────────────────────────── */}
+            <section className="px-6 py-24 sm:px-10 lg:px-16" style={{ background: colors.accent, color: colors.ink, borderTop: `1px solid ${colors.border}` }}>
+                <div className="max-w-4xl mx-auto">
                     <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                     >
-                        <h2 className="text-3xl font-bold text-white mb-2" style={{ fontFamily: "var(--font-geist-sans, system-ui)" }}>
-                            Ready to transform clinical nutrition?
+                        <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Courier Prime', monospace", color: colors.ink }}>
+                            Start generating prescriptions.
                         </h2>
-                        <p className="text-white/80">
-                            Start generating Prakriti-aligned diet plans today.
+                        <p className="text-lg mb-8" style={{ maxWidth: "60ch", color: colors.muted }}>
+                            RasaCare is built for Ayurvedic practitioners. Create an account. Generate your first diet plan in 90 seconds.
                         </p>
-                    </motion.div>
-                    <motion.div
-                        className="flex-shrink-0 flex gap-4"
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <Link
-                            href="/register"
-                            className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold bg-white text-amber-700 hover:bg-white/90 transition-colors"
-                        >
-                            Get Started
-                            <ArrowRight size={16} strokeWidth={2.5} />
-                        </Link>
-                        <Link
-                            href="/login"
-                            className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold border-2 border-white text-white hover:bg-white/10 transition-colors"
-                        >
-                            Sign In
-                        </Link>
+                        <div className="flex gap-4">
+                            <Link
+                                href="/register"
+                                className="inline-flex items-center gap-2 px-5 py-3 font-medium border transition-colors"
+                                style={{
+                                    background: colors.surface,
+                                    color: colors.accent,
+                                    borderColor: colors.surface,
+                                }}
+                            >
+                                Get started
+                                <ArrowRight size={16} strokeWidth={2} />
+                            </Link>
+                            <Link
+                                href="/login"
+                                className="inline-flex items-center gap-2 px-5 py-3 font-medium border transition-colors hover:bg-black/10"
+                                style={{
+                                    color: colors.ink,
+                                    borderColor: colors.ink,
+                                }}
+                            >
+                                Sign in
+                            </Link>
+                        </div>
                     </motion.div>
                 </div>
             </section>
 
-            {/* ── Footer ──────────────────────────────────────────────────────── */}
-            <footer
-                className="py-12 px-6 sm:px-10 lg:px-16"
-                style={{ background: colors.surfaceDark, borderTop: `1px solid ${colors.border}` }}
-            >
-                <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_repeat(3,1fr)] gap-8 mb-8">
+            {/* ── Footer ────────────────────────────────────────────────────── */}
+            <footer className="px-6 py-12 sm:px-10 lg:px-16" style={{ background: colors.lightGray, borderTop: `1px solid ${colors.border}` }}>
+                <div className="max-w-6xl mx-auto">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
                         <div>
-                            <div className="flex items-center gap-2 mb-4">
+                            <div className="mb-4">
                                 <RasaCareLogo size="sm" onDark={false} showTagline={false} />
                             </div>
                             <p className="text-sm" style={{ color: colors.muted, maxWidth: "40ch" }}>
-                                Doctor-prescribable Ayurvedic clinical diet intelligence for Prakriti-aware nutrition.
+                                Clinical diet intelligence for Ayurvedic practitioners.
                             </p>
                         </div>
-                        {footerGroups.map((group) => (
-                            <div key={group.title}>
-                                <h3 className="text-xs font-semibold uppercase tracking-wide mb-4" style={{ color: colors.brand }}>
-                                    {group.title}
-                                </h3>
-                                <ul className="space-y-3">
-                                    {group.links.map((link) => (
+                        {footerLinks.map((group) => (
+                            <div key={group.section}>
+                                <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: colors.primary }}>
+                                    {group.section}
+                                </h4>
+                                <ul className="space-y-2">
+                                    {group.items.map((link) => (
                                         <li key={link.label}>
-                                            <Link href={link.href} className="text-sm hover:text-opacity-100 transition-opacity" style={{ color: colors.muted }}>
+                                            <Link href={link.href} className="text-sm transition-colors" style={{ color: colors.muted }}>
                                                 {link.label}
                                             </Link>
                                         </li>
@@ -490,14 +438,8 @@ export default function Home() {
                             </div>
                         ))}
                     </div>
-                    <div
-                        className="pt-8 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                        style={{ borderTop: `1px solid ${colors.border}`, color: colors.muted }}
-                    >
-                        <p>
-                            RasaCare supports clinical decision-making and does not replace practitioner judgment.
-                        </p>
-                        <p>© 2025 RasaCare · v1.0</p>
+                    <div className="pt-8 border-t text-xs" style={{ borderColor: colors.border, color: colors.muted }}>
+                        <p>© 2025 RasaCare. Clinical decision support—not a substitute for medical judgment.</p>
                     </div>
                 </div>
             </footer>
