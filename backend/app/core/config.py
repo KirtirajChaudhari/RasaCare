@@ -51,9 +51,11 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     # Neo4j (Knowledge Graph)
+    # AuraDB exports NEO4J_USERNAME; local uses NEO4J_USER — accept both
     NEO4J_URI: str = os.getenv("NEO4J_URI", "bolt://localhost:7687")
-    NEO4J_USER: str = os.getenv("NEO4J_USER", "neo4j")
+    NEO4J_USER: str = os.getenv("NEO4J_USER") or os.getenv("NEO4J_USERNAME", "neo4j")
     NEO4J_PASSWORD: str = os.getenv("NEO4J_PASSWORD", "password")
+    NEO4J_DATABASE: str = os.getenv("NEO4J_DATABASE", "neo4j")
 
     # Diet ranking weights (Score -> Rank -> Compose) — 7 components (sum to 1.0)
     DIET_WEIGHT_DOSHA_RULE: float = float(os.getenv("DIET_WEIGHT_DOSHA_RULE", "0.12"))

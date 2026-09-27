@@ -212,8 +212,8 @@ def sync_rules_to_neo4j(dry_run: bool) -> dict[str, int]:
                 UNWIND $rows AS row
                 MERGE (f:Entity {name: row.subject})
                 SET f:Food, f.entity_type = coalesce(f.entity_type, 'Food'), f.category = row.category
-                MERGE (d:Entity {name: row.object})
-                SET d:Dosha, d.entity_type = 'Dosha'
+                MERGE (d:Dosha {name: row.object})
+                SET d.entity_type = 'Dosha'
                 MERGE (f)-[r:RELATION {type: row.relation, source: row.source}]->(d)
                 """,
                 rows=food_payload,
@@ -222,8 +222,8 @@ def sync_rules_to_neo4j(dry_run: bool) -> dict[str, int]:
             session.run(
                 """
                 UNWIND $rows AS row
-                MERGE (d:Entity {name: row.Dosha})
-                SET d:Dosha, d.entity_type = 'Dosha'
+                MERGE (d:Dosha {name: row.Dosha})
+                SET d.entity_type = 'Dosha'
                 MERGE (t:Entity {name: toLower(trim(row.Taste))})
                 SET t:Taste, t.entity_type = coalesce(t.entity_type, 'Taste')
                 MERGE (d)-[r:TASTE_RULE {source: $source}]->(t)
@@ -236,7 +236,7 @@ def sync_rules_to_neo4j(dry_run: bool) -> dict[str, int]:
             session.run(
                 """
                 UNWIND $rows AS row
-                MERGE (d:Entity:Dosha {name: row.Dosha})
+                MERGE (d:Dosha {name: row.Dosha})
                 SET d.entity_type = 'Dosha'
                 MERGE (tpl:DietTemplate {name: row.TemplateName, dosha: row.Dosha, meal_type: row.MealType})
                 SET tpl.items = row.Items, tpl.source = $source
@@ -400,7 +400,8 @@ def main() -> None:
             print(f"- noise_ratio_entity_to_dosha: {audit['noise_ratio_entity_to_dosha']:.4f}")
             print("- top_entities_by_relation_count:")
             for item in audit["top_entities_by_relation_count"]:
-                print(f"  - {item['name']}: {item['relation_count']}")
+                name = item['name'].encode('ascii', errors='replace').decode('ascii')
+                print(f"  - {name}: {item['relation_count']}")
     else:
         print("\n[Neo4j] Skipped")
 
