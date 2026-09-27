@@ -245,8 +245,18 @@ export default function Home() {
                 </div>
             </section>
 
+            {/* ── Section Divider ───────────────────────────────────────────── */}
+            <div className="flex items-center gap-4 px-6 py-12 sm:px-10 lg:px-16" style={{ background: colors.surface }}>
+                <div className="flex-1" style={{ height: "1px", background: colors.border }} />
+                <div
+                    className="w-3 h-3"
+                    style={{ background: colors.primary, borderRadius: "50%" }}
+                />
+                <div className="flex-1" style={{ height: "1px", background: colors.border }} />
+            </div>
+
             {/* ── Capabilities ──────────────────────────────────────────────── */}
-            <section id="capabilities" className="px-6 py-4 sm:px-10 lg:px-16">
+            <section id="capabilities" className="px-6 py-16 sm:px-10 lg:px-16">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-16">
                         <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Courier Prime', monospace", color: colors.ink }}>

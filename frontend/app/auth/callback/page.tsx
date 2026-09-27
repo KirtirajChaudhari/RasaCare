@@ -12,18 +12,28 @@ function AuthCallbackContent() {
     const [errorMsg, setErrorMsg] = useState("");
 
     useEffect(() => {
-        const role = (searchParams.get("role") ?? "patient") as "doctor" | "patient";
+        // Get role from localStorage (set by signInWithGoogle in AuthContext)
+        const storedRole = typeof window !== "undefined" ? window.localStorage.getItem("rcGoogleOAuthRole") : null;
+        const role = (storedRole ?? searchParams.get("role") ?? "patient") as "doctor" | "patient";
 
         const finish = async () => {
             // Supabase writes the session into storage after the OAuth redirect.
             // getSession() picks it up reliably on the first call here.
             const { data, error: sessionError } = await supabase.auth.getSession();
 
-            if (sessionError || !data.session) {
+            if (sessionError) {
+                console.error("Session error:", sessionError);
+                setErrorMsg(`Session error: ${sessionError.message}`);
+                setStatus("error");
+                return;
+            }
+            if (!data.session) {
+                console.warn("No session found after OAuth redirect");
                 setErrorMsg("Could not retrieve session after Google sign-in. Please try again.");
                 setStatus("error");
                 return;
             }
+            console.log("Session retrieved. User email:", data.session.user?.email, "Role from storage:", storedRole);
 
             const { session } = data;
 

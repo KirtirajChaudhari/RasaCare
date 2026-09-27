@@ -109,10 +109,14 @@ export default function RegisterPage() {
                 metadata.gender = gender;
             }
 
-            const { error } = await register(email, password, name, metadata, captchaToken);
+            const { error, data } = await register(email, password, name, metadata, captchaToken);
             if (error) throw error;
 
-            if (patientCode) setSuccessCode(patientCode);
+            if (patientCode) {
+                setSuccessCode(patientCode);
+                // Log for debugging
+                console.log("Registration success. Patient code:", patientCode, "Session:", data?.session ? "exists" : "none");
+            }
             setName("");
             setEmail("");
             setPhone("");
@@ -121,7 +125,9 @@ export default function RegisterPage() {
             setPassword("");
             setConfirmPassword("");
         } catch (err: unknown) {
-            setError((err as Error).message || "Failed to register");
+            const errMsg = (err as Error).message || "Failed to register";
+            console.error("Registration error:", errMsg, err);
+            setError(errMsg);
             setSuccessCode(null);
         } finally {
             setCaptchaToken("");

@@ -58,10 +58,16 @@ export default function LoginPage() {
         setError("");
         setGoogleLoading(true);
         try {
+            console.log("Starting Google sign-in with role:", activeRole);
             const { error } = await signInWithGoogle(activeRole);
-            if (error) throw error;
+            if (error) {
+                console.error("Google sign-in error:", error);
+                throw error;
+            }
         } catch (err: any) {
-            setError(err.message || "Failed to start Google sign-in");
+            const errMsg = err.message || "Failed to start Google sign-in";
+            console.error("Google login handler error:", errMsg, err);
+            setError(errMsg);
             setGoogleLoading(false);
         }
     };
