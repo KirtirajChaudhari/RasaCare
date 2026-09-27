@@ -119,6 +119,8 @@ class PatientDietItem(BaseModel):
     created_at: datetime
     status: str
     meal_plan: Optional[Dict[str, Any]] = None
+    disclaimer: str = ""
+    doctor_name: Optional[str] = None
 
     class Config:
         from_attributes = True

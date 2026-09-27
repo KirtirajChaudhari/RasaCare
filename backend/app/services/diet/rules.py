@@ -44,6 +44,14 @@ class Warning:
     food: str | None = None
 
 
+# KG soft-fail is surfaced instead of silently scoring the KG signal as 0.
+KG_UNAVAILABLE_WARNING = Warning(
+    type="kg_unavailable",
+    severity="low",
+    message="KG unavailable — signal skipped",
+)
+
+
 @dataclass
 class ConstraintResult:
     """Result from a single rule engine check on one food item."""
@@ -153,10 +161,12 @@ class ViruddhaEngine:
         # Virya (potency) conflict
         viryas = [f.virya.lower() for f in foods if f.virya]
         if "hot" in viryas and "cold" in viryas:
+            hot = ", ".join(f.name for f in foods if (f.virya or "").lower() == "hot")
+            cold = ", ".join(f.name for f in foods if (f.virya or "").lower() == "cold")
             warnings.append(Warning(
                 type="virya_conflict",
                 severity="medium",
-                message="Meal contains foods with opposing potency (Hot + Cold virya).",
+                message=f"Opposing potency in one meal: Hot virya ({hot}) with Cold virya ({cold}).",
             ))
         if "honey" in names:
             if "hot" in viryas:
@@ -285,12 +295,12 @@ class KGRuleEngine:
     def get_warnings(self, food_names: list[str], prakriti: str) -> list[Warning]:
         """Return structured warnings for a composed meal from the KG."""
         if not self._kg:
-            return []
+            return [KG_UNAVAILABLE_WARNING]
         try:
             raw: list[KGWarning] = self._kg.get_kg_warnings_for_foods(food_names, prakriti)
         except Exception as exc:
             logger.warning("KG warnings query failed: %s", exc)
-            return []
+            return [KG_UNAVAILABLE_WARNING]
 
         seen: set[tuple[str, str, str]] = set()
         warnings: list[Warning] = []

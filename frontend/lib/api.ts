@@ -127,6 +127,8 @@ export interface PatientDietItem {
     created_at: string;
     status: string;
     meal_plan: any;
+    disclaimer?: string;
+    doctor_name?: string | null;
 }
 
 export interface Herb {
@@ -591,6 +593,7 @@ export const api = {
         const q = encodeURIComponent(query);
         return request(`/herbs/search?q=${q}`);
     },
+    getLiveCounts: async (): Promise<{ herbs: number; recipes: number }> => request("/stats/counts"),
     getHerb: async (id: string): Promise<Herb> => {
         if (getIsDemo()) {
             throw new Error("Herb details unavailable in demo mode");
