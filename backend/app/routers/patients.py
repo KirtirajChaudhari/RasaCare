@@ -7,6 +7,7 @@ from app.api import deps
 from app.models.user import User, UserRole
 from app.models.patient import Patient
 from app.models.diet_plan import DietPlan, DietPlanVersion
+from app.models.doctor_profile import DoctorProfile
 from app.schemas.patient import (
     Patient as PatientSchema,
     PatientCreate,
@@ -165,6 +166,11 @@ def read_patient_diet(
         raise HTTPException(status_code=403, detail="Not enough permissions")
 
     diet_plans = db.query(DietPlan).filter(DietPlan.patient_id == id).order_by(DietPlan.created_at.desc()).all()
+    doctor_ids = {p.doctor_id for p in diet_plans if p.doctor_id}
+    doctor_names = {
+        dp.user_id: dp.name
+        for dp in (db.query(DoctorProfile).filter(DoctorProfile.user_id.in_(doctor_ids)).all() if doctor_ids else [])
+    }
     
     result = []
     for plan in diet_plans:
@@ -183,6 +189,7 @@ def read_patient_diet(
             meal_plan=latest_version.meal_plan if latest_version else {},
             # Versions saved before the disclaimer was stored in meal_plan still get it here.
             disclaimer=RECOMMENDATION_DISCLAIMER,
+            doctor_name=doctor_names.get(plan.doctor_id),
         ))
         
     return result

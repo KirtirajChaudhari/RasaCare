@@ -16,3 +16,9 @@ test("E4: disclaimer comes from the API response and is rendered", () => {
     assert.match(chart, /activePrescription\?\.disclaimer/);
     assert.equal((chart.match(/<strong>Disclaimer:<\/strong> \{disclaimer\}/g) ?? []).length, 2, "screen + print layout");
 });
+
+test("F2: Diet Chart names the prescribing doctor, never 'Your practitioner'", () => {
+    const chart = read("components/patient/DietChartPage.tsx");
+    assert.doesNotMatch(chart, /Your practitioner/);
+    assert.match(chart, /activePrescription\?\.doctor_name/);
+});

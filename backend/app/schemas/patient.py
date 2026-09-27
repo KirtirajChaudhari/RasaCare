@@ -120,6 +120,7 @@ class PatientDietItem(BaseModel):
     status: str
     meal_plan: Optional[Dict[str, Any]] = None
     disclaimer: str = ""
+    doctor_name: Optional[str] = None
 
     class Config:
         from_attributes = True

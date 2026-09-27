@@ -128,6 +128,7 @@ export interface PatientDietItem {
     status: string;
     meal_plan: any;
     disclaimer?: string;
+    doctor_name?: string | null;
 }
 
 export interface Herb {

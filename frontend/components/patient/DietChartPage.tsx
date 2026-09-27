@@ -108,7 +108,7 @@ const getDoctorName = (mealPlan: any) =>
         mealPlan?.practitioner_name,
         mealPlan?.practitionerName,
         mealPlan?.doctor?.name
-    ) || "Your practitioner";
+    );
 
 const getCalories = (mealPlan: any, groups: MealGroup[]) => {
     const direct = mealPlan?.calories ?? mealPlan?.totalCalories ?? mealPlan?.kcal ?? mealPlan?.nutritional_summary?.total_daily_calories;
@@ -233,7 +233,8 @@ export function DietChartPage() {
     const prakriti = getPrakriti(mealPlan);
     const calories = getCalories(mealPlan, mealGroups);
     const practitionerNote = getPractitionerNote(mealPlan);
-    const doctorName = getDoctorName(mealPlan);
+    // Prescribing doctor from DoctorProfile (GET /patients/{id}/diet); never a generic placeholder.
+    const doctorName = firstString(activePrescription?.doctor_name, getDoctorName(mealPlan)) ;
     const disclaimer = firstString(activePrescription?.disclaimer, mealPlan?.disclaimer);
     const prescriptionDate = formatDate(activePrescription?.created_at);
 
@@ -280,7 +281,7 @@ export function DietChartPage() {
                 <div>
                     <ClipboardList className="mx-auto mb-3 text-gray-300" size={38} />
                     <p className="text-sm text-gray-500">
-                        No diet chart assigned yet. Your practitioner will share one after your assessment.
+                        No diet chart assigned yet. Your doctor will share one after your assessment.
                     </p>
                 </div>
             </div>
@@ -293,7 +294,7 @@ export function DietChartPage() {
                 <div>
                     <h1 className="text-[18px] font-medium text-gray-900">My Diet Chart</h1>
                     <p className="mt-1 text-[13px] text-gray-500">
-                        Prescribed by {doctorName} &middot; {prescriptionDate}
+                        {doctorName ? `Prescribed by ${doctorName}` : "Prescribing doctor not on record"} &middot; {prescriptionDate}
                     </p>
                 </div>
                 <button
