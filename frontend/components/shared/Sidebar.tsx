@@ -47,8 +47,9 @@ export function Sidebar() {
                     "relative flex items-center gap-[11px] px-3 py-2.5 rounded-[10px] text-[13px] font-medium transition-all",
                     "border",
                     isActive
-                        ? "bg-white/10 border-white/20 text-white font-semibold"
-                        : "border-transparent text-white/60 hover:bg-white/8 hover:text-white/85"
+                        ? "bg-brand-light border-brand/20 font-semibold"
+                        : "border-transparent hover:bg-brand-light/40"
+                    , "text-ink"
                 )}
             >
                 {/* Active left-bar indicator */}
@@ -98,7 +99,7 @@ export function Sidebar() {
                     "rc-sidebar fixed inset-y-0 left-0 z-40 w-64 flex flex-col transition-transform duration-200 ease-in-out md:translate-x-0",
                     isOpen ? "translate-x-0" : "-translate-x-full"
                 )}
-                style={{ background: "linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%)" }}
+                style={{ background: "var(--rc-surface)" }}
             >
                 {/* Decorative glow */}
                 <div
@@ -132,7 +133,7 @@ export function Sidebar() {
                                 {user?.email?.split("@")[0] ?? "doctor"}
                             </p>
                         </div>
-                        <div className="w-[7px] h-[7px] rounded-full flex-shrink-0" style={{ background: "var(--rc-accent)", border: "2px solid #0f0f0f" }} />
+                        <div className="w-[7px] h-[7px] rounded-full flex-shrink-0" style={{ background: "var(--rc-accent)", border: "2px solid var(--rc-surface)" }} />
                     </Link>
                 </div>
 
