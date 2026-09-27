@@ -29,17 +29,19 @@ export default function DashboardPage() {
   const [systemHealth, setSystemHealth] = useState<'healthy' | 'degraded' | 'down'>('down');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const { user, isAdmin } = useAdminAuth();
+  const { user, isAdmin, loading: authLoading } = useAdminAuth();
   const router = useRouter();
 
   useEffect(() => {
+    if (authLoading) return;
+
     if (!user || !isAdmin) {
       router.push('/admin/login');
       return;
     }
 
     loadDashboardData();
-  }, [user, isAdmin, router]);
+  }, [user, isAdmin, authLoading, router]);
 
   const loadDashboardData = async () => {
     setLoading(true);
@@ -58,10 +60,20 @@ export default function DashboardPage() {
       const users = usersResult.status === 'fulfilled' ? usersResult.value : null;
       const patients = patientsResult.status === 'fulfilled' ? patientsResult.value : null;
 
+      if (statsResult.status === 'rejected') {
+        console.error('[Dashboard] Stats failed:', statsResult.reason);
+      }
+      if (usersResult.status === 'rejected') {
+        console.error('[Dashboard] Users failed:', usersResult.reason);
+      }
+      if (patientsResult.status === 'rejected') {
+        console.error('[Dashboard] Patients failed:', patientsResult.reason);
+      }
+
       // Determine system health
       if (health?.status === 'healthy') {
         setSystemHealth('healthy');
-      } else if (statsResult.status === 'fulfilled') {
+      } else if (statsResult.status === 'fulfilled' && users) {
         setSystemHealth('degraded');
       } else {
         setSystemHealth('down');
