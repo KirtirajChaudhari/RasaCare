@@ -21,8 +21,6 @@ export default function CompleteProfilePage() {
     const [phone, setPhone] = useState("");
     const [dob, setDob] = useState("");
     const [gender, setGender] = useState("");
-    const [prakriti, setPrakriti] = useState("");
-    const [vikriti, setVikriti] = useState("");
 
     // Doctor fields
     const [doctorName, setDoctorName] = useState("");
@@ -45,7 +43,7 @@ export default function CompleteProfilePage() {
     // Calculate completion % based on role
     useEffect(() => {
         if (role === "patient") {
-            const fields = [name, phone, dob, gender, prakriti];
+            const fields = [name, phone, dob, gender];
             const filled = fields.filter((f) => f?.trim()).length;
             setCompletionPercent(Math.round((filled / fields.length) * 100));
         } else if (role === "doctor") {
@@ -53,7 +51,7 @@ export default function CompleteProfilePage() {
             const filled = fields.filter((f) => f?.trim()).length;
             setCompletionPercent(Math.round((filled / fields.length) * 100));
         }
-    }, [name, phone, dob, gender, prakriti, doctorName, clinicName, ugDegree, role]);
+    }, [name, phone, dob, gender, doctorName, clinicName, ugDegree, role]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -243,41 +241,6 @@ export default function CompleteProfilePage() {
                                     </select>
                                 </div>
 
-                                <div>
-                                    <label className="block text-sm font-semibold mb-2" style={{ color: "#000000" }}>
-                                        Prakriti (Constitution) *
-                                    </label>
-                                    <select
-                                        required
-                                        className="w-full h-11 px-3 border rounded focus:outline-none"
-                                        style={{ borderColor: "#E5E7EB", color: "#000000" }}
-                                        value={prakriti}
-                                        onChange={(e) => setPrakriti(e.target.value)}
-                                    >
-                                        <option value="">Select Prakriti</option>
-                                        <option value="Vata">Vata</option>
-                                        <option value="Pitta">Pitta</option>
-                                        <option value="Kapha">Kapha</option>
-                                        <option value="Vata-Pitta">Vata-Pitta</option>
-                                        <option value="Pitta-Kapha">Pitta-Kapha</option>
-                                        <option value="Vata-Kapha">Vata-Kapha</option>
-                                        <option value="Tridoshic">Tridoshic</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-semibold mb-2" style={{ color: "#000000" }}>
-                                        Vikriti (Current Imbalance)
-                                    </label>
-                                    <input
-                                        type="text"
-                                        className="w-full h-11 px-3 border rounded focus:outline-none"
-                                        style={{ borderColor: "#E5E7EB", color: "#000000" }}
-                                        placeholder="e.g. Pitta aggravation"
-                                        value={vikriti}
-                                        onChange={(e) => setVikriti(e.target.value)}
-                                    />
-                                </div>
                             </>
                         ) : (
                             <>
