@@ -60,3 +60,12 @@ CONDITION_REGISTRY = [
 
 CONDITION_CODES = {c["code"] for c in CONDITION_REGISTRY}
 CONDITION_MAP = {c["code"]: c for c in CONDITION_REGISTRY}
+
+
+def condition_display_name(code: str) -> str:
+    """'KESHAVYADHI' -> 'Hair & Scalp Disorders (Keshavyadhi)'. Unknown codes are returned unchanged."""
+    c = CONDITION_MAP.get((code or "").strip().upper())
+    if not c:
+        return code
+    ayur = c["ayurvedic_name"]
+    return c["name_en"] if ayur.lower() in c["name_en"].lower() else f"{c['name_en']} ({ayur})"

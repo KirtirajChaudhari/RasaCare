@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { api, Food } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
+import { SEVERITY_ICON, VIRUDDHA_WARNING_TYPES, missingOverrideRationale, otherObservations, routeKgWarnings, severitySummary, splitKgSource } from "@/lib/warnings";
 
 type SavedDietVersion = {
     version_number?: string | number;
@@ -45,6 +46,31 @@ const CATEGORY_GROUP_COLORS: Record<string, string> = {
     DAIRY: "bg-cyan-100 text-cyan-800",
 };
 
+const ATWATER_NOTE = "Stated kcal differs from 4×protein + 4×carbs + 9×fat by more than 15%: the source nutrient row is implausible (AUDIT.md D1).";
+
+function AtwaterFlag({ ok, atwater }: { ok?: boolean; atwater?: number }) {
+    if (ok !== false) return null;
+    return (
+        <span title={`${ATWATER_NOTE} Macros imply ≈${Math.round(atwater ?? 0)} kcal.`} className="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[10px] font-medium cursor-help">
+            kcal ≠ macros
+        </span>
+    );
+}
+
+function RationaleField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+    return (
+        <textarea
+            required
+            rows={2}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder="Clinical rationale for this override (required)"
+            aria-label="Clinical rationale for this override"
+            className={`mt-1 w-64 max-w-full rounded border px-2 py-1 text-xs text-gray-800 ${value.trim() ? "border-gray-300" : "border-red-400"}`}
+        />
+    );
+}
+
 function ScoreBar({ value, max = 1, color = "bg-green-500" }: { value: number; max?: number; color?: string }) {
     const pct = Math.min(Math.max((value / max) * 100, 0), 100);
     return (
@@ -66,6 +92,22 @@ function MacroRing({ label, value, unit, color }: { label: string; value: number
     );
 }
 
+// What /diet/generate actually runs (backend/app/services/diet/generator.py). The 22+6 clinical-constraint
+// engine is not in this path (AUDIT.md E2), so it is not named here.
+export const PIPELINE_DESCRIPTION =
+    "Generated from the stored Prakriti: Pathya–Apathya pre-filter → dosha, Viruddha, Pathya and knowledge-graph rule engines → seven-signal composite score (ML model 48%) → meal assembly.";
+
+// One-line definitions (formulas: backend/app/services/diet/scorer.py, AUDIT.md Issue 3c).
+const DIET_CONFIDENCE_DEF =
+    "Plan-level score, 0–100%: 0.35·(composite avg+1)/2 + 0.25·(KG avg+1)/2 + 0.15·viruddha pair safety + 0.15·calorie adequacy + 0.10·meal balance; capped at 49% if the calorie floor is missed, and scaled down when items are removed.";
+const PLAN_CHECK_DEFS: Record<string, string> = {
+    composite_avg: "Mean per-food composite score of the selected foods, raw scale −1…+1 (not a percentage). Enters Diet Confidence as (value+1)/2.",
+    viruddha_safety: "1 − mean incompatible-pair penalty per food. Counts viruddha pairs only; virya (potency) conflicts appear as warnings, not here.",
+    calorie_adequacy: "Daily kcal vs the dosha calorie target range: 100% inside the range, lower when under or over.",
+    balance_score: "Meal structure: each meal with a staple (+0.33) and a protein or vegetable (+0.17).",
+    kg_avg: "Mean value of the knowledge-graph signal over the selected foods, raw scale −1…+1 (0 = no KG evidence). It is a signal value, not coverage. Enters Diet Confidence as (value+1)/2.",
+};
+
 function ConfidenceMeter({ score, level }: { score: number; level: string }) {
     const pct = Math.round(score * 100);
     const color = pct >= 70 ? "text-green-600" : pct >= 50 ? "text-amber-600" : "text-red-600";
@@ -76,7 +118,10 @@ function ConfidenceMeter({ score, level }: { score: number; level: string }) {
                 <span className={`text-lg font-bold ${color}`}>{pct}%</span>
             </div>
             <div>
-                <div className="text-sm font-semibold text-gray-700">Diet Confidence</div>
+                <div className="text-sm font-semibold text-gray-700 flex items-center gap-1">
+                    Diet Confidence
+                    <span title={DIET_CONFIDENCE_DEF} aria-label={DIET_CONFIDENCE_DEF} className="cursor-help text-gray-400"><Info size={12} /></span>
+                </div>
                 <div className={`text-xs font-medium ${color}`}>{level}</div>
             </div>
         </div>
@@ -109,6 +154,9 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const [consent, setConsent] = useState(false);
     const [overriddenKgWarnings, setOverriddenKgWarnings] = useState<Record<number, boolean>>({});
     const [overriddenViruddhaWarnings, setOverriddenViruddhaWarnings] = useState<Record<number, boolean>>({});
+    // Clinical rationale per override, keyed "kg-<idx>" / "viruddha-<idx>". Required by the backend (AUDIT.md E3).
+    const [overrideReasons, setOverrideReasons] = useState<Record<string, string>>({});
+    const setReason = (key: string, value: string) => setOverrideReasons((prev) => ({ ...prev, [key]: value }));
 
     // Collapsible states for scoring details
     const [expandedScores, setExpandedScores] = useState<Record<string, boolean>>({});
@@ -156,6 +204,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                 effectiveMacros: data.meals?.[key]?.effective_macros || {},
                 groupComposition: data.meals?.[key]?.group_composition || {},
                 whyThisMeal: data.meals?.[key]?.why_this_meal || "",
+                _atwaterOk: data.meals?.[key]?.atwater_ok,
+                _atwaterKcal: data.meals?.[key]?.atwater_kcal,
             }));
 
             const adapted = {
@@ -174,12 +224,16 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                 nutritionalSummary: data.nutritional_summary || {},
                 ayurvedicAnalysis: data.ayurvedic_analysis || {},
                 dietaryGuidance: data.dietary_guidance || {},
+                disclaimer: data.disclaimer || "",
+                // Per-food exclusions with reasons. The live engine does not emit these yet (AUDIT.md E5, D-4).
+                excludedFoods: Array.isArray(data.excluded_foods) ? data.excluded_foods : [],
                 _original: data,
             };
 
             setGeneratedDiet(adapted);
             setOverriddenKgWarnings({});
             setOverriddenViruddhaWarnings({});
+            setOverrideReasons({});
             setExpandedScores({});
             setSuccess(false);
             setPdfUrl(null);
@@ -207,19 +261,25 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                 kg: (generatedDiet.kgWarnings || []).map((_: any, idx: number) => ({
                     index: idx,
                     overridden: Boolean(overriddenKgWarnings[idx]),
-                    reason: overriddenKgWarnings[idx] ? "Doctor override" : undefined,
+                    reason: overriddenKgWarnings[idx] ? (overrideReasons[`kg-${idx}`] || "").trim() : undefined,
                 })),
                 viruddha: (generatedDiet.warnings || []).map((_: any, idx: number) => ({
                     index: idx,
                     overridden: Boolean(overriddenViruddhaWarnings[idx]),
-                    reason: overriddenViruddhaWarnings[idx] ? "Doctor override" : undefined,
+                    reason: overriddenViruddhaWarnings[idx] ? (overrideReasons[`viruddha-${idx}`] || "").trim() : undefined,
                 })),
             },
             doctor_notes: doctorNotes || undefined,
         };
     };
 
+    const missingRationale = missingOverrideRationale(overriddenKgWarnings, overriddenViruddhaWarnings, overrideReasons);
+
     const handlePrescribe = async () => {
+        if (missingRationale) {
+            alert("Every override needs a clinical rationale.");
+            return;
+        }
         if (!reviewed || !consent) {
             alert("Please confirm review and consent.");
             return;
@@ -242,6 +302,10 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     };
 
     const handleSaveDraft = async () => {
+        if (missingRationale) {
+            alert("Every override needs a clinical rationale.");
+            return;
+        }
         if (!generatedDiet?.dietPlanId) {
             alert("No generated plan available to save.");
             return;
@@ -501,6 +565,12 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const aa = generatedDiet?.ayurvedicAnalysis || {};
     const sb = aa.score_breakdown || {};
     const ws = aa.warning_summary || {};
+    // Same filter and order as the backend's viruddha_warnings strings, so idx lines up.
+    const viruddhaItems: any[] = (generatedDiet?.structuredWarnings || []).filter(
+        (w: any) => VIRUDDHA_WARNING_TYPES.includes(w.type)
+    );
+    const kg = routeKgWarnings(generatedDiet?.kgWarnings || []);
+    const observations = otherObservations(generatedDiet?.structuredWarnings || []);
 
     return (
         <div className="-m-8 flex flex-col" style={{ height: "100vh" }}>
@@ -547,7 +617,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                         )}
                     </div>
                     <p className="text-sm text-gray-600">
-                        Diet generation is fully based on stored patient prakriti and KG clinical rules.
+                        {PIPELINE_DESCRIPTION}
                     </p>
                     <button
                         onClick={handleGenerate}
@@ -573,22 +643,28 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                             {Object.keys(sb).length > 0 && (
                                 <div className="space-y-2">
                                     <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-1">
-                                        <BarChart3 size={14} /> Score Breakdown
+                                        <BarChart3 size={14} /> Plan checks
+                                        <span title="Plan-level checks that make up Diet Confidence. This is not the seven-signal decomposition of a food's score." className="cursor-help text-gray-400"><Info size={11} /></span>
                                     </div>
                                     {[
-                                        { key: "composite_avg", label: "Composite Avg", color: "bg-blue-500" },
-                                        { key: "viruddha_safety", label: "Viruddha Safety", color: "bg-green-500" },
-                                        { key: "calorie_adequacy", label: "Calorie Adequacy", color: "bg-amber-500" },
-                                        { key: "balance_score", label: "Balance", color: "bg-purple-500" },
-                                        { key: "kg_avg", label: "KG Score", color: "bg-cyan-500" },
-                                    ].map(({ key, label, color }) =>
+                                        { key: "composite_avg", label: "Composite avg (raw, −1…+1)", color: "bg-blue-500", raw: true },
+                                        { key: "viruddha_safety", label: "Viruddha pair safety", color: "bg-green-500", raw: false },
+                                        { key: "calorie_adequacy", label: "Calorie adequacy", color: "bg-amber-500", raw: false },
+                                        { key: "balance_score", label: "Meal balance", color: "bg-purple-500", raw: false },
+                                        { key: "kg_avg", label: "KG signal mean (raw, −1…+1)", color: "bg-cyan-500", raw: true },
+                                    ].map(({ key, label, color, raw }) =>
                                         sb[key] !== undefined ? (
                                             <div key={key}>
                                                 <div className="flex justify-between text-xs text-gray-600 mb-0.5">
-                                                    <span>{label}</span>
-                                                    <span className="font-medium">{(sb[key] * 100).toFixed(0)}%</span>
+                                                    <span className="flex items-center gap-1">
+                                                        {label}
+                                                        <span title={PLAN_CHECK_DEFS[key]} aria-label={PLAN_CHECK_DEFS[key]} className="cursor-help text-gray-400"><Info size={11} /></span>
+                                                    </span>
+                                                    <span className="font-medium">
+                                                        {key === "kg_avg" && ws.kg_unavailable ? "unavailable — signal skipped" : raw ? sb[key].toFixed(2) : `${(sb[key] * 100).toFixed(0)}%`}
+                                                    </span>
                                                 </div>
-                                                <ScoreBar value={sb[key]} color={color} />
+                                                <ScoreBar value={raw ? (sb[key] + 1) / 2 : sb[key]} color={color} />
                                             </div>
                                         ) : null
                                     )}
@@ -603,8 +679,11 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                     </div>
                                     <div className="grid grid-cols-2 gap-1 text-xs text-amber-800">
                                         <span>Apathya items:</span><span className="font-semibold">{ws.apathya_items}</span>
-                                        <span>Viruddha violations:</span><span className="font-semibold">{ws.viruddha_violations}</span>
-                                        <span>KG conflicts:</span><span className="font-semibold">{ws.kg_conflicts}</span>
+                                        <span>Viruddha warnings:</span><span className="font-semibold">{severitySummary(ws.viruddha_by_severity)}</span>
+                                        <span>Knowledge graph:</span>
+                                        <span className="font-semibold">
+                                            {ws.kg_unavailable ? "unavailable — signal skipped" : `${ws.kg_conflicts ?? 0} conflicts · ${ws.kg_info ?? 0} info`}
+                                        </span>
                                     </div>
                                 </div>
                             )}
@@ -618,6 +697,11 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                     <div className="text-center">
                                         <div className="text-3xl font-bold text-gray-900">{Math.round(liveNutrition?.calories || ns.total_daily_calories || 0)}</div>
                                         <div className="text-xs text-gray-500">Total kcal</div>
+                                        {ns.atwater_ok === false && (
+                                            <div className="mt-1 text-[11px] text-red-700" title={ATWATER_NOTE}>
+                                                Macros imply ≈{Math.round(ns.atwater_kcal)} kcal — see flagged items
+                                            </div>
+                                        )}
                                     </div>
                                     <div className="flex justify-around">
                                         <MacroRing label="Protein" value={liveNutrition?.protein ?? ns.total_macros?.protein ?? 0} unit="g" color="border-blue-400" />
@@ -664,29 +748,75 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                         </div>
                     ) : (
                         <>
-                            {/* ─── KG Warnings ─── */}
-                            {generatedDiet.kgWarnings.length > 0 && (
+                            {/* ─── Excluded by clinical constraints ─── */}
+                            {generatedDiet.excludedFoods?.length > 0 && (
+                                <div className="bg-red-50 border border-red-200 rounded-xl p-5 space-y-2">
+                                    <div className="flex items-center text-red-700 font-semibold text-sm">
+                                        <Shield className="mr-2" size={18} /> Excluded by clinical constraints
+                                    </div>
+                                    <table className="w-full text-sm text-red-900">
+                                        <tbody>
+                                            {generatedDiet.excludedFoods.map((x: { food: string; reason: string }, i: number) => (
+                                                <tr key={i} className="align-top">
+                                                    <td className="pr-4 py-0.5 font-medium whitespace-nowrap">{x.food}</td>
+                                                    <td className="py-0.5 text-xs">{x.reason}</td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+
+                            {/* ─── KG conflicts (warnings) ─── */}
+                            {kg.conflicts.length > 0 && (
                                 <div className="bg-orange-50 border border-orange-200 rounded-xl p-5 space-y-2">
                                     <div className="flex items-center text-orange-700 font-semibold text-sm">
-                                        <AlertTriangle className="mr-2" size={18} /> KG Warnings (dosha alignment)
+                                        <AlertTriangle className="mr-2" size={18} /> Knowledge-graph conflicts (dosha aggravation)
                                     </div>
                                     <div className="space-y-2 text-sm text-orange-800">
-                                        {generatedDiet.kgWarnings.map((w: any, idx: number) => (
-                                            <div key={idx} className="flex items-start gap-2">
-                                                <span className="mt-0.5">
-                                                    {w.severity === "CRITICAL" ? "🚫" : w.severity === "WARNING" ? "⚠️" : "ℹ️"}
-                                                </span>
-                                                <div>
-                                                    <div className="font-medium">{w.food} — {w.relation} {w.dosha}</div>
-                                                    <div className="text-xs text-orange-700">{w.explanation}</div>
-                                                    {w.source && <div className="text-xs text-orange-600">Source: {w.source}</div>}
-                                                    <label className="text-xs text-orange-700 inline-flex items-center gap-2 mt-1">
-                                                        <input type="checkbox" checked={Boolean(overriddenKgWarnings[idx])} onChange={(e) => setOverriddenKgWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
-                                                        Doctor override
-                                                    </label>
+                                        {kg.conflicts.map((w) => {
+                                            const { body, source } = splitKgSource(w.message);
+                                            const idx = w.idx;
+                                            return (
+                                                <div key={idx} className="flex items-start gap-2">
+                                                    <span className="mt-0.5">{SEVERITY_ICON[w.severity] || "⚠️"}</span>
+                                                    <div>
+                                                        <div className="text-sm">{body}</div>
+                                                        {source && <div className="text-[11px] text-orange-600">KG edge · source: {source}</div>}
+                                                        <label className="text-xs text-orange-700 inline-flex items-center gap-2 mt-1">
+                                                            <input type="checkbox" checked={Boolean(overriddenKgWarnings[idx])} onChange={(e) => setOverriddenKgWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
+                                                            Doctor override
+                                                        </label>
+                                                        {overriddenKgWarnings[idx] && (
+                                                            <RationaleField value={overrideReasons[`kg-${idx}`] || ""} onChange={(v) => setReason(`kg-${idx}`, v)} />
+                                                        )}
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        ))}
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ─── KG information (not warnings) ─── */}
+                            {(kg.info.length > 0 || kg.unavailable) && (
+                                <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+                                    <div className="flex items-center text-gray-700 font-semibold text-sm">
+                                        <Info className="mr-2" size={18} /> Knowledge-graph notes
+                                    </div>
+                                    {kg.unavailable && (
+                                        <div className="text-sm text-gray-600">Knowledge graph unavailable — KG signal skipped for this plan.</div>
+                                    )}
+                                    <div className="space-y-1.5 text-sm text-gray-700">
+                                        {kg.info.map((w) => {
+                                            const { body, source } = splitKgSource(w.message);
+                                            return (
+                                                <div key={w.idx}>
+                                                    <span>{body}</span>
+                                                    {source && <span className="ml-2 text-[11px] text-gray-400">KG edge · source: {source}</span>}
+                                                </div>
+                                            );
+                                        })}
                                     </div>
                                 </div>
                             )}
@@ -700,11 +830,21 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                     <div className="text-sm text-yellow-700 space-y-1">
                                         {generatedDiet.warnings.map((w: string, idx: number) => (
                                             <div key={idx} className="flex items-start justify-between gap-2">
-                                                <span>• {w}</span>
-                                                <label className="text-xs text-yellow-700 inline-flex items-center gap-2 shrink-0">
-                                                    <input type="checkbox" checked={Boolean(overriddenViruddhaWarnings[idx])} onChange={(e) => setOverriddenViruddhaWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
-                                                    Override
-                                                </label>
+                                                <span>
+                                                    • {w}
+                                                    {viruddhaItems[idx]?.severity && (
+                                                        <span className="ml-1 text-xs uppercase opacity-75">[{viruddhaItems[idx].severity}]</span>
+                                                    )}
+                                                </span>
+                                                <div className="shrink-0 flex flex-col items-end gap-1">
+                                                    <label className="text-xs text-yellow-700 inline-flex items-center gap-2">
+                                                        <input type="checkbox" checked={Boolean(overriddenViruddhaWarnings[idx])} onChange={(e) => setOverriddenViruddhaWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
+                                                        Override
+                                                    </label>
+                                                    {overriddenViruddhaWarnings[idx] && (
+                                                        <RationaleField value={overrideReasons[`viruddha-${idx}`] || ""} onChange={(v) => setReason(`viruddha-${idx}`, v)} />
+                                                    )}
+                                                </div>
                                             </div>
                                         ))}
                                     </div>
@@ -712,12 +852,12 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                             )}
 
                             {/* ─── Structured Warnings ─── */}
-                            {generatedDiet.structuredWarnings?.length > 0 && (
+                            {observations.length > 0 && (
                                 <div className="space-y-2">
                                     <div className="flex items-center text-gray-700 font-semibold text-sm">
                                         <AlertTriangle className="mr-2" size={16} /> Clinical Observations
                                     </div>
-                                    {generatedDiet.structuredWarnings.map((w: any, idx: number) => {
+                                    {observations.map((w: any, idx: number) => {
                                         const styles: Record<string, string> = {
                                             high: "bg-red-50 border-red-300 text-red-800",
                                             medium: "bg-amber-50 border-amber-300 text-amber-800",
@@ -753,6 +893,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                         <h3 className="font-semibold text-gray-900 text-lg">{meal.type}</h3>
                                                         <div className="flex items-center gap-3 text-xs text-gray-500 mt-0.5">
                                                             <span className="flex items-center gap-1"><Flame size={12} />{Math.round(mealCal)} kcal</span>
+                                                            <AtwaterFlag ok={meal._atwaterOk} atwater={meal._atwaterKcal} />
                                                             {mealMacros.protein && <span>P: {mealMacros.protein.toFixed(1)}g</span>}
                                                             {mealMacros.carbs && <span>C: {mealMacros.carbs.toFixed(1)}g</span>}
                                                             {mealMacros.fats && <span>F: {mealMacros.fats.toFixed(1)}g</span>}
@@ -829,6 +970,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                     <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
                                                                         <span className="flex items-center gap-1"><Apple size={11} />{score.serving_grams}g</span>
                                                                         <span className="flex items-center gap-1"><Flame size={11} />{Math.round(score.effective_calories)} kcal</span>
+                                                                        <AtwaterFlag ok={score.atwater_ok} atwater={score.atwater_kcal} />
                                                                         {score.effective_macros && (
                                                                             <>
                                                                                 <span>P: {score.effective_macros.protein?.toFixed(1)}g</span>
@@ -843,7 +985,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                 <div className="flex flex-col items-end gap-1 shrink-0">
                                                                     <div className="text-right">
                                                                         <div className="text-lg font-bold text-gray-900">{(score.total_score ?? 0).toFixed(2)}</div>
-                                                                        <div className="text-[10px] text-gray-400">score</div>
+                                                                        <div className="text-[10px] text-gray-400" title="Composite score plus template bonus and pairwise Viruddha penalty">total score</div>
                                                                     </div>
                                                                     <div className="flex gap-1">
                                                                         <button
@@ -869,7 +1011,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                             {/* Expanded score details */}
                                                             {isExpanded && (
                                                                 <div className="border-t border-gray-100 bg-gray-50/50 px-3 py-2.5 space-y-2">
-                                                                    <div className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">Score Decomposition</div>
+                                                                    <div className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">Raw signal values</div>
+                                                                    <div className="text-[10px] text-gray-400">Unweighted inputs. They do not sum to the score: the engine also applies a metadata factor and a Pathya boost that the response does not return.</div>
                                                                     <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
                                                                                         <div className="flex justify-between">
                                                                             <span className="text-gray-500">Base composite</span>
@@ -1120,6 +1263,13 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                 </div>
                             </div>
 
+                            {/* ─── Disclaimer (backend text; every recommendation carries one) ─── */}
+                            {generatedDiet.disclaimer && (
+                                <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-xs text-gray-600">
+                                    <span className="font-semibold text-gray-700">Disclaimer: </span>{generatedDiet.disclaimer}
+                                </div>
+                            )}
+
                             {/* ─── Actions & Confirmation ─── */}
                             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 space-y-4">
                                 <div>
@@ -1178,15 +1328,19 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                         </div>
                                     ) : (
                                         <>
+                                            {missingRationale && (
+                                                <span className="self-center text-xs text-red-600">Every override needs a clinical rationale.</span>
+                                            )}
                                             <button
                                                 onClick={handleSaveDraft}
-                                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition"
+                                                disabled={missingRationale}
+                                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
                                             >
                                                 Save as Draft
                                             </button>
                                             <button
                                                 onClick={handlePrescribe}
-                                                disabled={!reviewed || !consent}
+                                                disabled={!reviewed || !consent || missingRationale}
                                                 className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
                                             >
                                                 <Save size={20} />

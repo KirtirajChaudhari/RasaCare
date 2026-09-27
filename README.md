@@ -12,7 +12,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![Neo4j](https://img.shields.io/badge/Neo4j-KG-4581C3?style=flat-square&logo=neo4j&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-88%25_Prakriti-FF6600?style=flat-square)
+![XGBoost](https://img.shields.io/badge/XGBoost-85.6%25_Prakriti_holdout-FF6600?style=flat-square)
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![License](https://img.shields.io/badge/License-Academic-blue?style=flat-square)
 
@@ -55,7 +55,7 @@ The doctor reviews, optionally overrides with an audit trail, and prescribes. Th
 │                 │              │                                    │
 │  ┌──────────────▼──┐  ┌────────▼──────────┐  ┌──────────────────┐   │
 │  │  ML PIPELINE    │  │  DIET ENGINE      │  │  CONSTRAINT      │   │
-│  │  XGBoost 88%    │  │  6-layer arch     │  │  ENGINE          │   │
+│  │  XGBoost 85.6%  │  │  6-layer arch     │  │  ENGINE          │   │
 │  │  Prakriti clf   │  │  7-signal scoring │  │  31 conditions   │   │
 │  │  18 features    │  │  Viruddha Anna    │  │  EU14+FDA9       │   │
 │  │  5-fold CV      │  │  Ritucharya       │  │  CKD/ADA thresh  │   │
@@ -66,7 +66,7 @@ The doctor reviews, optionally overrides with an audit trail, and prescribes. Th
 │  DATA TIER                                                          │
 │                                                                     │
 │  PostgreSQL (Supabase)     Neo4j KG V2                Audit Logs    │
-│  322 foods + nutrients     23K+ nodes                 Immutable     │
+│  322 foods + nutrients     23,756 nodes               Immutable     │
 │  31 disease templates      538 pathya-apathya edges   NDJSON        │
 │  Alembic migrations        10-phase rebuild pipeline  Trail         │
 └─────────────────────────────────────────────────────────────────────┘
@@ -78,9 +78,8 @@ The doctor reviews, optionally overrides with an audit trail, and prescribes. Th
 
 | Metric | Value |
 |--------|-------|
-| Prakriti classification accuracy | **88%** (XGBoost, 5-fold CV) |
-| Overall meal generation accuracy | **~87%** |
-| Hard constraint satisfaction | **~98%** |
+| Prakriti classifier accuracy | **85.6%** holdout (1,000 samples); **86.74%** 5-fold CV mean |
+| Diet-plan accuracy | **87.88%** on an internal 16-profile evaluation harness — not a clinical validation |
 | Safety tests | **23 / 23 passing** |
 | Meal diversity ratio | **1.0** |
 | Diet confidence score | **~0.70** |
@@ -100,10 +99,10 @@ RasaCare's primary scientific contribution is its curated Ayurvedic dataset — 
 - Train/test split used for XGBoost Prakriti classifier
 
 ### 2. Ayurvedic Food-Property Knowledge Graph
-- **2,238 structured triples** extracted by a spaCy NLP pipeline from classical Ayurvedic texts
+- **4,882 relationships** across six types (paper, Section IV-C); the spaCy pipeline extracts relations from classical texts
 - Relations: `PACIFIES`, `AGGRAVATES`, `HAS_TASTE`, `HAS_VIRYA`, `HAS_VIPAKA`
 - Stored in Neo4j V2 with 10-phase deterministic rebuild pipeline
-- **23K+ total graph nodes** including Food, Herb, Dosha, Condition entities
+- **23,756 graph nodes** including Food, Herb, Dosha, Condition entities (see PAPER_ERRATA.md E-1 on the breakdown)
 
 ### 3. Pathya-Apathya Clinical Rules Base
 - **538 rules** across **13 disease/dosha conditions**
@@ -157,7 +156,7 @@ Key properties:
 |--------|--------|--------|
 | ML Model (XGBoost) | 48% | Trained on Dr. Joshi clinical food-condition pairs |
 | Dosha Rule | 12% | 5,984 deduplicated CSV rules (post-dedup from 7,480) |
-| Knowledge Graph | 10% | Neo4j V2 — 2,238 Ayurvedic triples |
+| Knowledge Graph | 10% | Neo4j — 4,882 relationships, soft-fail |
 | Taste-Dosha (Rasa) | 8% | 6×3 rasa–dosha matrix + Ritucharya seasonal modulation |
 | Nutrient Alignment | 8% | Prakriti-specific Ayurvedic nutrient targets |
 | Pathya-Apathya | 8% | 538 rules across 13 conditions (V2 — PDF-extracted) |
@@ -186,7 +185,7 @@ Phase 10  Verification Gate          (10/10 criteria — no partial success)
 
 **Prakriti Classifier**
 - Model: Calibrated XGBoost (CalibratedClassifierCV), StratifiedKFold 5-fold CV
-- Accuracy: **88%** (CV mean 86.7%)
+- Accuracy: **85.6%** on a 1,000-sample holdout (5-fold CV mean 86.74%)
 - Features: 18 physiological (tongue coating, bowel pattern, skin type, pulse quality, etc.)
 - Dual-dosha detection when secondary Prakriti probability ≥ threshold
 - Inference: raw feature vector or 20-question patient questionnaire

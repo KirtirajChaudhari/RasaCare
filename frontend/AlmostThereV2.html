@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RasaCare — Brand Identity · Padma Trefoil v5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --vata:   #2D8C52;
+      --pitta:  #C65A1E;
+      --kapha:  #3B9BD4;
+      --ojas:   #E07B39;
+      --char:   #1C1A17;
+      --linen:  #F5EEE3;
+      --dark:   #1C1A17;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0E0D0C;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: #DDD4C4;
+      padding: 72px 40px 96px;
+      min-width: 860px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(ellipse 800px 500px at 50% -80px, rgba(198,90,30,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 500px 300px at 80% 100%, rgba(59,155,212,0.05) 0%, transparent 60%);
+    }
+    body.ready { opacity: 1; }
+
+    .ph { text-align: center; margin-bottom: 68px; }
+    .ph-brand { font-size: 9.5px; letter-spacing: 0.48em; text-transform: uppercase; color: var(--ojas); font-weight: 400; margin-bottom: 14px; }
+    .ph-rule { width: 44px; height: 1px; margin: 0 auto 14px; background: linear-gradient(90deg, transparent, var(--ojas), transparent); opacity: 0.4; }
+    .ph-sub { font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase; color: rgba(255,255,255,0.14); font-weight: 300; }
+
+    .grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .span2 { grid-column: 1 / -1; }
+
+    .card {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      padding: 60px 52px 72px; min-height: 268px; overflow: hidden;
+    }
+    .card.linen {
+      background: var(--linen);
+      box-shadow: inset 0 0 120px rgba(198,90,30,0.05), inset 0 0 40px rgba(186,117,23,0.04);
+    }
+    .card.dark { background: var(--dark); }
+
+    .card.dark::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(224,123,57,0.09) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .card.dark::after {
+      content: ''; position: absolute; bottom: -50px; left: -50px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(59,155,212,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .card svg { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .card:hover svg { transform: scale(1.06); }
+
+    .cm {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 16px; font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 400;
+    }
+    .card.linen .cm { color: rgba(28,26,23,0.28); border-top: 1px solid rgba(28,26,23,0.07); }
+    .card.dark  .cm { color: rgba(245,238,227,0.18); border-top: 1px solid rgba(245,238,227,0.05); }
+
+    .lk-h { display: flex; align-items: center; }
+    .lk-v { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .lk-outer { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+    .sep-bar { width: 1.5px; height: 86px; background: var(--pitta); margin: 0 26px; opacity: 0.50; flex-shrink: 0; }
+    .card.mono .sep-bar { background: var(--pitta); opacity: 0.38; }
+    .card.rev  .sep-bar { background: rgba(245,238,227,0.32); }
+
+    .wm { display: flex; flex-direction: column; }
+    .wm-name { display: flex; align-items: flex-end; white-space: nowrap; }
+
+    .t-deva { font-family: 'Noto Serif Devanagari','Noto Serif','Mangal',serif; font-weight: 500; font-size: 56px; line-height: 1; letter-spacing: 0.01em; position: relative; top: -3px; }
+    .t-care { font-family: 'Cormorant Garamond','Georgia',serif; font-weight: 700; font-style: italic; font-size: 60px; line-height: 1; letter-spacing: -0.015em; }
+
+    .card.linen .t-deva { color: var(--char); }
+    .card.dark  .t-deva { color: #EDE5D8; }
+    .card.mono  .t-deva { color: var(--pitta); }
+    .card.rev   .t-deva { color: #F5EEE3; }
+
+    .card.linen .t-care { color: var(--pitta); }
+    .card.dark  .t-care { color: var(--ojas); }
+    .card.mono  .t-care { color: var(--pitta); }
+    .card.rev   .t-care { color: #F5EEE3; }
+
+    .wm-ul { height: 1.5px; background: var(--ojas); margin: 6px 0 7px; }
+    .card.mono .wm-ul { background: var(--pitta); opacity: 0.40; }
+    .card.rev  .wm-ul { background: rgba(245,238,227,0.32); }
+
+    .wm-tag { font-size: 8.5px; font-weight: 500; letter-spacing: 0.33em; text-transform: uppercase; font-family: 'DM Sans',sans-serif; color: var(--pitta); white-space: nowrap; }
+    .card.dark  .wm-tag { color: var(--ojas); opacity: 0.85; }
+    .card.mono  .wm-tag { color: var(--pitta); opacity: 0.50; }
+    .card.rev   .wm-tag { color: rgba(245,238,227,0.40); }
+
+    .doshas { display: flex; align-items: center; gap: 8px; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; font-family: 'DM Sans',sans-serif; }
+    .dv { color: var(--vata); }
+    .dp { color: var(--pitta); }
+    .dk { color: var(--kapha); }
+    .dd { font-size: 10px; line-height: 1; }
+    .card.linen .dd { color: rgba(28,26,23,0.22); }
+    .card.dark  .dd { color: rgba(255,255,255,0.18); }
+    .card.mono  .dd { color: rgba(198,90,30,0.32); }
+    .card.rev   .dd { color: rgba(255,255,255,0.20); }
+
+    .wm-c { display: flex; flex-direction: column; align-items: center; }
+    .wm-c .wm-ul { width: 100%; }
+    .wm-c .wm-tag { text-align: center; }
+
+    .mark-solo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+    .pal-strip { max-width: 1080px; margin: 2px auto 0; background: #181714; padding: 36px 52px; display: flex; align-items: flex-start; gap: 0; }
+    .pal-lbl { font-size: 8.5px; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.18); writing-mode: vertical-rl; transform: rotate(180deg); margin-right: 36px; white-space: nowrap; flex-shrink: 0; align-self: center; }
+    .pal-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+    .sw-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .sw { width: 54px; height: 54px; border-radius: 3px; }
+    .sw-info { font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.40); text-align: center; line-height: 1.7; }
+    .sw-hex { color: rgba(255,255,255,0.24); font-size: 7.5px; font-family: monospace; }
+
+    .ty-strip { max-width: 1080px; margin: 2px auto 0; background: #181714; padding: 36px 52px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+    .ty-col { display: flex; flex-direction: column; gap: 10px; }
+    .ty-h { font-size: 8.5px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.18); }
+    .ty-r { height: 1px; background: rgba(255,255,255,0.06); }
+    .ty-n { font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.22); line-height: 1.7; margin-top: 4px; }
+
+    .footer { max-width: 1080px; margin: 36px auto 0; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.04); padding-top: 18px; font-size: 8.5px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.11); }
+    .footer-rasa { font-family: 'Noto Serif Devanagari',serif; font-size: 14px; color: rgba(198,90,30,0.26); letter-spacing: 0; }
+  </style>
+</head>
+<body>
+
+<header class="ph">
+  <div class="ph-brand">RasaCare &ensp;·&ensp; Brand Identity</div>
+  <div class="ph-rule"></div>
+  <div class="ph-sub">Clinical Ayurvedic Nutrition &ensp;·&ensp; AI-Powered &ensp;·&ensp; v&thinsp;5.0 &ensp;·&ensp; Padma Trefoil Mark &ensp;·&ensp; 2026</div>
+</header>
+
+<div class="grid">
+
+  <!-- 01 · Full Color · Linen -->
+  <div class="card linen span2">
+    <div class="lk-outer">
+      <div class="lk-h">
+        <svg width="136" height="136" viewBox="0 0 150 150" overflow="visible"
+             data-m='{}' style="flex-shrink:0;"></svg>
+        <div class="sep-bar"></div>
+        <div class="wm">
+          <div class="wm-name"><span class="t-deva">रस</span><span class="t-care">Care</span></div>
+          <div class="wm-ul"></div>
+          <div class="wm-tag">Ayurvedic Diet Intelligence</div>
+        </div>
+      </div>
+      <div class="doshas">
+        <span class="dv">Vata</span><span class="dd">·</span>
+        <span class="dp">Pitta</span><span class="dd">·</span>
+        <span class="dk">Kapha</span>
+      </div>
+    </div>
+    <div class="cm"><span>01</span><span>Primary Horizontal Lockup &ensp;·&ensp; Full Color &ensp;·&ensp; Linen Ground</span></div>
+  </div>
+
+  <!-- 02 · Full Color · Dark -->
+  <div class="card dark span2">
+    <div class="lk-outer">
+      <div class="lk-h">
+        <svg width="136" height="136" viewBox="0 0 150 150" overflow="visible"
+             style="flex-shrink:0;"
+             data-m='{"hair":"rgba(245,238,227,0.11)","gV":"rgba(45,140,82,0.34)","gP":"rgba(198,90,30,0.38)","gK":"rgba(59,155,212,0.28)","gO":"rgba(224,123,57,0.46)","edgeS":"rgba(255,255,255,0.08)"}'></svg>
+        <div class="sep-bar"></div>
+        <div class="wm">
+          <div class="wm-name"><span class="t-deva">रस</span><span class="t-care">Care</span></div>
+          <div class="wm-ul"></div>
+          <div class="wm-tag">Ayurvedic Diet Intelligence</div>
+        </div>
+      </div>
+      <div class="doshas">
+        <span class="dv">Vata</span><span class="dd">·</span>
+        <span class="dp">Pitta</span><span class="dd">·</span>
+        <span class="dk">Kapha</span>
+      </div>
+    </div>
+    <div class="cm"><span>02</span><span>Primary Horizontal Lockup &ensp;·&ensp; Full Color &ensp;·&ensp; Dark Ground</span></div>
+  </div>
+
+  <!-- 03 · Stacked · Linen -->
+  <div class="card linen" style="min-height:430px;">
+    <div class="lk-v">
+      <svg width="144" height="144" viewBox="0 0 150 150" overflow="visible" data-m='{}'></svg>
+      <div class="wm wm-c">
+        <div class="wm-name"><span class="t-deva">रस</span><span class="t-care">Care</span></div>
+        <div class="wm-ul"></div>
+        <div class="wm-tag">Ayurvedic Diet Intelligence</div>
+      </div>
+    </div>
+    <div class="cm"><span>03</span><span>Stacked Lockup &ensp;·&ensp; Full Color &ensp;·&ensp; Linen Ground</span></div>
+  </div>
+
+  <!-- 04 · Symbol Mark · Dark -->
+  <div class="card dark" style="min-height:430px;">
+    <div class="mark-solo">
+      <svg width="262" height="262" viewBox="0 0 150 150" overflow="visible"
+           data-m='{"hair":"rgba(245,238,227,0.11)","gV":"rgba(45,140,82,0.40)","gP":"rgba(198,90,30,0.46)","gK":"rgba(59,155,212,0.33)","gO":"rgba(224,123,57,0.56)","edgeS":"rgba(255,255,255,0.08)"}'></svg>
+      <div class="doshas" style="margin-top:4px;">
+        <span class="dv">Vata</span><span class="dd" style="color:rgba(255,255,255,0.18);">·</span>
+        <span class="dp">Pitta</span><span class="dd" style="color:rgba(255,255,255,0.18);">·</span>
+        <span class="dk">Kapha</span>
+      </div>
+    </div>
+    <div class="cm"><span>04</span><span>Symbol Mark &ensp;·&ensp; Dark Ground &ensp;·&ensp; Icon / Favicon</span></div>
+  </div>
+
+  <!-- 05 · Monotone Saffron · Linen -->
+  <div class="card linen mono" style="min-height:320px;">
+    <div class="lk-h">
+      <svg width="114" height="114" viewBox="0 0 150 150" overflow="visible"
+           style="flex-shrink:0;"
+           data-m='{"c1t":"#E87840","c1r":"#7A2808","c2t":"#E87840","c2r":"#7A2808","c3t":"#E87840","c3r":"#7A2808","cO":"#C65A1E","cOh":"#E87840","gO":"rgba(198,90,30,0.14)","hair":"rgba(198,90,30,0.19)"}'></svg>
+      <div class="sep-bar" style="height:72px;"></div>
+      <div class="wm">
+        <div class="wm-name">
+          <span class="t-deva" style="font-size:47px;">रस</span><span class="t-care" style="font-size:50px;">Care</span>
+        </div>
+        <div class="wm-ul"></div>
+        <div class="wm-tag">Ayurvedic Diet Intelligence</div>
+      </div>
+    </div>
+    <div class="cm"><span>05</span><span>Monotone &ensp;·&ensp; Saffron &ensp;·&ensp; Watermark / Emboss</span></div>
+  </div>
+
+  <!-- 06 · Reversed White · Dark -->
+  <div class="card dark rev" style="min-height:320px;">
+    <div class="lk-h">
+      <svg width="114" height="114" viewBox="0 0 150 150" overflow="visible"
+           style="flex-shrink:0;"
+           data-m='{"c1t":"#FFFFFF","c1r":"rgba(210,202,188,0.72)","c2t":"#FFFFFF","c2r":"rgba(180,168,148,0.80)","c3t":"#FFFFFF","c3r":"rgba(210,202,188,0.72)","cO":"rgba(245,238,227,0.88)","cOh":"#FFFFFF","gO":"rgba(255,255,255,0.12)","gV":"rgba(255,255,255,0.06)","gP":"rgba(255,255,255,0.06)","gK":"rgba(255,255,255,0.06)","hair":"rgba(255,255,255,0.14)","edgeS":"rgba(255,255,255,0.10)","bO":"rgba(18,14,10,0.38)"}'></svg>
+      <div class="sep-bar" style="height:72px;"></div>
+      <div class="wm">
+        <div class="wm-name">
+          <span class="t-deva" style="font-size:47px;">रस</span><span class="t-care" style="font-size:50px;">Care</span>
+        </div>
+        <div class="wm-ul"></div>
+        <div class="wm-tag">Ayurvedic Diet Intelligence</div>
+      </div>
+    </div>
+    <div class="cm"><span>06</span><span>Reversed &ensp;·&ensp; White on Dark &ensp;·&ensp; Print / Foil</span></div>
+  </div>
+
+</div>
+
+<!-- PALETTE -->
+<div class="pal-strip">
+  <div class="pal-lbl">Color System</div>
+  <div class="pal-grid">
+    <div class="sw-col"><div class="sw" style="background:linear-gradient(135deg,#F08850,#8C3010);"></div><div class="sw-info">Pitta<br><span class="sw-hex">#C65A1E</span></div></div>
+    <div class="sw-col"><div class="sw" style="background:linear-gradient(135deg,#F8A860,#C05015);"></div><div class="sw-info">Ojas<br><span class="sw-hex">#E07B39</span></div></div>
+    <div class="sw-col"><div class="sw" style="background:linear-gradient(135deg,#62D494,#1A5C38);"></div><div class="sw-info">Vata<br><span class="sw-hex">#2D8C52</span></div></div>
+    <div class="sw-col"><div class="sw" style="background:linear-gradient(135deg,#72C8F5,#1A5C8A);"></div><div class="sw-info">Kapha<br><span class="sw-hex">#3B9BD4</span></div></div>
+    <div class="sw-col"><div class="sw" style="background:linear-gradient(135deg,#7B72D4,#302870);"></div><div class="sw-info">ML Layer<br><span class="sw-hex">#534AB7</span></div></div>
+    <div class="sw-col"><div class="sw" style="background:#1C1A17;"></div><div class="sw-info">Dark<br><span class="sw-hex">#1C1A17</span></div></div>
+    <div class="sw-col"><div class="sw" style="background:#F5EEE3; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);"></div><div class="sw-info">Parchment<br><span class="sw-hex">#F5EEE3</span></div></div>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="ty-strip">
+  <div class="ty-col">
+    <div class="ty-h">Rasa — Wordmark A</div>
+    <div class="ty-r"></div>
+    <div style="font-family:'Noto Serif Devanagari',serif;font-weight:500;font-size:52px;color:#EDE5D8;line-height:1;margin-top:8px;">रस</div>
+    <div class="ty-n">Noto Serif Devanagari · Wt 500<br>56px · top:−3px optical lift</div>
+  </div>
+  <div class="ty-col">
+    <div class="ty-h">Care — Wordmark B</div>
+    <div class="ty-r"></div>
+    <div style="font-family:'Cormorant Garamond','Georgia',serif;font-weight:700;font-style:italic;font-size:56px;color:#C65A1E;line-height:1;margin-top:8px;">Care</div>
+    <div class="ty-n">Cormorant Garamond · Bold Italic<br>60px · Pitta Saffron #C65A1E</div>
+  </div>
+  <div class="ty-col">
+    <div class="ty-h">Interface &amp; Tagline</div>
+    <div class="ty-r"></div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+      <div style="font-family:'DM Sans',sans-serif;font-size:10.5px;letter-spacing:0.33em;text-transform:uppercase;font-weight:500;color:#E07B39;">Ayurvedic Diet Intelligence</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:22px;color:#DDD4C4;font-weight:300;">Clinical Portal</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.38);font-weight:400;letter-spacing:0.02em;">Body / UI copy</div>
+    </div>
+    <div class="ty-n">DM Sans · Wt 300–600<br>Ojas Warm #E07B39 / Parchment</div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>RasaCare &ensp;·&ensp; Clinical Ayurvedic Nutrition &ensp;·&ensp; Brand Identity v5.0</span>
+  <span class="footer-rasa">रस</span>
+  <span>2026 — Confidential</span>
+</div>
+
+
+<script>
+/**
+ * buildMark v5 — Padma Trefoil · Full depth model
+ *
+ * Depth techniques:
+ *   1. Per-petal linear gradient: luminous tip → deep root (local userSpaceOnUse)
+ *   2. Side-light overlay (objectBoundingBox radial): upper-left bright → transparent
+ *   3. Shadow overlay (objectBoundingBox radial): lower-right dark → transparent
+ *      → (1)+(2)+(3) simulate a 3D surface lit from upper-left
+ *   4. Specular glint: gradient stroke (5px, fade-in→bright→fade-out) on left petal edge
+ *   5. Drop shadow filter: petal group has physical elevation
+ *   6. Occlusion shadow: blurred dark circle at petal junction, drawn ABOVE petals,
+ *      BELOW Bindu — makes petals appear lifted off a surface
+ *   7. Tick-mark yantra ring: 12 radial tick marks animating via animateTransform
+ *   8. Bindu breathing: <animate> on glow r + fill-opacity (3.8s ease-in-out)
+ *   9. Pinpoint specular: r=1.2 hard-edge dot, offset to (71.5,71.5) upper-left
+ *
+ * All gradient IDs unique-suffixed per SVG instance (no cross-SVG ID collisions).
+ */
+function buildMark(o, uid) {
+  uid = (uid !== undefined) ? String(uid) : 'u0';
+
+  var cfg = Object.assign({
+    /* Petal gradient: bright tip → deep root (each dosha) */
+    c1t: '#62D494',  c1r: '#1A5C38',  /* Vata   */
+    c2t: '#F08850',  c2r: '#8C3010',  /* Pitta  */
+    c3t: '#72C8F5',  c3r: '#1A5C8A',  /* Kapha  */
+    /* Ojas Bindu */
+    cO:  '#E07B39',
+    cOh: '#F8A860',
+    gO:  'rgba(224,123,57,0.22)',
+    bO:  'rgba(255,255,255,0.95)',  /* pinpoint specular — nearly opaque */
+    /* Petal-tip glows (for dark backgrounds; 'none' = invisible on light) */
+    gV: 'none',  gP: 'none',  gK: 'none',
+    /* Petal surface */
+    edgeS: 'rgba(0,0,0,0.14)',
+    /* Framing */
+    hair: 'rgba(44,42,23,0.15)',
+  }, o || {});
+
+  /* ── Geometry ── */
+  /* Padma petal: pointed-oval, root at centre (75,75), tip at (75,28) */
+  var P  = 'M 75 75 C 55 70, 52 46, 75 28 C 98 46, 95 70, 75 75 Z';
+  /* Specular glint: traces left-edge ridge from upper petal toward mid */
+  var HL = 'M 75 33 C 66 42, 63 52, 75 62';
+
+  /* ── Unique IDs per SVG ── */
+  var ID = {
+    lgV: 'lgV'+uid, lgP: 'lgP'+uid, lgK: 'lgK'+uid,
+    slG: 'slG'+uid, shG: 'shG'+uid,
+    hlG: 'hlG'+uid,
+    rgO: 'rgO'+uid,
+    fSh: 'fSh'+uid,
+    occ: 'occ'+uid
+  };
+
+  /* ── Generate 12 tick marks ── */
+  var ticks = [];
+  for (var t = 0; t < 12; t++) {
+    var a  = t * 30 * Math.PI / 180;
+    var ca = Math.cos(a), sa = Math.sin(a);
+    var r1 = 51.5, r2 = 56.0;  /* between petal tips and outer ring */
+    ticks.push(
+      '<line' +
+      ' x1="'+(75+r1*ca).toFixed(2)+'" y1="'+(75+r1*sa).toFixed(2)+'"' +
+      ' x2="'+(75+r2*ca).toFixed(2)+'" y2="'+(75+r2*sa).toFixed(2)+'"' +
+      ' stroke="'+cfg.hair+'" stroke-width="0.95" stroke-linecap="square"/>'
+    );
+  }
+
+  var out = [];
+
+  /* ════════ DEFS ════════ */
+  out.push('<defs>');
+
+  /* Petal fill gradients — local userSpaceOnUse (y1=28 tip, y2=75 root).
+     Because gradientUnits="userSpaceOnUse" is evaluated in the referencing
+     element's current coordinate system, a path inside rotate(120,75,75)
+     sees these as LOCAL coords — the gradient correctly runs tip→root
+     for ALL three petal rotations without any gradientTransform. */
+  var petalGrads = [
+    { id: ID.lgV, t: cfg.c1t, r: cfg.c1r },
+    { id: ID.lgP, t: cfg.c2t, r: cfg.c2r },
+    { id: ID.lgK, t: cfg.c3t, r: cfg.c3r }
+  ];
+  petalGrads.forEach(function(g) {
+    out.push(
+      '<linearGradient id="'+g.id+'" x1="75" y1="28" x2="75" y2="75" gradientUnits="userSpaceOnUse">',
+      '  <stop offset="0%"   stop-color="'+g.t+'"/>',
+      '  <stop offset="100%" stop-color="'+g.r+'"/>',
+      '</linearGradient>'
+    );
+  });
+
+  /* Side-light overlay — objectBoundingBox so it auto-adapts to each petal's
+     bounding box regardless of rotation. cx/cy at upper-left (0.22,0.15). */
+  out.push(
+    '<radialGradient id="'+ID.slG+'" cx="0.22" cy="0.15" r="0.72" gradientUnits="objectBoundingBox">',
+    '  <stop offset="0%"   stop-color="rgba(255,255,255,0.38)"/>',
+    '  <stop offset="55%"  stop-color="rgba(255,255,255,0.08)"/>',
+    '  <stop offset="100%" stop-color="rgba(255,255,255,0)"/>',
+    '</radialGradient>'
+  );
+
+  /* Shadow overlay — lower-right dark, simulates opposite of light source. */
+  out.push(
+    '<radialGradient id="'+ID.shG+'" cx="0.82" cy="0.84" r="0.46" gradientUnits="objectBoundingBox">',
+    '  <stop offset="0%"   stop-color="rgba(0,0,0,0.28)"/>',
+    '  <stop offset="100%" stop-color="rgba(0,0,0,0)"/>',
+    '</radialGradient>'
+  );
+
+  /* Specular glint gradient — stroke gradient, fades at both ends of the HL path.
+     Coords in local userSpaceOnUse so it stays correct inside rotated groups. */
+  out.push(
+    '<linearGradient id="'+ID.hlG+'" x1="75" y1="33" x2="75" y2="62" gradientUnits="userSpaceOnUse">',
+    '  <stop offset="0%"   stop-color="rgba(255,255,255,0)"/>',
+    '  <stop offset="28%"  stop-color="rgba(255,255,255,0.92)"/>',
+    '  <stop offset="72%"  stop-color="rgba(255,255,255,0.68)"/>',
+    '  <stop offset="100%" stop-color="rgba(255,255,255,0)"/>',
+    '</linearGradient>'
+  );
+
+  /* Bindu gem gradient — off-centre radial simulates a convex gemstone */
+  out.push(
+    '<radialGradient id="'+ID.rgO+'" cx="0.32" cy="0.28" r="0.74" gradientUnits="objectBoundingBox">',
+    '  <stop offset="0%"   stop-color="'+cfg.cOh+'"/>',
+    '  <stop offset="52%"  stop-color="'+cfg.cO+'"/>',
+    '  <stop offset="100%" stop-color="'+cfg.c2r+'" stop-opacity="0.92"/>',
+    '</radialGradient>'
+  );
+
+  /* Drop shadow — petal group elevation */
+  out.push(
+    '<filter id="'+ID.fSh+'" x="-25%" y="-25%" width="150%" height="150%">',
+    '  <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="rgba(0,0,0,0.32)"/>',
+    '</filter>'
+  );
+
+  /* Occlusion blur — blurs a dark circle at the petal junction */
+  out.push(
+    '<filter id="'+ID.occ+'" x="-100%" y="-100%" width="300%" height="300%">',
+    '  <feGaussianBlur stdDeviation="5.5"/>',
+    '</filter>'
+  );
+
+  out.push('</defs>');
+
+  /* ════════ OUTER YANTRA RING ════════ */
+  out.push(
+    '<circle cx="75" cy="75" r="58" fill="none" stroke="'+cfg.hair+'" stroke-width="0.65"/>'
+  );
+
+  /* ════════ TICK-MARK RING (animated) ════════
+     12 radial tick marks at r 51.5→56, rotating slowly around (75,75).
+     animateTransform type="rotate" is SVG-native SMIL, no CSS required. */
+  out.push('<g>');
+  out.push.apply(out, ticks);
+  out.push(
+    '<animateTransform attributeName="transform" type="rotate"',
+    '  from="0 75 75" to="360 75 75" dur="26s" repeatCount="indefinite"/>',
+    '</g>'
+  );
+
+  /* ════════ PETAL TIP GLOWS ════════ */
+  out.push(
+    '<circle cx="75"    cy="28"   r="22" fill="'+cfg.gV+'"/>',
+    '<circle cx="115.7" cy="98.5" r="22" fill="'+cfg.gP+'"/>',
+    '<circle cx="34.3"  cy="98.5" r="22" fill="'+cfg.gK+'"/>'
+  );
+
+  /* ════════ PETALS (back-to-front: Kapha → Pitta → Vata) ════════
+     Drawing order matters: Vata on top → overlaps Pitta at root. */
+  out.push('<g filter="url(#'+ID.fSh+')">');
+
+  var petalDefs = [
+    { rot: 'rotate(240,75,75)', gid: ID.lgK },  /* Kapha — lower-left  */
+    { rot: 'rotate(120,75,75)', gid: ID.lgP },  /* Pitta — lower-right */
+    { rot: '',                  gid: ID.lgV }   /* Vata  — top         */
+  ];
+
+  petalDefs.forEach(function(pd) {
+    var gAttr = pd.rot ? ' transform="'+pd.rot+'"' : '';
+    out.push(
+      '<g'+gAttr+'>',
+      /* 1. Base fill: tip→root gradient */
+      '  <path d="'+P+'" fill="url(#'+pd.gid+')" stroke="'+cfg.edgeS+'" stroke-width="0.8"/>',
+      /* 2. Side-light overlay: upper-left bright */
+      '  <path d="'+P+'" fill="url(#'+ID.slG+')"/>',
+      /* 3. Shadow overlay: lower-right dark */
+      '  <path d="'+P+'" fill="url(#'+ID.shG+')"/>',
+      /* 4. Specular glint: thick gradient stroke on left edge — the drama */
+      '  <path d="'+HL+'" fill="none" stroke="url(#'+ID.hlG+')" stroke-width="5.5" stroke-linecap="round"/>',
+      '</g>'
+    );
+  });
+
+  out.push('</g>'); /* end petal shadow group */
+
+  /* ════════ OCCLUSION SHADOW ════════
+     Dark blurred circle at junction ABOVE petals, BELOW Bindu.
+     Simulates the way converging petal roots cast shadow on each other. */
+  out.push(
+    '<circle cx="75" cy="75" r="17" fill="rgba(0,0,0,0.26)" filter="url(#'+ID.occ+')"/>'
+  );
+
+  /* ════════ OJAS BINDU ════════ */
+  out.push(
+    /* Breathing outer glow */
+    '<circle cx="75" cy="75" r="15" fill="'+cfg.gO+'">',
+    '  <animate attributeName="r"',
+    '    values="12;20;12" dur="3.8s" repeatCount="indefinite"',
+    '    calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>',
+    '  <animate attributeName="fill-opacity"',
+    '    values="0.55;1;0.55" dur="3.8s" repeatCount="indefinite"',
+    '    calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>',
+    '</circle>',
+    /* Main gem body with off-centre radial gradient */
+    '<circle cx="75" cy="75" r="10" fill="url(#'+ID.rgO+')"/>',
+    /* Inner facet ring — thin, catches light */
+    '<circle cx="75" cy="75" r="6.5" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="0.75"/>',
+    /* PINPOINT specular — r=1.2, hard edge, offset to upper-left.
+       NOT soft, NOT large. A gemologist's highlight, not a painted blob. */
+    '<circle cx="71.5" cy="71.5" r="1.2" fill="'+cfg.bO+'"/>'
+  );
+
+  return out.join('\n');
+}
+
+/* Inject mark into every SVG[data-m] */
+document.querySelectorAll('svg[data-m]').forEach(function(el, i) {
+  var opts = {};
+  try { opts = JSON.parse(el.getAttribute('data-m') || '{}'); } catch(e) {}
+  el.innerHTML = buildMark(opts, 'rc' + i);
+});
+
+document.fonts.ready.then(function() { document.body.classList.add('ready'); });
+setTimeout(function() { document.body.classList.add('ready'); }, 1200);
+</script>
+
+</body>
+</html>

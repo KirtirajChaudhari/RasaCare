@@ -1,0 +1,442 @@
+recipe_name,disease_context,recipe_type,source
+"Cough — Ginger (2g), Honey (1 tsp)",Cough,Formulation,AyurGenixAI
+Diabetes — Fenugreek (3g daily),Diabetes,Formulation,AyurGenixAI
+Hypertension — Ashwagandha (5g daily),Hypertension,Formulation,AyurGenixAI
+Migraine — Peppermint (2 drops in water),Migraine,Formulation,AyurGenixAI
+"Arthritis — Turmeric (1/2 tsp), Milk (200ml)",Arthritis,Formulation,AyurGenixAI
+"Common Cold — Tulsi leaves (5), Ginger (1g)",Common Cold,Formulation,AyurGenixAI
+"Indigestion — Ajwain seeds (1 tsp), Water (200ml)",Indigestion,Formulation,AyurGenixAI
+"Asthma — Mulethi (1/2 tsp), Honey (1 tsp)",Asthma,Formulation,AyurGenixAI
+"Constipation — Triphala (1 tsp), Warm water (200ml)",Constipation,Formulation,AyurGenixAI
+"Insomnia — Brahmi (1 tsp), Warm milk (200ml)",Insomnia,Formulation,AyurGenixAI
+"Obesity — Guggulu (500mg), Warm water (200ml)",Obesity,Formulation,AyurGenixAI
+"Skin Allergy — Aloe vera gel (fresh, 2 tsp)",Skin Allergy,Formulation,AyurGenixAI
+"Anxiety — Ashwagandha (1 tsp), Tulsi (5 leaves)",Anxiety,Formulation,AyurGenixAI
+"Fever — Coriander seeds (1 tsp), Ginger (1g)",Fever,Formulation,AyurGenixAI
+"Acidity — Aloe vera (10ml), Water (200ml)",Acidity,Formulation,AyurGenixAI
+"Acne — Neem leaves (5g), Water (10ml)",Acne,Formulation,AyurGenixAI
+Acromegaly — Ashwagandha (3g daily),Acromegaly,Formulation,AyurGenixAI
+"Acute Kidney Injury — Punarnava (3g), Warm water (200ml)",Acute Kidney Injury,Formulation,AyurGenixAI
+"Addison's Disease — Licorice root (2g), Warm water (200ml)",Addison's Disease,Formulation,AyurGenixAI
+"Adrenal Insufficiency — Ashwagandha (2g), Warm water (200ml)",Adrenal Insufficiency,Formulation,AyurGenixAI
+"Alkaptonuria — Turmeric (1/2 tsp), Milk (200ml)",Alkaptonuria,Formulation,AyurGenixAI
+"Allergies — Tulsi leaves (5g), Warm water (200ml)",Allergies,Formulation,AyurGenixAI
+Alopecia — Bhringraj oil (as needed),Alopecia,Formulation,AyurGenixAI
+"Alzheimer's Disease — Brahmi (3g), Warm water (200ml)",Alzheimer's Disease,Formulation,AyurGenixAI
+"Amebiasis — Pomegranate rind (5g), Warm water (200ml)",Amebiasis,Formulation,AyurGenixAI
+"Amyotrophic Lateral Sclerosis (ALS) — Shankhpushpi (10ml), Water (200ml)",Amyotrophic Lateral Sclerosis (ALS),Formulation,AyurGenixAI
+"Anxiety — Jatamansi (3g), Warm water (200ml)",Anxiety,Formulation,AyurGenixAI
+"Argininemia — Brahmi (2g), Warm water (200ml)",Argininemia,Formulation,AyurGenixAI
+"Argininosuccinic Aciduria — Amalaki (10ml), Water (200ml)",Argininosuccinic Aciduria,Formulation,AyurGenixAI
+"Arrhythmia — Arjuna bark (3g), Warm water (200ml)",Arrhythmia,Formulation,AyurGenixAI
+"Ascariasis — Neem leaves (5g), Warm water (200ml)",Ascariasis,Formulation,AyurGenixAI
+"Asparagine Synthetase Deficiency — Brahmi (10ml), Water (200ml)",Asparagine Synthetase Deficiency,Formulation,AyurGenixAI
+"Aspartylglucosaminuria — Ashwagandha (2g), Warm water (200ml)",Aspartylglucosaminuria,Formulation,AyurGenixAI
+"Asthma — Tulsi leaves (3g), Ginger (1g), Warm water (200ml)",Asthma,Formulation,AyurGenixAI
+"Atherosclerosis — Garlic (2 cloves), Warm water (200ml)",Atherosclerosis,Formulation,AyurGenixAI
+"Autosomal Dominant Polycystic Kidney Disease — Punarnava (3g), Warm water (200ml)",Autosomal Dominant Polycystic Kidney Disease,Formulation,AyurGenixAI
+Back Pain — Mahanarayan oil (as needed),Back Pain,Formulation,AyurGenixAI
+"Barth Syndrome — Shatavari (2g), Warm milk (200ml)",Barth Syndrome,Formulation,AyurGenixAI
+"Arrhythmia — Triphala (1 tsp), Warm water (200ml)",Arrhythmia,Formulation,AyurGenixAI
+Arthritis — Triphala decoction (5ml),Arthritis,Formulation,AyurGenixAI
+"Ascariasis — Amalaki (10ml), Water (200ml)",Ascariasis,Formulation,AyurGenixAI
+"Asparagine Synthetase Deficiency — Turmeric (1/2 tsp), Honey (1 tsp)",Asparagine Synthetase Deficiency,Formulation,AyurGenixAI
+"Aspartylglucosaminuria — Neem leaves (5g), Water (as needed)",Aspartylglucosaminuria,Formulation,AyurGenixAI
+"Asthma — Hadjod powder (2g), Warm water (200ml)",Asthma,Formulation,AyurGenixAI
+"Atherosclerosis — Turmeric (1g), Warm water (200ml)",Atherosclerosis,Formulation,AyurGenixAI
+Autosomal Dominant Polycystic Kidney Disease — Ashwagandha (5g daily),Autosomal Dominant Polycystic Kidney Disease,Formulation,AyurGenixAI
+"Back Pain — Mulethi (3g), Warm water (200ml)",Back Pain,Formulation,AyurGenixAI
+"Barth Syndrome — Giloy (5g), Warm water (200ml)",Barth Syndrome,Formulation,AyurGenixAI
+"Brugada Syndrome — Arjuna (3g), Warm water (200ml)",Brugada Syndrome,Formulation,AyurGenixAI
+"Bubonic Plague — Neem (5g), Turmeric (2g)",Bubonic Plague,Formulation,AyurGenixAI
+"Buruli Ulcer — Turmeric (1g), Water (as needed)",Buruli Ulcer,Formulation,AyurGenixAI
+"COVID-19 — Giloy (3g), Tulsi leaves (5g), Warm water (200ml)",COVID-19,Formulation,AyurGenixAI
+"Canavan Disease — Shankhpushpi (10ml), Warm water (200ml)",Canavan Disease,Formulation,AyurGenixAI
+"Carbamoyl Phosphate Synthetase I Deficiency Disease — Amalaki (10ml), Water (200ml)",Carbamoyl Phosphate Synthetase I Deficiency Disease,Formulation,AyurGenixAI
+"Cardiomyopathy — Arjuna (5g), Warm water (200ml)",Cardiomyopathy,Formulation,AyurGenixAI
+Carpal Tunnel Syndrome — Dashmool oil (as needed),Carpal Tunnel Syndrome,Formulation,AyurGenixAI
+"Celiac Disease — Ajwain (3g), Warm water (200ml)",Celiac Disease,Formulation,AyurGenixAI
+"Cerebrotendinous Xanthomatosis — Brahmi (2g), Warm milk (200ml)",Cerebrotendinous Xanthomatosis,Formulation,AyurGenixAI
+"Chagas Disease — Neem (3g), Tulsi (3g), Warm water (200ml)",Chagas Disease,Formulation,AyurGenixAI
+"Chickenpox — Neem leaves (10g), Warm water (bath)",Chickenpox,Formulation,AyurGenixAI
+"Chikungunya — Giloy (3g), Warm water (200ml)",Chikungunya,Formulation,AyurGenixAI
+"Chromoblastomycosis — Turmeric (2g), Neem (2g)",Chromoblastomycosis,Formulation,AyurGenixAI
+"Chronic Kidney Disease (CKD) — Punarnava (5g), Warm water (200ml)",Chronic Kidney Disease (CKD),Formulation,AyurGenixAI
+"Chronic Obstructive Pulmonary Disease (COPD) — Mulethi (3g), Warm water (200ml)",Chronic Obstructive Pulmonary Disease (COPD),Formulation,AyurGenixAI
+"Ciguatera Poisoning — Ginger (2g), Honey (1 tsp)",Ciguatera Poisoning,Formulation,AyurGenixAI
+"Clonorchiasis — Kutki (2g), Warm water (200ml)",Clonorchiasis,Formulation,AyurGenixAI
+Coffin-Lowry Syndrome — Ashwagandha (5g daily),Coffin-Lowry Syndrome,Formulation,AyurGenixAI
+"Cold — Ginger (2g), Tulsi (5g), Warm water (200ml)",Cold,Formulation,AyurGenixAI
+"Colorectal Cancer — Amalaki (10ml), Water (200ml)",Colorectal Cancer,Formulation,AyurGenixAI
+"Constipation — Isabgol (1 tsp), Warm water (200ml)",Constipation,Formulation,AyurGenixAI
+Contact Dermatitis — Fresh aloe vera gel,Contact Dermatitis,Formulation,AyurGenixAI
+"Coronary Artery Disease — Arjuna (5g), Warm water (200ml)",Coronary Artery Disease,Formulation,AyurGenixAI
+"Costello Syndrome — Shatavari (10ml), Warm water (200ml)",Costello Syndrome,Formulation,AyurGenixAI
+"Crigler-Najjar Syndrome — Kutki (2g), Giloy (2g), Warm water (200ml)",Crigler-Najjar Syndrome,Formulation,AyurGenixAI
+"Crimean-Congo Hemorrhagic Fever — Tulsi (5g), Giloy (3g), Warm water (200ml)",Crimean-Congo Hemorrhagic Fever,Formulation,AyurGenixAI
+"Crohn's Disease — Aloe vera (10ml), Warm water (200ml)",Crohn's Disease,Formulation,AyurGenixAI
+"Cryptosporidiosis — Neem leaves (5g), Warm water (200ml)",Cryptosporidiosis,Formulation,AyurGenixAI
+"Cushing's Syndrome — Ashwagandha (5g), Warm water (200ml)",Cushing's Syndrome,Formulation,AyurGenixAI
+"Cystic Fibrosis — Mulethi (3g), Giloy (2g), Warm water (200ml)",Cystic Fibrosis,Formulation,AyurGenixAI
+"Cysticercosis — Neem (2g), Garlic (2g)",Cysticercosis,Formulation,AyurGenixAI
+"Cystinosis — Punarnava (3g), Warm water (200ml)",Cystinosis,Formulation,AyurGenixAI
+Dandruff — Neem oil (as needed),Dandruff,Formulation,AyurGenixAI
+"Dementia — Brahmi (2g), Warm water (200ml)",Dementia,Formulation,AyurGenixAI
+"Dengue Fever — Papaya leaves (10ml), Warm water (200ml)",Dengue Fever,Formulation,AyurGenixAI
+"Dengue Hemorrhagic Fever — Giloy (3g), Papaya leaves (10ml), Warm water (200ml)",Dengue Hemorrhagic Fever,Formulation,AyurGenixAI
+"Dentinogenesis Imperfecta — Licorice root (2g), Water (as needed)",Dentinogenesis Imperfecta,Formulation,AyurGenixAI
+"Depression — Ashwagandha (5g), Warm water (200ml)",Depression,Formulation,AyurGenixAI
+"Desbuquois Dysplasia — Shatavari (10ml), Warm water (200ml)",Desbuquois Dysplasia,Formulation,AyurGenixAI
+"Diabetes Mellitus Type 1 and Type 2 — Bitter gourd (50ml), Water (200ml)",Diabetes Mellitus Type 1 and Type 2,Formulation,AyurGenixAI
+"Digestive Disorders — Ajwain (1 tsp), Warm water (200ml)",Digestive Disorders,Formulation,AyurGenixAI
+"Dihydropyrimidine Dehydrogenase Deficiency — Brahmi (2g), Warm water (200ml)",Dihydropyrimidine Dehydrogenase Deficiency,Formulation,AyurGenixAI
+"Diphtheria — Turmeric (1/2 tsp), Milk (200ml)",Diphtheria,Formulation,AyurGenixAI
+"Down Syndrome — Brahmi (2g), Warm water (200ml)",Down Syndrome,Formulation,AyurGenixAI
+"Dracunculiasis — Neem leaves (5-6), Water (as needed)",Dracunculiasis,Formulation,AyurGenixAI
+"Duchenne Muscular Dystrophy — Shatavari (10ml), Ashwagandha (5g), Warm water",Duchenne Muscular Dystrophy,Formulation,AyurGenixAI
+"Dyggve-Melchior-Clausen Syndrome — Shatavari (10ml), Warm water (200ml)",Dyggve-Melchior-Clausen Syndrome,Formulation,AyurGenixAI
+"Ebola — Giloy (3g), Neem (2g), Warm water (200ml)",Ebola,Formulation,AyurGenixAI
+"Ebola Virus — Tulsi (3g), Giloy (2g), Warm water (200ml)",Ebola Virus,Formulation,AyurGenixAI
+"Echinococcosis — Triphala (1 tsp), Warm water (200ml)",Echinococcosis,Formulation,AyurGenixAI
+Eczema (Atopic Dermatitis) — Fresh Aloe vera gel (apply as needed),Eczema (Atopic Dermatitis),Formulation,AyurGenixAI
+"Emphysema — Mulethi (3g), Tulsi (2g), Warm water (200ml)",Emphysema,Formulation,AyurGenixAI
+"Endometriosis — Ashwagandha (5g), Warm milk (200ml)",Endometriosis,Formulation,AyurGenixAI
+"Enterobiasis — Garlic (2 cloves), Ginger (1g), Warm water (200ml)",Enterobiasis,Formulation,AyurGenixAI
+"Epilepsy — Brahmi (2g), Warm water (200ml)",Epilepsy,Formulation,AyurGenixAI
+"Fascioliasis — Kutki (3g), Warm water (200ml)",Fascioliasis,Formulation,AyurGenixAI
+"Fever — Tulsi (5g), Warm water (200ml)",Fever,Formulation,AyurGenixAI
+"Fibromyalgia — Ashwagandha (5g), Warm water (200ml)",Fibromyalgia,Formulation,AyurGenixAI
+"Filariasis — Neem leaves (5-6), Water (as needed)",Filariasis,Formulation,AyurGenixAI
+"Fragile X Syndrome — Brahmi (2g), Warm water (200ml)",Fragile X Syndrome,Formulation,AyurGenixAI
+"Gallstones — Triphala (1 tsp), Warm water (200ml)",Gallstones,Formulation,AyurGenixAI
+"Gastroesophageal Reflux Disease (GERD) — Ginger (2g), Tulsi (5g), Warm water (200ml)",Gastroesophageal Reflux Disease (GERD),Formulation,AyurGenixAI
+"Giardiasis — Neem leaves (5g), Turmeric (1/2 tsp), Warm water (200ml)",Giardiasis,Formulation,AyurGenixAI
+"Glomerulonephritis — Punarnava (3g), Warm water (200ml)",Glomerulonephritis,Formulation,AyurGenixAI
+"Gout — Ginger (2g), Turmeric (1/2 tsp), Warm water (200ml)",Gout,Formulation,AyurGenixAI
+"Graves Disease — Ashwagandha (5g), Warm water (200ml)",Graves Disease,Formulation,AyurGenixAI
+"Guillain-Barre Syndrome — Ashwagandha (5g), Warm water (200ml)",Guillain-Barre Syndrome,Formulation,AyurGenixAI
+"Guinea Worm Disease — Neem leaves (5-6), Water (as needed)",Guinea Worm Disease,Formulation,AyurGenixAI
+"HIV/AIDS — Guduchi (3g), Warm water (200ml)",HIV/AIDS,Formulation,AyurGenixAI
+"Hair Loss — Amla (3g), Brahmi (2g), Olive oil (5ml)",Hair Loss,Formulation,AyurGenixAI
+"Hand, Foot, and Mouth Disease — Neem leaves (5-6), Turmeric (1/2 tsp), Water (as needed)","Hand, Foot, and Mouth Disease",Formulation,AyurGenixAI
+"Hantavirus Pulmonary Syndrome — Ginger (2g), Garlic (1 clove), Warm water (200ml)",Hantavirus Pulmonary Syndrome,Formulation,AyurGenixAI
+"Hashimoto's Thyroiditis — Ashwagandha (5g), Warm water (200ml)",Hashimoto's Thyroiditis,Formulation,AyurGenixAI
+"Heart Attack (Myocardial Infarction) — Arjuna bark (5g), Warm water (200ml)",Heart Attack (Myocardial Infarction),Formulation,AyurGenixAI
+"Heart Disease — Garlic (1 clove), Ginger (2g), Warm water (200ml)",Heart Disease,Formulation,AyurGenixAI
+"Heart Failure — Arjuna (5g), Warm water (200ml)",Heart Failure,Formulation,AyurGenixAI
+"Hemochromatosis — Guduchi (3g), Warm water (200ml)",Hemochromatosis,Formulation,AyurGenixAI
+Hemophilia — Aloe vera (fresh),Hemophilia,Formulation,AyurGenixAI
+"Hendra Virus Infection — Ashwagandha (5g), Warm water (200ml)",Hendra Virus Infection,Formulation,AyurGenixAI
+"Hepatitis — Turmeric (1/2 tsp), Neem (5-6 leaves), Water (200ml)",Hepatitis,Formulation,AyurGenixAI
+"Hepatitis A — Amla (3g), Water (200ml)",Hepatitis A,Formulation,AyurGenixAI
+"Hepatitis B — Neem leaves (5-6), Turmeric (1/2 tsp), Water (as needed)",Hepatitis B,Formulation,AyurGenixAI
+"Hepatitis C — Guduchi (3g), Amla (2g), Warm water (200ml)",Hepatitis C,Formulation,AyurGenixAI
+"Histoplasmosis — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Histoplasmosis,Formulation,AyurGenixAI
+"Hookworm Infection — Neem leaves (5-6), Water (as needed)",Hookworm Infection,Formulation,AyurGenixAI
+"Huntington's Disease — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Huntington's Disease,Formulation,AyurGenixAI
+"Hydronephrosis — Gokshura (3g), Warm water (200ml)",Hydronephrosis,Formulation,AyurGenixAI
+"Hypercholesterolemia — Triphala (1 tsp), Warm water (200ml)",Hypercholesterolemia,Formulation,AyurGenixAI
+"Hyperparathyroidism — Ashwagandha (5g), Warm water (200ml)",Hyperparathyroidism,Formulation,AyurGenixAI
+"Hypertension — Ashwagandha (5g), Warm water (200ml)",Hypertension,Formulation,AyurGenixAI
+"Hyperthyroidism — Ashwagandha (5g), Warm water (200ml)",Hyperthyroidism,Formulation,AyurGenixAI
+"Hypoglycemia — Fenugreek (1 tsp), Warm water (200ml)",Hypoglycemia,Formulation,AyurGenixAI
+"Hypothyroidism — Ashwagandha (5g), Turmeric (1/2 tsp), Water (200ml)",Hypothyroidism,Formulation,AyurGenixAI
+"Indigestion — Ajwain (1 tsp), Warm water (200ml)",Indigestion,Formulation,AyurGenixAI
+"Inflammation — Turmeric (1/2 tsp), Ginger (2g), Warm water (200ml)",Inflammation,Formulation,AyurGenixAI
+"Inflammatory Bowel Disease (IBD) — Aloe vera (fresh), Water (200ml)",Inflammatory Bowel Disease (IBD),Formulation,AyurGenixAI
+"Influenza — Ginger (2g), Honey (1 tsp), Warm water (200ml)",Influenza,Formulation,AyurGenixAI
+"Insomnia — Brahmi (2g), Warm water (200ml)",Insomnia,Formulation,AyurGenixAI
+"Irritable Bowel Syndrome (IBS) — Triphala (1 tsp), Warm water (200ml)",Irritable Bowel Syndrome (IBS),Formulation,AyurGenixAI
+"Joint Pain — Turmeric (1/2 tsp), Milk (200ml)",Joint Pain,Formulation,AyurGenixAI
+"Kala-azar — Neem leaves (5-6), Water (as needed)",Kala-azar,Formulation,AyurGenixAI
+"Kawasaki Disease — Ashwagandha (5g), Warm water (200ml)",Kawasaki Disease,Formulation,AyurGenixAI
+"Kearns-Sayre Syndrome — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Kearns-Sayre Syndrome,Formulation,AyurGenixAI
+"Kidney Cancer — Gokshura (3g), Warm water (200ml)",Kidney Cancer,Formulation,AyurGenixAI
+"Kidney Stones — Pomegranate (fresh), Water (200ml)",Kidney Stones,Formulation,AyurGenixAI
+"Kleine-Levin Syndrome — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Kleine-Levin Syndrome,Formulation,AyurGenixAI
+"Klinefelter Syndrome — Ashwagandha (5g), Gokshura (3g), Warm water (200ml)",Klinefelter Syndrome,Formulation,AyurGenixAI
+"Krabbe Disease — Brahmi (2g), Olive oil (5ml)",Krabbe Disease,Formulation,AyurGenixAI
+"Kyasanur Forest Disease — Neem leaves (5-6), Water (as needed)",Kyasanur Forest Disease,Formulation,AyurGenixAI
+"Langerhans Cell Histiocytosis — Guduchi (3g), Warm water (200ml)",Langerhans Cell Histiocytosis,Formulation,AyurGenixAI
+"Larsen Syndrome — Ashwagandha (5g), Warm water (200ml)",Larsen Syndrome,Formulation,AyurGenixAI
+"Lassa Fever — Guduchi (3g), Tulsi (2g), Warm water (200ml)",Lassa Fever,Formulation,AyurGenixAI
+"Leigh Syndrome — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Leigh Syndrome,Formulation,AyurGenixAI
+"Leishmaniasis — Neem leaves (5-6), Water (as needed)",Leishmaniasis,Formulation,AyurGenixAI
+"Leprosy — Turmeric (1/2 tsp), Neem leaves (5-6), Water (200ml)",Leprosy,Formulation,AyurGenixAI
+"Leptospirosis — Guduchi (3g), Tulsi (2g), Warm water (200ml)",Leptospirosis,Formulation,AyurGenixAI
+"Lesch-Nyhan Syndrome — Ashwagandha (5g), Warm water (200ml)",Lesch-Nyhan Syndrome,Formulation,AyurGenixAI
+"Leukemia — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Leukemia,Formulation,AyurGenixAI
+"Leukodystrophy — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Leukodystrophy,Formulation,AyurGenixAI
+"Liddle Syndrome — Guduchi (3g), Warm water (200ml)",Liddle Syndrome,Formulation,AyurGenixAI
+"Lipid Storage Disease — Triphala (1 tsp), Warm water (200ml)",Lipid Storage Disease,Formulation,AyurGenixAI
+"Liver Cancer — Turmeric (1/2 tsp), Milk (200ml)",Liver Cancer,Formulation,AyurGenixAI
+"Liver Cirrhosis — Milk thistle (1g), Water (200ml)",Liver Cirrhosis,Formulation,AyurGenixAI
+"Liver Disorders — Amla (2g), Warm water (200ml)",Liver Disorders,Formulation,AyurGenixAI
+"Loeys-Dietz Syndrome — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Loeys-Dietz Syndrome,Formulation,AyurGenixAI
+"Loiasis — Neem leaves (5-6), Water (as needed)",Loiasis,Formulation,AyurGenixAI
+"Lowe Syndrome — Brahmi (2g), Olive oil (5ml)",Lowe Syndrome,Formulation,AyurGenixAI
+"Lung Cancer — Ashwagandha (5g), Turmeric (1/2 tsp), Milk (200ml)",Lung Cancer,Formulation,AyurGenixAI
+"Lupus — Aloe vera (fresh), Apply on skin or consume (200ml)",Lupus,Formulation,AyurGenixAI
+"Lyme Disease — Garlic (2 cloves), Turmeric (1/2 tsp), Warm water (200ml)",Lyme Disease,Formulation,AyurGenixAI
+"Lymphatic Filariasis — Triphala (1 tsp), Neem leaves (5-6), Warm water (200ml)",Lymphatic Filariasis,Formulation,AyurGenixAI
+"Lymphoma — Ashwagandha (5g), Warm water (200ml)",Lymphoma,Formulation,AyurGenixAI
+"Maffucci Syndrome — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Maffucci Syndrome,Formulation,AyurGenixAI
+"Malaria — Neem leaves (5-6), Warm water (200ml)",Malaria,Formulation,AyurGenixAI
+"Mansonelliasis — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)",Mansonelliasis,Formulation,AyurGenixAI
+"Maple Syrup Urine Disease — Triphala (1 tsp), Warm water (200ml)",Maple Syrup Urine Disease,Formulation,AyurGenixAI
+"Marburg — Guduchi (3g), Tulsi (2g), Warm water (200ml)",Marburg,Formulation,AyurGenixAI
+"Marburg Virus Disease — Ashwagandha (5g), Warm water (200ml)",Marburg Virus Disease,Formulation,AyurGenixAI
+"Marfan Syndrome — Ashwagandha (5g), Warm water (200ml)",Marfan Syndrome,Formulation,AyurGenixAI
+"McCune-Albright Syndrome — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",McCune-Albright Syndrome,Formulation,AyurGenixAI
+"Measles — Turmeric (1/2 tsp), Honey (1 tsp), Warm water (200ml)",Measles,Formulation,AyurGenixAI
+"Melanoma — Aloe vera (fresh), Apply on skin or consume (200ml)",Melanoma,Formulation,AyurGenixAI
+"Melioidosis — Neem leaves (5-6), Turmeric (1/2 tsp), Water (200ml)",Melioidosis,Formulation,AyurGenixAI
+"Meningitis — Brahmi (2g), Warm water (200ml)",Meningitis,Formulation,AyurGenixAI
+"Menkes Disease — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Menkes Disease,Formulation,AyurGenixAI
+"Menopause — Ashwagandha (5g), Shatavari (5g), Warm water (200ml)",Menopause,Formulation,AyurGenixAI
+"Menstrual Disorders — Ashwagandha (5g), Shatavari (5g), Warm water (200ml)",Menstrual Disorders,Formulation,AyurGenixAI
+"Mental Health Disorders — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Mental Health Disorders,Formulation,AyurGenixAI
+"Mental Stress — Ashwagandha (5g), Tulsi (2g), Warm water (200ml)",Mental Stress,Formulation,AyurGenixAI
+"Metabolic Syndrome — Triphala (1 tsp), Fenugreek (3g), Warm water (200ml)",Metabolic Syndrome,Formulation,AyurGenixAI
+"Miller-Dieker Syndrome — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Miller-Dieker Syndrome,Formulation,AyurGenixAI
+"Mitochondrial Myopathy — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Mitochondrial Myopathy,Formulation,AyurGenixAI
+"Monkeypox — Neem leaves (5-6), Water (as needed)",Monkeypox,Formulation,AyurGenixAI
+"Mowat-Wilson Syndrome — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Mowat-Wilson Syndrome,Formulation,AyurGenixAI
+"Mucolipidosis — Triphala (1 tsp), Warm water (200ml)",Mucolipidosis,Formulation,AyurGenixAI
+"Mucopolysaccharidosis — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Mucopolysaccharidosis,Formulation,AyurGenixAI
+"Multiple Sclerosis — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Multiple Sclerosis,Formulation,AyurGenixAI
+"Multiple Sulfatase Deficiency — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Multiple Sulfatase Deficiency,Formulation,AyurGenixAI
+"Muscular Dystrophy — Ashwagandha (5g), Shatavari (5g), Warm water (200ml)",Muscular Dystrophy,Formulation,AyurGenixAI
+"Myasthenia Gravis — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Myasthenia Gravis,Formulation,AyurGenixAI
+"Mycetoma — Neem leaves (5-6), Water (as needed)",Mycetoma,Formulation,AyurGenixAI
+"Myotonia Congenita — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Myotonia Congenita,Formulation,AyurGenixAI
+"Naegleria Infection — Neem leaves (5-6), Warm water (200ml)",Naegleria Infection,Formulation,AyurGenixAI
+"Nephrotic Syndrome — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Nephrotic Syndrome,Formulation,AyurGenixAI
+"Neurofibromatosis — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Neurofibromatosis,Formulation,AyurGenixAI
+"Neurotoxocariasis — Neem leaves (5-6), Water (as needed)",Neurotoxocariasis,Formulation,AyurGenixAI
+"Niemann-Pick Disease — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Niemann-Pick Disease,Formulation,AyurGenixAI
+"Nipah Virus Infection — Neem leaves (5-6), Warm water (200ml)",Nipah Virus Infection,Formulation,AyurGenixAI
+"Noonan Syndrome — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Noonan Syndrome,Formulation,AyurGenixAI
+"Obesity — Triphala (1 tsp), Fenugreek (3g), Warm water (200ml)",Obesity,Formulation,AyurGenixAI
+"Onchocerciasis (River Blindness) — Neem leaves (5-6), Water (as needed)",Onchocerciasis (River Blindness),Formulation,AyurGenixAI
+"Opistorchiasis — Triphala (1 tsp), Neem (2g), Warm water (200ml)",Opistorchiasis,Formulation,AyurGenixAI
+"Osteoarthritis — Turmeric (1/2 tsp), Milk (200ml)",Osteoarthritis,Formulation,AyurGenixAI
+"Osteogenesis Imperfecta — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Osteogenesis Imperfecta,Formulation,AyurGenixAI
+"Osteopetrosis — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Osteopetrosis,Formulation,AyurGenixAI
+"Osteoporosis — Ashwagandha (5g), Shatavari (5g), Warm water (200ml)",Osteoporosis,Formulation,AyurGenixAI
+"Ovarian Cancer — Turmeric (1/2 tsp), Ashwagandha (5g), Warm water (200ml)",Ovarian Cancer,Formulation,AyurGenixAI
+"Pancreatic Cancer — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Pancreatic Cancer,Formulation,AyurGenixAI
+"Pancreatitis — Ginger (2g), Turmeric (1/2 tsp), Warm water (200ml)",Pancreatitis,Formulation,AyurGenixAI
+"Paracoccidioidomycosis — Neem leaves (5-6), Water (as needed)",Paracoccidioidomycosis,Formulation,AyurGenixAI
+"Paragonimiasis — Neem leaves (5-6), Water (as needed)",Paragonimiasis,Formulation,AyurGenixAI
+"Parkinson's Disease — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Parkinson's Disease,Formulation,AyurGenixAI
+"Pelvic Floor Disorders — Ashwagandha (5g), Shatavari (5g), Warm water (200ml)",Pelvic Floor Disorders,Formulation,AyurGenixAI
+"Peptic Ulcers — Ginger (2g), Aloe Vera (2 tbsp), Warm water (200ml)",Peptic Ulcers,Formulation,AyurGenixAI
+"Peripheral Artery Disease — Turmeric (1/2 tsp), Ginger (2g), Warm water (200ml)",Peripheral Artery Disease,Formulation,AyurGenixAI
+"Peutz-Jeghers Syndrome — Triphala (1 tsp), Ashwagandha (5g), Warm water (200ml)",Peutz-Jeghers Syndrome,Formulation,AyurGenixAI
+"Pfeiffer Syndrome — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Pfeiffer Syndrome,Formulation,AyurGenixAI
+"Phenylketonuria (PKU) — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Phenylketonuria (PKU),Formulation,AyurGenixAI
+"Pinta — Neem leaves (5-6), Water (as needed)",Pinta,Formulation,AyurGenixAI
+"Pitt-Hopkins Syndrome — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Pitt-Hopkins Syndrome,Formulation,AyurGenixAI
+"Pituitary Tumors — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Pituitary Tumors,Formulation,AyurGenixAI
+"Pneumoconiosis — Turmeric (1/2 tsp), Milk (200ml)",Pneumoconiosis,Formulation,AyurGenixAI
+"Pneumocystis Pneumonia — Ginger (2g), Turmeric (1/2 tsp), Warm water (200ml)",Pneumocystis Pneumonia,Formulation,AyurGenixAI
+"Pneumonia — Garlic (2 cloves), Ginger (2g), Warm water (200ml)",Pneumonia,Formulation,AyurGenixAI
+"Pneumonic Plague — Neem leaves (5-6), Water (as needed)",Pneumonic Plague,Formulation,AyurGenixAI
+"Polio — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Polio,Formulation,AyurGenixAI
+"Polycystic Kidney Disease — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Polycystic Kidney Disease,Formulation,AyurGenixAI
+"Polycystic Ovary Syndrome (PCOS) — Shatavari (5g), Triphala (1 tsp), Warm water (200ml)",Polycystic Ovary Syndrome (PCOS),Formulation,AyurGenixAI
+"Porphyria — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Porphyria,Formulation,AyurGenixAI
+"Prader-Willi Syndrome — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Prader-Willi Syndrome,Formulation,AyurGenixAI
+"Primary Amebic Meningoencephalitis — Turmeric (1/2 tsp), Ginger (2g), Warm water (200ml)",Primary Amebic Meningoencephalitis,Formulation,AyurGenixAI
+"Primary Ciliary Dyskinesia — Ginger (2g), Tulsi leaves (2g), Warm water (200ml)",Primary Ciliary Dyskinesia,Formulation,AyurGenixAI
+"Prostate Cancer — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Prostate Cancer,Formulation,AyurGenixAI
+"Psoriasis — Neem leaves (5-6), Water (as needed)",Psoriasis,Formulation,AyurGenixAI
+"Pulmonary Hypertension — Turmeric (1/2 tsp), Ginger (2g), Warm water (200ml)",Pulmonary Hypertension,Formulation,AyurGenixAI
+"Q Fever — Neem leaves (5-6), Warm water (200ml)",Q Fever,Formulation,AyurGenixAI
+"Rabies — Garlic (2 cloves), Turmeric (1/2 tsp), Warm water (200ml)",Rabies,Formulation,AyurGenixAI
+"Relapsing Fever — Neem leaves (5-6), Water (as needed)",Relapsing Fever,Formulation,AyurGenixAI
+"Renal Hypertension — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Renal Hypertension,Formulation,AyurGenixAI
+"Respiratory Issues — Ginger (2g), Turmeric (1/2 tsp), Warm water (200ml)",Respiratory Issues,Formulation,AyurGenixAI
+"Rett Syndrome — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Rett Syndrome,Formulation,AyurGenixAI
+"Rheumatic Heart Disease — Garlic (2 cloves), Ginger (2g), Warm water (200ml)",Rheumatic Heart Disease,Formulation,AyurGenixAI
+"Rheumatoid Arthritis — Turmeric (1/2 tsp), Ginger (2g), Milk (200ml)",Rheumatoid Arthritis,Formulation,AyurGenixAI
+"Rickettsial Diseases — Neem leaves (5-6), Water (as needed)",Rickettsial Diseases,Formulation,AyurGenixAI
+"Rift Valley Fever — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Rift Valley Fever,Formulation,AyurGenixAI
+"Rocky Mountain Spotted Fever — Neem leaves (5-6), Water (as needed)",Rocky Mountain Spotted Fever,Formulation,AyurGenixAI
+"Rosacea — Aloe Vera (2 tsp), Turmeric (1/2 tsp)",Rosacea,Formulation,AyurGenixAI
+"Schistosomiasis — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)",Schistosomiasis,Formulation,AyurGenixAI
+"Scoliosis — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Scoliosis,Formulation,AyurGenixAI
+"Seborrheic Dermatitis — Neem leaves (5-6), Water (as needed)",Seborrheic Dermatitis,Formulation,AyurGenixAI
+"Septicemic Plague — Neem leaves (5-6), Water (as needed)",Septicemic Plague,Formulation,AyurGenixAI
+"Sexual Dysfunction — Ashwagandha (5g), Shatavari (5g), Warm water (200ml)",Sexual Dysfunction,Formulation,AyurGenixAI
+"Sickle Cell Anemia — Fenugreek (3g), Triphala (1 tsp), Warm water (200ml)",Sickle Cell Anemia,Formulation,AyurGenixAI
+"Sjogren's Syndrome — Ashwagandha (5g), Triphala (1 tsp), Warm water (200ml)",Sjogren's Syndrome,Formulation,AyurGenixAI
+"Skin Cancer (Melanoma) — Aloe Vera (2 tsp), Turmeric (1/2 tsp)",Skin Cancer (Melanoma),Formulation,AyurGenixAI
+"Skin Diseases — Neem leaves (5-6), Water (as needed)",Skin Diseases,Formulation,AyurGenixAI
+"Skin Infections (Bacterial, Fungal, Viral) — Tea Tree Oil (3-4 drops), Turmeric (1/2 tsp), Water (as need","Skin Infections (Bacterial, Fungal, Viral)",Formulation,AyurGenixAI
+"Skin Rash — Aloe Vera (2 tsp), Neem leaves (5-6), Water (as needed)",Skin Rash,Formulation,AyurGenixAI
+"Sleep Apnea — Ashwagandha (5g), Shatavari (5g), Warm water (200ml)",Sleep Apnea,Formulation,AyurGenixAI
+"Sleeping Sickness (Trypanosomiasis) — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)",Sleeping Sickness (Trypanosomiasis),Formulation,AyurGenixAI
+"Sparganosis — Turmeric (1/2 tsp), Garlic (2 cloves), Warm water (200ml)",Sparganosis,Formulation,AyurGenixAI
+"Stroke — Ashwagandha (5g), Brahmi (2g), Warm water (200ml)",Stroke,Formulation,AyurGenixAI
+"Strongyloidiasis — Neem leaves (5-6), Garlic (2 cloves), Water (200ml)",Strongyloidiasis,Formulation,AyurGenixAI
+"Talaromycosis — Turmeric (1/2 tsp), Garlic (2 cloves), Warm water (200ml)",Talaromycosis,Formulation,AyurGenixAI
+"Tay-Sachs Disease — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Tay-Sachs Disease,Formulation,AyurGenixAI
+"Tendinitis — Ginger (2g), Turmeric (1/2 tsp), Warm water (200ml)",Tendinitis,Formulation,AyurGenixAI
+"Tetanus — Garlic (2 cloves), Neem leaves (5-6), Warm water (200ml)",Tetanus,Formulation,AyurGenixAI
+"Thalassemia — Fenugreek (3g), Triphala (1 tsp), Warm water (200ml)",Thalassemia,Formulation,AyurGenixAI
+"Toxocariasis — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)",Toxocariasis,Formulation,AyurGenixAI
+"Toxoplasmosis — Garlic (2 cloves), Turmeric (1/2 tsp), Warm water (200ml)",Toxoplasmosis,Formulation,AyurGenixAI
+"Trachoma — Aloe Vera (2 tsp), Neem leaves (5-6), Water (as needed)",Trachoma,Formulation,AyurGenixAI
+"Trichinellosis — Turmeric (1/2 tsp), Garlic (2 cloves), Warm water (200ml)",Trichinellosis,Formulation,AyurGenixAI
+"Trichuriasis — Neem leaves (5-6), Garlic (2 cloves), Warm water (200ml)",Trichuriasis,Formulation,AyurGenixAI
+"Tuberculosis — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)",Tuberculosis,Formulation,AyurGenixAI
+"Tularemia — Ashwagandha (5g), Neem leaves (5-6), Warm water (200ml)",Tularemia,Formulation,AyurGenixAI
+"Tungiasis — Turmeric (1/2 tsp), Neem leaves (5-6), Water (as needed)",Tungiasis,Formulation,AyurGenixAI
+"Type 1 Diabetes — Fenugreek (3g), Cinnamon (1/2 tsp), Warm water (200ml)",Type 1 Diabetes,Formulation,AyurGenixAI
+"Typhus — Neem leaves (5-6), Garlic (2 cloves), Warm water (200ml)",Typhus,Formulation,AyurGenixAI
+"Ulcerative Colitis — Triphala (1 tsp), Ginger (2g), Warm water (200ml)",Ulcerative Colitis,Formulation,AyurGenixAI
+"Urinary Tract Infections (UTIs) — Cranberry juice (200ml), D-mannose (2g)",Urinary Tract Infections (UTIs),Formulation,AyurGenixAI
+"Vitiligo — Grape seed extract (2g), Turmeric (1/2 tsp)",Vitiligo,Formulation,AyurGenixAI
+"West Nile Virus — Turmeric (1/2 tsp), Ginger (2g), Warm water (200ml)",West Nile Virus,Formulation,AyurGenixAI
+"Wilson's Disease — Dandelion root (1 tsp), Turmeric (1/2 tsp), Warm water (200m",Wilson's Disease,Formulation,AyurGenixAI
+"Yaws — Neem leaves (5-6), Turmeric (1/2 tsp), Water (as needed)",Yaws,Formulation,AyurGenixAI
+"Yellow Fever — Papaya leaf extract (2 tsp), Neem leaves (5-6), Water (200ml",Yellow Fever,Formulation,AyurGenixAI
+"Zika Virus — Papaya leaf juice (50ml), Ginger (2g), Warm water (200ml)",Zika Virus,Formulation,AyurGenixAI
+"Zoonotic Malaria — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)",Zoonotic Malaria,Formulation,AyurGenixAI
+"Thyroid Disorders — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Thyroid Disorders,Formulation,AyurGenixAI
+"Alzheimer's Disease — Brahmi (2g), Ginseng (2g), Warm water (200ml)",Alzheimer's Disease,Formulation,AyurGenixAI
+"Amyotrophic Lateral Sclerosis (ALS) — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Amyotrophic Lateral Sclerosis (ALS),Formulation,AyurGenixAI
+"Atherosclerosis — Garlic (2 cloves), Turmeric (1/2 tsp), Warm water (200ml)",Atherosclerosis,Formulation,AyurGenixAI
+"Autoimmune Diseases (e.g., Lupus) — Turmeric (1/2 tsp), Ginger (2g), Warm water (200ml)","Autoimmune Diseases (e.g., Lupus)",Formulation,AyurGenixAI
+"Cancer (Breast Cancer, Lung Cancer, Prostate Cancer, etc.) — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)","Cancer (Breast Cancer, Lung Cancer, Prostate Cancer, etc.)",Formulation,AyurGenixAI
+"Cardiomyopathy — Ashwagandha (5g), Garlic (2 cloves), Warm water (200ml)",Cardiomyopathy,Formulation,AyurGenixAI
+"Chronic Fatigue Syndrome — Ashwagandha (5g), Ginger (2g), Warm water (200ml)",Chronic Fatigue Syndrome,Formulation,AyurGenixAI
+"Cystic Fibrosis — Fenugreek (3g), Turmeric (1/2 tsp), Warm water (200ml)",Cystic Fibrosis,Formulation,AyurGenixAI
+"Diabetes Mellitus — Bitter melon (1 tsp), Fenugreek (3g), Warm water (200ml)",Diabetes Mellitus,Formulation,AyurGenixAI
+"Epilepsy — Brahmi (2g), Turmeric (1/2 tsp), Warm water (200ml)",Epilepsy,Formulation,AyurGenixAI
+"Fibromyalgia — Ashwagandha (5g), Ginger (2g), Warm water (200ml)",Fibromyalgia,Formulation,AyurGenixAI
+"Gallstones — Turmeric (1/2 tsp), Dandelion root (1 tsp), Warm water (200m",Gallstones,Formulation,AyurGenixAI
+"Glomerulonephritis — Ginger (2g), Turmeric (1/2 tsp), Warm water (200ml)",Glomerulonephritis,Formulation,AyurGenixAI
+"Hepatitis (A, B, C) — Milk thistle (1 tsp), Turmeric (1/2 tsp), Warm water (200ml)","Hepatitis (A, B, C)",Formulation,AyurGenixAI
+"Heart Attack (Myocardial Infarction) — Garlic (2 cloves), Turmeric (1/2 tsp), Warm water (200ml)",Heart Attack (Myocardial Infarction),Formulation,AyurGenixAI
+"Hepatitis — Ginger (2g), Neem leaves (5-6), Warm water (200ml)",Hepatitis,Formulation,AyurGenixAI
+"Hypertension — Ashwagandha (5g), Garlic (2 cloves), Warm water (200ml)",Hypertension,Formulation,AyurGenixAI
+"Kidney Cancer — Dandelion root (1 tsp), Turmeric (1/2 tsp), Warm water (200m",Kidney Cancer,Formulation,AyurGenixAI
+"Leprosy — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)",Leprosy,Formulation,AyurGenixAI
+"Leukemia — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Leukemia,Formulation,AyurGenixAI
+"Lymphoma — Ginger (2g), Turmeric (1/2 tsp), Warm water (200ml)",Lymphoma,Formulation,AyurGenixAI
+"Malaria — Neem leaves (5-6), Turmeric (1/2 tsp), Warm water (200ml)",Malaria,Formulation,AyurGenixAI
+"Measles — Turmeric (1/2 tsp), Ginger (2g), Warm water (200ml)",Measles,Formulation,AyurGenixAI
+"Multiple Sclerosis — Brahmi (2g), Ashwagandha (5g), Warm water (200ml)",Multiple Sclerosis,Formulation,AyurGenixAI
+"Parkinson's Disease — Ashwagandha (5g), Turmeric (1/2 tsp), Warm water (200ml)",Parkinson's Disease,Formulation,AyurGenixAI
+"Pneumocystis Pneumonia — Garlic (2 cloves), Ginger (2g), Warm water (200ml)",Pneumocystis Pneumonia,Formulation,AyurGenixAI
+"Psoriasis — Neem leaves (5-6), Turmeric (1/2 tsp), Water (as needed)",Psoriasis,Formulation,AyurGenixAI
+"Sickle Cell Anemia — Fenugreek (3g), Turmeric (1/2 tsp), Warm water (200ml)",Sickle Cell Anemia,Formulation,AyurGenixAI
+"Skin Cancer (Melanoma) — Aloe vera gel (1 tsp), Turmeric (1/2 tsp), Water (as needed)",Skin Cancer (Melanoma),Formulation,AyurGenixAI
+"Tuberculosis — Ginger (2g), Turmeric (1/2 tsp), Warm water (200ml)",Tuberculosis,Formulation,AyurGenixAI
+"Weight Loss — Ginger (2g), Triphala (1 tsp), Warm water (200ml)",Weight Loss,Formulation,AyurGenixAI
+"Weight Gain — Triphala (1 tsp), Ginger (2g), Warm water (200ml)",Weight Gain,Formulation,AyurGenixAI
+Acanthosis Nigricans — Aloe Vera gel,Acanthosis Nigricans,Formulation,AyurGenixAI
+Addison's Disease — Ashwagandha (5g),Addison's Disease,Formulation,AyurGenixAI
+Adrenal Insufficiency — Licorice root (2g daily),Adrenal Insufficiency,Formulation,AyurGenixAI
+Alkaptonuria — Vitamin C (500mg daily),Alkaptonuria,Formulation,AyurGenixAI
+Anemia — Spinach (100g),Anemia,Formulation,AyurGenixAI
+Angina — Hawthorn (5g),Angina,Formulation,AyurGenixAI
+Anxiety Disorder — Brahmi (2g),Anxiety Disorder,Formulation,AyurGenixAI
+Aortic Aneurysm — Ginkgo Biloba (60mg daily),Aortic Aneurysm,Formulation,AyurGenixAI
+Aphasia — Ginseng (1-2g),Aphasia,Formulation,AyurGenixAI
+Asthma — Eucalyptus oil (2 drops in water),Asthma,Formulation,AyurGenixAI
+Atopic Dermatitis — Neem leaves (5-6),Atopic Dermatitis,Formulation,AyurGenixAI
+Autoimmune Hepatitis — Turmeric (1 tsp daily),Autoimmune Hepatitis,Formulation,AyurGenixAI
+Bacterial Infections — Garlic (2-3 cloves daily),Bacterial Infections,Formulation,AyurGenixAI
+Bipolar Disorder — Ashwagandha (5g),Bipolar Disorder,Formulation,AyurGenixAI
+Bladder Cancer — Cranberry (200ml daily),Bladder Cancer,Formulation,AyurGenixAI
+Brain Tumors — Turmeric (1 tsp daily),Brain Tumors,Formulation,AyurGenixAI
+Bronchiectasis — Licorice root (2g daily),Bronchiectasis,Formulation,AyurGenixAI
+Candidiasis — Coconut oil (1-2 tbsp daily),Candidiasis,Formulation,AyurGenixAI
+Celiac Disease — Avoid gluten-containing foods,Celiac Disease,Formulation,AyurGenixAI
+Cerebral Palsy — Magnesium (250mg daily),Cerebral Palsy,Formulation,AyurGenixAI
+Chronic Fatigue Syndrome — Ashwagandha (5g daily),Chronic Fatigue Syndrome,Formulation,AyurGenixAI
+Chronic Sinusitis — Eucalyptus oil (2 drops in water),Chronic Sinusitis,Formulation,AyurGenixAI
+Cirrhosis — Milk Thistle (200mg daily),Cirrhosis,Formulation,AyurGenixAI
+Cleft Lip and Palate — Vitamin A (5000 IU daily),Cleft Lip and Palate,Formulation,AyurGenixAI
+Cold Sores — Lemon balm (5g daily),Cold Sores,Formulation,AyurGenixAI
+Colorectal Cancer — Aloe Vera (2 tbsp),Colorectal Cancer,Formulation,AyurGenixAI
+Conjunctivitis — Chamomile (2g in warm water),Conjunctivitis,Formulation,AyurGenixAI
+COPD (Chronic Obstructive Pulmonary Disease) — Oregano oil (3 drops in water),COPD (Chronic Obstructive Pulmonary Disease),Formulation,AyurGenixAI
+Coronary Artery Disease — Garlic (2-3 cloves daily),Coronary Artery Disease,Formulation,AyurGenixAI
+Crohn's Disease — Turmeric (1 tsp daily),Crohn's Disease,Formulation,AyurGenixAI
+Cystitis — Cranberry (200ml daily),Cystitis,Formulation,AyurGenixAI
+Depression — Ashwagandha (5g daily),Depression,Formulation,AyurGenixAI
+Dementia — Brahmi (2g daily),Dementia,Formulation,AyurGenixAI
+Diabetic Neuropathy — Fenugreek (3g daily),Diabetic Neuropathy,Formulation,AyurGenixAI
+Diverticulitis — Fennel (1 tsp in warm water),Diverticulitis,Formulation,AyurGenixAI
+Dyslipidemia — Garlic (2-3 cloves daily),Dyslipidemia,Formulation,AyurGenixAI
+Ear Infections — Garlic (1-2 drops in ear),Ear Infections,Formulation,AyurGenixAI
+Epilepsy — Ashwagandha (5g daily),Epilepsy,Formulation,AyurGenixAI
+Erectile Dysfunction — Ashwagandha (5g daily),Erectile Dysfunction,Formulation,AyurGenixAI
+Gallbladder Disease — Dandelion root (2g daily),Gallbladder Disease,Formulation,AyurGenixAI
+Gastroenteritis — Ginger (2g in warm water),Gastroenteritis,Formulation,AyurGenixAI
+Gingivitis — Clove oil (2-3 drops),Gingivitis,Formulation,AyurGenixAI
+Glaucoma — Triphala (1 tsp at bedtime),Glaucoma,Formulation,AyurGenixAI
+Goiter — Kelp (2-3g daily),Goiter,Formulation,AyurGenixAI
+Gout — Cherry juice (200ml daily),Gout,Formulation,AyurGenixAI
+Graves' Disease — Ashwagandha (5g daily),Graves' Disease,Formulation,AyurGenixAI
+Hepatitis — Milk thistle (200mg daily),Hepatitis,Formulation,AyurGenixAI
+Herpes Simplex Virus (HSV) — Aloe vera gel (topically),Herpes Simplex Virus (HSV),Formulation,AyurGenixAI
+Hidradenitis Suppurativa — Turmeric (1 tsp in warm water),Hidradenitis Suppurativa,Formulation,AyurGenixAI
+Hodgkin's Lymphoma — Turmeric (1 tsp daily),Hodgkin's Lymphoma,Formulation,AyurGenixAI
+Hyperlipidemia — Garlic (2-3 cloves daily),Hyperlipidemia,Formulation,AyurGenixAI
+Hypothyroidism — Ashwagandha (5g daily),Hypothyroidism,Formulation,AyurGenixAI
+Irritable Bowel Syndrome (IBS) — Peppermint (2 drops in water),Irritable Bowel Syndrome (IBS),Formulation,AyurGenixAI
+Kidney Stones — Lemon juice (1 tbsp in water),Kidney Stones,Formulation,AyurGenixAI
+Lupus — Turmeric (1 tsp daily),Lupus,Formulation,AyurGenixAI
+Lymphadenopathy — Turmeric (1 tsp daily),Lymphadenopathy,Formulation,AyurGenixAI
+Meniere's Disease — Brahmi (2g daily),Meniere's Disease,Formulation,AyurGenixAI
+Menstrual Disorders — Ashoka bark (1 tsp in water),Menstrual Disorders,Formulation,AyurGenixAI
+Multiple Myeloma — Turmeric (1 tsp daily),Multiple Myeloma,Formulation,AyurGenixAI
+Myocardial Infarction (Heart Attack) — Garlic (2-3 cloves daily),Myocardial Infarction (Heart Attack),Formulation,AyurGenixAI
+Nasal Polyps — Eucalyptus oil (2-3 drops in water),Nasal Polyps,Formulation,AyurGenixAI
+Osteoporosis — Ashwagandha (5g daily),Osteoporosis,Formulation,AyurGenixAI
+Pancreatitis — Turmeric (1 tsp daily),Pancreatitis,Formulation,AyurGenixAI
+Peptic Ulcers — Licorice root (2g daily),Peptic Ulcers,Formulation,AyurGenixAI
+"Pneumonia — Ginger (2g), Honey (1 tsp)",Pneumonia,Formulation,AyurGenixAI
+Polycythemia Vera — Triphala (1 tsp at bedtime),Polycythemia Vera,Formulation,AyurGenixAI
+Post-Traumatic Stress Disorder (PTSD) — Brahmi (2g daily),Post-Traumatic Stress Disorder (PTSD),Formulation,AyurGenixAI
+Prostate Enlargement (Benign Prostatic Hyperplasia) — Saw palmetto (2g daily),Prostate Enlargement (Benign Prostatic Hyperplasia),Formulation,AyurGenixAI
+Psoriatic Arthritis — Turmeric (1 tsp daily),Psoriatic Arthritis,Formulation,AyurGenixAI
+"Raynaud's Disease — Ginger (2g), Honey (1 tsp)",Raynaud's Disease,Formulation,AyurGenixAI
+Rheumatoid Arthritis — Ashwagandha (5g daily),Rheumatoid Arthritis,Formulation,AyurGenixAI
+Sciatica — Ashwagandha (5g daily),Sciatica,Formulation,AyurGenixAI
+Sinusitis — Eucalyptus oil (2-3 drops in water),Sinusitis,Formulation,AyurGenixAI
+"Skin Infections — Neem leaves (5-6), Water (as needed)",Skin Infections,Formulation,AyurGenixAI
+Sleep Apnea — Ashwagandha (5g daily),Sleep Apnea,Formulation,AyurGenixAI
+Spinal Cord Injury — Ashwagandha (5g daily),Spinal Cord Injury,Formulation,AyurGenixAI
+Spondylosis — Turmeric (1 tsp daily),Spondylosis,Formulation,AyurGenixAI
+"Stomach Cancer — Ginger (2g), Honey (1 tsp)",Stomach Cancer,Formulation,AyurGenixAI
+"Strep Throat — Honey (1 tsp), Lemon (1 tbsp)",Strep Throat,Formulation,AyurGenixAI
+Stress — Ashwagandha (5g daily),Stress,Formulation,AyurGenixAI
+Stroke — Ginger (2g daily),Stroke,Formulation,AyurGenixAI
+Systemic Lupus Erythematosus (SLE) — Turmeric (1 tsp daily),Systemic Lupus Erythematosus (SLE),Formulation,AyurGenixAI
+Testicular Cancer — Turmeric (1 tsp daily),Testicular Cancer,Formulation,AyurGenixAI
+Thyroid Cancer — Ashwagandha (5g daily),Thyroid Cancer,Formulation,AyurGenixAI
+Tinnitus — Brahmi (2g daily),Tinnitus,Formulation,AyurGenixAI
+Tuberculosis — Turmeric (1 tsp daily),Tuberculosis,Formulation,AyurGenixAI
+Urinary Tract Infection (UTI) — Cranberry (1 cup juice),Urinary Tract Infection (UTI),Formulation,AyurGenixAI
+Varicose Veins — Horse chestnut (1 tsp daily),Varicose Veins,Formulation,AyurGenixAI
+Viral Infections — Echinacea (2g daily),Viral Infections,Formulation,AyurGenixAI
+Whipple's Disease — Probiotic (1 capsule daily),Whipple's Disease,Formulation,AyurGenixAI
+Wilson’s Disease — Zinc (50mg daily),Wilson’s Disease,Formulation,AyurGenixAI
+Worm Infections — Papaya seeds (1 tsp daily),Worm Infections,Formulation,AyurGenixAI
+Yeast Infections — Garlic (2-3 cloves daily),Yeast Infections,Formulation,AyurGenixAI
+Zika Virus — Echinacea (2g daily),Zika Virus,Formulation,AyurGenixAI
+Zoonotic Infections — Turmeric (1 tsp daily),Zoonotic Infections,Formulation,AyurGenixAI
+Bell's Palsy — Vitamin B12 (1000mcg daily),Bell's Palsy,Formulation,AyurGenixAI
+Bipolar Disorder — Brahmi (2g daily),Bipolar Disorder,Formulation,AyurGenixAI
+Crohn’s Disease — Triphala (1 tsp daily),Crohn’s Disease,Formulation,AyurGenixAI
+Cystic Fibrosis — Turmeric (1 tsp daily),Cystic Fibrosis,Formulation,AyurGenixAI
+Dengue Fever — Papaya leaves (fresh juice),Dengue Fever,Formulation,AyurGenixAI
+Diabetic Retinopathy — Amla (1 tsp daily),Diabetic Retinopathy,Formulation,AyurGenixAI
+Hodgkin’s Lymphoma — Ashwagandha (5g daily),Hodgkin’s Lymphoma,Formulation,AyurGenixAI

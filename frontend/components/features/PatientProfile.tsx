@@ -2,11 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { formatDate, formatDateTime } from "@/lib/formatDate";
 import Link from "next/link";
 import { ArrowLeft, Edit, Check } from "lucide-react";
 import { PrakritiQuestionnaire } from "@/components/PrakritiQuestionnaire";
 import { QuestionnaireSelection } from "@/utils/doshaScoring";
 import MedicalConditionsStep from "@/components/features/MedicalConditionsStep";
+import { MedicalHistoryPanel } from "@/components/features/MedicalHistoryPanel";
+import { SurgicalHistoryPanel } from "@/components/features/SurgicalHistoryPanel";
+import { TALLY_LABEL, decisionSourceText, headlineMeasure, modelProbabilities } from "@/lib/prakritiDisplay";
 
 type PatientProfileView = "profile" | "prakriti";
 type WizardStep = 1 | 2 | 3 | 4;
@@ -26,7 +30,7 @@ const VIKRITI_OPTIONS = [
 const WIZARD_STEPS: { id: WizardStep; label: string }[] = [
     { id: 1, label: "Assessment" },
     { id: 2, label: "Results" },
-    { id: 3, label: "Conditions" },
+    { id: 3, label: "Protocols" },
     { id: 4, label: "Ready" },
 ];
 
@@ -273,28 +277,39 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                         {prediction ? (
                             <div className="space-y-2 rounded-lg bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-900">
                                 <div>
-                                    Predicted Prakriti: <strong>{prediction.predicted_prakriti}</strong> (confidence {Math.round(prediction.confidence_score * 100)}%)
+                                    Predicted Prakriti: <strong>{prediction.predicted_prakriti}</strong> ({Math.round(prediction.confidence_score * 100)}% {headlineMeasure(prediction)})
                                 </div>
+                                {decisionSourceText(prediction) && (
+                                    <div className="text-xs text-green-800">{decisionSourceText(prediction)}</div>
+                                )}
+                                {modelProbabilities(prediction).length > 0 && (
+                                    <div className="rounded bg-white border border-green-200 px-3 py-2 text-gray-800">
+                                        <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                            {prediction.inference_mode === "heuristic" ? "Heuristic fallback (model not loaded)" : "XGBoost model — calibrated probabilities"}
+                                        </div>
+                                        <div className="mt-1">
+                                            {modelProbabilities(prediction).map(({ label, pct }) => `${label} ${pct}%`).join(" · ")}
+                                        </div>
+                                        {prediction.ml_raw_prediction && (
+                                            <div className="text-xs text-gray-500 mt-1">Model&apos;s top class: {prediction.ml_raw_prediction}</div>
+                                        )}
+                                    </div>
+                                )}
                                 {prediction.is_dual_constitution && prediction.combined_prakriti && (
                                     <div className="rounded bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-2">
-                                        Dual Constitution: <strong>{prediction.combined_prakriti}</strong>
+                                        Dual (Dvandvaja) constitution from the model: <strong>{prediction.combined_prakriti}</strong>
                                         {prediction.secondary_prakriti && (
                                             <span className="ml-1 text-xs opacity-75">(secondary: {prediction.secondary_prakriti})</span>
                                         )}
                                     </div>
                                 )}
                                 <div>
-                                    Rule Score Profile: <strong>{prediction.score_profile}</strong> (Vata {scores.Vata_score}, Pitta {scores.Pitta_score}, Kapha {scores.Kapha_score})
+                                    {TALLY_LABEL}: <strong>{prediction.score_profile}</strong> (Vata {scores.Vata_score}, Pitta {scores.Pitta_score}, Kapha {scores.Kapha_score})
                                 </div>
 
-                                {prediction.decision_source === "rule_engine_dominant" && !prediction.ensemble_warning && (
-                                    <div className="rounded bg-green-100 border border-green-300 text-green-800 px-3 py-2">
-                                        Rule engine indicates <strong>{prediction.predicted_prakriti}</strong> with strong dominance ({Math.round((prediction.rule_dominance ?? 0) * 100)}%). This is the clinical assessment.
-                                    </div>
-                                )}
                                 {prediction.decision_source === "rule_engine_dominant" && prediction.ensemble_warning && (
                                     <div className="rounded bg-amber-100 border border-amber-300 text-amber-900 px-3 py-2">
-                                        <span className="font-semibold">Clinical rules overrode ML.</span> {prediction.ensemble_warning}
+                                        <span className="font-semibold">Questionnaire tally overrode the model.</span> {prediction.ensemble_warning}
                                     </div>
                                 )}
                                 {prediction.decision_source === "ml_ambiguous_rules" && prediction.ensemble_warning && (
@@ -325,7 +340,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
             case 3:
                 return (
                     <div>
-                        <h2 className="text-lg font-semibold text-gray-900 mb-4">Medical Conditions</h2>
+                        <h2 className="text-lg font-semibold text-gray-900 mb-4">Pathya–Apathya protocols</h2>
                         <MedicalConditionsStep
                             patientId={patient.id}
                             currentConditions={patient.medical_conditions ?? []}
@@ -357,7 +372,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                                 </div>
                             )}
                             <div>
-                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">Active Conditions</p>
+                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">Pathya–Apathya protocols</p>
                                 {activeConditions.length > 0 ? (
                                     <div className="flex flex-wrap gap-2">
                                         {activeConditions.map((code) => (
@@ -522,8 +537,8 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                             <div className="text-gray-900">{patient.phone}</div>
                         </div>
                         <div>
-                            <label className="text-xs text-gray-500 uppercase font-semibold">Last Visit</label>
-                            <div className="text-gray-900">{patient.last_visit ? new Date(patient.last_visit).toLocaleString() : "N/A"}</div>
+                            <label className="text-xs text-gray-500 uppercase font-semibold" title="Last profile edit or plan generation">Last updated</label>
+                            <div className="text-gray-900">{formatDateTime(patient.last_visit, "N/A")}</div>
                         </div>
                     </div>
                 </div>
@@ -543,7 +558,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                 )}
             </div>
 
-            {/* Medical Conditions — shown on profile view only */}
+            {/* Pathya–Apathya protocols — shown on profile view only */}
             {view === "profile" && (
                 <>
                     <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -558,7 +573,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                     {activeConditions.length > 0 && (
                         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
                             <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">
-                                Active Clinical Rules
+                                Active Pathya–Apathya protocols
                             </p>
                             <div className="flex flex-wrap gap-2">
                                 {activeConditions.map((code) => (
@@ -575,6 +590,21 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                             </p>
                         </div>
                     )}
+
+                    {/* Structured medical and surgical history (AUDIT.md E2) */}
+                    <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-2">
+                        <h2 className="text-lg font-semibold text-gray-900">Medical history</h2>
+                        <p className="text-xs text-gray-500">
+                            Medical codes that map to a Pathya–Apathya protocol are applied by the planner. The
+                            clinical-constraint engine (protein, carbohydrate and fat caps) is not yet part of plan
+                            generation, so these records do not set nutrient caps.
+                        </p>
+                        <MedicalHistoryPanel patientId={patient.id} />
+                    </div>
+                    <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-2">
+                        <h2 className="text-lg font-semibold text-gray-900">Surgical history</h2>
+                        <SurgicalHistoryPanel patientId={patient.id} />
+                    </div>
                 </>
             )}
         </div>

@@ -103,10 +103,14 @@ export default function MedicalConditionsStep({
     return (
         <div className="space-y-6">
             <div>
-                <h3 className="text-lg font-semibold text-gray-800">Medical Conditions</h3>
+                <h3 className="text-lg font-semibold text-gray-800">Pathya–Apathya protocols</h3>
                 <p className="text-sm text-gray-500 mt-1">
-                    Select all conditions applicable to this patient. The diet plan will apply
-                    Joshi-protocol Pathya/Apathya rules for each selected condition.
+                    Select the Joshi-protocol conditions that apply. The planner removes each protocol&apos;s
+                    Apathya (unwholesome) foods and favours its Pathya foods.
+                </p>
+                <p className="text-xs text-gray-400 mt-1">
+                    These are Pathya–Apathya protocol codes, not the 33 medical condition codes of the
+                    clinical-constraint engine. Record medical and surgical history on the patient profile.
                 </p>
             </div>
 
