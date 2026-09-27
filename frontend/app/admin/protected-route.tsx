@@ -11,14 +11,14 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!loading && (!user || !isAdmin)) {
-      router.push('/login');
+      router.push('/admin/login');
     }
   }, [user, isAdmin, loading, router]);
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <Loader className="w-8 h-8 text-brand-green animate-spin" />
+        <Loader className="w-8 h-8 text-green-700 animate-spin" />
       </div>
     );
   }
