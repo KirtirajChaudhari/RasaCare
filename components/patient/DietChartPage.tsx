@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
-import { AlertTriangle, Calendar, CheckCircle, ClipboardList, Download, Info, Moon, Sun, Sunrise } from "lucide-react";
+import { Calendar, ClipboardList, Download, Info, Moon, Sun, Sunrise } from "lucide-react";
 import { api, PatientDietItem, PatientSelfProfile } from "@/lib/api";
+import { formatDate } from "@/lib/formatDate";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
@@ -29,14 +30,6 @@ const DEFAULT_MEAL_TIMES: Record<string, string> = {
 
 const MEAL_ORDER = ["breakfast", "lunch", "dinner"];
 
-const formatDate = (value?: string) => {
-    if (!value) return "";
-    return new Date(value).toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-    });
-};
 
 const formatMealLabel = (key: string) =>
     key
@@ -108,7 +101,7 @@ const getDoctorName = (mealPlan: any) =>
         mealPlan?.practitioner_name,
         mealPlan?.practitionerName,
         mealPlan?.doctor?.name
-    ) || "Your practitioner";
+    );
 
 const getCalories = (mealPlan: any, groups: MealGroup[]) => {
     const direct = mealPlan?.calories ?? mealPlan?.totalCalories ?? mealPlan?.kcal ?? mealPlan?.nutritional_summary?.total_daily_calories;
@@ -233,13 +226,10 @@ export function DietChartPage() {
     const prakriti = getPrakriti(mealPlan);
     const calories = getCalories(mealPlan, mealGroups);
     const practitionerNote = getPractitionerNote(mealPlan);
-    const doctorName = getDoctorName(mealPlan);
+    // Prescribing doctor from DoctorProfile (GET /patients/{id}/diet); never a generic placeholder.
+    const doctorName = firstString(activePrescription?.doctor_name, getDoctorName(mealPlan)) ;
+    const disclaimer = firstString(activePrescription?.disclaimer, mealPlan?.disclaimer);
     const prescriptionDate = formatDate(activePrescription?.created_at);
-    const planStatus = activePrescription?.status || "";
-    const disclaimer =
-        (mealPlan?.ayurvedic_analysis?.disclaimer as string | undefined) ||
-        (mealPlan?.disclaimer as string | undefined) ||
-        null;
 
     const handlePrintPDF = () => {
         window.print();
@@ -284,7 +274,7 @@ export function DietChartPage() {
                 <div>
                     <ClipboardList className="mx-auto mb-3 text-gray-300" size={38} />
                     <p className="text-sm text-gray-500">
-                        No diet chart assigned yet. Your practitioner will share one after your assessment.
+                        No diet chart assigned yet. Your doctor will share one after your assessment.
                     </p>
                 </div>
             </div>
@@ -297,7 +287,7 @@ export function DietChartPage() {
                 <div>
                     <h1 className="text-[18px] font-medium text-gray-900">My Diet Chart</h1>
                     <p className="mt-1 text-[13px] text-gray-500">
-                        Prescribed by {doctorName} &middot; {prescriptionDate}
+                        {doctorName ? `Prescribed by ${doctorName}` : "Prescribing doctor not on record"} &middot; {prescriptionDate}
                     </p>
                 </div>
                 <button
@@ -324,37 +314,12 @@ export function DietChartPage() {
                     <Calendar size={13} />
                     {prescriptionDate}
                 </span>
-                {planStatus === "draft" && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
-                        <AlertTriangle size={11} /> AI Draft — Pending Review
-                    </span>
-                )}
-                {planStatus === "prescribed" && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-green-300 bg-green-100 px-3 py-1 text-xs font-medium text-green-800">
-                        <CheckCircle size={11} /> Prescribed
-                    </span>
-                )}
-                {planStatus && planStatus !== "draft" && planStatus !== "prescribed" && (
-                    <span className="inline-flex items-center rounded-full border border-gray-300 bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
-                        {planStatus}
-                    </span>
-                )}
             </div>
 
             {practitionerNote && (
                 <div className="flex gap-3 rounded-lg border border-[#f5c89a] bg-[#fdf6ec] p-4 text-[13px] text-gray-600">
                     <Info className="mt-0.5 flex-shrink-0 text-[#c77a2d]" size={16} />
                     <p>{practitionerNote}</p>
-                </div>
-            )}
-
-            {disclaimer && (
-                <div className="flex gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-[13px]">
-                    <AlertTriangle className="mt-0.5 flex-shrink-0 text-amber-600" size={16} />
-                    <div>
-                        <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.07em] text-amber-800">Clinical Disclaimer</p>
-                        <p className="text-amber-900 leading-relaxed">{disclaimer}</p>
-                    </div>
                 </div>
             )}
 
@@ -370,11 +335,6 @@ export function DietChartPage() {
                                 <div className="flex items-center gap-2 border-b border-gray-200 bg-[#f9f9f9] px-4 py-[11px]">
                                     <MealIcon size={17} className="text-green-700" />
                                     <h2 className="text-xs font-medium text-gray-900">{group.label}</h2>
-                                    {planStatus === "draft" && (
-                                        <span className="text-[10px] font-medium text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
-                                            Pending doctor review
-                                        </span>
-                                    )}
                                     {group.time && <span className="ml-auto text-xs text-gray-500">{group.time}</span>}
                                 </div>
                                 <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2 px-4 py-3">
@@ -399,6 +359,12 @@ export function DietChartPage() {
                 </div>
             </div>
 
+            {disclaimer && (
+                <p className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-600">
+                    <strong>Disclaimer:</strong> {disclaimer}
+                </p>
+            )}
+
             {mounted &&
                 createPortal(
                     <PrintLayout
@@ -408,6 +374,7 @@ export function DietChartPage() {
                         prakriti={prakriti}
                         calories={calories}
                         practitionerNote={practitionerNote}
+                        disclaimer={disclaimer}
                     />,
                     document.body
                 )}
@@ -422,6 +389,7 @@ function PrintLayout({
     prakriti,
     calories,
     practitionerNote,
+    disclaimer,
 }: {
     prescription: PatientDietItem;
     profile: PatientSelfProfile | null;
@@ -429,6 +397,7 @@ function PrintLayout({
     prakriti: string;
     calories: number | null;
     practitionerNote: string;
+    disclaimer: string;
 }) {
     const mealPlan = prescription.meal_plan || {};
     const patientName = firstString(mealPlan.patient_name, profile?.name) || "Patient";
@@ -479,7 +448,7 @@ function PrintLayout({
 
                 {mealGroups.map((group) => (
                     <section key={group.key} className="diet-chart-print-meal">
-                        <h2>{group.label.toUpperCase()}{group.time ? ` — ${group.time}` : ""}</h2>
+                        <h2>{group.label.toUpperCase()}{group.time ? ` - ${group.time}` : ""}</h2>
                         <table>
                             <thead>
                                 <tr>
@@ -491,7 +460,7 @@ function PrintLayout({
                                 {group.items.map((item) => (
                                     <tr key={item.name}>
                                         <td>{item.name}</td>
-                                        <td>{item.qualifier || "—"}</td>
+                                        <td>{item.qualifier || "-"}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -499,7 +468,13 @@ function PrintLayout({
                     </section>
                 ))}
 
-                <footer>Generated by RasaCare &middot; rasacare.com &middot; © 2026 RasaCare</footer>
+                {disclaimer && (
+                    <p className="diet-chart-note">
+                        <strong>Disclaimer:</strong> {disclaimer}
+                    </p>
+                )}
+
+                <footer>Generated by RasaCare &middot; rasacare.app &middot; © 2026 RasaCare</footer>
             </div>
         </div>
     );

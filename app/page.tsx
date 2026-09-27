@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Leaf, ShieldCheck, FlaskConical, BookOpenText, Stethoscope, User2, Database, Activity } from "lucide-react";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
+import { PAPER_LABELS, liveCount } from "@/lib/paperFacts";
+import { api } from "@/lib/api";
 
 // ── Triskelion — three dosha arcs ──────────────────────────────────────────
 function Triskelion({ size = 14 }: { size?: number }) {
@@ -226,11 +229,16 @@ const features = [
     },
 ];
 
-const stats = [
-    { val: "87.9%", label: "Prakriti Classification Accuracy" },
-    { val: "285",   label: "Ayurvedic Foods Encoded" },
-    { val: "31",    label: "Clinical Conditions" },
-    { val: "25k+",  label: "Knowledge Graph Triples" },
+// Paper figures come from paperFacts; herb and recipe counts are live from GET /stats/counts.
+type LiveCounts = { herbs: number; recipes: number } | null;
+const buildStats = (live: LiveCounts) => [
+    { val: PAPER_LABELS.dietPlanAccuracy, label: "Diet-plan accuracy (internal 16-profile evaluation)" },
+    { val: PAPER_LABELS.prakritiAccuracy, label: "Prakriti classifier accuracy (holdout)" },
+    { val: liveCount(live?.herbs), label: "Herbs in library" },
+    { val: PAPER_LABELS.kgHerbNodes, label: "Herb nodes in knowledge graph" },
+    { val: PAPER_LABELS.kgRelationships, label: "Knowledge-graph relationships" },
+    { val: liveCount(live?.recipes), label: "Recipes & preparations" },
+    { val: PAPER_LABELS.constraintHandlers, label: "Medical + surgical constraint handlers" },
 ];
 
 const howItWorks = [
@@ -244,7 +252,7 @@ const howItWorks = [
         icon: Database,
         no: "02",
         title: "AI Diet Generation",
-        desc: "285-food Ayurvedic knowledge base with Rasa, Guna, Virya & Vipaka rules generates the personalised plan.",
+        desc: `Foods are screened by Pathya–Apathya rules, checked by dosha, Viruddha and knowledge-graph rule engines, then ranked by a seven-signal score in which the ML model carries ${PAPER_LABELS.mlWeightPct}.`,
     },
     {
         icon: Activity,
@@ -254,10 +262,147 @@ const howItWorks = [
     },
 ];
 
+const clarityQuestions = [
+    {
+        no: "01",
+        question: "Which diet rules match this patient's Prakriti?",
+        title: "Constitution-Aware Reasoning",
+        desc: "Dosha balance, clinical condition, season, and food properties are evaluated together before a prescription is shown.",
+        tag: "Prakriti Context",
+    },
+    {
+        no: "02",
+        question: "What should be recommended first?",
+        title: "Prioritised Diet Guidance",
+        desc: "The engine ranks food choices and preparations by suitability instead of leaving practitioners with a flat ingredient list.",
+        tag: "Ranked Output",
+    },
+    {
+        no: "03",
+        question: "Can the recommendation be reviewed later?",
+        title: "Traceable Clinical History",
+        desc: "Versioned prescriptions, patient logs, and audit-ready records make each diet plan easier to monitor and refine.",
+        tag: "Audit Trail",
+    },
+];
+
+const intelligenceModules = [
+    {
+        no: "01",
+        title: "Patient Intelligence",
+        desc: "Profiles constitution, symptoms, allergies, history, and preferences before diet generation begins.",
+        signal: "Clinical Intake",
+    },
+    {
+        no: "02",
+        title: "Ayurvedic Knowledge Base",
+        desc: "Connects herbs, recipes, Rasa, Guna, Virya, Vipaka, and contraindication rules into one decision layer.",
+        signal: `${PAPER_LABELS.kgHerbNodes} KG herb nodes · ${PAPER_LABELS.kgRelationships} KG relationships`,
+    },
+    {
+        no: "03",
+        title: "Diet Generation Engine",
+        desc: `Produces Pathya–Apathya-aware plans for the selected protocol conditions. ${PAPER_LABELS.dietPlanAccuracyLong}; not a clinical validation.`,
+        signal: `${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal)`,
+    },
+    {
+        no: "04",
+        title: "Care Continuity",
+        desc: "Keeps prescriptions, version history, and patient progress aligned for follow-up consultations.",
+        signal: "v1 Workflow",
+    },
+];
+
+const portalJourneys = [
+    {
+        audience: "Doctor Portal",
+        title: "Manage patients and generate clinically aligned diet charts.",
+        desc: "Doctors link patients by RC code, complete the Prakriti assessment, select Pathya–Apathya protocols, generate diet charts, explore herbs and recipes, manage prescriptions, and review audit logs.",
+        steps: ["Patient linking", "Prakriti assessment", "Medical conditions alignment", "Diet chart generation"],
+    },
+    {
+        audience: "Patient Portal",
+        title: "Give patients access to prescribed diet documents.",
+        desc: "Patients can view the diet chart and prescriptions their doctor has generated, and download PDFs of both for offline reference.",
+        steps: ["Diet Chart", "Prescriptions", "Download Diet Chart PDF", "Download Prescription PDF"],
+    },
+];
+
+const evidencePillars = [
+    {
+        title: "Evidence-first knowledge",
+        desc: "Food, herb, recipe, dosha, condition, and preparation signals are treated as structured clinical knowledge rather than free-form suggestions.",
+        tag: "Provenance",
+    },
+    {
+        title: "Explainable scoring",
+        desc: "Recommendations combine Prakriti, Rasa, Guna, Virya, Vipaka, condition fit, nutrient targets, and incompatibility checks.",
+        tag: "Scoring",
+    },
+    {
+        title: "Clinician-controlled output",
+        desc: "Diet plans are versioned; the doctor can edit items and override warnings with a recorded rationale.",
+        tag: "Review",
+    },
+    {
+        title: "Audit-ready care",
+        desc: "Prescription changes, generated plans, patient history, and clinical actions are designed to remain traceable across follow-up visits.",
+        tag: "Audit",
+    },
+];
+
+const safetySignals = [
+    "HIPAA-aligned: audit logging live",
+    "Minimum necessary access controls",
+    "15-minute inactivity timeout",
+    "Doctor/patient role separation",
+    "Encrypted transit over HTTPS",
+    "Doctor-reviewed prescriptions",
+];
+
+const footerGroups = [
+    {
+        title: "Product",
+        links: [
+            { label: "Clinical Platform", href: "#platform" },
+            { label: "Care Workflow", href: "#workflow" },
+            { label: "Evidence Layer", href: "#evidence" },
+        ],
+    },
+    {
+        title: "Portals",
+        links: [
+            { label: "Doctor Login", href: "/login" },
+            { label: "Patient Access", href: "/login" },
+            { label: "Create Account", href: "/register" },
+        ],
+    },
+    {
+        title: "Trust",
+        links: [
+            { label: `${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal)`, href: "#evidence" },
+            { label: "HIPAA-aligned", href: "#trust" },
+            { label: "Audit Trail", href: "#trust" },
+        ],
+    },
+];
+
 export default function Home() {
+    const [liveCounts, setLiveCounts] = useState<LiveCounts>(null);
+    useEffect(() => {
+        api.getLiveCounts().then(setLiveCounts).catch(() => setLiveCounts(null));
+    }, []);
+    const stats = buildStats(liveCounts);
+    const handleHomeLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+        event.preventDefault();
+        window.history.pushState(null, "", "/#top");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
     return (
         <main
-            className="relative min-h-screen overflow-x-hidden text-white font-sans"
+            id="top"
+            className="relative min-h-screen overflow-x-hidden text-white font-sans scroll-smooth"
             style={{ background: "#1C1A17" }}
         >
             {/* ── Subtle vertical grid texture ─────────────────────────────── */}
@@ -291,9 +436,8 @@ export default function Home() {
 
             {/* ── Navbar ───────────────────────────────────────────────────── */}
             <nav
-                className="relative z-20 flex items-center justify-between px-6 sm:px-10 xl:px-16 py-4"
+                className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 sm:px-10 xl:px-16 py-4"
                 style={{
-                    position: "sticky", top: 0,
                     background: "rgba(28,26,23,.88)",
                     backdropFilter: "blur(16px)",
                     WebkitBackdropFilter: "blur(16px)",
@@ -301,8 +445,19 @@ export default function Home() {
                 }}
             >
                 {/* Logo */}
-                <div className="flex items-center gap-2.5">
+                <Link href="/#top" onClick={handleHomeLogoClick} className="flex items-center gap-2.5" aria-label="RasaCare home">
                     <RasaCareLogo size="md" onDark={true} showTagline={false} />
+                </Link>
+
+                <div className="hidden xl:flex items-center gap-5 2xl:gap-6 text-[11px] font-semibold" style={{ color: "rgba(245,242,236,.48)" }}>
+                    <a href="#signals" className="px-1 hover:text-white/80 transition-colors">Signals</a>
+                    <a href="#platform" className="px-1 hover:text-white/80 transition-colors">Platform</a>
+                    <a href="#stack" className="px-1 hover:text-white/80 transition-colors">Stack</a>
+                    <a href="#capabilities" className="px-1 hover:text-white/80 transition-colors">Capabilities</a>
+                    <a href="#workflow" className="px-1 hover:text-white/80 transition-colors">Process</a>
+                    <a href="#portals" className="px-1 hover:text-white/80 transition-colors">Portals</a>
+                    <a href="#evidence" className="px-1 hover:text-white/80 transition-colors">Evidence</a>
+                    <a href="#trust" className="px-1 hover:text-white/80 transition-colors">Trust</a>
                 </div>
 
                 {/* Nav actions */}
@@ -328,7 +483,7 @@ export default function Home() {
             </nav>
 
             {/* ── Hero ─────────────────────────────────────────────────────── */}
-            <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pt-16 pb-20 flex items-center gap-12 lg:gap-16">
+            <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pt-32 pb-20 flex items-center gap-12 lg:gap-16">
 
                 {/* Left: copy */}
                 <div className="flex-1 min-w-0">
@@ -370,7 +525,7 @@ export default function Home() {
                             animation: "heroFadeUp .55s .14s ease both",
                         }}
                     >
-                        RasaCare fuses classical Ayurvedic wisdom with modern AI — empowering practitioners to deliver precise,{" "}
+                        RasaCare fuses classical Ayurvedic wisdom with modern AI — empowering practitioners with a HIPAA-aligned diet generation engine ({PAPER_LABELS.dietPlanAccuracyLong}) for precise,{" "}
                         <em className="font-serif not-italic" style={{ color: "rgba(198,90,30,.85)", fontStyle: "italic" }}>
                             Prakriti
                         </em>
@@ -419,10 +574,31 @@ export default function Home() {
                             </span>
                         ))}
                         <span
-                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[11px] font-mono"
-                            style={{ color: "rgba(245,242,236,.32)", background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.1)" }}
+                            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[11px] font-bold"
+                            style={{
+                                color: "#FFF7ED",
+                                background: "linear-gradient(135deg, rgba(198,90,30,.92), rgba(45,140,82,.72))",
+                                border: "1px solid rgba(255,230,190,.34)",
+                                boxShadow: "0 8px 24px rgba(198,90,30,.22)",
+                            }}
                         >
-                            87.9% accuracy
+                            {PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal eval)
+                        </span>
+                        <span
+                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[11px] font-mono uppercase"
+                            style={{
+                                color: "#F5E6B3",
+                                background: "linear-gradient(135deg, rgba(245,230,179,.12), rgba(198,90,30,.16))",
+                                border: "1px solid rgba(245,230,179,.24)",
+                                boxShadow: "inset 0 0 18px rgba(245,230,179,.06)",
+                            }}
+                        >
+                            <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ background: "#F5E6B3", boxShadow: "0 0 10px rgba(245,230,179,.85)" }}
+                                aria-hidden="true"
+                            />
+                            v1
                         </span>
                     </div>
                 </div>
@@ -433,10 +609,20 @@ export default function Home() {
 
             {/* ── Stats strip ──────────────────────────────────────────────── */}
             <div
-                className="relative z-10"
+                id="signals"
+                className="relative z-10 scroll-mt-24"
                 style={{ borderTop: "1px solid rgba(255,255,255,.08)", background: "rgba(0,0,0,.22)", backdropFilter: "blur(12px)" }}
             >
-                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 grid grid-cols-2 sm:grid-cols-4">
+                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pt-5 flex justify-center">
+                    <div
+                        className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
+                        style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.22)", color: "#E07B39" }}
+                    >
+                        <Triskelion size={12}/>
+                        Key figures
+                    </div>
+                </div>
+                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7">
                     {stats.map(({ val, label }, i) => (
                         <div
                             key={label}
@@ -453,7 +639,119 @@ export default function Home() {
             </div>
 
             {/* ── Feature cards ─────────────────────────────────────────────── */}
-            <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 py-20">
+            <section id="platform" className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 py-20 scroll-mt-24">
+                <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.25fr] gap-8 lg:gap-12 items-start">
+                    <div>
+                        <div
+                            className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
+                            style={{ background: "rgba(45,140,82,.1)", border: "1px solid rgba(45,140,82,.24)", color: "#8CD6A8" }}
+                        >
+                            <Triskelion size={12}/>
+                            Clinical Clarity
+                        </div>
+                        <h2
+                            className="font-serif font-bold text-[34px] sm:text-[42px] tracking-[-0.02em] leading-tight mb-4"
+                            style={{ color: "#F5F2EC" }}
+                        >
+                            From patient context to diet decisions.
+                        </h2>
+                        <p className="text-[15px] leading-relaxed max-w-lg" style={{ color: "rgba(245,242,236,.44)" }}>
+                            RasaCare turns constitution, symptoms, food properties, and preparation rules into a single clinical view so practitioners can move from assessment to prescription with less guesswork.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3">
+                        {clarityQuestions.map(({ no, question, title, desc, tag }) => (
+                            <div
+                                key={no}
+                                className="group grid grid-cols-[44px_1fr] gap-4 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5"
+                                style={{ background: "rgba(255,255,255,.045)", border: "1px solid rgba(255,255,255,.1)" }}
+                            >
+                                <div
+                                    className="h-11 w-11 rounded-2xl flex items-center justify-center font-mono text-[12px] font-bold"
+                                    style={{ color: "#F5F2EC", background: "rgba(198,90,30,.16)", border: "1px solid rgba(198,90,30,.24)" }}
+                                >
+                                    {no}
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-[12px] font-semibold mb-1" style={{ color: "rgba(245,230,179,.72)" }}>{question}</p>
+                                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                                        <h3 className="font-serif font-bold text-[19px]" style={{ color: "#F5F2EC" }}>{title}</h3>
+                                        <span
+                                            className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]"
+                                            style={{ color: "#8CD6A8", background: "rgba(45,140,82,.12)", border: "1px solid rgba(45,140,82,.2)" }}
+                                        >
+                                            {tag}
+                                        </span>
+                                    </div>
+                                    <p className="text-[13px] leading-relaxed" style={{ color: "rgba(245,242,236,.42)" }}>{desc}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="stack"
+                className="relative z-10 py-20 scroll-mt-24"
+                style={{ borderTop: "1px solid rgba(255,255,255,.07)", borderBottom: "1px solid rgba(255,255,255,.07)", background: "rgba(0,0,0,.13)" }}
+            >
+                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16">
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-12">
+                        <div>
+                            <div
+                                className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
+                                style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
+                            >
+                                <Triskelion size={12}/>
+                                Intelligence Stack
+                            </div>
+                            <h2
+                                className="font-serif font-bold text-[34px] sm:text-[42px] tracking-[-0.02em] leading-tight"
+                                style={{ color: "#F5F2EC" }}
+                            >
+                                Four layers. One clinical diet workflow.
+                            </h2>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            {["HIPAA-aligned", "Audit-ready", "Versioned prescriptions"].map((item) => (
+                                <span
+                                    key={item}
+                                    className="rounded-full px-3 py-1 text-[11px] font-semibold"
+                                    style={{ color: "rgba(245,242,236,.72)", background: "rgba(255,255,255,.055)", border: "1px solid rgba(255,255,255,.1)" }}
+                                >
+                                    {item}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {intelligenceModules.map(({ no, title, desc, signal }) => (
+                            <div
+                                key={no}
+                                className="rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5"
+                                style={{ background: "linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.028))", border: "1px solid rgba(255,255,255,.1)" }}
+                            >
+                                <div className="flex items-center justify-between gap-3 mb-5">
+                                    <span className="font-mono text-[12px] font-bold" style={{ color: "rgba(198,90,30,.72)" }}>{no}</span>
+                                    <span
+                                        className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]"
+                                        style={{ color: "#F5E6B3", background: "rgba(245,230,179,.08)", border: "1px solid rgba(245,230,179,.16)" }}
+                                    >
+                                        {signal}
+                                    </span>
+                                </div>
+                                <h3 className="font-serif font-bold text-[20px] mb-2" style={{ color: "#F5F2EC" }}>{title}</h3>
+                                <p className="text-[13px] leading-relaxed" style={{ color: "rgba(245,242,236,.42)" }}>{desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section id="capabilities" className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 py-20 scroll-mt-24">
                 {/* Section header */}
                 <div className="text-center mb-12">
                     <div
@@ -498,6 +796,7 @@ export default function Home() {
 
             {/* ── How It Works ─────────────────────────────────────────────── */}
             <section
+                id="workflow"
                 className="relative z-10 py-20"
                 style={{ borderTop: "1px solid rgba(255,255,255,.07)", background: "rgba(0,0,0,.15)" }}
             >
@@ -560,12 +859,260 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* ── Footer ───────────────────────────────────────────────────── */}
+            {/* ── Care portals ─────────────────────────────────────────────── */}
+            <section id="portals" className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 py-20 scroll-mt-24">
+                <div className="text-center mb-12">
+                    <div
+                        className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
+                        style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
+                    >
+                        <Triskelion size={12}/>
+                        Care Portals
+                    </div>
+                    <h2
+                        className="font-serif font-bold text-[36px] sm:text-[42px] tracking-[-0.02em] leading-tight"
+                        style={{ color: "#F5F2EC" }}
+                    >
+                        One platform for practitioners and patients.
+                    </h2>
+                    <p className="text-[15px] mt-3 max-w-xl mx-auto leading-relaxed" style={{ color: "rgba(245,242,236,.42)" }}>
+                        Separate workflows keep clinical authorship with doctors while giving patients a clear prescribed plan.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+                    {portalJourneys.map(({ audience, title, desc, steps }) => (
+                        <div
+                            key={audience}
+                            className="min-h-[388px] rounded-2xl p-6 sm:p-7 transition-all duration-200 hover:-translate-y-0.5 flex flex-col"
+                            style={{ background: "rgba(255,255,255,.045)", border: "1px solid rgba(255,255,255,.1)" }}
+                        >
+                            <div className="flex items-center justify-between gap-3 mb-6 min-h-[32px]">
+                                <span
+                                    className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] whitespace-nowrap"
+                                    style={{ color: audience === "Doctor Portal" ? "#E07B39" : "#8CD6A8", background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.1)" }}
+                                >
+                                    {audience === "Doctor Portal" ? <Stethoscope size={12}/> : <User2 size={12}/>}
+                                    {audience}
+                                </span>
+                                <span className="font-mono text-[10px] whitespace-nowrap" style={{ color: "rgba(245,242,236,.34)" }}>RasaCare v1</span>
+                            </div>
+                            <h2 className="font-serif font-bold text-[28px] sm:text-[32px] leading-tight mb-3 min-h-[82px]" style={{ color: "#F5F2EC" }}>
+                                {title}
+                            </h2>
+                            <p className="text-[14px] leading-relaxed mb-7 min-h-[78px]" style={{ color: "rgba(245,242,236,.44)" }}>{desc}</p>
+                            <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                {steps.map((step) => (
+                                    <div
+                                        key={step}
+                                        className="h-[48px] rounded-xl px-3 py-2 text-[12px] font-semibold flex items-center justify-center text-center leading-snug overflow-hidden"
+                                        style={{ color: "rgba(245,242,236,.68)", background: "rgba(0,0,0,.22)", border: "1px solid rgba(255,255,255,.08)" }}
+                                    >
+                                        {step}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section
+                id="evidence"
+                className="relative z-10 py-20 scroll-mt-24"
+                style={{ borderTop: "1px solid rgba(255,255,255,.07)", borderBottom: "1px solid rgba(255,255,255,.07)", background: "linear-gradient(180deg, rgba(34,77,57,.13), rgba(0,0,0,.16))" }}
+            >
+                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16">
+                    <div className="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-10 lg:gap-14 items-start">
+                        <div>
+                            <div
+                                className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
+                                style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
+                            >
+                                <Triskelion size={12}/>
+                                Evidence Layer
+                            </div>
+                            <h2 className="font-serif font-bold text-[34px] sm:text-[42px] tracking-[-0.02em] leading-tight mb-4" style={{ color: "#F5F2EC" }}>
+                                Built around explainable Ayurvedic clinical reasoning.
+                            </h2>
+                            <p className="text-[15px] leading-relaxed mb-6" style={{ color: "rgba(245,242,236,.44)" }}>
+                                The product is structured around diet intelligence for practitioners, grounded in Ayurvedic properties, clinical conditions, prescriptions, and patient follow-up.
+                            </p>
+                            <div className="grid grid-cols-2 gap-3">
+                                {stats.slice(0, 4).map(({ val, label }) => (
+                                    <div
+                                        key={label}
+                                        className="rounded-2xl p-4"
+                                        style={{ background: "rgba(0,0,0,.2)", border: "1px solid rgba(255,255,255,.08)" }}
+                                    >
+                                        <p className="font-serif font-bold text-[25px] leading-none mb-1" style={{ color: "#C65A1E" }}>{val}</p>
+                                        <p className="text-[10.5px] leading-snug" style={{ color: "rgba(245,242,236,.42)" }}>{label}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                            {evidencePillars.map(({ title, desc, tag }) => (
+                                <div
+                                    key={title}
+                                    className="min-h-[232px] rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 flex flex-col"
+                                    style={{ background: "rgba(255,255,255,.045)", border: "1px solid rgba(255,255,255,.1)" }}
+                                >
+                                    <span
+                                        className="inline-flex self-start rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] mb-5 h-[26px] items-center"
+                                        style={{ color: "#8CD6A8", background: "rgba(45,140,82,.12)", border: "1px solid rgba(45,140,82,.2)" }}
+                                    >
+                                        {tag}
+                                    </span>
+                                    <h3 className="font-serif font-bold text-[20px] leading-snug mb-3 min-h-[52px]" style={{ color: "#F5F2EC" }}>{title}</h3>
+                                    <p className="text-[13px] leading-relaxed flex-1" style={{ color: "rgba(245,242,236,.42)" }}>{desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="trust" className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 py-20 scroll-mt-24">
+                <div
+                    className="rounded-3xl p-6 sm:p-8 lg:p-10"
+                    style={{ background: "linear-gradient(135deg, rgba(198,90,30,.12), rgba(45,140,82,.1))", border: "1px solid rgba(255,255,255,.1)" }}
+                >
+                    <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-8 lg:gap-12 items-center">
+                        <div>
+                            <div
+                                className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-5 text-[10px] font-bold uppercase tracking-[0.12em]"
+                                style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)", color: "#F5E6B3" }}
+                            >
+                                <Triskelion size={12}/>
+                                Clinical Trust
+                            </div>
+                            <h2 className="font-serif font-bold text-[34px] sm:text-[44px] leading-tight tracking-[-0.02em] mb-4" style={{ color: "#F5F2EC" }}>
+                                A safer posture for practitioner-led nutrition.
+                            </h2>
+                            <p className="text-[15px] leading-relaxed" style={{ color: "rgba(245,242,236,.46)" }}>
+                                RasaCare is positioned as clinical decision support with HIPAA-aligned controls including live audit logging, role-based doctor/patient access, minimum necessary access, 15-minute inactivity timeout, and encrypted transit.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {safetySignals.map((signal) => (
+                                <div
+                                    key={signal}
+                                    className="flex items-center gap-3 rounded-2xl p-4"
+                                    style={{ background: "rgba(0,0,0,.2)", border: "1px solid rgba(255,255,255,.08)" }}
+                                >
+                                    <span
+                                        className="h-2 w-2 rounded-full flex-shrink-0"
+                                        style={{ background: "#8CD6A8", boxShadow: "0 0 12px rgba(140,214,168,.75)" }}
+                                        aria-hidden="true"
+                                    />
+                                    <span className="text-[13px] font-semibold" style={{ color: "rgba(245,242,236,.7)" }}>{signal}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pb-20">
+                <div
+                    className="rounded-3xl px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+                    style={{ background: "rgba(0,0,0,.24)", border: "1px solid rgba(255,255,255,.09)" }}
+                >
+                    <div>
+                        <div
+                            className="inline-flex items-center gap-2 rounded-full px-4 py-[5px] mb-4 text-[10px] font-bold uppercase tracking-[0.12em]"
+                            style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.25)", color: "#E07B39" }}
+                        >
+                            <Triskelion size={12}/>
+                            Start with the first clinical version
+                        </div>
+                        <h2 className="font-serif font-bold text-[30px] sm:text-[38px] leading-tight" style={{ color: "#F5F2EC" }}>
+                            Generate, review, and prescribe Ayurvedic diet plans with RasaCare.
+                        </h2>
+                    </div>
+                    <div className="flex flex-wrap gap-3 flex-shrink-0">
+                        <Link
+                            href="/register"
+                            className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-[14px] font-bold text-white transition-all hover:-translate-y-px"
+                            style={{ background: "linear-gradient(135deg, #C65A1E, #E07B39)", boxShadow: "0 6px 20px rgba(198,90,30,.35)" }}
+                        >
+                            Create Account <ArrowRight size={15}/>
+                        </Link>
+                        <Link
+                            href="/login"
+                            className="inline-flex items-center gap-2 rounded-full border border-white/18 px-7 py-3 text-[14px] font-semibold transition-all hover:bg-white/8"
+                            style={{ color: "rgba(245,242,236,.82)" }}
+                        >
+                            Sign In
+                        </Link>
+                    </div>
+                </div>
+            </section>
+
             <footer
-                className="relative z-10 py-6"
+                className="relative z-10 py-10"
                 style={{ borderTop: "1px solid rgba(255,255,255,.07)", background: "rgba(0,0,0,.18)" }}
             >
-                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16">
+                    <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr_1fr_1fr] gap-8 pb-8">
+                        <div>
+                            <RasaCareLogo size="sm" onDark={true} showTagline={false} />
+                            <p className="text-[13px] leading-relaxed mt-4 max-w-sm" style={{ color: "rgba(245,242,236,.42)" }}>
+                                Doctor-prescribable Ayurvedic clinical diet intelligence for Prakriti-aware nutrition, condition-sensitive plans, and patient follow-up.
+                            </p>
+                            <div className="flex flex-wrap gap-2 mt-5">
+                                {[`${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal)`, "HIPAA-aligned", "v1"].map((item) => (
+                                    <span
+                                        key={item}
+                                        className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em]"
+                                        style={{ color: "#F5E6B3", background: "rgba(245,230,179,.08)", border: "1px solid rgba(245,230,179,.14)" }}
+                                    >
+                                        {item}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+
+                        {footerGroups.map(({ title, links }) => (
+                            <div key={title}>
+                                <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] mb-4" style={{ color: "rgba(245,242,236,.58)" }}>
+                                    {title}
+                                </h3>
+                                <div className="flex flex-col gap-2.5">
+                                    {links.map(({ label, href }) => (
+                                        <Link
+                                            key={label}
+                                            href={href}
+                                            className="text-[13px] transition-colors hover:text-white/75"
+                                            style={{ color: "rgba(245,242,236,.36)" }}
+                                        >
+                                            {label}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div
+                        className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-6"
+                        style={{ borderTop: "1px solid rgba(255,255,255,.07)" }}
+                    >
+                        <p className="text-[11px] leading-relaxed max-w-3xl" style={{ color: "rgba(245,242,236,.28)" }}>
+                            RasaCare supports clinical decision-making and does not replace practitioner judgment. Diet plans should be reviewed by a qualified Ayurvedic practitioner before use.
+                        </p>
+                        <div className="flex items-center gap-3 flex-shrink-0">
+                            <span className="text-[11px]" style={{ color: "rgba(245,242,236,.3)" }}>© 2025 RasaCare</span>
+                            <span
+                                className="font-mono text-[10px] px-2.5 py-0.5 rounded-full"
+                                style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.08)", color: "rgba(245,242,236,.38)" }}
+                            >v1.0</span>
+                        </div>
+                    </div>
+
+                    <div className="hidden">
                     <div className="flex items-center gap-2.5">
                         <RasaCareLogo size="sm" onDark={true} showTagline={false} />
                         <p className="text-[10px] font-serif italic mt-0.5" style={{ color: "rgba(245,242,236,.28)" }}>
@@ -575,11 +1122,12 @@ export default function Home() {
                     <div className="flex items-center gap-5 text-[12px]" style={{ color: "rgba(245,242,236,.3)" }}>
                         <Link href="/login"    className="hover:text-white/55 transition-colors">Sign In</Link>
                         <Link href="/register" className="hover:text-white/55 transition-colors">Register</Link>
-                        <span>© 2026 RasaCare</span>
+                        <span>© 2025 RasaCare</span>
                         <span
                             className="font-mono text-[10px] px-2.5 py-0.5 rounded-full"
                             style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.08)", color: "rgba(245,242,236,.3)" }}
                         >v1.0</span>
+                    </div>
                     </div>
                 </div>
             </footer>

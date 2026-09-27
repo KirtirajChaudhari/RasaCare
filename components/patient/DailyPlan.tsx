@@ -41,7 +41,7 @@ export function DailyPlan() {
 
     const completedCount = meals.filter(m => m.done).length;
     const progress = meals.length ? Math.round((completedCount / meals.length) * 100) : 0;
-    const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+    const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
     const hasPlan = meals.length > 0;
 
     return (

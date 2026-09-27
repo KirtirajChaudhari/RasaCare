@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, MedicalHistory } from "@/lib/api";
+import { formatDate } from "@/lib/formatDate";
 import { Plus, Pencil, Trash2, ChevronDown, ChevronUp, X, Loader2 } from "lucide-react";
 
 /* ── Lab field display metadata ──────────────────────────────────────── */
@@ -507,7 +508,7 @@ export function MedicalHistoryPanel({ patientId, readonly = false }: {
                         {/* Row 2: diagnosed date */}
                         {h.diagnosed_on && (
                             <div className="text-xs text-gray-500 mt-1">
-                                Diagnosed: {new Date(h.diagnosed_on).toLocaleDateString("en-IN", { year: "numeric", month: "short" })}
+                                Diagnosed: {formatDate(h.diagnosed_on)}
                             </div>
                         )}
 
