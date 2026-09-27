@@ -20,13 +20,15 @@ export default function RootLayout({
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className="bg-gray-50">
+      <body>
         <AuthProvider>
           <ProtectedRoute>
-            <Navigation />
-            <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-              {children}
-            </main>
+            <div className="bg-gray-50 min-h-screen">
+              <Navigation />
+              <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+                {children}
+              </main>
+            </div>
           </ProtectedRoute>
         </AuthProvider>
       </body>
