@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/contexts/admin/AuthContext';
 import Link from 'next/link';
 import {
   Users,
@@ -14,7 +14,7 @@ import {
   TrendingUp,
   Loader,
 } from 'lucide-react';
-import { getLiveStats, checkHealth, getSystemStatus } from '@/lib/api';
+import { getLiveStats, checkHealth, getSystemStatus } from '@/lib/admin/api';
 
 interface Metric {
   label: string;
