@@ -1,6 +1,6 @@
 import { MOCK_PATIENTS, MOCK_DIETS } from "./mockData";
 
-const DEFAULT_API_BASE_URL = "http://localhost:8000/api/v1";
+const DEFAULT_API_BASE_URL = "https://rasacare.onrender.com/api/v1";
 const CONFIGURED_API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/$/, "");
 const API_BEARER_TOKEN = process.env.NEXT_PUBLIC_API_BEARER_TOKEN || null;
 export const hasStaticBackendToken = Boolean(API_BEARER_TOKEN);
