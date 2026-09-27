@@ -161,10 +161,12 @@ class ViruddhaEngine:
         # Virya (potency) conflict
         viryas = [f.virya.lower() for f in foods if f.virya]
         if "hot" in viryas and "cold" in viryas:
+            hot = ", ".join(f.name for f in foods if (f.virya or "").lower() == "hot")
+            cold = ", ".join(f.name for f in foods if (f.virya or "").lower() == "cold")
             warnings.append(Warning(
                 type="virya_conflict",
                 severity="medium",
-                message="Meal contains foods with opposing potency (Hot + Cold virya).",
+                message=f"Opposing potency in one meal: Hot virya ({hot}) with Cold virya ({cold}).",
             ))
         if "honey" in names:
             if "hot" in viryas:
