@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, SurgicalHistory } from "@/lib/api";
+import { formatDate } from "@/lib/formatDate";
 import { Plus, Pencil, Trash2, X, Loader2 } from "lucide-react";
 
 /* ── Surgery codes (static fallback) ─────────────────────────────────── */
@@ -398,7 +399,7 @@ export function SurgicalHistoryPanel({ patientId, readonly = false }: {
                                         {/* Row 2: date + post-op */}
                                         <div className="flex items-center gap-3 mt-1 text-xs text-gray-500">
                                             {h.surgery_date && (
-                                                <span>{new Date(h.surgery_date).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" })}</span>
+                                                <span>{formatDate(h.surgery_date)}</span>
                                             )}
                                             {h.months_post_op != null && (
                                                 <span className="bg-gray-100 rounded-full px-2 py-0.5">{monthsToLabel(h.months_post_op)}</span>
