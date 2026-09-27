@@ -67,6 +67,11 @@ function MacroRing({ label, value, unit, color }: { label: string; value: number
     );
 }
 
+// What /diet/generate actually runs (backend/app/services/diet/generator.py). The 22+6 clinical-constraint
+// engine is not in this path (AUDIT.md E2), so it is not named here.
+export const PIPELINE_DESCRIPTION =
+    "Generated from the stored Prakriti: Pathya–Apathya pre-filter → dosha, Viruddha, Pathya and knowledge-graph rule engines → seven-signal composite score (ML model 48%) → meal assembly.";
+
 // One-line definitions (formulas: backend/app/services/diet/scorer.py, AUDIT.md Issue 3c).
 const DIET_CONFIDENCE_DEF =
     "Plan-level score, 0–100%: 0.35·(composite avg+1)/2 + 0.25·(KG avg+1)/2 + 0.15·viruddha pair safety + 0.15·calorie adequacy + 0.10·meal balance; capped at 49% if the calorie floor is missed, and scaled down when items are removed.";
@@ -566,7 +571,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                         )}
                     </div>
                     <p className="text-sm text-gray-600">
-                        Diet generation is fully based on stored patient prakriti and KG clinical rules.
+                        {PIPELINE_DESCRIPTION}
                     </p>
                     <button
                         onClick={handleGenerate}
