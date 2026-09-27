@@ -10,7 +10,6 @@ import {
   ChevronRight,
   Loader,
   RefreshCw,
-  Tabs,
   AlertCircle,
 } from 'lucide-react';
 
