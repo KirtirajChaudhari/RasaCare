@@ -1,256 +1,353 @@
 "use client";
 
-import { useId } from "react";
+import React, { useId } from "react";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// RasaCareLogo — Padma Trefoil v5
-// Uses React.useId() for SSR-safe gradient IDs (no hydration mismatch).
+// RasaCare Brand Identity System
+// Mark: "Rasa Sutra" — The Continuous Clinical Reasoning Path
+// Palette:
+//   Primary Green:   #123825
+//   Secondary Dark:  #141210
+//   Warm Accent:     #E8703A (Bindu / Reasoning Anchor)
+//   Cream:           #F3F1EA
+//   Kapha / Droplet: #4C8A52
 // ─────────────────────────────────────────────────────────────────────────────
 
-interface MarkConfig {
-  c1t?: string; c1r?: string;
-  c2t?: string; c2r?: string;
-  c3t?: string; c3r?: string;
-  cO?: string;  cOh?: string;
-  gO?: string;  bO?: string;
-  gV?: string;  gP?: string; gK?: string;
-  edgeS?: string;
-  hair?: string;
-}
-
-function buildMark(o: MarkConfig, uid: string): string {
-  const cfg = {
-    c1t: "#62D494", c1r: "#1A5C38",
-    c2t: "#F08850", c2r: "#8C3010",
-    c3t: "#72C8F5", c3r: "#1A5C8A",
-    cO:  "#E07B39", cOh: "#F8A860",
-    gO:  "rgba(224,123,57,0.22)",
-    bO:  "rgba(255,255,255,0.95)",
-    gV: "none", gP: "none", gK: "none",
-    edgeS: "rgba(0,0,0,0.14)",
-    hair:  "rgba(44,42,23,0.15)",
-    ...o,
-  };
-
-  const P  = "M 75 75 C 55 70, 52 46, 75 28 C 98 46, 95 70, 75 75 Z";
-  const HL = "M 75 33 C 66 42, 63 52, 75 62";
-
-  // Sanitise useId output (contains colons in React 18 which are invalid in SVG id)
-  const s = uid.replace(/:/g, "");
-
-  const ID = {
-    lgV:`lgV${s}`, lgP:`lgP${s}`, lgK:`lgK${s}`,
-    slG:`slG${s}`, shG:`shG${s}`, hlG:`hlG${s}`,
-    rgO:`rgO${s}`, fSh:`fSh${s}`, occ:`occ${s}`,
-  };
-
-  const ticks: string[] = [];
-  for (let t = 0; t < 12; t++) {
-    const a = (t * 30 * Math.PI) / 180;
-    const ca = Math.cos(a), sa = Math.sin(a);
-    ticks.push(
-      `<line x1="${(75+51.5*ca).toFixed(2)}" y1="${(75+51.5*sa).toFixed(2)}"` +
-      ` x2="${(75+56*ca).toFixed(2)}" y2="${(75+56*sa).toFixed(2)}"` +
-      ` stroke="${cfg.hair}" stroke-width="0.95" stroke-linecap="square"/>`
-    );
-  }
-
-  const petalGrads = [
-    { id: ID.lgV, t: cfg.c1t, r: cfg.c1r },
-    { id: ID.lgP, t: cfg.c2t, r: cfg.c2r },
-    { id: ID.lgK, t: cfg.c3t, r: cfg.c3r },
-  ].map(g =>
-    `<linearGradient id="${g.id}" x1="75" y1="28" x2="75" y2="75" gradientUnits="userSpaceOnUse">` +
-    `<stop offset="0%" stop-color="${g.t}"/>` +
-    `<stop offset="100%" stop-color="${g.r}"/>` +
-    `</linearGradient>`
-  ).join("");
-
-  const petals = [
-    { rot: "rotate(240,75,75)", gid: ID.lgK },
-    { rot: "rotate(120,75,75)", gid: ID.lgP },
-    { rot: "",                  gid: ID.lgV },
-  ].map(pd => {
-    const gA = pd.rot ? ` transform="${pd.rot}"` : "";
-    return `<g${gA}>` +
-      `<path d="${P}" fill="url(#${pd.gid})" stroke="${cfg.edgeS}" stroke-width="0.8"/>` +
-      `<path d="${P}" fill="url(#${ID.slG})"/>` +
-      `<path d="${P}" fill="url(#${ID.shG})"/>` +
-      `<path d="${HL}" fill="none" stroke="url(#${ID.hlG})" stroke-width="5.5" stroke-linecap="round"/>` +
-      `</g>`;
-  }).join("");
-
-  return `
-<defs>
-  ${petalGrads}
-  <radialGradient id="${ID.slG}" cx="0.22" cy="0.15" r="0.72" gradientUnits="objectBoundingBox">
-    <stop offset="0%"   stop-color="rgba(255,255,255,0.38)"/>
-    <stop offset="55%"  stop-color="rgba(255,255,255,0.08)"/>
-    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-  </radialGradient>
-  <radialGradient id="${ID.shG}" cx="0.82" cy="0.84" r="0.46" gradientUnits="objectBoundingBox">
-    <stop offset="0%"   stop-color="rgba(0,0,0,0.28)"/>
-    <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
-  </radialGradient>
-  <linearGradient id="${ID.hlG}" x1="75" y1="33" x2="75" y2="62" gradientUnits="userSpaceOnUse">
-    <stop offset="0%"   stop-color="rgba(255,255,255,0)"/>
-    <stop offset="28%"  stop-color="rgba(255,255,255,0.92)"/>
-    <stop offset="72%"  stop-color="rgba(255,255,255,0.68)"/>
-    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-  </linearGradient>
-  <radialGradient id="${ID.rgO}" cx="0.32" cy="0.28" r="0.74" gradientUnits="objectBoundingBox">
-    <stop offset="0%"   stop-color="${cfg.cOh}"/>
-    <stop offset="52%"  stop-color="${cfg.cO}"/>
-    <stop offset="100%" stop-color="${cfg.c2r}" stop-opacity="0.92"/>
-  </radialGradient>
-  <filter id="${ID.fSh}" x="-25%" y="-25%" width="150%" height="150%">
-    <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="rgba(0,0,0,0.32)"/>
-  </filter>
-  <filter id="${ID.occ}" x="-100%" y="-100%" width="300%" height="300%">
-    <feGaussianBlur stdDeviation="5.5"/>
-  </filter>
-</defs>
-
-<circle cx="75" cy="75" r="58" fill="none" stroke="${cfg.hair}" stroke-width="0.65"/>
-
-<g>
-  ${ticks.join("")}
-  <animateTransform attributeName="transform" type="rotate"
-    from="0 75 75" to="360 75 75" dur="26s" repeatCount="indefinite"/>
-</g>
-
-<circle cx="75"    cy="28"   r="22" fill="${cfg.gV}"/>
-<circle cx="115.7" cy="98.5" r="22" fill="${cfg.gP}"/>
-<circle cx="34.3"  cy="98.5" r="22" fill="${cfg.gK}"/>
-
-<g filter="url(#${ID.fSh})">
-  ${petals}
-</g>
-
-<circle cx="75" cy="75" r="17" fill="rgba(0,0,0,0.26)" filter="url(#${ID.occ})"/>
-
-<circle cx="75" cy="75" r="15" fill="${cfg.gO}">
-  <animate attributeName="r" values="12;20;12" dur="3.8s" repeatCount="indefinite"
-    calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
-  <animate attributeName="fill-opacity" values="0.55;1;0.55" dur="3.8s" repeatCount="indefinite"
-    calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
-</circle>
-<circle cx="75" cy="75" r="10" fill="url(#${ID.rgO})"/>
-<circle cx="75" cy="75" r="6.5" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="0.75"/>
-<circle cx="71.5" cy="71.5" r="1.2" fill="${cfg.bO}"/>
-`;
-}
-
-// ─── Colour presets ───────────────────────────────────────────────────────────
-
-const DARK_CFG: MarkConfig = {
-  hair:  "rgba(245,238,227,0.11)",
-  gV:    "rgba(45,140,82,0.34)",
-  gP:    "rgba(198,90,30,0.38)",
-  gK:    "rgba(59,155,212,0.28)",
-  gO:    "rgba(224,123,57,0.46)",
-  edgeS: "rgba(255,255,255,0.08)",
-};
-
-const LIGHT_CFG: MarkConfig = {};
-
-// ─── PadmaMark ────────────────────────────────────────────────────────────────
-
-interface PadmaMarkProps {
+export interface RasaSutraMarkProps {
   size?: number;
   onDark?: boolean;
+  monochrome?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export function PadmaMark({ size = 36, onDark = true, className }: PadmaMarkProps) {
-  // useId() produces the same string on server AND client for the same component
-  // instance — zero hydration mismatch.
-  const uid = useId();
-  const cfg = onDark ? DARK_CFG : LIGHT_CFG;
+export function RasaSutraMark({
+  size = 36,
+  onDark = true,
+  monochrome = false,
+  className = "",
+  style = {},
+}: RasaSutraMarkProps) {
+  const uid = useId().replace(/:/g, "");
+  const leafGradId = `rsLeafGrad_${uid}`;
+
+  // Colors based on brand guidelines
+  const primaryGreen = "#123825";
+  const leafGradEnd = "#2D6A4F";
+  const warmAccent = monochrome ? (onDark ? "#FFFFFF" : "#141210") : "#E8703A";
+  const softGreen = monochrome
+    ? (onDark ? "#FFFFFF" : "#141210")
+    : onDark
+    ? "#85C292"
+    : "#4C8A52";
+
+  const mainFill = onDark ? "#FFFFFF" : primaryGreen;
+  const leafFill = onDark
+    ? "#FFFFFF"
+    : monochrome
+    ? primaryGreen
+    : `url(#${leafGradId})`;
+  const flangeFill = onDark
+    ? "rgba(255, 255, 255, 0.95)"
+    : monochrome
+    ? primaryGreen
+    : primaryGreen;
+
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 150 150"
-      overflow="visible"
-      aria-hidden="true"
+      viewBox="0 0 100 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
       className={className}
-      style={{ flexShrink: 0 }}
-      dangerouslySetInnerHTML={{ __html: buildMark(cfg, uid) }}
-    />
+      style={{ flexShrink: 0, display: "inline-block", ...style }}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id={leafGradId}
+          x1="20%"
+          y1="100%"
+          x2="80%"
+          y2="0%"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor={primaryGreen} />
+          <stop offset="100%" stopColor={leafGradEnd} />
+        </linearGradient>
+      </defs>
+
+      <g>
+        {/* 1. Rising Botanical Leaf (Top-Right) */}
+        <path
+          d="M 50 40 C 53 27, 62 16, 76 9 C 73 21, 74 32, 62 43 C 56 41, 52 40, 50 40 Z"
+          fill={leafFill}
+        />
+
+        {/* 2. Middle-Right Botanical Flange / Outer Leaf */}
+        <path
+          d="M 64 42 C 73 48, 80 59, 76 72 C 73 65, 71 56, 62 51 Z"
+          fill={flangeFill}
+        />
+
+        {/* 3. Main 'र' Body — Shirorekha & Upper Loop */}
+        <path
+          d="M 18 34 L 50 34 C 60 34, 67 40, 67 49 C 67 57, 59 62, 50 62 C 42 62, 38 56, 42 49 C 45 44, 53 44, 55 48 C 56 51, 54 54, 51 54 C 49 54, 48 52, 49 50 C 50 48, 52 48, 52 49 C 52 50, 51 51, 50 51 C 47 51, 46 47, 49 44 C 53 41, 59 42, 59 47 C 59 53, 53 56, 47 56 C 39 56, 35 49, 40 41 C 44 37, 50 37, 50 37 L 22 37 L 18 34 Z"
+          fill={mainFill}
+        />
+
+        {/* 3b. Main 'र' Body — Lower Leg & Sweeping Tail Flourish */}
+        <path
+          d="M 44 59 C 37 65, 30 72, 31 79 C 32 86, 42 91, 55 90 C 68 89, 78 81, 85 72 C 82 76, 73 83, 60 84 C 48 85, 39 81, 38 75 C 37 70, 42 65, 48 59 Z"
+          fill={mainFill}
+        />
+
+        {/* 4. Central Warm Accent Dot (Bindu) */}
+        <circle cx="51" cy="45" r="4.6" fill={warmAccent} />
+
+        {/* 5. Lower Leaf Droplet (Soft Green Accent inside bottom cradle) */}
+        <path
+          d="M 47 73 C 52 69, 58 71, 58 76 C 57 81, 50 82, 47 73 Z"
+          fill={softGreen}
+        />
+      </g>
+    </svg>
   );
 }
 
-// ─── RasaCareLogo ─────────────────────────────────────────────────────────────
+// Backwards compatibility alias for components that used PadmaMark
+export const PadmaMark = RasaSutraMark;
 
-export type LogoSize = "sm" | "md" | "lg";
+// ─────────────────────────────────────────────────────────────────────────────
+// App Icon / Squircle Icon variant
+// ─────────────────────────────────────────────────────────────────────────────
 
-interface RasaCareLogoProps {
+export interface RasaCareAppIconProps {
+  size?: number;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export function RasaCareAppIcon({
+  size = 48,
+  className = "",
+  style = {},
+}: RasaCareAppIconProps) {
+  return (
+    <div
+      className={className}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: `${Math.round(size * 0.22)}px`,
+        backgroundColor: "#123825",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        boxShadow: "0 2px 8px rgba(18, 56, 37, 0.24)",
+        overflow: "hidden",
+        flexShrink: 0,
+        ...style,
+      }}
+    >
+      <RasaSutraMark size={Math.round(size * 0.85)} onDark={true} />
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Main RasaCare Logo Lockup
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type LogoSize = "sm" | "md" | "lg" | "xl";
+
+export interface RasaCareLogoProps {
   size?: LogoSize;
   onDark?: boolean;
   showTagline?: boolean;
+  taglineText?: string;
+  variant?: "horizontal" | "stacked" | "symbol";
   className?: string;
 }
 
-const sizeMap = {
-  lg: { icon: 48, sepH: 42, sepMx: "18px", rasaFs: "28px", careFs: "30px", tagFs: "7px"   },
-  md: { icon: 36, sepH: 32, sepMx: "14px", rasaFs: "22px", careFs: "24px", tagFs: "6.5px" },
-  sm: { icon: 26, sepH: 22, sepMx: "10px", rasaFs: "16px", careFs: "17px", tagFs: "6px"   },
+const sizeConfig = {
+  sm: {
+    icon: 26,
+    rasaFs: 16,
+    careFs: 17,
+    gap: 8,
+    tagFs: 6.5,
+    tagTracking: "0.22em",
+  },
+  md: {
+    icon: 34,
+    rasaFs: 21,
+    careFs: 22,
+    gap: 10,
+    tagFs: 7.5,
+    tagTracking: "0.24em",
+  },
+  lg: {
+    icon: 44,
+    rasaFs: 28,
+    careFs: 29,
+    gap: 12,
+    tagFs: 8.5,
+    tagTracking: "0.25em",
+  },
+  xl: {
+    icon: 56,
+    rasaFs: 36,
+    careFs: 38,
+    gap: 15,
+    tagFs: 10,
+    tagTracking: "0.26em",
+  },
 };
 
 export function RasaCareLogo({
   size = "md",
   onDark = true,
-  showTagline = true,
+  showTagline = false,
+  taglineText = "CLINICAL AYURVEDIC INTELLIGENCE",
+  variant = "horizontal",
   className = "",
 }: RasaCareLogoProps) {
-  const s = sizeMap[size];
-  const rasaColor = onDark ? "#EDE5D8" : "#1C1A17";
-  const careColor = onDark ? "#E07B39" : "#C65A1E";
-  const tagColor  = onDark ? "rgba(224,123,57,0.85)" : "#C65A1E";
+  const cfg = sizeConfig[size] || sizeConfig.md;
 
+  const textColor = onDark ? "#FFFFFF" : "#141210";
+  const tagColor = onDark ? "rgba(255, 255, 255, 0.65)" : "#526B5C";
+
+  if (variant === "symbol") {
+    return <RasaSutraMark size={cfg.icon} onDark={onDark} className={className} />;
+  }
+
+  if (variant === "stacked") {
+    return (
+      <div
+        className={className}
+        style={{
+          display: "inline-flex",
+          flexDirection: "column",
+          alignItems: "center",
+          userSelect: "none",
+          gap: `${cfg.gap * 0.6}px`,
+        }}
+      >
+        <RasaSutraMark size={cfg.icon * 1.3} onDark={onDark} />
+        <div style={{ display: "flex", alignItems: "baseline", lineHeight: 1 }}>
+          <span
+            style={{
+              fontFamily: "'Noto Sans Devanagari', 'Mukta', sans-serif",
+              fontWeight: 700,
+              fontSize: `${cfg.rasaFs}px`,
+              color: textColor,
+              letterSpacing: "-0.01em",
+            }}
+          >
+            रस
+          </span>
+          <span
+            style={{
+              fontFamily: "'Inter', 'Suisse Int\\'l', system-ui, sans-serif",
+              fontWeight: 600,
+              fontSize: `${cfg.careFs}px`,
+              color: textColor,
+              letterSpacing: "-0.02em",
+              marginLeft: "-0.5px",
+            }}
+          >
+            Care
+          </span>
+        </div>
+        {showTagline && (
+          <span
+            style={{
+              fontFamily: "'Inter', 'DM Sans', sans-serif",
+              fontWeight: 600,
+              fontSize: `${cfg.tagFs}px`,
+              letterSpacing: cfg.tagTracking,
+              color: tagColor,
+              textTransform: "uppercase",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {taglineText}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  // Primary Horizontal Lockup
   return (
     <div
       className={className}
-      style={{ display: "inline-flex", alignItems: "center", userSelect: "none" }}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        userSelect: "none",
+        gap: `${cfg.gap}px`,
+      }}
     >
-      <PadmaMark size={s.icon} onDark={onDark} />
+      <RasaSutraMark size={cfg.icon} onDark={onDark} />
 
-      <div style={{
-        width: "1.5px", height: s.sepH,
-        background: "#C65A1E", opacity: 0.5,
-        flexShrink: 0, borderRadius: "1px",
-        margin: `0 ${s.sepMx}`,
-      }} />
-
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", alignItems: "flex-end", whiteSpace: "nowrap", lineHeight: 1 }}>
-          <span style={{
-            fontFamily: "'Noto Serif Devanagari','Noto Serif','Mangal',serif",
-            fontWeight: 500, fontSize: s.rasaFs, color: rasaColor,
-            letterSpacing: "0.01em", position: "relative", top: "-2px",
-          }}>रस</span>
-          <span style={{
-            fontFamily: "'Cormorant Garamond','Georgia',serif",
-            fontWeight: 700, fontStyle: "italic",
-            fontSize: s.careFs, color: careColor, letterSpacing: "-0.015em",
-          }}>Care</span>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            lineHeight: 1,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {/* Noto Sans Devanagari SemiBold for 'रस' */}
+          <span
+            style={{
+              fontFamily: "'Noto Sans Devanagari', 'Mukta', sans-serif",
+              fontWeight: 700,
+              fontSize: `${cfg.rasaFs}px`,
+              color: textColor,
+              letterSpacing: "-0.01em",
+            }}
+          >
+            रस
+          </span>
+          {/* Suisse Int'l / Modern sans-serif SemiBold for 'Care' */}
+          <span
+            style={{
+              fontFamily: "'Inter', 'Suisse Int\\'l', system-ui, sans-serif",
+              fontWeight: 600,
+              fontSize: `${cfg.careFs}px`,
+              color: textColor,
+              letterSpacing: "-0.02em",
+              marginLeft: "-0.5px",
+            }}
+          >
+            Care
+          </span>
         </div>
 
-        <div style={{
-          height: "1.5px", background: careColor,
-          borderRadius: "1px", margin: "5px 0",
-        }} />
-
-        {showTagline && size !== "sm" && (
-          <span style={{
-            fontFamily: "'DM Sans',sans-serif",
-            fontWeight: 500, fontSize: s.tagFs,
-            letterSpacing: "0.33em", textTransform: "uppercase",
-            whiteSpace: "nowrap", color: tagColor,
-          }}>Ayurvedic Diet Intelligence</span>
+        {showTagline && (
+          <span
+            style={{
+              fontFamily: "'Inter', 'DM Sans', sans-serif",
+              fontWeight: 600,
+              fontSize: `${cfg.tagFs}px`,
+              letterSpacing: cfg.tagTracking,
+              color: tagColor,
+              textTransform: "uppercase",
+              whiteSpace: "nowrap",
+              marginTop: "4px",
+            }}
+          >
+            {taglineText}
+          </span>
         )}
       </div>
     </div>
   );
 }
+
+export default RasaCareLogo;
