@@ -25,7 +25,14 @@ async function apiFetch(endpoint: string, options: FetchOptions = {}) {
 
   if (authToken) {
     headers['Authorization'] = `Bearer ${authToken}`;
+  } else {
+    console.warn(`[API] No auth token for ${endpoint}`);
   }
+
+  console.log(`[API] ${options.method || 'GET'} ${endpoint}`, {
+    hasToken: !!authToken,
+    tokenPreview: authToken ? `${authToken.substring(0, 20)}...` : 'none',
+  });
 
   const response = await fetch(url, {
     ...options,
@@ -34,6 +41,7 @@ async function apiFetch(endpoint: string, options: FetchOptions = {}) {
 
   if (!response.ok) {
     const error = await response.text();
+    console.error(`[API] ${response.status} - ${endpoint}`, error);
     throw new Error(`API error: ${response.status} - ${error}`);
   }
 
