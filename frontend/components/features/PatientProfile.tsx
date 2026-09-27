@@ -26,7 +26,7 @@ const VIKRITI_OPTIONS = [
 const WIZARD_STEPS: { id: WizardStep; label: string }[] = [
     { id: 1, label: "Assessment" },
     { id: 2, label: "Results" },
-    { id: 3, label: "Conditions" },
+    { id: 3, label: "Protocols" },
     { id: 4, label: "Ready" },
 ];
 
@@ -325,7 +325,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
             case 3:
                 return (
                     <div>
-                        <h2 className="text-lg font-semibold text-gray-900 mb-4">Medical Conditions</h2>
+                        <h2 className="text-lg font-semibold text-gray-900 mb-4">Pathya–Apathya protocols</h2>
                         <MedicalConditionsStep
                             patientId={patient.id}
                             currentConditions={patient.medical_conditions ?? []}
@@ -357,7 +357,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                                 </div>
                             )}
                             <div>
-                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">Active Conditions</p>
+                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">Pathya–Apathya protocols</p>
                                 {activeConditions.length > 0 ? (
                                     <div className="flex flex-wrap gap-2">
                                         {activeConditions.map((code) => (
@@ -543,7 +543,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                 )}
             </div>
 
-            {/* Medical Conditions — shown on profile view only */}
+            {/* Pathya–Apathya protocols — shown on profile view only */}
             {view === "profile" && (
                 <>
                     <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -558,7 +558,7 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                     {activeConditions.length > 0 && (
                         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
                             <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">
-                                Active Clinical Rules
+                                Active Pathya–Apathya protocols
                             </p>
                             <div className="flex flex-wrap gap-2">
                                 {activeConditions.map((code) => (
