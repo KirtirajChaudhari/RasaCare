@@ -1,6 +1,6 @@
 import { MOCK_PATIENTS, MOCK_DIETS } from "./mockData";
 
-const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "") + "/api/v1";
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://rasacare.onrender.com").replace(/\/$/, "") + (process.env.NEXT_PUBLIC_API_BASE_URL ? "" : "/api/v1");
 const API_BEARER_TOKEN = process.env.NEXT_PUBLIC_API_BEARER_TOKEN || null;
 export const hasStaticBackendToken = Boolean(API_BEARER_TOKEN);
 let runtimeBearerToken: string | null = null;
