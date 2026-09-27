@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { formatDate, formatDateTime } from "@/lib/formatDate";
 import Link from "next/link";
-import { Search, Plus, UserRound, ClipboardList, Info } from "lucide-react";
+import { Search, Plus, UserRound, ClipboardList, Info, AlertTriangle } from "lucide-react";
 import { CreatePatientModal } from "@/components/features/CreatePatientModal";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 import { useAuth } from "@/contexts/AuthContext";
@@ -12,13 +13,31 @@ interface PatientListProps {
     mode?: "default" | "select-diet";
 }
 
+function calculateAge(dob: string | null | undefined): string {
+    if (!dob) return "—";
+    const birth = new Date(dob);
+    if (isNaN(birth.getTime())) return "—";
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const m = today.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+    return age > 0 ? String(age) : "—";
+}
+
 export function PatientList({ mode = "default" }: PatientListProps) {
     const [patients, setPatients] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+    const [profileIncomplete, setProfileIncomplete] = useState(false);
     const { role, loading: authLoading, hasBackendToken } = useAuth();
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            setProfileIncomplete(!!window.localStorage.getItem("rcDoctorProfileIncomplete"));
+        }
+    }, []);
 
     useEffect(() => {
         if (authLoading || !hasBackendToken) return;
@@ -89,6 +108,20 @@ export function PatientList({ mode = "default" }: PatientListProps) {
 
     return (
         <div className="space-y-6">
+            {profileIncomplete && mode === "default" && (
+                <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                    <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-600" />
+                    <span className="flex-1">
+                        <strong>Your profile is incomplete.</strong> Add your medical qualifications to enable complete clinical PDF generation.
+                    </span>
+                    <Link
+                        href="/doctor/profile"
+                        className="shrink-0 rounded-lg bg-amber-600 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700"
+                    >
+                        Complete Profile →
+                    </Link>
+                </div>
+            )}
             <div className="flex justify-between items-center">
                 <h1 className="text-2xl font-bold text-gray-900">
                     {mode === "select-diet" ? "Select Patient for Diet" : "Patients"}
@@ -149,7 +182,7 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                                     <th className="px-6 py-3">Name</th>
                                     <th className="px-6 py-3">Age/Gender</th>
                                     <th className="px-6 py-3">Prakriti</th>
-                                    <th className="px-6 py-3">Last Visit</th>
+                                    <th className="px-6 py-3" title="Last profile edit or plan generation">Last updated</th>
                                     <th className="px-6 py-3 text-right">Actions</th>
                                 </tr>
                             </thead>
@@ -164,7 +197,7 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                                             <div className="text-xs text-gray-500">{patient.phone}</div>
                                         </td>
                                         <td className="px-6 py-4 text-sm text-gray-600">
-                                            {patient.age} / {patient.gender}
+                                            {patient.age != null ? patient.age : calculateAge(patient.dob)} / {patient.gender}
                                         </td>
                                         <td className="px-6 py-4 text-sm">
                                             <span className="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
@@ -172,7 +205,7 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                                             </span>
                                         </td>
                                         <td className="px-6 py-4 text-sm text-gray-500">
-                                            {patient.last_visit || "Never"}
+                                            {formatDateTime(patient.last_visit, "Never")}
                                         </td>
                                         <td className="px-6 py-4 text-right">
                                             <div className="flex justify-end gap-2">

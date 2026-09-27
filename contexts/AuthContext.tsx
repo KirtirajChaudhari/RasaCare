@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { User, Session, AuthChangeEvent } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
@@ -25,6 +25,7 @@ interface AuthContextType {
     ) => Promise<{ error: any; data: any }>;
     updateProfile: (data: { displayName?: string; email?: string }) => Promise<{ user: User | null; error: any }>;
     reauthenticateBackend: (password: string) => Promise<{ error: any }>;
+    reauthenticateWithSupabase: () => Promise<{ error: any }>;
     role: AuthRole | null;
     patientCode: string | null;
 }
@@ -40,6 +41,7 @@ const AuthContext = createContext<AuthContextType>({
     register: async () => ({ error: null, data: null }),
     updateProfile: async () => ({ user: null, error: null }),
     reauthenticateBackend: async () => ({ error: null }),
+    reauthenticateWithSupabase: async () => ({ error: null }),
     role: null,
     patientCode: null,
 });
@@ -72,7 +74,41 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [patientCode, setPatientCode] = useState<string | null>(null);
     const [hasBackendToken, setHasBackendToken] = useState(hasStaticBackendToken);
     const [patientSyncSignature, setPatientSyncSignature] = useState<string | null>(null);
+    const [showTimeoutWarning, setShowTimeoutWarning] = useState(false);
+    const inactivityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const warningTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const router = useRouter();
+
+    const INACTIVITY_MS = 14 * 60 * 1000; // 14 min → show warning
+    const WARNING_MS    =      60 * 1000; //  1 min → sign out
+
+    const clearTimers = () => {
+        if (inactivityTimerRef.current) clearTimeout(inactivityTimerRef.current);
+        if (warningTimerRef.current)    clearTimeout(warningTimerRef.current);
+    };
+
+    const scheduleInactivity = () => {
+        clearTimers();
+        setShowTimeoutWarning(false);
+        inactivityTimerRef.current = setTimeout(() => {
+            setShowTimeoutWarning(true);
+            warningTimerRef.current = setTimeout(async () => {
+                setShowTimeoutWarning(false);
+                await supabase.auth.signOut();
+                setUser(null);
+                setSession(null);
+                setRole(null);
+                setPatientCode(null);
+                persistBackendToken(null);
+                router.push("/login");
+            }, WARNING_MS);
+        }, INACTIVITY_MS);
+    };
+
+    const resetInactivityTimer = () => {
+        if (showTimeoutWarning) setShowTimeoutWarning(false);
+        scheduleInactivity();
+    };
 
     const updateBackendTokenState = (tokenPresent: boolean) => {
         setHasBackendToken(hasStaticBackendToken || tokenPresent);
@@ -211,7 +247,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }, []);
 
     const login = async (email: string, password: string, expectedRole?: AuthRole) => {
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data: signInData, error } = await supabase.auth.signInWithPassword({
             email,
             password,
         });
@@ -228,10 +264,20 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             }
         }
 
-        if (!error) {
+        if (!error && signInData.session?.access_token) {
             try {
-                const tokenResponse = await backendAuth.login(email, password, expectedRole);
+                const tokenResponse = await backendAuth.loginWithSupabase(
+                    signInData.session.access_token,
+                    expectedRole,
+                );
                 persistBackendToken(tokenResponse.access_token);
+                if (typeof window !== "undefined") {
+                    if (tokenResponse.profile_needs_update) {
+                        window.localStorage.setItem("rcDoctorProfileIncomplete", "1");
+                    } else {
+                        window.localStorage.removeItem("rcDoctorProfileIncomplete");
+                    }
+                }
                 if (isAuthRole(tokenResponse.role)) {
                     setRole(tokenResponse.role);
                     setPatientCode(tokenResponse.patient_code ?? null);
@@ -274,7 +320,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         metadata?: Record<string, any>,
         captchaToken?: string
     ) => {
-        console.log("DEBUG: register() called with captchaToken:", captchaToken ? `${captchaToken.substring(0, 20)}...` : "missing");
         const { data, error } = await supabase.auth.signUp({
             email,
             password,
@@ -287,18 +332,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 },
             },
         });
-        console.log("DEBUG: Supabase signUp response:", { hasError: !!error, errorMessage: error?.message });
 
-        if (!error) {
+        // Only attempt backend sync if Supabase returned a session (i.e. email confirmation is disabled).
+        // If email confirmation is required, data.session is null — user gets a backend token on first login.
+        if (!error && data.session?.access_token) {
             try {
                 const targetRole = (metadata?.role ?? "patient") as AuthRole | "admin";
-                await backendAuth.ensureUser({
-                    email,
-                    password,
-                    role: targetRole,
-                });
 
-                const backendToken = await backendAuth.login(email, password, targetRole);
+                // Exchange Supabase token for a backend JWT.
+                // /login/supabase upserts the user row, so this is safe even if the webhook hasn't fired yet.
+                const backendToken = await backendAuth.loginWithSupabase(data.session.access_token, targetRole);
                 persistBackendToken(backendToken.access_token);
 
                 const phoneMeta = metadata?.phone;
@@ -343,6 +386,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setRole(null);
         setPatientCode(null);
         persistBackendToken(null);
+        if (typeof window !== "undefined") {
+            window.localStorage.removeItem("rcDoctorProfileIncomplete");
+        }
         router.push("/");
     };
 
@@ -359,6 +405,41 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             return { error: backendError };
         }
     };
+
+    const reauthenticateWithSupabase = async () => {
+        try {
+            const { data } = await supabase.auth.getSession();
+            const accessToken = data.session?.access_token;
+            if (!accessToken) {
+                return { error: new Error("No active Supabase session. Please sign in again.") };
+            }
+            const tokenResponse = await backendAuth.loginWithSupabase(accessToken, role ?? undefined);
+            persistBackendToken(tokenResponse.access_token);
+            return { error: null };
+        } catch (backendError: any) {
+            return { error: backendError };
+        }
+    };
+
+    // ── Session inactivity timeout ────────────────────────────────────────────
+    useEffect(() => {
+        if (!user) {
+            clearTimers();
+            setShowTimeoutWarning(false);
+            return;
+        }
+
+        const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keypress", "touchstart", "scroll"] as const;
+        const handleActivity = () => resetInactivityTimer();
+
+        scheduleInactivity();
+        ACTIVITY_EVENTS.forEach((e) => window.addEventListener(e, handleActivity, { passive: true }));
+
+        return () => {
+            clearTimers();
+            ACTIVITY_EVENTS.forEach((e) => window.removeEventListener(e, handleActivity));
+        };
+    }, [user]);
 
     useEffect(() => {
         if (!user || role !== "patient" || !hasBackendToken) {
@@ -409,11 +490,50 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 register,
                 updateProfile,
                 reauthenticateBackend,
+                reauthenticateWithSupabase,
                 role,
                 patientCode,
             }}
         >
             {children}
+            {showTimeoutWarning && (
+                <div
+                    style={{
+                        position: "fixed",
+                        bottom: "1.5rem",
+                        left: "50%",
+                        transform: "translateX(-50%)",
+                        zIndex: 9999,
+                        background: "#1e293b",
+                        color: "#f8fafc",
+                        borderRadius: "0.75rem",
+                        padding: "1rem 1.5rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "1rem",
+                        boxShadow: "0 4px 24px rgba(0,0,0,0.4)",
+                        fontSize: "0.9rem",
+                        maxWidth: "90vw",
+                    }}
+                >
+                    <span>You&apos;ll be signed out in 60 seconds due to inactivity.</span>
+                    <button
+                        onClick={resetInactivityTimer}
+                        style={{
+                            background: "#3b82f6",
+                            color: "#fff",
+                            border: "none",
+                            borderRadius: "0.5rem",
+                            padding: "0.4rem 1rem",
+                            cursor: "pointer",
+                            fontWeight: 600,
+                            whiteSpace: "nowrap",
+                        }}
+                    >
+                        Stay signed in
+                    </button>
+                </div>
+            )}
         </AuthContext.Provider>
     );
 };

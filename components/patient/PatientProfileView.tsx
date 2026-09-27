@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
+import { formatDate } from "@/lib/formatDate";
 import { Mail, Phone, Calendar, Hash, Save, Pencil, X } from "lucide-react";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
@@ -12,7 +13,6 @@ interface PatientProfileState {
     patient_code: string;
     dob: string;
     gender: string;
-    age: string;
 }
 
 const emptyProfile: PatientProfileState = {
@@ -21,7 +21,6 @@ const emptyProfile: PatientProfileState = {
     patient_code: "",
     dob: "",
     gender: "",
-    age: "",
 };
 
 const calculateAge = (dob?: string) => {
@@ -71,7 +70,6 @@ export function PatientProfileView() {
                 patient_code: data.patient_code || patientCode || user?.user_metadata?.patient_code || "",
                 dob,
                 gender: data.gender || "",
-                age: data.age ? String(data.age) : "",
             };
             setProfile(mapped);
             setForm(mapped);
@@ -96,7 +94,6 @@ export function PatientProfileView() {
                 patient_code: form.patient_code.trim().toUpperCase(),
                 dob: form.dob || undefined,
                 gender: form.gender || undefined,
-                age: form.age ? Number(form.age) : undefined,
             });
             await loadProfile();
             setMessage({ type: "success", text: "Profile saved successfully." });
@@ -205,7 +202,7 @@ export function PatientProfileView() {
                             </div>
                             <div>
                                 <p className="text-xs uppercase tracking-[0.3em] text-gray-400">Date of Birth</p>
-                                <p className="mt-2 text-base font-semibold text-gray-900">{profile.dob ? new Date(profile.dob).toLocaleDateString() : "Add date"}</p>
+                                <p className="mt-2 text-base font-semibold text-gray-900">{formatDate(profile.dob, "Add date")}</p>
                             </div>
                         </div>
                     </div>
@@ -247,16 +244,6 @@ export function PatientProfileView() {
                                     <option value="Female">Female</option>
                                     <option value="Other">Other</option>
                                 </select>
-                            </div>
-                            <div>
-                                <label className="text-sm font-medium text-gray-700">Age</label>
-                                <input
-                                    type="number"
-                                    min={0}
-                                    className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100"
-                                    value={form.age}
-                                    onChange={(e) => setForm({ ...form, age: e.target.value })}
-                                />
                             </div>
                             <div>
                                 <label className="text-sm font-medium text-gray-700">Date of Birth</label>

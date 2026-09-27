@@ -1,7 +1,6 @@
 import { MOCK_PATIENTS, MOCK_DIETS } from "./mockData";
 
-const DEFAULT_API_BASE_URL = "https://rasacare.onrender.com/api/v1";
-const CONFIGURED_API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/$/, "");
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://rasacare.onrender.com").replace(/\/$/, "") + (process.env.NEXT_PUBLIC_API_BASE_URL ? "" : "/api/v1");
 const API_BEARER_TOKEN = process.env.NEXT_PUBLIC_API_BEARER_TOKEN || null;
 export const hasStaticBackendToken = Boolean(API_BEARER_TOKEN);
 let runtimeBearerToken: string | null = null;
@@ -10,31 +9,13 @@ const BACKEND_TOKEN_KEY = "rcBackendToken";
 
 const getIsDemo = () => {
     if (typeof window !== "undefined") {
-        // Check localStorage first, then env var
         const local = localStorage.getItem("isDemo");
         if (local !== null) return local === "true";
     }
     return process.env.NEXT_PUBLIC_IS_DEMO === "true";
 };
 
-const getApiBaseUrl = () => {
-    let base = CONFIGURED_API_BASE_URL;
-
-    if (typeof window !== "undefined") {
-        const hostname = window.location.hostname;
-        const isBrowserLocalhost = hostname === "localhost" || hostname === "127.0.0.1";
-        const configuredIsLoopback = /https?:\/\/(localhost|127\.0\.0\.1)/.test(CONFIGURED_API_BASE_URL);
-
-        if ((!CONFIGURED_API_BASE_URL || configuredIsLoopback) && !isBrowserLocalhost) {
-            const protocol = window.location.protocol;
-            const apiPort = process.env.NEXT_PUBLIC_API_PORT || "8000";
-            const apiPath = (process.env.NEXT_PUBLIC_API_PATH || "/api/v1").replace(/\/$/, "");
-            base = `${protocol}//${hostname}:${apiPort}${apiPath}`;
-        }
-    }
-
-    return base;
-};
+const getApiBaseUrl = () => API_BASE_URL;
 
 const buildUrl = (path: string) => {
     const base = getApiBaseUrl();
@@ -88,11 +69,66 @@ export interface PatientSelfProfile {
     last_visit?: string;
 }
 
+export interface Condition {
+    code: string;
+    name_en: string;
+    name_mr: string;
+    ayurvedic_name: string;
+    category: string;
+    requires_lab: string | null;
+    display_order: number;
+}
+
+export interface MedicalHistory {
+    id: string;
+    patient_id: string;
+    condition_code: string;
+    condition_name: string;
+    severity: string | null;
+    hba1c: number | null;
+    egfr: number | null;
+    bmi: number | null;
+    bp_systolic: number | null;
+    bp_diastolic: number | null;
+    cholesterol_total: number | null;
+    cholesterol_ldl: number | null;
+    cholesterol_hdl: number | null;
+    triglycerides: number | null;
+    uric_acid: number | null;
+    creatinine: number | null;
+    tsh: number | null;
+    lab_values?: Record<string, any> | null;
+    diagnosed_on: string | null;
+    is_active: boolean;
+    notes: string | null;
+    created_at?: string | null;
+    updated_at?: string | null;
+    current_medications?: string[];
+}
+
+export interface SurgicalHistory {
+    id: string;
+    patient_id: string;
+    surgery_code: string;
+    surgery_name: string;
+    surgery_type: string | null;
+    surgery_date: string | null;
+    months_post_op: number | null;
+    complications: any[] | null;
+    current_status: string | null;
+    is_active: boolean;
+    notes: string | null;
+    created_at?: string | null;
+    updated_at?: string | null;
+}
+
 export interface PatientDietItem {
     diet_plan_id: string;
     created_at: string;
     status: string;
     meal_plan: any;
+    disclaimer?: string;
+    doctor_name?: string | null;
 }
 
 export interface Herb {
@@ -207,16 +243,6 @@ export interface DoctorPrescriptionItem {
     meal_plan: any;
 }
 
-export interface Condition {
-    code: string;
-    name_en: string;
-    name_mr: string;
-    ayurvedic_name: string;
-    category: string;
-    requires_lab: string | null;
-    display_order: number;
-}
-
 export interface PrakritiQuestionnairePredictionResponse {
     predicted_prakriti: string;
     confidence_score: number;
@@ -236,7 +262,7 @@ export interface PrakritiQuestionnairePredictionResponse {
     ml_raw_prediction?: string | null;
 }
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
+async function request<T = any>(path: string, options?: RequestInit): Promise<T> {
     const headers = new Headers(options?.headers ?? {});
     headers.set("Accept", "application/json");
     const method = (options?.method || "GET").toUpperCase();
@@ -278,6 +304,10 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
                 }
 
                 throw new Error(message);
+            }
+
+            if (response.status === 204) {
+                return undefined as T;
             }
 
             return response.json();
@@ -337,6 +367,46 @@ export const api = {
         }
         return request(`/patients/${id}`);
     },
+    getMedicalHistories: async (patientId: string): Promise<MedicalHistory[]> => {
+        return request(`/patients/${patientId}/medical-histories`);
+    },
+    addMedicalHistory: async (patientId: string, payload: Partial<MedicalHistory>): Promise<MedicalHistory> => {
+        return request(`/patients/${patientId}/medical-histories`, {
+            method: "POST",
+            body: JSON.stringify(payload),
+        });
+    },
+    updateMedicalHistory: async (patientId: string, historyId: string, payload: Partial<MedicalHistory>): Promise<MedicalHistory> => {
+        return request(`/patients/${patientId}/medical-histories/${historyId}`, {
+            method: "PUT",
+            body: JSON.stringify(payload),
+        });
+    },
+    deleteMedicalHistory: async (patientId: string, historyId: string): Promise<void> => {
+        return request(`/patients/${patientId}/medical-histories/${historyId}`, {
+            method: "DELETE",
+        });
+    },
+    getSurgicalHistories: async (patientId: string): Promise<SurgicalHistory[]> => {
+        return request(`/patients/${patientId}/surgical-histories`);
+    },
+    addSurgicalHistory: async (patientId: string, payload: Partial<SurgicalHistory>): Promise<SurgicalHistory> => {
+        return request(`/patients/${patientId}/surgical-histories`, {
+            method: "POST",
+            body: JSON.stringify(payload),
+        });
+    },
+    updateSurgicalHistory: async (patientId: string, historyId: string, payload: Partial<SurgicalHistory>): Promise<SurgicalHistory> => {
+        return request(`/patients/${patientId}/surgical-histories/${historyId}`, {
+            method: "PUT",
+            body: JSON.stringify(payload),
+        });
+    },
+    deleteSurgicalHistory: async (patientId: string, historyId: string): Promise<void> => {
+        return request(`/patients/${patientId}/surgical-histories/${historyId}`, {
+            method: "DELETE",
+        });
+    },
     updatePatient: async (id: string, payload: Partial<PatientProfilePayload> & { prakriti?: string; vikriti?: string }) => {
         return request(`/patients/${id}`, {
             method: "PUT",
@@ -392,14 +462,22 @@ export const api = {
             body: JSON.stringify(payload),
         });
     },
-    generateDietPlan: async (patientId: string) => {
+    generateDietPlan: async (patientId: string): Promise<{ job_id: string; status: string }> => {
         if (getIsDemo()) {
-            const { MOCK_DIETS } = require("./mockData");
-            return Promise.resolve(MOCK_DIETS[0] || {});
+            return Promise.resolve({ job_id: "demo-job", status: "complete" });
         }
-        return request(`/diet/generate/${patientId}`, {
-            method: "POST",
-        });
+        return request(`/diet/generate/${patientId}`, { method: "POST" });
+    },
+    getDietJob: async (jobId: string): Promise<{
+        job_id: string;
+        status: string;
+        result?: any;
+        error?: string;
+    }> => {
+        if (getIsDemo()) {
+            return Promise.resolve({ job_id: jobId, status: "complete", result: {} });
+        }
+        return request(`/diet/jobs/${jobId}`);
     },
     saveEditedDietPlan: async (payload: {
         patient_id: string;
@@ -432,13 +510,37 @@ export const api = {
         }
         return request("/doctor/profile");
     },
-    createDoctorProfile: async (payload: { name: string; gender?: string; contact_details?: string }) => {
+    createDoctorProfile: async (payload: {
+        name: string;
+        gender?: string;
+        contact_details?: string;
+        ug_degree?: string;
+        pg_degree?: string;
+        pg_specialisation?: string;
+        university?: string;
+        state_of_registration?: string;
+        registration_number?: string;
+        clinic_name?: string;
+        clinic_address?: string;
+    }) => {
         return request("/doctor/profile", {
             method: "POST",
             body: JSON.stringify(payload),
         });
     },
-    updateDoctorProfile: async (payload: { name?: string; gender?: string; contact_details?: string }) => {
+    updateDoctorProfile: async (payload: {
+        name?: string;
+        gender?: string;
+        contact_details?: string;
+        ug_degree?: string;
+        pg_degree?: string;
+        pg_specialisation?: string;
+        university?: string;
+        state_of_registration?: string;
+        registration_number?: string;
+        clinic_name?: string;
+        clinic_address?: string;
+    }) => {
         return request("/doctor/profile", {
             method: "PUT",
             body: JSON.stringify(payload),
@@ -491,6 +593,7 @@ export const api = {
         const q = encodeURIComponent(query);
         return request(`/herbs/search?q=${q}`);
     },
+    getLiveCounts: async (): Promise<{ herbs: number; recipes: number }> => request("/stats/counts"),
     getHerb: async (id: string): Promise<Herb> => {
         if (getIsDemo()) {
             throw new Error("Herb details unavailable in demo mode");
@@ -631,7 +734,7 @@ export const backendAuth = {
             throw new Error(message);
         }
 
-        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null }>;
+        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null; profile_needs_update?: boolean }>;
     },
     async loginWithSupabase(accessToken: string, role?: string) {
         const response = await fetch(buildUrl("/auth/login/supabase"), {
@@ -654,6 +757,6 @@ export const backendAuth = {
             throw new Error(message);
         }
 
-        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null }>;
+        return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null; profile_needs_update?: boolean }>;
     },
 };
