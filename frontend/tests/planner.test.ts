@@ -22,3 +22,9 @@ test("C4: KG plan check is named as a signal mean and reports soft-fail", () => 
     assert.doesNotMatch(planner, /KG Score/);
     assert.match(planner, /ws\.kg_unavailable \? "unavailable — signal skipped"/);
 });
+
+test("C5: the five-item block is 'Plan checks' and no view claims to be the seven-signal decomposition", () => {
+    assert.match(planner, /Plan checks/);
+    assert.doesNotMatch(planner, /Score Breakdown|Score Decomposition/);
+    assert.match(planner, /They do not sum to the score/);
+});

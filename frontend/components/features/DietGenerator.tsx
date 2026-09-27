@@ -599,7 +599,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                             {Object.keys(sb).length > 0 && (
                                 <div className="space-y-2">
                                     <div className="text-xs font-semibold text-gray-600 uppercase tracking-wide flex items-center gap-1">
-                                        <BarChart3 size={14} /> Score Breakdown
+                                        <BarChart3 size={14} /> Plan checks
+                                        <span title="Plan-level checks that make up Diet Confidence. This is not the seven-signal decomposition of a food's score." className="cursor-help text-gray-400"><Info size={11} /></span>
                                     </div>
                                     {[
                                         { key: "composite_avg", label: "Composite avg (raw, −1…+1)", color: "bg-blue-500", raw: true },
@@ -906,7 +907,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                 <div className="flex flex-col items-end gap-1 shrink-0">
                                                                     <div className="text-right">
                                                                         <div className="text-lg font-bold text-gray-900">{(score.total_score ?? 0).toFixed(2)}</div>
-                                                                        <div className="text-[10px] text-gray-400">score</div>
+                                                                        <div className="text-[10px] text-gray-400" title="Composite score plus template bonus and pairwise Viruddha penalty">total score</div>
                                                                     </div>
                                                                     <div className="flex gap-1">
                                                                         <button
@@ -932,7 +933,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                             {/* Expanded score details */}
                                                             {isExpanded && (
                                                                 <div className="border-t border-gray-100 bg-gray-50/50 px-3 py-2.5 space-y-2">
-                                                                    <div className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">Score Decomposition</div>
+                                                                    <div className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">Raw signal values</div>
+                                                                    <div className="text-[10px] text-gray-400">Unweighted inputs. They do not sum to the score: the engine also applies a metadata factor and a Pathya boost that the response does not return.</div>
                                                                     <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
                                                                                         <div className="flex justify-between">
                                                                             <span className="text-gray-500">Base composite</span>
