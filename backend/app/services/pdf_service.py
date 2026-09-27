@@ -225,6 +225,18 @@ def _section_band(label: str) -> Table:
     return tbl
 
 
+# The doctor-profile form's own placeholder (DoctorProfileForm.tsx) and the seed script's email domain.
+PLACEHOLDER_REGISTRATION = "MH-2019-12345"
+DEMO_EMAIL_DOMAIN = "demo.rasacare.invalid"
+
+
+def is_demo_doctor(di: dict) -> bool:
+    """Seed/demo data must be visibly marked on a prescription."""
+    reg = (di.get("registration_number") or "").strip().upper()
+    email = (di.get("email") or "").strip().lower()
+    return reg == PLACEHOLDER_REGISTRATION or reg.startswith("DEMO") or email.endswith("@" + DEMO_EMAIL_DOMAIN)
+
+
 def _doctor_card(di: dict) -> Table:
     """Doctor info card (left column of the two-column section)."""
     name = _safe_doctor_name(di.get("name") or "")
@@ -242,6 +254,8 @@ def _doctor_card(di: dict) -> Table:
         [_p(qual, S["card_val"])],
         [_p(f"Reg. No.: {reg_label}", S["card_val"])],
     ]
+    if is_demo_doctor(di):
+        rows.append([_p('<font color="#B91C1C"><b>DEMO — not a real registration</b></font>', S["card_val"])])
     if clinic:
         rows.append([_p(f"Clinic: {clinic}", S["card_val"])])
     rows.append([_p("[ Signature &amp; Stamp ]", S["sig_lbl"])])

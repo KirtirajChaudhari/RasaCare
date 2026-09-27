@@ -12,6 +12,7 @@ from app.database import get_db, SessionLocal
 from app.services.diet import DietGenerator
 from app.services.pdf_service import PdfService
 from app.services.audit_service import log_action
+from app.data.conditions_registry import condition_display_name
 from app.schemas.diet_plan import SaveEditedDietPlanRequest, SaveEditedDietPlanResponse
 import uuid
 import logging
@@ -536,6 +537,7 @@ def generate_pdf(
                 "registration_number": doctor_profile.registration_number,
                 "state_of_registration": doctor_profile.state_of_registration,
                 "clinic_name": doctor_profile.clinic_name,
+                "email": current_user.email,
             }
 
         patient_id = str(diet_plan.get("patient_id") or "")
@@ -560,12 +562,15 @@ def generate_pdf(
                 mc = [c for c in (patient.medical_conditions or []) if c]
                 cj = patient.conditions if isinstance(patient.conditions, list) else []
                 conditions_list = mc if mc else cj
-                conditions = ", ".join(str(c) for c in conditions_list) if conditions_list else "—"
+                conditions = (
+                    ", ".join(condition_display_name(str(c)) for c in conditions_list) if conditions_list else "—"
+                )
 
                 patient_info = {
                     "name": patient.name or "—",
                     "patient_code": patient.patient_code or "—",
                     "age": age,
+                    "gender": patient.gender or "—",
                     "conditions": conditions,
                     "vikriti": patient.vikriti or "—",
                     "prakriti": patient.prakriti or "—",
