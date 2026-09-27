@@ -8,6 +8,7 @@ import { api, PatientDietItem, PatientSelfProfile } from "@/lib/api";
 import { formatDate } from "@/lib/formatDate";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
+import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 
 type MealGroup = {
     key: string;
@@ -421,7 +422,7 @@ function PrintLayout({
             <div className="diet-chart-print-page">
                 <div className="diet-chart-print-header">
                     <div className="diet-chart-logo">
-                        Rasa<span>Care</span>
+                        <RasaCareLogo size="sm" onDark={false} showTagline={true} taglineText="CLINICAL AYURVEDIC INTELLIGENCE" />
                     </div>
                     <div className="diet-chart-print-title">Dietary Prescription</div>
                 </div>
