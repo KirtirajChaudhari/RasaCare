@@ -107,7 +107,7 @@ function AuthCallbackContent() {
         <div className="flex min-h-screen items-center justify-center bg-[#0c3c2e]">
             <div className="rounded-3xl bg-white p-10 text-center shadow-2xl">
                 <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-green-200 border-t-green-700" />
-                <p className="text-sm font-medium text-gray-700">Completing Google sign-in…</p>
+                <p className="text-sm font-medium text-gray-700">Completing authentication…</p>
             </div>
         </div>
     );
@@ -120,7 +120,7 @@ export default function AuthCallbackPage() {
                 <div className="flex min-h-screen items-center justify-center bg-[#0c3c2e]">
                     <div className="rounded-3xl bg-white p-10 text-center shadow-2xl">
                         <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-green-200 border-t-green-700" />
-                        <p className="text-sm font-medium text-gray-700">Completing Google sign-in...</p>
+                        <p className="text-sm font-medium text-gray-700">Completing authentication...</p>
                     </div>
                 </div>
             }
