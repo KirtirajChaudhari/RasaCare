@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
-import { ArrowRight, Mail, Lock, Stethoscope, User2, Eye, EyeOff } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 
 function GoogleIcon() {
@@ -37,16 +37,12 @@ const stepsData = {
 };
 
 export default function LoginPage() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
     const [activeRole, setActiveRole] = useState<"doctor" | "patient">("doctor");
-    const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState("");
     const [googleLoading, setGoogleLoading] = useState(false);
 
     const router = useRouter();
-    const { user, login, signInWithGoogle, role } = useAuth();
+    const { user, signInWithGoogle, role } = useAuth();
 
     useEffect(() => {
         if (user && role) {
@@ -72,19 +68,6 @@ export default function LoginPage() {
         }
     };
 
-    const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setError("");
-        setLoading(true);
-        try {
-            const { error } = await login(email, password, activeRole);
-            if (error) throw error;
-        } catch (err: any) {
-            setError(err.message || "Failed to sign in");
-        } finally {
-            setLoading(false);
-        }
-    };
 
     const steps = stepsData[activeRole];
 
@@ -154,98 +137,28 @@ export default function LoginPage() {
                             ))}
                         </div>
 
-                        {/* Form Inputs */}
-                        <form className="space-y-4" onSubmit={handleLogin}>
-                            <div>
-                                <label className="block text-sm font-semibold mb-2" style={{ color: "#000000" }}>Email</label>
-                                <div className="relative">
-                                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#9CA3AF" }} />
-                                    <input
-                                        type="email"
-                                        required
-                                        className="w-full h-11 pl-10 pr-3 border rounded transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0"
-                                        style={{ borderColor: "#E5E7EB", background: "#FFFFFF", color: "#000000" }}
-                                        onFocus={(e) => e.target.style.borderColor = "#1B7D3A"}
-                                        onBlur={(e) => e.target.style.borderColor = "#E5E7EB"}
-                                        placeholder="you@example.com"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                    />
-                                </div>
+                        {error && (
+                            <div className="p-3 border text-sm rounded mb-6" style={{ borderColor: "#FCA5A5", background: "#FEF2F2", color: "#DC2626" }}>
+                                {error}
                             </div>
+                        )}
 
-                            <div>
-                                <label className="block text-sm font-semibold mb-2" style={{ color: "#000000" }}>Password</label>
-                                <div className="relative">
-                                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#9CA3AF" }} />
-                                    <input
-                                        type={showPassword ? "text" : "password"}
-                                        required
-                                        className="w-full h-11 pl-10 pr-10 border rounded transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0"
-                                        style={{ borderColor: "#E5E7EB", background: "#FFFFFF", color: "#000000" }}
-                                        onFocus={(e) => e.target.style.borderColor = "#1B7D3A"}
-                                        onBlur={(e) => e.target.style.borderColor = "#E5E7EB"}
-                                        placeholder="••••••••"
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2"
-                                        style={{ color: "#4B5563" }}
-                                        tabIndex={-1}
-                                    >
-                                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                                    </button>
-                                </div>
-                            </div>
-
-                            {error && (
-                                <div className="p-3 border text-sm rounded" style={{ borderColor: "#FCA5A5", background: "#FEF2F2", color: "#DC2626" }}>
-                                    {error}
-                                </div>
-                            )}
-
-                            <button
-                                type="submit"
-                                disabled={loading}
-                                className="w-full h-11 font-semibold border rounded flex items-center justify-center gap-2 transition-colors mt-6"
-                                style={{
-                                    background: loading ? "#A5A5A5" : "#1B7D3A",
-                                    color: "#FFFFFF",
-                                    borderColor: "#1B7D3A",
-                                    cursor: loading ? "not-allowed" : "pointer",
-                                }}
-                            >
-                                {loading ? "Checking..." : "Sign in"}
-                                {!loading && <ArrowRight size={16} />}
-                            </button>
-
-                            {/* Divider */}
-                            <div className="flex items-center gap-3 my-4">
-                                <div className="flex-1" style={{ borderTop: `1px solid #E5E7EB` }} />
-                                <span className="text-xs" style={{ color: "#9CA3AF" }}>or</span>
-                                <div className="flex-1" style={{ borderTop: `1px solid #E5E7EB` }} />
-                            </div>
-
-                            {/* Google */}
-                            <button
-                                type="button"
-                                onClick={handleGoogleLogin}
-                                disabled={googleLoading}
-                                className="w-full h-11 border font-medium flex items-center justify-center gap-2 rounded transition-colors"
-                                style={{
-                                    borderColor: "#E5E7EB",
-                                    background: googleLoading ? "#F9FAFB" : "#FFFFFF",
-                                    color: "#000000",
-                                    cursor: googleLoading ? "not-allowed" : "pointer",
-                                }}
-                            >
-                                <GoogleIcon />
-                                {googleLoading ? "Redirecting..." : "Continue with Google"}
-                            </button>
-                        </form>
+                        {/* Google Sign-In */}
+                        <button
+                            type="button"
+                            onClick={handleGoogleLogin}
+                            disabled={googleLoading}
+                            className="w-full h-11 border font-medium flex items-center justify-center gap-2 rounded transition-colors"
+                            style={{
+                                borderColor: "#1B7D3A",
+                                background: googleLoading ? "#F9FAFB" : "#1B7D3A",
+                                color: googleLoading ? "#000000" : "#FFFFFF",
+                                cursor: googleLoading ? "not-allowed" : "pointer",
+                            }}
+                        >
+                            <GoogleIcon />
+                            {googleLoading ? "Signing in..." : "Sign in with Google"}
+                        </button>
 
                         {/* Footer */}
                         <p className="text-center text-sm mt-8" style={{ color: "#4B5563" }}>
