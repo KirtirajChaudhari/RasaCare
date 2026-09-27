@@ -12,6 +12,8 @@ import {
   AlertCircle,
   CheckCircle2,
   RefreshCw,
+    TrendingUp,
+    Loader,
 } from 'lucide-react';
 import { getLiveStats, getSystemStatus, getUsers, getPatients } from '@/lib/admin/api';
 
