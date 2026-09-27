@@ -46,7 +46,7 @@ export function DailyPlan() {
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center">
+            <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-900">Today&apos;s Plan</h1>
                     <p className="text-gray-500">{today}</p>
@@ -59,9 +59,9 @@ export function DailyPlan() {
             </div>
 
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-                <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
+                <div className="p-4 border-b bg-gray-50 flex flex-wrap justify-between items-center gap-2">
                     <h2 className="font-semibold text-gray-700">Daily Intake</h2>
-                    <div className="flex gap-4 text-sm text-gray-600">
+                    <div className="flex flex-wrap gap-3 text-sm text-gray-600">
                         <span>🔥 {hasPlan ? `${1500 + completedCount * 10} kcal` : "Awaiting plan"}</span>
                         <span>🥗 Dosha safe</span>
                     </div>

@@ -122,7 +122,7 @@ export function PatientList({ mode = "default" }: PatientListProps) {
                     </Link>
                 </div>
             )}
-            <div className="flex justify-between items-center">
+            <div className="flex flex-wrap items-center justify-between gap-3">
                 <h1 className="text-2xl font-bold text-gray-900">
                     {mode === "select-diet" ? "Select Patient for Diet" : "Patients"}
                 </h1>
@@ -148,13 +148,13 @@ export function PatientList({ mode = "default" }: PatientListProps) {
 
             {/* Search Bar Block remains same/similar */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-                <div className="p-4 border-b border-gray-100 flex gap-4">
-                    <div className="relative flex-1 max-w-md">
+                <div className="p-3 sm:p-4 border-b border-gray-100 flex gap-4">
+                    <div className="relative flex-1 min-w-0">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                         <input
                             type="text"
                             placeholder="Search by name, phone, or code..."
-                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />

@@ -51,7 +51,11 @@ function AuthCallbackContent() {
                 return;
             }
 
-            router.replace(role === "doctor" ? "/doctor/dashboard" : "/patient/dashboard");
+            // Redirect to password setup for first-time OAuth users
+            if (typeof window !== "undefined") {
+                window.localStorage.setItem("rcOAuthComplete", "true");
+            }
+            router.replace("/auth/set-password");
         };
 
         finish();

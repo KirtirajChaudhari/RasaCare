@@ -461,17 +461,17 @@ export default function Home() {
                 </div>
 
                 {/* Nav actions */}
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                     <Link
                         href="/login"
-                        className="rounded-full border border-white/20 px-5 py-2 text-[13px] font-medium transition-all hover:bg-white/8 hover:border-white/35"
+                        className="rounded-full border border-white/20 px-3 sm:px-5 py-2 text-[12px] sm:text-[13px] font-medium transition-all hover:bg-white/8 hover:border-white/35"
                         style={{ color: "rgba(245,242,236,.8)" }}
                     >
                         Sign In
                     </Link>
                     <Link
                         href="/register"
-                        className="rounded-full px-5 py-2 text-[13px] font-bold text-white transition-all hover:-translate-y-px"
+                        className="rounded-full px-3 sm:px-5 py-2 text-[12px] sm:text-[13px] font-bold text-white transition-all hover:-translate-y-px"
                         style={{
                             background: "linear-gradient(135deg, #C65A1E, #E07B39)",
                             boxShadow: "0 4px 14px rgba(198,90,30,.35)",
@@ -483,7 +483,7 @@ export default function Home() {
             </nav>
 
             {/* ── Hero ─────────────────────────────────────────────────────── */}
-            <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pt-32 pb-20 flex items-center gap-12 lg:gap-16">
+            <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 pt-28 sm:pt-32 pb-16 sm:pb-20 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
 
                 {/* Left: copy */}
                 <div className="flex-1 min-w-0">
