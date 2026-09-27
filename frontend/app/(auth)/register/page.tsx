@@ -147,7 +147,7 @@ export default function RegisterPage() {
     return (
         <div className="bg-white min-h-screen flex flex-col" style={{ background: "#FFFFFF" }}>
             {/* Header */}
-            <div className="px-6 py-6 border-b sm:px-10 lg:px-16" style={{ borderColor: "#CCCCCC" }}>
+            <div className="px-6 py-6 border-b sm:px-10 lg:px-16" style={{ borderColor: "#E5E7EB" }}>
                 <Link href="/" className="flex items-center gap-2">
                     <RasaCareLogo size="md" onDark={false} showTagline={false} />
                 </Link>
@@ -187,10 +187,10 @@ export default function RegisterPage() {
 
                     {/* Form */}
                     <div className="mb-8">
-                        <h1 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Courier Prime', monospace" }}>
+                        <h1 className="text-4xl font-bold mb-2 tracking-tight" style={{ fontFamily: "'Courier Prime', monospace", color: "#000000" }}>
                             Create account
                         </h1>
-                        <p style={{ color: "#333333" }}>
+                        <p style={{ color: "#4B5563", fontSize: "15px", lineHeight: "1.6" }}>
                             Register for RasaCare.
                         </p>
                     </div>
@@ -204,13 +204,13 @@ export default function RegisterPage() {
                                 onClick={() => setSelectedRole(opt.key)}
                                 className="p-3 border rounded transition-all"
                                 style={{
-                                    borderColor: selectedRole === opt.key ? "#1B7D3A" : "#CCCCCC",
+                                    borderColor: selectedRole === opt.key ? "#1B7D3A" : "#E5E7EB",
                                     background: selectedRole === opt.key ? "#F0FDF4" : "#FFFFFF",
                                     color: selectedRole === opt.key ? "#1B7D3A" : "#000000",
                                 }}
                             >
-                                <div className="font-bold text-sm">{opt.label}</div>
-                                <div className="text-xs mt-1" style={{ color: "#333333" }}>{opt.desc}</div>
+                                <div className="font-semibold text-sm">{opt.label}</div>
+                                <div className="text-xs mt-1" style={{ color: "#4B5563" }}>{opt.desc}</div>
                             </button>
                         ))}
                     </div>
@@ -222,8 +222,9 @@ export default function RegisterPage() {
                         disabled={googleLoading}
                         className="w-full h-11 border font-medium flex items-center justify-center gap-2 rounded mb-4 transition-colors"
                         style={{
-                            borderColor: "#CCCCCC",
-                            background: googleLoading ? "#F5F5F5" : "#FFFFFF",
+                            borderColor: "#E5E7EB",
+                            background: googleLoading ? "#F9FAFB" : "#FFFFFF",
+                            color: "#000000",
                             cursor: googleLoading ? "not-allowed" : "pointer",
                         }}
                     >
@@ -233,22 +234,24 @@ export default function RegisterPage() {
 
                     {/* Divider */}
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="flex-1" style={{ borderTop: `1px solid #CCCCCC` }} />
-                        <span className="text-xs" style={{ color: "#999999" }}>or</span>
-                        <div className="flex-1" style={{ borderTop: `1px solid #CCCCCC` }} />
+                        <div className="flex-1" style={{ borderTop: `1px solid #E5E7EB` }} />
+                        <span className="text-xs" style={{ color: "#9CA3AF" }}>or</span>
+                        <div className="flex-1" style={{ borderTop: `1px solid #E5E7EB` }} />
                     </div>
 
                     {/* Form */}
                     <form className="space-y-4" onSubmit={handleRegister}>
                         <div>
-                            <label className="block text-sm font-bold mb-2">Name</label>
+                            <label className="block text-sm font-semibold mb-2" style={{ color: "#000000" }}>Name</label>
                             <div className="relative">
-                                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#999999" }} />
+                                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#9CA3AF" }} />
                                 <input
                                     type="text"
                                     required
-                                    className="w-full h-11 pl-10 pr-3 border rounded"
-                                    style={{ borderColor: "#CCCCCC" }}
+                                    className="w-full h-11 pl-10 pr-3 border rounded transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0"
+                                    style={{ borderColor: "#E5E7EB", color: "#000000" }}
+                                    onFocus={(e) => e.target.style.borderColor = "#1B7D3A"}
+                                    onBlur={(e) => e.target.style.borderColor = "#E5E7EB"}
                                     placeholder="Aria Patel"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
@@ -257,14 +260,16 @@ export default function RegisterPage() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-bold mb-2">Email</label>
+                            <label className="block text-sm font-semibold mb-2" style={{ color: "#000000" }}>Email</label>
                             <div className="relative">
-                                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#999999" }} />
+                                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#9CA3AF" }} />
                                 <input
                                     type="email"
                                     required
-                                    className="w-full h-11 pl-10 pr-3 border rounded"
-                                    style={{ borderColor: "#CCCCCC" }}
+                                    className="w-full h-11 pl-10 pr-3 border rounded transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0"
+                                    style={{ borderColor: "#E5E7EB", color: "#000000" }}
+                                    onFocus={(e) => e.target.style.borderColor = "#1B7D3A"}
+                                    onBlur={(e) => e.target.style.borderColor = "#E5E7EB"}
                                     placeholder="you@example.com"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
