@@ -11,3 +11,36 @@ export function severitySummary(counts: Record<string, number> | undefined): str
     const parts = SEVERITY_ORDER.filter((s) => counts?.[s]).map((s) => `${counts![s]} ${s}`);
     return parts.length ? parts.join(" · ") : "0";
 }
+
+export type PlanWarning = { type: string; severity: string; message: string; food?: string | null };
+
+// Mirrors backend presenter.KG_WARNING_TYPES.
+export const KG_WARNING_TYPES = ["kg_conflict", "kg_info", "kg_unavailable"];
+
+/**
+ * Split KG items by what they are. Only conflicts are warnings (and overrideable); "pacifies"/"reduces"
+ * items are information. Each keeps its index in the original kg_warnings list, which the save payload
+ * uses to address overrides.
+ */
+export function routeKgWarnings(items: PlanWarning[]) {
+    const withIdx = items.map((w, idx) => ({ ...w, idx }));
+    return {
+        conflicts: withIdx.filter((w) => w.type === "kg_conflict"),
+        info: withIdx.filter((w) => w.type === "kg_info"),
+        unavailable: withIdx.some((w) => w.type === "kg_unavailable"),
+    };
+}
+
+/** Structured warnings not already rendered in the Viruddha or KG panels. */
+export function otherObservations(items: PlanWarning[]): PlanWarning[] {
+    return items.filter((w) => !VIRUDDHA_WARNING_TYPES.includes(w.type) && !KG_WARNING_TYPES.includes(w.type));
+}
+
+/**
+ * "'Jeera Rice' pacifies Kapha (source: dosha_food_rules_v2)" → body + provenance. The text is read from
+ * Neo4j at runtime; "source" is the edge property recording which file the edge was loaded from.
+ */
+export function splitKgSource(message: string): { body: string; source: string | null } {
+    const m = message.match(/^(.*?)\s*\(source:\s*([^)]+)\)\s*$/);
+    return m ? { body: m[1], source: m[2].trim() } : { body: message, source: null };
+}

@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 import { api, Food } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
-import { SEVERITY_ICON, VIRUDDHA_WARNING_TYPES, severitySummary } from "@/lib/warnings";
+import { SEVERITY_ICON, VIRUDDHA_WARNING_TYPES, otherObservations, routeKgWarnings, severitySummary, splitKgSource } from "@/lib/warnings";
 
 type SavedDietVersion = {
     version_number?: string | number;
@@ -525,6 +525,8 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const viruddhaItems: any[] = (generatedDiet?.structuredWarnings || []).filter(
         (w: any) => VIRUDDHA_WARNING_TYPES.includes(w.type)
     );
+    const kg = routeKgWarnings(generatedDiet?.kgWarnings || []);
+    const observations = otherObservations(generatedDiet?.structuredWarnings || []);
 
     return (
         <div className="-m-8 flex flex-col" style={{ height: "100vh" }}>
@@ -694,26 +696,53 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                         </div>
                     ) : (
                         <>
-                            {/* ─── KG Warnings ─── */}
-                            {generatedDiet.kgWarnings.length > 0 && (
+                            {/* ─── KG conflicts (warnings) ─── */}
+                            {kg.conflicts.length > 0 && (
                                 <div className="bg-orange-50 border border-orange-200 rounded-xl p-5 space-y-2">
                                     <div className="flex items-center text-orange-700 font-semibold text-sm">
-                                        <AlertTriangle className="mr-2" size={18} /> Knowledge Graph (dosha alignment)
+                                        <AlertTriangle className="mr-2" size={18} /> Knowledge-graph conflicts (dosha aggravation)
                                     </div>
                                     <div className="space-y-2 text-sm text-orange-800">
-                                        {generatedDiet.kgWarnings.map((w: any, idx: number) => (
-                                            <div key={idx} className="flex items-start gap-2">
-                                                <span className="mt-0.5">{SEVERITY_ICON[w.severity] || "ℹ️"}</span>
-                                                <div>
-                                                    {w.food && <div className="font-medium">{w.food}</div>}
-                                                    <div className="text-xs text-orange-700">{w.message}</div>
-                                                    <label className="text-xs text-orange-700 inline-flex items-center gap-2 mt-1">
-                                                        <input type="checkbox" checked={Boolean(overriddenKgWarnings[idx])} onChange={(e) => setOverriddenKgWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
-                                                        Doctor override
-                                                    </label>
+                                        {kg.conflicts.map((w) => {
+                                            const { body, source } = splitKgSource(w.message);
+                                            const idx = w.idx;
+                                            return (
+                                                <div key={idx} className="flex items-start gap-2">
+                                                    <span className="mt-0.5">{SEVERITY_ICON[w.severity] || "⚠️"}</span>
+                                                    <div>
+                                                        <div className="text-sm">{body}</div>
+                                                        {source && <div className="text-[11px] text-orange-600">KG edge · source: {source}</div>}
+                                                        <label className="text-xs text-orange-700 inline-flex items-center gap-2 mt-1">
+                                                            <input type="checkbox" checked={Boolean(overriddenKgWarnings[idx])} onChange={(e) => setOverriddenKgWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
+                                                            Doctor override
+                                                        </label>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        ))}
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* ─── KG information (not warnings) ─── */}
+                            {(kg.info.length > 0 || kg.unavailable) && (
+                                <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+                                    <div className="flex items-center text-gray-700 font-semibold text-sm">
+                                        <Info className="mr-2" size={18} /> Knowledge-graph notes
+                                    </div>
+                                    {kg.unavailable && (
+                                        <div className="text-sm text-gray-600">Knowledge graph unavailable — KG signal skipped for this plan.</div>
+                                    )}
+                                    <div className="space-y-1.5 text-sm text-gray-700">
+                                        {kg.info.map((w) => {
+                                            const { body, source } = splitKgSource(w.message);
+                                            return (
+                                                <div key={w.idx}>
+                                                    <span>{body}</span>
+                                                    {source && <span className="ml-2 text-[11px] text-gray-400">KG edge · source: {source}</span>}
+                                                </div>
+                                            );
+                                        })}
                                     </div>
                                 </div>
                             )}
@@ -744,12 +773,12 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                             )}
 
                             {/* ─── Structured Warnings ─── */}
-                            {generatedDiet.structuredWarnings?.length > 0 && (
+                            {observations.length > 0 && (
                                 <div className="space-y-2">
                                     <div className="flex items-center text-gray-700 font-semibold text-sm">
                                         <AlertTriangle className="mr-2" size={16} /> Clinical Observations
                                     </div>
-                                    {generatedDiet.structuredWarnings.map((w: any, idx: number) => {
+                                    {observations.map((w: any, idx: number) => {
                                         const styles: Record<string, string> = {
                                             high: "bg-red-50 border-red-300 text-red-800",
                                             medium: "bg-amber-50 border-amber-300 text-amber-800",
