@@ -4,18 +4,10 @@ import { useEffect, useState } from "react";
 import { Download, Calendar, Eye } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { api, PatientDietItem } from "@/lib/api";
+import { formatDateTime } from "@/lib/formatDate";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
-const formatPrescriptionDate = (value: string) =>
-    new Date(value).toLocaleString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-    });
 
 export function MyPrescriptions() {
     const router = useRouter();
@@ -71,7 +63,7 @@ export function MyPrescriptions() {
                                 <div>
                                     <div className="flex items-center gap-2 text-gray-900 font-medium">
                                         <Calendar size={16} className="text-green-600" />
-                                        <span>{formatPrescriptionDate(p.created_at)}</span>
+                                        <span>{formatDateTime(p.created_at)}</span>
                                     </div>
                                     {p.status && p.status.toLowerCase() !== "prescribed" && (
                                         <div className="mt-2 inline-flex rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium capitalize text-gray-600">

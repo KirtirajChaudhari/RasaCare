@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { api, AuditLogEntry } from "@/lib/api";
+import { formatDateTime } from "@/lib/formatDate";
+import { auditSummary } from "@/lib/auditDetails";
 import { Shield, Filter, RefreshCw } from "lucide-react";
 
 const ACTION_LABELS: Record<string, string> = {
@@ -90,7 +92,7 @@ export default function AuditLogsPage() {
                                 {logs.map((log) => (
                                     <tr key={log.id} className="hover:bg-gray-50 transition">
                                         <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">
-                                            {new Date(log.timestamp).toLocaleString()}
+                                            {formatDateTime(log.timestamp)}
                                         </td>
                                         <td className="px-6 py-4 text-sm">
                                             <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">
@@ -100,8 +102,24 @@ export default function AuditLogsPage() {
                                         <td className="px-6 py-4 text-sm text-gray-500 font-mono">
                                             {log.user_id ? log.user_id.substring(0, 8) + "..." : "—"}
                                         </td>
-                                        <td className="px-6 py-4 text-sm text-gray-500 max-w-md truncate">
-                                            {log.details ? JSON.stringify(log.details) : "—"}
+                                        <td className="px-6 py-4 text-sm text-gray-600 max-w-md">
+                                            {auditSummary(log.details).length > 0 ? (
+                                                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                                                    {auditSummary(log.details).map(({ label, value }, i) => (
+                                                        <span key={i}><span className="text-gray-400">{label}:</span> {value}</span>
+                                                    ))}
+                                                </div>
+                                            ) : (
+                                                <span className="text-gray-400">—</span>
+                                            )}
+                                            {log.details && Object.keys(log.details).length > 0 && (
+                                                <details className="mt-1">
+                                                    <summary className="cursor-pointer text-xs text-gray-400">raw</summary>
+                                                    <pre className="mt-1 max-w-md overflow-x-auto whitespace-pre-wrap break-all rounded bg-gray-50 p-2 text-[11px] text-gray-500">
+                                                        {JSON.stringify(log.details, null, 2)}
+                                                    </pre>
+                                                </details>
+                                            )}
                                         </td>
                                     </tr>
                                 ))}

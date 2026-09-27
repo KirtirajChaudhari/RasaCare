@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, DoctorPrescriptionItem } from "@/lib/api";
+import { formatDate, formatDateTime } from "@/lib/formatDate";
 import { FileText, Download, Calendar, Eye, X } from "lucide-react";
 
 export function PrescriptionList() {
@@ -62,7 +63,7 @@ export function PrescriptionList() {
                                         <td className="px-6 py-4 text-sm text-gray-900">
                                             <div className="flex items-center gap-2">
                                                 <Calendar size={16} className="text-gray-400" />
-                                                {new Date(p.created_at).toLocaleString()}
+                                                {formatDateTime(p.created_at)}
                                             </div>
                                         </td>
                                         <td className="px-6 py-4 text-sm text-gray-600">
@@ -114,7 +115,7 @@ export function PrescriptionList() {
                         </div>
                         <div className="p-4 overflow-y-auto flex-1 text-sm">
                             <p className="text-gray-500 mb-2">
-                                Date: {new Date(viewPlan.created_at).toLocaleString()} &middot; Status: {viewPlan.status}
+                                Date: {formatDateTime(viewPlan.created_at)} &middot; Status: {viewPlan.status}
                             </p>
                             {viewPlan.meal_plan?.meals ? (
                                 <div className="space-y-4">

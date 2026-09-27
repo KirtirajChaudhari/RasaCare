@@ -4,39 +4,111 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
-import { ClipboardCheck, Shield, Sparkles, Stethoscope, User2 } from "lucide-react";
+import {
+    Activity, ClipboardCheck, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, Sparkles,
+    Stethoscope, User, User2, Calendar, ChevronDown,
+} from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { generatePatientCode } from "@/lib/utils";
+import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
+
+// Field wrapper
+function Field({
+    label, icon: Icon, type = "text", value, onChange,
+    placeholder, required, extra,
+}: {
+    label: string; icon: React.ElementType; type?: string;
+    value: string; onChange: (v: string) => void;
+    placeholder?: string; required?: boolean;
+    extra?: React.ReactNode;
+}) {
+    return (
+        <div>
+            <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-[0.06em] mb-1.5">
+                {label}
+            </label>
+            <div className="relative">
+                <Icon
+                    size={15}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-350 pointer-events-none"
+                    style={{ color: "#9ca3af" }}
+                />
+                <input
+                    type={type}
+                    required={required}
+                    placeholder={placeholder}
+                    value={value}
+                    onChange={(e) => onChange(e.target.value)}
+                    className="h-11 w-full rounded-xl border-[1.5px] border-gray-200 pl-[38px] pr-4 text-[13.5px] text-gray-800 placeholder:text-gray-350 transition-all outline-none"
+                    style={{ color: "#1f2937" }}
+                    onFocus={(e) => {
+                        e.currentTarget.style.borderColor = "#224d39";
+                        e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,77,57,.08)";
+                    }}
+                    onBlur={(e) => {
+                        e.currentTarget.style.borderColor = "";
+                        e.currentTarget.style.boxShadow = "";
+                    }}
+                />
+                {extra}
+            </div>
+        </div>
+    );
+}
+
+// Step cards used in left panel
+const stepsData = {
+    doctor: {
+        label: "How it works — Doctor",
+        steps: [
+            { no: "01", title: "Create your doctor account", desc: "Register with your own details. There is no admin approval step." },
+            { no: "02", title: "Link patient records", desc: "Enter a patient's RC code to connect their health profile to your portal." },
+            { no: "03", title: "Prescribe & monitor", desc: "Generate dosha-aligned diet plans, prescribe, and review patients' adherence logs." },
+        ],
+    },
+    patient: {
+        label: "How it works — Patient",
+        steps: [
+            { no: "01", title: "Create your account", desc: "Register with your details to receive a unique, shareable RC patient code." },
+            { no: "02", title: "Share your RC code", desc: "Provide your RC code to your Ayurvedic doctor so they can link your health record." },
+            { no: "03", title: "Follow your personalised plan", desc: "View your doctor's prescribed diet plan, log daily wellness, and track your progress." },
+        ],
+    },
+};
 
 const roleOptions: Array<{ key: "doctor" | "patient"; label: string; description: string }> = [
     {
-        key: "patient",
-        label: "Patient Portal",
-        description: "Track prescriptions, adherence, and daily plans.",
-    },
-    {
         key: "doctor",
         label: "Doctor Portal",
-        description: "Manage patients, link RC codes, and prescribe diets.",
+        description: "Review patients, assign diets, audit.",
+    },
+    {
+        key: "patient",
+        label: "Patient Portal",
+        description: "View prescriptions and daily plans.",
     },
 ];
+
 
 export default function RegisterPage() {
     const hcaptchaSiteKey = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
     const captchaRef = useRef<HCaptcha>(null);
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [phone, setPhone] = useState("");
-    const [dob, setDob] = useState("");
-    const [gender, setGender] = useState("");
-    const [password, setPassword] = useState("");
+
+    const [name,            setName]            = useState("");
+    const [email,           setEmail]           = useState("");
+    const [phone,           setPhone]           = useState("");
+    const [dob,             setDob]             = useState("");
+    const [gender,          setGender]          = useState("");
+    const [password,        setPassword]        = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [successCode, setSuccessCode] = useState<string | null>(null);
-    const [selectedRole, setSelectedRole] = useState<"patient" | "doctor">("patient");
-    const [captchaToken, setCaptchaToken] = useState("");
-    const [mounted, setMounted] = useState(false);
+    const [showPassword,    setShowPassword]    = useState(false);
+    const [showConfirm,     setShowConfirm]     = useState(false);
+    const [error,           setError]           = useState("");
+    const [loading,         setLoading]         = useState(false);
+    const [successCode,     setSuccessCode]     = useState<string | null>(null);
+    const [selectedRole,    setSelectedRole]    = useState<"patient" | "doctor">("patient");
+    const [captchaToken,    setCaptchaToken]    = useState("");
+    const [mounted,         setMounted]         = useState(false);
 
     const router = useRouter();
     const { user, register, role: authRole } = useAuth();
@@ -57,42 +129,33 @@ export default function RegisterPage() {
             setError("Passwords do not match");
             return;
         }
-
         if (password.length < 6) {
             setError("Password must be at least 6 characters");
             return;
         }
-
         if (selectedRole === "patient" && !phone.trim()) {
             setError("Phone number is required for patient accounts");
             return;
         }
-
         if (selectedRole === "patient" && (!dob || !gender)) {
             setError("DOB and gender are required for patient accounts");
             return;
         }
-
         if (!hcaptchaSiteKey) {
             setError("CAPTCHA is not configured. Set NEXT_PUBLIC_HCAPTCHA_SITE_KEY in the frontend environment.");
             return;
         }
-
         if (!captchaToken) {
             setError("Complete the CAPTCHA challenge before creating an account");
             return;
         }
 
-        console.log("DEBUG: Attempting registration with captchaToken:", captchaToken ? "present" : "missing");
-
         const patientCode = selectedRole === "patient" ? generatePatientCode() : null;
         setLoading(true);
 
         try {
-            const metadata: Record<string, any> = { role: selectedRole };
-            if (phone) {
-                metadata.phone = phone;
-            }
+            const metadata: Record<string, unknown> = { role: selectedRole };
+            if (phone) metadata.phone = phone;
             if (patientCode) {
                 metadata.patient_code = patientCode;
                 metadata.dob = dob;
@@ -102,19 +165,13 @@ export default function RegisterPage() {
             const { error } = await register(email, password, name, metadata, captchaToken);
             if (error) throw error;
 
-            if (patientCode) {
-                setSuccessCode(patientCode);
-            }
+            if (patientCode) setSuccessCode(patientCode);
 
-            setName("");
-            setEmail("");
-            setPhone("");
-            setDob("");
-            setGender("");
-            setPassword("");
-            setConfirmPassword("");
-        } catch (err: any) {
-            setError(err.message || "Failed to register");
+            setName(""); setEmail(""); setPhone("");
+            setDob(""); setGender("");
+            setPassword(""); setConfirmPassword("");
+        } catch (err: unknown) {
+            setError((err as Error).message || "Failed to register");
             setSuccessCode(null);
         } finally {
             setCaptchaToken("");
@@ -123,244 +180,452 @@ export default function RegisterPage() {
         }
     };
 
-    if (!mounted) {
-        return null;
-    }
+    if (!mounted) return null;
+
+    const { label: stepsLabel, steps } = stepsData[selectedRole];
 
     return (
-        <div className="min-h-screen bg-[#f4efe4] py-12">
-            <div className="mx-auto flex max-w-5xl flex-col gap-10 rounded-3xl bg-white/90 p-8 shadow-2xl lg:flex-row">
-                <div className="flex-1 space-y-6 border-r border-dashed border-amber-200 pr-0 lg:pr-8">
-                    <div className="flex items-center gap-3 text-amber-600">
-                        <Shield size={28} />
-                        <p className="text-sm uppercase tracking-[0.4em]">Secure Onboarding</p>
+        <div className="min-h-screen bg-[#dce8e0] flex items-center justify-center p-4 sm:p-6 font-sans">
+            <div
+                className="w-full max-w-[980px] rounded-[20px] overflow-hidden grid lg:grid-cols-[1.05fr,0.95fr]"
+                style={{ boxShadow: "0 32px 80px rgba(14,45,30,.28), 0 8px 24px rgba(14,45,30,.14)" }}
+            >
+
+            {/* Left panel */}
+            <div
+                className="bg-[#0b2c1e] p-9 sm:p-10 flex flex-col relative overflow-hidden min-h-[480px]"
+            >
+                {/* Glow orbs */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                    <div
+                        className="absolute -top-20 -right-20 w-[280px] h-[280px] rounded-full"
+                        style={{ background: "radial-gradient(circle, rgba(251,191,36,.16) 0%, transparent 60%)" }}
+                    />
+                    <div
+                        className="absolute -bottom-16 -left-10 w-[200px] h-[200px] rounded-full"
+                        style={{ background: "radial-gradient(circle, rgba(45,140,82,.2) 0%, transparent 60%)" }}
+                    />
+                </div>
+
+                {/* Brand */}
+                <div className="relative z-10">
+                    <div className="flex items-center gap-3 mb-10">
+                        <RasaCareLogo size="md" onDark={true} showTagline={false} />
                     </div>
-                    <h1 className="text-3xl font-semibold text-[#1b2b1f]">
-                        Create your Ayurvedic profile and receive the right portal access.
+
+                    <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-200 border border-amber-300/25 bg-amber-300/10">
+                        <Activity size={10} />
+                        Secure Ayurvedic Access
+                    </div>
+                    <h1 className="font-serif font-bold text-[28px] sm:text-[30px] leading-[1.12] text-[#fff8ef] mb-2.5">
+                        Create your<br/>
+                        <span className="text-amber-400">account.</span>
                     </h1>
-                    <div className="space-y-4 rounded-2xl bg-amber-50 p-6">
-                        <div className="flex items-start gap-3">
-                            <span className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-200 text-sm font-semibold text-amber-900">
-                                1
-                            </span>
-                            <p className="text-sm text-amber-900">
-                                Tell us who you are (doctor or patient). We tailor metadata accordingly.
-                            </p>
-                        </div>
-                        <div className="flex items-start gap-3">
-                            <span className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-200 text-sm font-semibold text-amber-900">
-                                2
-                            </span>
-                            <p className="text-sm text-amber-900">
-                                Patients get a secure RC code immediately after signup to share with doctors.
-                            </p>
-                        </div>
-                        <div className="flex items-start gap-3">
-                            <span className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-200 text-sm font-semibold text-amber-900">
-                                3
-                            </span>
-                            <p className="text-sm text-amber-900">
-                                Doctors link patients using RC codes and keep prescriptions in sync.
-                            </p>
-                        </div>
+                    <p className="text-[13px] text-[#d8f0e0]/62 leading-relaxed max-w-[280px] mb-7">
+                        Join RasaCare — the Ayurvedic clinical intelligence platform for practitioners and patients.
+                    </p>
+
+                    {/* Step cards */}
+                    <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-white/32 mb-3">
+                        {stepsLabel}
+                    </p>
+                    <div className="flex flex-col gap-2 flex-1 animate-fade-up">
+                        {steps.map((step) => (
+                            <div
+                                key={step.no}
+                                className="flex gap-3.5 items-start p-3.5 rounded-xl border transition-colors hover:bg-white/[0.07]"
+                                style={{
+                                    background: "rgba(255,255,255,0.045)",
+                                    borderColor: "rgba(255,255,255,0.08)",
+                                }}
+                            >
+                                <div
+                                    className="w-[26px] h-[26px] flex-shrink-0 rounded-[7px] flex items-center justify-center font-mono text-[11px] font-bold text-amber-400"
+                                    style={{
+                                        background: "rgba(251,191,36,0.15)",
+                                        border: "1px solid rgba(251,191,36,0.3)",
+                                    }}
+                                >
+                                    {step.no}
+                                </div>
+                                <div>
+                                    <p className="text-[12px] font-semibold text-white mb-0.5">
+                                        {step.title}
+                                    </p>
+                                    <p className="text-[11px] text-white/42 leading-[1.45]">
+                                        {step.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
-                <div className="flex-1 space-y-6">
-                    <div>
-                        <h2 className="text-2xl font-semibold text-[#1b2b1f]">Create your RasaCare account</h2>
-                        <p className="text-sm text-gray-500">Select a portal and complete the form below.</p>
+                {/* Footer */}
+                <div
+                    className="mt-6 pt-5 flex items-center gap-2 text-[11px] text-white/28 relative z-10"
+                    style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
+                >
+                    <div
+                        className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                        style={{ background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.25)" }}
+                    >
+                        <ShieldCheck size={13} />
+                    </div>
+                    <p className="text-[11px]" style={{ color: "rgba(245,242,236,.3)" }}>
+                        Encrypted in transit (TLS) · HIPAA-aligned
+                    </p>
+                </div>
+            </div>
+
+            {/* Right panel */}
+            <div className="bg-white p-8 sm:p-9 flex flex-col">
+
+                    <h2 className="font-serif font-bold text-[22px] text-gray-900 mb-1">
+                        Welcome to RasaCare
+                    </h2>
+                    <p className="text-[13px] text-gray-500 mb-5 leading-relaxed">
+                        Select your portal and fill in your details below.
+                    </p>
+
+                    {/* Role toggle */}
+                    <div className="grid grid-cols-2 gap-2 mb-5">
+                        {roleOptions.map((option) => {
+                            const active = selectedRole === option.key;
+                            const Icon = option.key === "doctor" ? Stethoscope : User2;
+                            return (
+                                <button
+                                    key={option.key}
+                                    type="button"
+                                    onClick={() => setSelectedRole(option.key)}
+                                    className="relative flex items-start gap-2.5 p-3 rounded-xl text-left transition-all"
+                                    style={{
+                                        border: active ? "1.5px solid #224d39" : "1.5px solid #e5e7eb",
+                                        background: active ? "rgba(34,77,57,.06)" : "#fff",
+                                    }}
+                                >
+                                    <div
+                                        className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                                        style={{
+                                            background: active ? "#224d39" : "#f3f4f6",
+                                        }}
+                                    >
+                                        <Icon size={15} style={{ color: active ? "#fff" : "#6b7280" }}/>
+                                    </div>
+                                    <div>
+                                        <p className="text-[13px] font-semibold" style={{ color: active ? "#1b2b1f" : "#374151" }}>
+                                            {option.label}
+                                        </p>
+                                        <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">
+                                            {option.description}
+                                        </p>
+                                    </div>
+                                    {active && (
+                                        <div
+                                            className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full flex items-center justify-center"
+                                            style={{ background: "#224d39" }}
+                                        >
+                                            <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                                                <path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                                            </svg>
+                                        </div>
+                                    )}
+                                </button>
+                            );
+                        })}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
-                        {roleOptions.map((option) => (
-                            <button
-                                key={option.key}
-                                type="button"
-                                onClick={() => setSelectedRole(option.key)}
-                                className={`rounded-2xl border px-4 py-4 text-left transition ${
-                                    selectedRole === option.key ? "border-green-600 bg-green-50" : "border-gray-200 bg-white"
-                                }`}
-                            >
-                                <p className="text-sm font-semibold text-gray-900">{option.label}</p>
-                                <p className="text-xs text-gray-500">{option.description}</p>
-                            </button>
-                        ))}
-                    </div>
+                    {/* Registration form */}
+                    <form onSubmit={handleRegister} className="flex flex-col gap-3.5">
 
-                    <form className="space-y-5" onSubmit={handleRegister}>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Full Name</label>
-                            <input
-                                type="text"
+                        {/* Full name */}
+                        <Field
+                            label="Full name"
+                            icon={User}
+                            value={name}
+                            onChange={setName}
+                            placeholder="Aria Patel"
+                            required
+                        />
+
+                        {/* Email + Phone row */}
+                        <div className={selectedRole === "patient" ? "grid sm:grid-cols-2 gap-3" : ""}>
+                            <Field
+                                label="Email address"
+                                icon={Mail}
+                                type="email"
+                                value={email}
+                                onChange={setEmail}
+                                placeholder="you@example.com"
                                 required
-                                className="mt-1 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm shadow-sm focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-100"
-                                placeholder="Aria Patel"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
                             />
-                        </div>
-
-                        <div className="grid gap-4 md:grid-cols-2">
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Email address</label>
-                                <input
-                                    type="email"
-                                    required
-                                    className="mt-1 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm shadow-sm focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-100"
-                                    placeholder="you@example.com"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                />
-                            </div>
                             {selectedRole === "patient" && (
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700">Phone number</label>
-                                    <input
-                                        type="tel"
-                                        required
-                                        className="mt-1 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm shadow-sm focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-100"
-                                        placeholder="+91 99999 12345"
-                                        value={phone}
-                                        onChange={(e) => setPhone(e.target.value)}
-                                    />
-                                </div>
+                                <Field
+                                    label="Phone number"
+                                    icon={Phone}
+                                    type="tel"
+                                    value={phone}
+                                    onChange={setPhone}
+                                    placeholder="+91 99999 12345"
+                                    required
+                                />
                             )}
                         </div>
 
+                        {/* Patient-only: DOB + Gender */}
                         {selectedRole === "patient" && (
-                            <div className="grid gap-4 md:grid-cols-2">
+                            <div className="grid sm:grid-cols-2 gap-3">
+                                {/* DOB */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700">Date of Birth</label>
-                                    <input
-                                        type="date"
-                                        required
-                                        className="mt-1 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm shadow-sm focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-100"
-                                        value={dob}
-                                        onChange={(e) => setDob(e.target.value)}
-                                    />
+                                    <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-[0.06em] mb-1.5">
+                                        Date of birth
+                                    </label>
+                                    <div className="relative">
+                                        <Calendar size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#9ca3af" }}/>
+                                        <input
+                                            type="date"
+                                            required
+                                            value={dob}
+                                            onChange={(e) => setDob(e.target.value)}
+                                            className="h-11 w-full rounded-xl border-[1.5px] border-gray-200 pl-[38px] pr-4 text-[13.5px] text-gray-800 outline-none transition-all"
+                                            onFocus={(e) => {
+                                                e.currentTarget.style.borderColor = "#224d39";
+                                                e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,77,57,.08)";
+                                            }}
+                                            onBlur={(e) => {
+                                                e.currentTarget.style.borderColor = "";
+                                                e.currentTarget.style.boxShadow = "";
+                                            }}
+                                        />
+                                    </div>
                                 </div>
+
+                                {/* Gender */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700">Gender</label>
-                                    <select
-                                        required
-                                        className="mt-1 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm shadow-sm focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-100"
-                                        value={gender}
-                                        onChange={(e) => setGender(e.target.value)}
-                                    >
-                                        <option value="">Select</option>
-                                        <option value="Male">Male</option>
-                                        <option value="Female">Female</option>
-                                        <option value="Other">Other</option>
-                                    </select>
+                                    <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-[0.06em] mb-1.5">
+                                        Gender
+                                    </label>
+                                    <div className="relative">
+                                        <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#9ca3af" }}/>
+                                        <select
+                                            required
+                                            value={gender}
+                                            onChange={(e) => setGender(e.target.value)}
+                                            className="h-11 w-full rounded-xl border-[1.5px] border-gray-200 px-4 text-[13.5px] text-gray-800 appearance-none outline-none transition-all bg-white"
+                                            onFocus={(e) => {
+                                                e.currentTarget.style.borderColor = "#224d39";
+                                                e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,77,57,.08)";
+                                            }}
+                                            onBlur={(e) => {
+                                                e.currentTarget.style.borderColor = "";
+                                                e.currentTarget.style.boxShadow = "";
+                                            }}
+                                        >
+                                            <option value="">Select</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                         )}
 
+                        {/* Doctor info hint */}
                         {selectedRole === "doctor" && (
-                            <div className="rounded-2xl border border-dashed border-green-200 bg-green-50 px-4 py-3 text-xs text-green-900">
-                                <p className="flex items-center gap-2">
-                                    <Stethoscope size={14} />
-                                    Clinic admins may review new doctor accounts before granting patient access.
-                                </p>
+                            <div
+                                className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-[12.5px]"
+                                style={{
+                                    background: "rgba(34,77,57,.05)",
+                                    border: "1.5px solid rgba(34,77,57,.18)",
+                                    color: "#224d39",
+                                }}
+                            >
+                                <Stethoscope size={14} className="flex-shrink-0"/>
+                                Doctor accounts are self-registered. There is no admin approval step.
                             </div>
                         )}
 
-                        <div className="grid gap-4 md:grid-cols-2">
+                        {/* Password row */}
+                        <div className="grid sm:grid-cols-2 gap-3">
+                            {/* Password */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Password</label>
-                                <input
-                                    type="password"
-                                    required
-                                    className="mt-1 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm shadow-sm focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-100"
-                                    placeholder="••••••••"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                />
+                                <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-[0.06em] mb-1.5">
+                                    Password
+                                </label>
+                                <div className="relative">
+                                    <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#9ca3af" }}/>
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        required
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        placeholder="••••••••"
+                                        className="h-11 w-full rounded-xl border-[1.5px] border-gray-200 pl-[38px] pr-10 text-[13.5px] text-gray-800 outline-none transition-all"
+                                        onFocus={(e) => {
+                                            e.currentTarget.style.borderColor = "#224d39";
+                                            e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,77,57,.08)";
+                                        }}
+                                        onBlur={(e) => {
+                                            e.currentTarget.style.borderColor = "";
+                                            e.currentTarget.style.boxShadow = "";
+                                        }}
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword((v) => !v)}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-350 hover:text-gray-500 transition-colors"
+                                        style={{ color: "#9ca3af" }}
+                                    >
+                                        {showPassword ? <EyeOff size={15}/> : <Eye size={15}/>}
+                                    </button>
+                                </div>
                             </div>
+
+                            {/* Confirm password */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Confirm password</label>
-                                <input
-                                    type="password"
-                                    required
-                                    className="mt-1 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm shadow-sm focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-100"
-                                    placeholder="••••••••"
-                                    value={confirmPassword}
-                                    onChange={(e) => setConfirmPassword(e.target.value)}
-                                />
+                                <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-[0.06em] mb-1.5">
+                                    Confirm password
+                                </label>
+                                <div className="relative">
+                                    <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#9ca3af" }}/>
+                                    <input
+                                        type={showConfirm ? "text" : "password"}
+                                        required
+                                        value={confirmPassword}
+                                        onChange={(e) => setConfirmPassword(e.target.value)}
+                                        placeholder="••••••••"
+                                        className="h-11 w-full rounded-xl border-[1.5px] border-gray-200 pl-[38px] pr-10 text-[13.5px] text-gray-800 outline-none transition-all"
+                                        onFocus={(e) => {
+                                            e.currentTarget.style.borderColor = "#224d39";
+                                            e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,77,57,.08)";
+                                        }}
+                                        onBlur={(e) => {
+                                            e.currentTarget.style.borderColor = "";
+                                            e.currentTarget.style.boxShadow = "";
+                                        }}
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowConfirm((v) => !v)}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
+                                        style={{ color: "#9ca3af" }}
+                                    >
+                                        {showConfirm ? <EyeOff size={15}/> : <Eye size={15}/>}
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="block text-sm font-medium text-gray-700">Verification</label>
+                        {/* hCaptcha */}
+                        <div>
+                            <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-[0.06em] mb-1.5">
+                                Verification
+                            </label>
                             {hcaptchaSiteKey ? (
-                                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white px-3 py-4 shadow-sm">
-                                    <HCaptcha
-                                        ref={captchaRef}
-                                        sitekey={hcaptchaSiteKey}
-                                        onVerify={(token) => {
-                                            setError("");
-                                            setCaptchaToken(token);
-                                        }}
-                                        onExpire={() => setCaptchaToken("")}
-                                        onChalExpired={() => setCaptchaToken("")}
-                                        onError={() => {
-                                            setCaptchaToken("");
-                                            setError("CAPTCHA verification failed. Please try again.");
-                                        }}
-                                    />
+                                <div
+                                    className="rounded-xl overflow-hidden"
+                                    style={{ border: "1.5px solid #e5e7eb", background: "#fff" }}
+                                >
+                                    <div className="px-3 py-3.5">
+                                        <HCaptcha
+                                            ref={captchaRef}
+                                            sitekey={hcaptchaSiteKey}
+                                            onVerify={(token) => { setError(""); setCaptchaToken(token); }}
+                                            onExpire={() => setCaptchaToken("")}
+                                            onChalExpired={() => setCaptchaToken("")}
+                                            onError={() => { setCaptchaToken(""); setError("CAPTCHA verification failed. Please try again."); }}
+                                        />
+                                    </div>
                                 </div>
                             ) : (
-                                <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-                                    Add NEXT_PUBLIC_HCAPTCHA_SITE_KEY to the frontend environment to enable signup.
+                                <div
+                                    className="px-4 py-3 rounded-xl text-[12.5px]"
+                                    style={{
+                                        background: "rgba(251,191,36,.08)",
+                                        border: "1.5px solid rgba(251,191,36,.3)",
+                                        color: "#78530a",
+                                    }}
+                                >
+                                    Add <code className="font-mono text-[11.5px] bg-amber-100 px-1.5 py-0.5 rounded">NEXT_PUBLIC_HCAPTCHA_SITE_KEY</code> to enable signup.
                                 </div>
                             )}
                         </div>
 
+                        {/* Error */}
                         {error && (
-                            <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                            <div
+                                className="px-4 py-3 rounded-xl text-[13px]"
+                                style={{ background: "#fef2f2", border: "1.5px solid #fecaca", color: "#b91c1c" }}
+                            >
                                 {error}
                             </div>
                         )}
 
+                        {/* Patient code success */}
                         {successCode && selectedRole === "patient" && (
-                            <div className="rounded-2xl border border-green-200 bg-green-50 px-4 py-4 text-sm text-green-800">
-                                <p className="flex items-center gap-2 font-semibold">
-                                    <ClipboardCheck size={16} /> Patient code generated
+                            <div
+                                className="px-4 py-4 rounded-xl"
+                                style={{ background: "rgba(34,77,57,.06)", border: "1.5px solid rgba(34,77,57,.25)" }}
+                            >
+                                <p className="flex items-center gap-2 text-[13px] font-semibold mb-2" style={{ color: "#224d39" }}>
+                                    <ClipboardCheck size={15}/> Patient code generated
                                 </p>
-                                <p className="mt-2 text-2xl font-mono tracking-widest text-green-900">{successCode}</p>
-                                <p className="mt-2 text-xs text-green-900/80">
-                                    Share this code with your doctor so they can link your record. Keep it private—your UUID stays hidden.
+                                <p className="font-mono text-[22px] font-bold tracking-widest mb-1.5" style={{ color: "#1b2b1f" }}>
+                                    {successCode}
+                                </p>
+                                <p className="text-[11.5px]" style={{ color: "rgba(34,77,57,.6)" }}>
+                                    Share this code with your doctor so they can link your record. Keep it private — your UUID stays hidden.
                                 </p>
                             </div>
                         )}
 
+                        {/* Doctor sign-in hint */}
                         {!successCode && selectedRole === "doctor" && !error && (
-                            <div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-4 text-sm text-blue-900">
-                                <p className="flex items-center gap-2">
-                                    <User2 size={16} /> Doctor accounts can sign in immediately after registering.
-                                </p>
+                            <div
+                                className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-[12.5px]"
+                                style={{ background: "#eff6ff", border: "1.5px solid #bfdbfe", color: "#1d4ed8" }}
+                            >
+                                <User2 size={14} className="flex-shrink-0"/>
+                                Sign in once registration completes (confirm your email first if this deployment requires it).
                             </div>
                         )}
 
+                        {/* Submit */}
                         <button
                             type="submit"
                             disabled={loading || !hcaptchaSiteKey || !captchaToken}
-                            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#224d39] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1b3c2c] disabled:cursor-not-allowed disabled:opacity-70"
+                            className="w-full h-12 flex items-center justify-center gap-2 rounded-xl text-[14px] font-semibold text-white transition-all"
+                            style={{
+                                background: "#224d39",
+                                boxShadow: "0 4px 12px rgba(34,77,57,.25)",
+                                opacity: loading || !hcaptchaSiteKey || !captchaToken ? 0.65 : 1,
+                                cursor: loading || !hcaptchaSiteKey || !captchaToken ? "not-allowed" : "pointer",
+                            }}
+                            onMouseEnter={(e) => {
+                                if (!loading && captchaToken) {
+                                    (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-1px)";
+                                    (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 6px 18px rgba(34,77,57,.32)";
+                                }
+                            }}
+                            onMouseLeave={(e) => {
+                                (e.currentTarget as HTMLButtonElement).style.transform = "";
+                                (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 4px 12px rgba(34,77,57,.25)";
+                            }}
                         >
                             {loading
-                                ? "Creating secure account..."
+                                ? "Creating your account…"
                                 : !captchaToken
                                   ? "Complete verification to continue"
                                   : `Create ${selectedRole} account`}
-                            <Sparkles size={16} />
+                            <Sparkles size={15}/>
                         </button>
                     </form>
 
-                    <p className="text-center text-sm text-gray-600">
+                    <p className="mt-6 text-center text-[13px] text-gray-400">
                         Already registered?{" "}
-                        <Link href="/login" className="font-semibold text-green-700">
-                            Return to login
+                        <Link href="/login" className="font-semibold" style={{ color: "#224d39" }}>
+                            Sign in
                         </Link>
                     </p>
                 </div>

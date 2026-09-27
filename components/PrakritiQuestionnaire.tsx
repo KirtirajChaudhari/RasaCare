@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { buildSelections, computeDoshaScores, QuestionnaireSelection } from "@/utils/doshaScoring";
+import { TALLY_LABEL } from "@/lib/prakritiDisplay";
 
 export interface PrakritiQuestionOption {
   value: number;
@@ -40,17 +41,18 @@ export function PrakritiQuestionnaire({
 
   return (
     <div className="space-y-6">
+      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide -mb-3">{TALLY_LABEL}</p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="rounded-lg border border-violet-200 bg-violet-50 p-3">
-          <p className="text-xs font-semibold text-violet-700 uppercase">Vata Score</p>
+          <p className="text-xs font-semibold text-violet-700 uppercase">Vata answers</p>
           <p className="text-2xl font-bold text-violet-900">{scores.Vata_score}</p>
         </div>
         <div className="rounded-lg border border-rose-200 bg-rose-50 p-3">
-          <p className="text-xs font-semibold text-rose-700 uppercase">Pitta Score</p>
+          <p className="text-xs font-semibold text-rose-700 uppercase">Pitta answers</p>
           <p className="text-2xl font-bold text-rose-900">{scores.Pitta_score}</p>
         </div>
         <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3">
-          <p className="text-xs font-semibold text-emerald-700 uppercase">Kapha Score</p>
+          <p className="text-xs font-semibold text-emerald-700 uppercase">Kapha answers</p>
           <p className="text-2xl font-bold text-emerald-900">{scores.Kapha_score}</p>
         </div>
       </div>

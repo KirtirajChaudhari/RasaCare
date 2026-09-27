@@ -1,3 +1,6 @@
+/* Google Fonts — Playfair Display (headings), Inter (UI), JetBrains Mono (data) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,6 +8,22 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* RasaCare Design Tokens */
+  --rc-primary:       #224d39;
+  --rc-primary-dark:  #0e2d1e;
+  --rc-primary-hover: #1b3c2c;
+  --rc-amber:         #FBBF24;
+  --rc-amber-dim:     #d4a017;
+  --rc-forest:        #3A7D44;
+  --rc-parchment:     #f8faf8;
+  --rc-surface:       #FFFFFF;
+  --rc-surface-gray:  #F9FAFB;
+  --rc-border:        #E5E7EB;
+  --rc-ink:           #1C1A17;
+  --rc-muted:         #6B7280;
+  --rc-dark-hero:     #0e2d1e;
+  --rc-dark-panel:    #0b2c1e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,7 +36,9 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 input,
@@ -28,9 +49,45 @@ select {
 
 input::placeholder,
 textarea::placeholder {
-  color: #6b7280;
+  color: #9CA3AF;
   opacity: 1;
 }
+
+/* Sidebar scrollbar — thin and branded */
+.rc-sidebar ::-webkit-scrollbar {
+  width: 4px;
+}
+.rc-sidebar ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rc-sidebar ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+/* Portal content scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 77, 57, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 77, 57, 0.4);
+}
+
+/* ── Landing hero visual keyframes ── */
+@keyframes heroOrbit    { to { transform: rotate(360deg); } }
+@keyframes heroOrbitRv  { to { transform: rotate(-360deg); } }
+@keyframes heroSpin     { to { transform: rotate(360deg); } }
+@keyframes heroFloat    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes heroPulse    { 0%,100%{opacity:.45;transform:scale(1)} 50%{opacity:1;transform:scale(1.07)} }
+@keyframes heroShimmer  { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+@keyframes heroFadeUp   { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 
 @media print {
   body > *:not(#diet-chart-print) {
