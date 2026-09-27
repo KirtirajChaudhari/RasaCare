@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
+import { formatDate } from "@/lib/formatDate";
 import { Mail, Phone, Calendar, Hash, Save, Pencil, X } from "lucide-react";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
@@ -201,7 +202,7 @@ export function PatientProfileView() {
                             </div>
                             <div>
                                 <p className="text-xs uppercase tracking-[0.3em] text-gray-400">Date of Birth</p>
-                                <p className="mt-2 text-base font-semibold text-gray-900">{profile.dob ? new Date(profile.dob).toLocaleDateString() : "Add date"}</p>
+                                <p className="mt-2 text-base font-semibold text-gray-900">{formatDate(profile.dob, "Add date")}</p>
                             </div>
                         </div>
                     </div>

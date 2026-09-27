@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, AuditLogEntry } from "@/lib/api";
+import { formatDateTime } from "@/lib/formatDate";
 import { Shield, Filter, RefreshCw } from "lucide-react";
 
 const ACTION_LABELS: Record<string, string> = {
@@ -90,7 +91,7 @@ export default function AuditLogsPage() {
                                 {logs.map((log) => (
                                     <tr key={log.id} className="hover:bg-gray-50 transition">
                                         <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">
-                                            {new Date(log.timestamp).toLocaleString()}
+                                            {formatDateTime(log.timestamp)}
                                         </td>
                                         <td className="px-6 py-4 text-sm">
                                             <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">

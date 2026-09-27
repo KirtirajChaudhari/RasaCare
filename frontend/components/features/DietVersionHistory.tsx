@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, Loader2, ClipboardList, GitCompare, FileText } from "lucide-react";
 import { api } from "@/lib/api";
+import { formatDate, formatDateTime } from "@/lib/formatDate";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
@@ -151,9 +152,7 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
                                         className={`transition-colors ${isExpanded ? "bg-green-50" : "hover:bg-gray-50"}`}
                                     >
                                         <td className="px-5 py-3 text-gray-700">
-                                            {new Date(plan.created_at).toLocaleDateString("en-IN", {
-                                                day: "numeric", month: "short", year: "numeric",
-                                            })}
+                                            {formatDate(plan.created_at)}
                                         </td>
                                         <td className="px-5 py-3">
                                             <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
@@ -260,7 +259,7 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
                                                 v{idx + 1}{v.version_number ? ` — ${v.version_number}` : ""}
                                             </div>
                                             <div className="text-gray-500 text-xs mt-0.5">
-                                                {new Date(v.created_at).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
+                                                {formatDateTime(v.created_at)}
                                             </div>
                                             {v.clinical_edit_audit?.edited_by_doctor_id && (
                                                 <div className="text-xs text-gray-400 mt-0.5">

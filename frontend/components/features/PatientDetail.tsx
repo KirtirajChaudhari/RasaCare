@@ -9,6 +9,7 @@ import {
     ChevronRight,
 } from "lucide-react";
 import { api, PatientDietItem } from "@/lib/api";
+import { formatDate, formatDateTime } from "@/lib/formatDate";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendReconnectCard } from "@/components/shared/BackendReconnectCard";
 
@@ -334,9 +335,7 @@ export function PatientDetail({ id }: { id: string }) {
                                         return (
                                             <tr key={plan.diet_plan_id} className="hover:bg-gray-50 transition-colors">
                                                 <td className="px-5 py-3 text-gray-700">
-                                                    {new Date(plan.created_at).toLocaleDateString("en-IN", {
-                                                        day: "numeric", month: "short", year: "numeric",
-                                                    })}
+                                                    {formatDate(plan.created_at)}
                                                 </td>
                                                 <td className="px-5 py-3">
                                                     <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
