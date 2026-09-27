@@ -16,3 +16,9 @@ test("A4: pipeline sentence names the ML scorer and does not claim 'fully based 
         assert.ok(m![1].includes(part), part);
     }
 });
+
+test("C4: KG plan check is named as a signal mean and reports soft-fail", () => {
+    assert.match(planner, /KG signal mean \(raw, −1…\+1\)/);
+    assert.doesNotMatch(planner, /KG Score/);
+    assert.match(planner, /ws\.kg_unavailable \? "unavailable — signal skipped"/);
+});
