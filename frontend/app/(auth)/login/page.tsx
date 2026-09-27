@@ -85,7 +85,7 @@ export default function LoginPage() {
     return (
         <div className="bg-white min-h-screen flex flex-col" style={{ background: "#FFFFFF" }}>
             {/* Header */}
-            <div className="px-6 py-6 border-b sm:px-10 lg:px-16" style={{ borderColor: "#CCCCCC" }}>
+            <div className="px-6 py-6 border-b sm:px-10 lg:px-16" style={{ borderColor: "#E5E7EB" }}>
                 <Link href="/" className="flex items-center gap-2">
                     <RasaCareLogo size="md" onDark={false} showTagline={false} />
                 </Link>
@@ -96,7 +96,7 @@ export default function LoginPage() {
                 <div className="w-full max-w-lg">
                     {/* Steps Display */}
                     <div className="mb-12">
-                        <p className="text-xs font-bold uppercase tracking-widest mb-6" style={{ color: "#1B7D3A" }}>
+                        <p className="text-xs font-semibold uppercase tracking-wider mb-6" style={{ color: "#1B7D3A" }}>
                             How it works — {activeRole === "doctor" ? "Doctor" : "Patient"}
                         </p>
                         <div className="grid grid-cols-3 gap-4">
@@ -104,14 +104,14 @@ export default function LoginPage() {
                                 <div key={idx} className="text-center">
                                     <div
                                         className="w-8 h-8 flex items-center justify-center font-bold text-xs mx-auto mb-2 rounded-full"
-                                        style={{ background: "#1B7D3A", color: "#FFFFFF" }}
+                                        style={{ background: "#1B7D3A", color: "#FFFFFF", fontFamily: "'Courier Prime', monospace" }}
                                     >
                                         {idx + 1}
                                     </div>
-                                    <p className="text-xs font-bold" style={{ color: "#1B7D3A" }}>
+                                    <p className="text-xs font-semibold" style={{ color: "#1B7D3A" }}>
                                         {step.title}
                                     </p>
-                                    <p className="text-xs mt-1" style={{ color: "#666666" }}>
+                                    <p className="text-xs mt-1" style={{ color: "#4B5563" }}>
                                         {step.desc}
                                     </p>
                                 </div>
@@ -121,10 +121,10 @@ export default function LoginPage() {
 
                     {/* Form */}
                     <div>
-                        <h1 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Courier Prime', monospace" }}>
+                        <h1 className="text-4xl font-bold mb-2 tracking-tight" style={{ fontFamily: "'Courier Prime', monospace", color: "#000000" }}>
                             Sign in
                         </h1>
-                        <p style={{ color: "#333333", marginBottom: "24px" }}>
+                        <p style={{ color: "#4B5563", marginBottom: "24px", fontSize: "15px", lineHeight: "1.6" }}>
                             Access your RasaCare portal.
                         </p>
 
@@ -137,13 +137,13 @@ export default function LoginPage() {
                                     onClick={() => setActiveRole(opt.key)}
                                     className="p-3 border rounded transition-all"
                                     style={{
-                                        borderColor: activeRole === opt.key ? "#1B7D3A" : "#CCCCCC",
+                                        borderColor: activeRole === opt.key ? "#1B7D3A" : "#E5E7EB",
                                         background: activeRole === opt.key ? "#F0FDF4" : "#FFFFFF",
                                         color: activeRole === opt.key ? "#1B7D3A" : "#000000",
                                     }}
                                 >
-                                    <div className="font-bold text-sm">{opt.label}</div>
-                                    <div className="text-xs mt-1" style={{ color: "#333333" }}>{opt.desc}</div>
+                                    <div className="font-semibold text-sm">{opt.label}</div>
+                                    <div className="text-xs mt-1" style={{ color: "#4B5563" }}>{opt.desc}</div>
                                 </button>
                             ))}
                         </div>
@@ -151,14 +151,16 @@ export default function LoginPage() {
                         {/* Form Inputs */}
                         <form className="space-y-4" onSubmit={handleLogin}>
                             <div>
-                                <label className="block text-sm font-bold mb-2">Email</label>
+                                <label className="block text-sm font-semibold mb-2" style={{ color: "#000000" }}>Email</label>
                                 <div className="relative">
-                                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#999999" }} />
+                                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#9CA3AF" }} />
                                     <input
                                         type="email"
                                         required
-                                        className="w-full h-11 pl-10 pr-3 border rounded"
-                                        style={{ borderColor: "#CCCCCC", background: "#FFFFFF" }}
+                                        className="w-full h-11 pl-10 pr-3 border rounded transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0"
+                                        style={{ borderColor: "#E5E7EB", background: "#FFFFFF", color: "#000000" }}
+                                        onFocus={(e) => e.target.style.borderColor = "#1B7D3A"}
+                                        onBlur={(e) => e.target.style.borderColor = "#E5E7EB"}
                                         placeholder="you@example.com"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
@@ -167,14 +169,16 @@ export default function LoginPage() {
                             </div>
 
                             <div>
-                                <label className="block text-sm font-bold mb-2">Password</label>
+                                <label className="block text-sm font-semibold mb-2" style={{ color: "#000000" }}>Password</label>
                                 <div className="relative">
-                                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#999999" }} />
+                                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#9CA3AF" }} />
                                     <input
                                         type={showPassword ? "text" : "password"}
                                         required
-                                        className="w-full h-11 pl-10 pr-10 border rounded"
-                                        style={{ borderColor: "#CCCCCC", background: "#FFFFFF" }}
+                                        className="w-full h-11 pl-10 pr-10 border rounded transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0"
+                                        style={{ borderColor: "#E5E7EB", background: "#FFFFFF", color: "#000000" }}
+                                        onFocus={(e) => e.target.style.borderColor = "#1B7D3A"}
+                                        onBlur={(e) => e.target.style.borderColor = "#E5E7EB"}
                                         placeholder="••••••••"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
@@ -183,6 +187,7 @@ export default function LoginPage() {
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
                                         className="absolute right-3 top-1/2 -translate-y-1/2"
+                                        style={{ color: "#4B5563" }}
                                         tabIndex={-1}
                                     >
                                         {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -191,7 +196,7 @@ export default function LoginPage() {
                             </div>
 
                             {error && (
-                                <div className="p-3 border text-sm rounded" style={{ borderColor: "#DC2626", background: "#FEF2F2", color: "#DC2626" }}>
+                                <div className="p-3 border text-sm rounded" style={{ borderColor: "#FCA5A5", background: "#FEF2F2", color: "#DC2626" }}>
                                     {error}
                                 </div>
                             )}
@@ -199,9 +204,9 @@ export default function LoginPage() {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full h-11 font-bold border rounded flex items-center justify-center gap-2 transition-colors mt-6"
+                                className="w-full h-11 font-semibold border rounded flex items-center justify-center gap-2 transition-colors mt-6"
                                 style={{
-                                    background: loading ? "#CCCCCC" : "#1B7D3A",
+                                    background: loading ? "#A5A5A5" : "#1B7D3A",
                                     color: "#FFFFFF",
                                     borderColor: "#1B7D3A",
                                     cursor: loading ? "not-allowed" : "pointer",
@@ -213,9 +218,9 @@ export default function LoginPage() {
 
                             {/* Divider */}
                             <div className="flex items-center gap-3 my-4">
-                                <div className="flex-1" style={{ borderTop: `1px solid #CCCCCC` }} />
-                                <span className="text-xs" style={{ color: "#999999" }}>or</span>
-                                <div className="flex-1" style={{ borderTop: `1px solid #CCCCCC` }} />
+                                <div className="flex-1" style={{ borderTop: `1px solid #E5E7EB` }} />
+                                <span className="text-xs" style={{ color: "#9CA3AF" }}>or</span>
+                                <div className="flex-1" style={{ borderTop: `1px solid #E5E7EB` }} />
                             </div>
 
                             {/* Google */}
@@ -225,8 +230,9 @@ export default function LoginPage() {
                                 disabled={googleLoading}
                                 className="w-full h-11 border font-medium flex items-center justify-center gap-2 rounded transition-colors"
                                 style={{
-                                    borderColor: "#CCCCCC",
-                                    background: googleLoading ? "#F5F5F5" : "#FFFFFF",
+                                    borderColor: "#E5E7EB",
+                                    background: googleLoading ? "#F9FAFB" : "#FFFFFF",
+                                    color: "#000000",
                                     cursor: googleLoading ? "not-allowed" : "pointer",
                                 }}
                             >
@@ -236,9 +242,9 @@ export default function LoginPage() {
                         </form>
 
                         {/* Footer */}
-                        <p className="text-center text-sm mt-8" style={{ color: "#666666" }}>
+                        <p className="text-center text-sm mt-8" style={{ color: "#4B5563" }}>
                             Don't have an account?{" "}
-                            <Link href="/register" className="font-bold" style={{ color: "#1B7D3A" }}>
+                            <Link href="/register" className="font-semibold transition-colors hover:text-green-700" style={{ color: "#1B7D3A" }}>
                                 Register
                             </Link>
                         </p>
