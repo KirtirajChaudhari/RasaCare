@@ -2,8 +2,12 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 from app.core.config import settings
 
-# Supabase Postgres requires 'postgresql://' but SQLAlchemy might need 'postgresql+psycopg2://'
-SQLALCHEMY_DATABASE_URL = settings.DATABASE_URL.replace("postgres://", "postgresql://")
+# Force psycopg2 dialect so SQLAlchemy 2.x doesn't default to psycopg (v3)
+SQLALCHEMY_DATABASE_URL = (
+    settings.DATABASE_URL
+    .replace("postgres://", "postgresql://")
+    .replace("postgresql://", "postgresql+psycopg2://")
+)
 
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL,
