@@ -75,3 +75,20 @@ def test_kg_soft_fail_is_reported():
     plan = _plan([ws[0]])
     assert plan["kg_warnings"][0]["message"] == "KG unavailable — signal skipped"
     assert plan["ayurvedic_analysis"]["warning_summary"]["kg_unavailable"] is True
+
+
+def test_virya_conflict_names_the_conflicting_foods():
+    # C1: the warning must say which foods conflict, not just that some do.
+    from app.services.diet.rules import ViruddhaEngine
+
+    foods = [
+        SimpleNamespace(name="Jeera Rice", virya="Hot"),
+        SimpleNamespace(name="Cucumber Raita", virya="Cold"),
+        SimpleNamespace(name="Roti", virya=None),
+    ]
+    [w] = [w for w in ViruddhaEngine().check_meal(foods) if w.type == "virya_conflict"]
+    assert "Jeera Rice" in w.message and "Cucumber Raita" in w.message
+    assert "Roti" not in w.message
+    plan = _plan([w])
+    assert plan["viruddha_warnings"] == [w.message]
+    assert plan["ayurvedic_analysis"]["warning_summary"]["viruddha_violations"] == 1
