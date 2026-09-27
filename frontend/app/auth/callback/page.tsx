@@ -31,7 +31,7 @@ function AuthCallbackContent() {
             }
             if (!data.session) {
                 console.warn("No session found after OAuth redirect");
-                setErrorMsg("Could not retrieve session after Google sign-in. Please try again.");
+                setErrorMsg("Could not retrieve session after authentication. Please try again.");
                 setStatus("error");
                 return;
             }
@@ -53,7 +53,15 @@ function AuthCallbackContent() {
               return;
             }
 
-            // Regular user - proceed with normal flow
+            // Regular user - only allow Google OAuth (must have role in localStorage)
+            if (!storedRole) {
+              // No role stored = not coming from proper Google OAuth flow
+              setErrorMsg("Invalid authentication flow. Please use the login or register page.");
+              setStatus("error");
+              return;
+            }
+
+            // Proceed with normal flow
             // Exchange the Supabase access token for a RasaCare backend JWT.
             try {
                 const tokenResponse = await backendAuth.loginWithSupabase(
@@ -63,7 +71,7 @@ function AuthCallbackContent() {
                 persistBackendToken(tokenResponse.access_token);
             } catch (err: any) {
                 await supabase.auth.signOut();
-                setErrorMsg(err.message || "Failed to connect Google account to RasaCare backend.");
+                setErrorMsg(err.message || "Failed to complete authentication. Please try again.");
                 setStatus("error");
                 return;
             }
