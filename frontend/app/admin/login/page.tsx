@@ -28,7 +28,7 @@ export default function LoginPage() {
   useEffect(() => {
     setMounted(true);
     if (user && isAdmin) {
-      router.push('/dashboard');
+      router.push('/admin/dashboard');
     }
   }, [user, isAdmin, router]);
 
