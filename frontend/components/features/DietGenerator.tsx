@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 import { api, Food } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
-import { SEVERITY_ICON, VIRUDDHA_WARNING_TYPES, otherObservations, routeKgWarnings, severitySummary, splitKgSource } from "@/lib/warnings";
+import { SEVERITY_ICON, VIRUDDHA_WARNING_TYPES, missingOverrideRationale, otherObservations, routeKgWarnings, severitySummary, splitKgSource } from "@/lib/warnings";
 
 type SavedDietVersion = {
     version_number?: string | number;
@@ -54,6 +54,20 @@ function AtwaterFlag({ ok, atwater }: { ok?: boolean; atwater?: number }) {
         <span title={`${ATWATER_NOTE} Macros imply ≈${Math.round(atwater ?? 0)} kcal.`} className="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[10px] font-medium cursor-help">
             kcal ≠ macros
         </span>
+    );
+}
+
+function RationaleField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+    return (
+        <textarea
+            required
+            rows={2}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder="Clinical rationale for this override (required)"
+            aria-label="Clinical rationale for this override"
+            className={`mt-1 w-64 max-w-full rounded border px-2 py-1 text-xs text-gray-800 ${value.trim() ? "border-gray-300" : "border-red-400"}`}
+        />
     );
 }
 
@@ -140,6 +154,9 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const [consent, setConsent] = useState(false);
     const [overriddenKgWarnings, setOverriddenKgWarnings] = useState<Record<number, boolean>>({});
     const [overriddenViruddhaWarnings, setOverriddenViruddhaWarnings] = useState<Record<number, boolean>>({});
+    // Clinical rationale per override, keyed "kg-<idx>" / "viruddha-<idx>". Required by the backend (AUDIT.md E3).
+    const [overrideReasons, setOverrideReasons] = useState<Record<string, string>>({});
+    const setReason = (key: string, value: string) => setOverrideReasons((prev) => ({ ...prev, [key]: value }));
 
     // Collapsible states for scoring details
     const [expandedScores, setExpandedScores] = useState<Record<string, boolean>>({});
@@ -213,6 +230,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             setGeneratedDiet(adapted);
             setOverriddenKgWarnings({});
             setOverriddenViruddhaWarnings({});
+            setOverrideReasons({});
             setExpandedScores({});
             setSuccess(false);
             setPdfUrl(null);
@@ -240,19 +258,25 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                 kg: (generatedDiet.kgWarnings || []).map((_: any, idx: number) => ({
                     index: idx,
                     overridden: Boolean(overriddenKgWarnings[idx]),
-                    reason: overriddenKgWarnings[idx] ? "Doctor override" : undefined,
+                    reason: overriddenKgWarnings[idx] ? (overrideReasons[`kg-${idx}`] || "").trim() : undefined,
                 })),
                 viruddha: (generatedDiet.warnings || []).map((_: any, idx: number) => ({
                     index: idx,
                     overridden: Boolean(overriddenViruddhaWarnings[idx]),
-                    reason: overriddenViruddhaWarnings[idx] ? "Doctor override" : undefined,
+                    reason: overriddenViruddhaWarnings[idx] ? (overrideReasons[`viruddha-${idx}`] || "").trim() : undefined,
                 })),
             },
             doctor_notes: doctorNotes || undefined,
         };
     };
 
+    const missingRationale = missingOverrideRationale(overriddenKgWarnings, overriddenViruddhaWarnings, overrideReasons);
+
     const handlePrescribe = async () => {
+        if (missingRationale) {
+            alert("Every override needs a clinical rationale.");
+            return;
+        }
         if (!reviewed || !consent) {
             alert("Please confirm review and consent.");
             return;
@@ -275,6 +299,10 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     };
 
     const handleSaveDraft = async () => {
+        if (missingRationale) {
+            alert("Every override needs a clinical rationale.");
+            return;
+        }
         if (!generatedDiet?.dietPlanId) {
             alert("No generated plan available to save.");
             return;
@@ -737,6 +765,9 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                             <input type="checkbox" checked={Boolean(overriddenKgWarnings[idx])} onChange={(e) => setOverriddenKgWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
                                                             Doctor override
                                                         </label>
+                                                        {overriddenKgWarnings[idx] && (
+                                                            <RationaleField value={overrideReasons[`kg-${idx}`] || ""} onChange={(v) => setReason(`kg-${idx}`, v)} />
+                                                        )}
                                                     </div>
                                                 </div>
                                             );
@@ -783,10 +814,15 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                         <span className="ml-1 text-xs uppercase opacity-75">[{viruddhaItems[idx].severity}]</span>
                                                     )}
                                                 </span>
-                                                <label className="text-xs text-yellow-700 inline-flex items-center gap-2 shrink-0">
-                                                    <input type="checkbox" checked={Boolean(overriddenViruddhaWarnings[idx])} onChange={(e) => setOverriddenViruddhaWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
-                                                    Override
-                                                </label>
+                                                <div className="shrink-0 flex flex-col items-end gap-1">
+                                                    <label className="text-xs text-yellow-700 inline-flex items-center gap-2">
+                                                        <input type="checkbox" checked={Boolean(overriddenViruddhaWarnings[idx])} onChange={(e) => setOverriddenViruddhaWarnings((prev) => ({ ...prev, [idx]: e.target.checked }))} />
+                                                        Override
+                                                    </label>
+                                                    {overriddenViruddhaWarnings[idx] && (
+                                                        <RationaleField value={overrideReasons[`viruddha-${idx}`] || ""} onChange={(v) => setReason(`viruddha-${idx}`, v)} />
+                                                    )}
+                                                </div>
                                             </div>
                                         ))}
                                     </div>
@@ -1263,15 +1299,19 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                         </div>
                                     ) : (
                                         <>
+                                            {missingRationale && (
+                                                <span className="self-center text-xs text-red-600">Every override needs a clinical rationale.</span>
+                                            )}
                                             <button
                                                 onClick={handleSaveDraft}
-                                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition"
+                                                disabled={missingRationale}
+                                                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
                                             >
                                                 Save as Draft
                                             </button>
                                             <button
                                                 onClick={handlePrescribe}
-                                                disabled={!reviewed || !consent}
+                                                disabled={!reviewed || !consent || missingRationale}
                                                 className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
                                             >
                                                 <Save size={20} />

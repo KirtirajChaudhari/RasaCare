@@ -44,3 +44,14 @@ export function splitKgSource(message: string): { body: string; source: string |
     const m = message.match(/^(.*?)\s*\(source:\s*([^)]+)\)\s*$/);
     return m ? { body: m[1], source: m[2].trim() } : { body: message, source: null };
 }
+
+/** True when any ticked override has no non-blank rationale. The backend rejects such a save. */
+export function missingOverrideRationale(
+    kg: Record<number, boolean>,
+    viruddha: Record<number, boolean>,
+    reasons: Record<string, string>,
+): boolean {
+    const missing = (kind: string, ticked: Record<number, boolean>) =>
+        Object.entries(ticked).some(([idx, on]) => on && !(reasons[`${kind}-${idx}`] || "").trim());
+    return missing("kg", kg) || missing("viruddha", viruddha);
+}
