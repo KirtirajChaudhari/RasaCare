@@ -80,7 +80,7 @@ const PLAN_CHECK_DEFS: Record<string, string> = {
     viruddha_safety: "1 − mean incompatible-pair penalty per food. Counts viruddha pairs only; virya (potency) conflicts appear as warnings, not here.",
     calorie_adequacy: "Daily kcal vs the dosha calorie target range: 100% inside the range, lower when under or over.",
     balance_score: "Meal structure: each meal with a staple (+0.33) and a protein or vegetable (+0.17).",
-    kg_avg: "Mean knowledge-graph component of the selected foods, raw scale −1…+1. Enters Diet Confidence as (value+1)/2.",
+    kg_avg: "Mean value of the knowledge-graph signal over the selected foods, raw scale −1…+1 (0 = no KG evidence). It is a signal value, not coverage. Enters Diet Confidence as (value+1)/2.",
 };
 
 function ConfidenceMeter({ score, level }: { score: number; level: string }) {
@@ -606,7 +606,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                         { key: "viruddha_safety", label: "Viruddha pair safety", color: "bg-green-500", raw: false },
                                         { key: "calorie_adequacy", label: "Calorie adequacy", color: "bg-amber-500", raw: false },
                                         { key: "balance_score", label: "Meal balance", color: "bg-purple-500", raw: false },
-                                        { key: "kg_avg", label: "KG avg (raw, −1…+1)", color: "bg-cyan-500", raw: true },
+                                        { key: "kg_avg", label: "KG signal mean (raw, −1…+1)", color: "bg-cyan-500", raw: true },
                                     ].map(({ key, label, color, raw }) =>
                                         sb[key] !== undefined ? (
                                             <div key={key}>
@@ -615,7 +615,9 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                         {label}
                                                         <span title={PLAN_CHECK_DEFS[key]} aria-label={PLAN_CHECK_DEFS[key]} className="cursor-help text-gray-400"><Info size={11} /></span>
                                                     </span>
-                                                    <span className="font-medium">{raw ? sb[key].toFixed(2) : `${(sb[key] * 100).toFixed(0)}%`}</span>
+                                                    <span className="font-medium">
+                                                        {key === "kg_avg" && ws.kg_unavailable ? "unavailable — signal skipped" : raw ? sb[key].toFixed(2) : `${(sb[key] * 100).toFixed(0)}%`}
+                                                    </span>
                                                 </div>
                                                 <ScoreBar value={raw ? (sb[key] + 1) / 2 : sb[key]} color={color} />
                                             </div>
