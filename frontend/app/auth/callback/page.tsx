@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { backendAuth, persistBackendToken } from "@/lib/api";
 
+const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'introvertkirtiraj@gmail.com';
+
 function AuthCallbackContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -36,7 +38,22 @@ function AuthCallbackContent() {
             console.log("Session retrieved. User email:", data.session.user?.email, "Role from storage:", storedRole);
 
             const { session } = data;
+            const userEmail = session.user?.email;
 
+            // Check if user is admin
+            if (userEmail === ADMIN_EMAIL) {
+              // Admin user - set auth token and redirect to admin dashboard
+              if (session.access_token) {
+                // Store admin session in localStorage
+                if (typeof window !== "undefined") {
+                  window.localStorage.setItem("adminAuthToken", session.access_token);
+                }
+              }
+              router.replace("/admin/dashboard");
+              return;
+            }
+
+            // Regular user - proceed with normal flow
             // Exchange the Supabase access token for a RasaCare backend JWT.
             try {
                 const tokenResponse = await backendAuth.loginWithSupabase(
