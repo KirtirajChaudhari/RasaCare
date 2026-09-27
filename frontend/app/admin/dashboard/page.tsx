@@ -14,7 +14,7 @@ import {
   TrendingUp,
   Loader,
 } from 'lucide-react';
-import { getLiveStats, checkHealth, getSystemStatus } from '@/lib/admin/api';
+import { getLiveStats, checkHealth, getSystemStatus, getUsers, getPatients } from '@/lib/admin/api';
 
 interface Metric {
   label: string;
@@ -45,14 +45,18 @@ export default function DashboardPage() {
     setLoading(true);
     setError('');
     try {
-      // Load system stats in parallel
-      const [statsResult, healthResult] = await Promise.allSettled([
+      // Load all stats in parallel
+      const [statsResult, healthResult, usersResult, patientsResult] = await Promise.allSettled([
         getLiveStats(),
         getSystemStatus(),
+        getUsers(0, 1000),
+        getPatients(0, 1000),
       ]);
 
       const stats = statsResult.status === 'fulfilled' ? statsResult.value : null;
       const health = healthResult.status === 'fulfilled' ? healthResult.value : null;
+      const users = usersResult.status === 'fulfilled' ? usersResult.value : null;
+      const patients = patientsResult.status === 'fulfilled' ? patientsResult.value : null;
 
       // Determine system health
       if (health?.status === 'healthy') {
@@ -64,16 +68,19 @@ export default function DashboardPage() {
       }
 
       // Build metrics
+      const doctorCount = users?.data?.filter((u: any) => u.role === 'doctor').length || 0;
+      const patientCount = patients?.data?.length || patients?.length || 0;
+
       const newMetrics: Metric[] = [
         {
           label: 'Doctors',
-          value: '—',
+          value: doctorCount,
           icon: <Stethoscope className="w-6 h-6" />,
           color: 'blue',
         },
         {
           label: 'Patients',
-          value: '—',
+          value: patientCount,
           icon: <Users className="w-6 h-6" />,
           color: 'green',
         },
