@@ -44,6 +44,7 @@ export const PAPER_LABELS = {
     kgHerbNodes: n(PAPER_FACTS.kgHerbNodes),
     kgRelationships: n(PAPER_FACTS.kgRelationships),
     mlWeightPct: `${Math.round(PAPER_FACTS.signalWeights.ml * 100)}%`,
+    constraintHandlers: `${PAPER_FACTS.constraintHandlers.medical} + ${PAPER_FACTS.constraintHandlers.surgical}`,
 } as const;
 
 /** A live count from the API, or an em dash while unknown. Never a fallback number. */

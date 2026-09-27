@@ -238,6 +238,7 @@ const buildStats = (live: LiveCounts) => [
     { val: PAPER_LABELS.kgHerbNodes, label: "Herb nodes in knowledge graph" },
     { val: PAPER_LABELS.kgRelationships, label: "Knowledge-graph relationships" },
     { val: liveCount(live?.recipes), label: "Recipes & preparations" },
+    { val: PAPER_LABELS.constraintHandlers, label: "Medical + surgical constraint handlers" },
 ];
 
 const howItWorks = [
@@ -621,7 +622,7 @@ export default function Home() {
                         Key figures
                     </div>
                 </div>
-                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7">
                     {stats.map(({ val, label }, i) => (
                         <div
                             key={label}
