@@ -180,7 +180,7 @@ export default function LoginPage() {
                         style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
                     >
                         <ShieldCheck size={12} className="text-white/35" />
-                        End-to-end encrypted ·&nbsp;
+                        Encrypted in transit (TLS) · HIPAA-aligned ·&nbsp;
                         <span className="text-amber-400/55">Privacy Policy</span>
                     </div>
                 </div>
