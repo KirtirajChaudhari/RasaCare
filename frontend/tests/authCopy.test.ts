@@ -15,3 +15,12 @@ test("transport claim is TLS, not end-to-end encryption", () => {
         assert.match(src, /HIPAA-aligned/, p);
     }
 });
+
+test("doctor copy describes self-registration with no approval step", () => {
+    // The backend has no approval state: /auth/login/supabase upserts the user with the requested role.
+    const stale = [/onboarded by the clinic admin/i, /Admin onboards/i, /may review new doctor accounts/i, /issued credentials/i];
+    for (const [p, src] of PAGES) {
+        for (const re of stale) assert.doesNotMatch(src, re, `${p}: ${re}`);
+        assert.match(src, /no admin approval step/, p);
+    }
+});
