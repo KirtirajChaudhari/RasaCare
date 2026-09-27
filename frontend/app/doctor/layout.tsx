@@ -8,9 +8,9 @@ export default function DoctorLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="flex bg-gray-50 h-screen overflow-hidden">
+        <div className="flex h-screen overflow-hidden" style={{ background: "#FFFFFF" }}>
             <Sidebar />
-            <main className="flex-1 p-8 overflow-y-auto md:ml-64">
+            <main className="flex-1 p-8 overflow-y-auto md:ml-64" style={{ color: "#000000" }}>
                 {children}
             </main>
         </div>

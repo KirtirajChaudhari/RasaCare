@@ -12,20 +12,44 @@ function AuthCallbackContent() {
     const [errorMsg, setErrorMsg] = useState("");
 
     useEffect(() => {
-        const role = (searchParams.get("role") ?? "patient") as "doctor" | "patient";
+        console.log("useEffect fired");  // ADD THIS LINE HERE
+
+        // Read role from localStorage (primary, set before OAuth redirect)
+        // Fall back to query param for backwards compatibility
+        const storedRole = typeof window !== "undefined"
+            ? window.localStorage.getItem("rcGoogleOAuthRole")
+            : null;
+        const queryRole = searchParams.get("role");
+
+        let role: "doctor" | "patient" = "patient";
+        if (storedRole === "doctor" || storedRole === "patient") {
+            role = storedRole;
+        } else if (queryRole === "doctor" || queryRole === "patient") {
+            role = queryRole;
+        }
 
         const finish = async () => {
-            // Supabase writes the session into storage after the OAuth redirect.
-            // getSession() picks it up reliably on the first call here.
-            const { data, error: sessionError } = await supabase.auth.getSession();
-
-            if (sessionError || !data.session) {
-                setErrorMsg("Could not retrieve session after Google sign-in. Please try again.");
-                setStatus("error");
-                return;
+            // Retry session retrieval (Supabase needs time to process OAuth callback)
+            let sessionError, session;
+            for (let i = 0; i < 10; i++) {
+                const { data, error } = await supabase.auth.getSession();
+                if (data.session) {
+                    session = data.session;
+                    break;
+                }
+                sessionError = error;
+                if (i < 9) await new Promise(r => setTimeout(r, 100));
             }
 
-            const { session } = data;
+            if (sessionError || !session) {
+                setErrorMsg("Could not retrieve session after Google sign-in. Please try again.");
+                setStatus("error");
+                // Clean up stored role on error
+                if (typeof window !== "undefined") {
+                    window.localStorage.removeItem("rcGoogleOAuthRole");
+                }
+                return;
+            }
 
             // Exchange the Supabase access token for a RasaCare backend JWT.
             try {
@@ -34,10 +58,18 @@ function AuthCallbackContent() {
                     role,
                 );
                 persistBackendToken(tokenResponse.access_token);
+                // Clean up stored role after successful login
+                if (typeof window !== "undefined") {
+                    window.localStorage.removeItem("rcGoogleOAuthRole");
+                }
             } catch (err: any) {
                 await supabase.auth.signOut();
                 setErrorMsg(err.message || "Failed to connect Google account to RasaCare backend.");
                 setStatus("error");
+                // Clean up stored role on error
+                if (typeof window !== "undefined") {
+                    window.localStorage.removeItem("rcGoogleOAuthRole");
+                }
                 return;
             }
 
