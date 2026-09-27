@@ -38,7 +38,7 @@ body {
   }
 
   .btn-primary {
-    @apply btn bg-brand-green text-white hover:bg-opacity-90;
+    @apply btn bg-green-700 text-white hover:bg-green-800;
   }
 
   .btn-secondary {
