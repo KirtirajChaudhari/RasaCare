@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 from typing import Optional, List, Dict, Any
 from uuid import UUID
 from datetime import datetime
@@ -47,6 +47,14 @@ class WarningOverrideItem(BaseModel):
     index: int
     overridden: bool = False
     reason: Optional[str] = None
+
+    @model_validator(mode="after")
+    def _override_needs_rationale(self) -> "WarningOverrideItem":
+        # Paper + safety suite: an override without a rationale is rejected.
+        if self.overridden and not (self.reason or "").strip():
+            raise ValueError(f"override of warning {self.index} needs a clinical rationale")
+        self.reason = (self.reason or "").strip() or None
+        return self
 
 
 class DietEditedMeals(BaseModel):

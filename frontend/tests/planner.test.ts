@@ -34,3 +34,9 @@ test("D2: items, meals and the day total show the backend's Atwater flag", () =>
     assert.match(planner, /<AtwaterFlag ok=\{meal\._atwaterOk\}/);
     assert.match(planner, /ns\.atwater_ok === false/);
 });
+
+test("E3: override payload carries the typed rationale, not a fixed string", () => {
+    assert.doesNotMatch(planner, /"Doctor override" : undefined/);
+    assert.match(planner, /overrideReasons\[`kg-\$\{idx\}`\]/);
+    assert.match(planner, /disabled=\{!reviewed \|\| !consent \|\| missingRationale\}/);
+});

@@ -42,3 +42,14 @@ test("C2: clinical observations do not repeat viruddha or KG items", () => {
     ]);
     assert.deepEqual(obs.map((w) => w.type), ["apathya_food"]);
 });
+
+import { missingOverrideRationale } from "../lib/warnings.ts";
+
+test("E3: a ticked override without a rationale blocks saving", () => {
+    assert.equal(missingOverrideRationale({}, {}, {}), false);
+    assert.equal(missingOverrideRationale({ 0: true }, {}, {}), true);
+    assert.equal(missingOverrideRationale({ 0: true }, {}, { "kg-0": "   " }), true);
+    assert.equal(missingOverrideRationale({ 0: true }, { 2: true }, { "kg-0": "tolerated", "viruddha-2": "" }), true);
+    assert.equal(missingOverrideRationale({ 0: true }, { 2: true }, { "kg-0": "tolerated", "viruddha-2": "cooked separately" }), false);
+    assert.equal(missingOverrideRationale({ 0: false }, {}, {}), false);
+});

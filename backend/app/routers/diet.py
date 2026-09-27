@@ -88,6 +88,20 @@ def _convert_recommendation_to_diet_plan(result: Any, patient: Any) -> dict:
     }
 
 
+def _override_audit(payload: SaveEditedDietPlanRequest, kg_warnings: list, viruddha_warnings: list) -> list[dict]:
+    """Each override with the warning it silenced and the clinician's rationale, for the audit log."""
+    def _text(w: Any) -> str:
+        return w.get("message", "") if isinstance(w, dict) else str(w)
+
+    out = []
+    for kind, items, source in (("kg", payload.overrides.kg, kg_warnings), ("viruddha", payload.overrides.viruddha, viruddha_warnings)):
+        for o in items:
+            if o.overridden:
+                warning = _text(source[o.index]) if 0 <= o.index < len(source) else ""
+                out.append({"kind": kind, "index": o.index, "warning": warning, "rationale": o.reason})
+    return out
+
+
 def _assert_plan_access(db: Session, current_user: User, diet_plan: DietPlan) -> None:
     patient = db.query(Patient).filter(Patient.id == diet_plan.patient_id).first()
     if not patient:
@@ -365,10 +379,12 @@ def save_edited_diet_plan(
 
     log_action(db, user_id=current_user.id, action="diet_plan_edited", details={
         "patient_id": str(payload.patient_id),
+        "patient_code": patient.patient_code,
         "diet_plan_id": str(diet_plan.id),
         "version_number": edited_version.version_number,
         "kg_overrides": len([o for o in payload.overrides.kg if o.overridden]),
         "viruddha_overrides": len([o for o in payload.overrides.viruddha if o.overridden]),
+        "overrides": _override_audit(payload, previous_kg_warnings, previous_viruddha_warnings),
     })
 
     logger.info(
