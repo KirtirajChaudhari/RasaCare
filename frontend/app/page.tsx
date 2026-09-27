@@ -1,10 +1,11 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Leaf, ShieldCheck, FlaskConical, BookOpenText, Stethoscope, User2, Database, Activity } from "lucide-react";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
-import { PAPER_LABELS } from "@/lib/paperFacts";
+import { PAPER_LABELS, liveCount } from "@/lib/paperFacts";
+import { api } from "@/lib/api";
 
 // ── Triskelion — three dosha arcs ──────────────────────────────────────────
 function Triskelion({ size = 14 }: { size?: number }) {
@@ -228,11 +229,15 @@ const features = [
     },
 ];
 
-const stats = [
-    { val: PAPER_LABELS.dietPlanAgreement, label: "Diet-Plan Agreement (Internal Evaluation)" },
-    { val: PAPER_LABELS.herbs, label: "Herbs in Corpus" },
-    { val: PAPER_LABELS.constraintHandlers, label: "Medical + Surgical Constraint Handlers" },
-    { val: PAPER_LABELS.kgRelationships, label: "Knowledge-Graph Relationships" },
+// Paper figures come from paperFacts; herb and recipe counts are live from GET /stats/counts.
+type LiveCounts = { herbs: number; recipes: number } | null;
+const buildStats = (live: LiveCounts) => [
+    { val: PAPER_LABELS.dietPlanAccuracy, label: "Diet-plan accuracy (internal 16-profile evaluation)" },
+    { val: PAPER_LABELS.prakritiAccuracy, label: "Prakriti classifier accuracy (holdout)" },
+    { val: liveCount(live?.herbs), label: "Herbs in library" },
+    { val: PAPER_LABELS.kgHerbNodes, label: "Herb nodes in knowledge graph" },
+    { val: PAPER_LABELS.kgRelationships, label: "Knowledge-graph relationships" },
+    { val: liveCount(live?.recipes), label: "Recipes & preparations" },
 ];
 
 const howItWorks = [
@@ -246,7 +251,7 @@ const howItWorks = [
         icon: Database,
         no: "02",
         title: "AI Diet Generation",
-        desc: `${PAPER_LABELS.herbs}-herb knowledge base with Rasa, Guna, Virya & Vipaka rules generates the personalised plan.`,
+        desc: `Foods are screened by Pathya–Apathya rules, checked by dosha, Viruddha and knowledge-graph rule engines, then ranked by a seven-signal score in which the ML model carries ${PAPER_LABELS.mlWeightPct}.`,
     },
     {
         icon: Activity,
@@ -291,13 +296,13 @@ const intelligenceModules = [
         no: "02",
         title: "Ayurvedic Knowledge Base",
         desc: "Connects herbs, recipes, Rasa, Guna, Virya, Vipaka, and contraindication rules into one decision layer.",
-        signal: `${PAPER_LABELS.herbs} Herbs · ${PAPER_LABELS.kgRelationships} KG Relationships`,
+        signal: `${PAPER_LABELS.kgHerbNodes} KG herb nodes · ${PAPER_LABELS.kgRelationships} KG relationships`,
     },
     {
         no: "03",
         title: "Diet Generation Engine",
-        desc: `Produces condition-aware plans, screened by ${PAPER_LABELS.constraintHandlersLong}. ${PAPER_LABELS.dietPlanAgreementLong}.`,
-        signal: `${PAPER_LABELS.dietPlanAgreement} Agreement (Internal)`,
+        desc: `Produces Pathya–Apathya-aware plans for the selected protocol conditions. ${PAPER_LABELS.dietPlanAccuracyLong}; not a clinical validation.`,
+        signal: `${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal)`,
     },
     {
         no: "04",
@@ -311,13 +316,13 @@ const portalJourneys = [
     {
         audience: "Doctor Portal",
         title: "Manage patients and generate clinically aligned diet charts.",
-        desc: "Doctors can link patients, complete Prakriti assessment, align active medical conditions, generate diet charts, explore herbs and recipes, manage prescriptions, and review audit logs.",
+        desc: "Doctors link patients by RC code, complete the Prakriti assessment, select Pathya–Apathya protocols, generate diet charts, explore herbs and recipes, manage prescriptions, and review audit logs.",
         steps: ["Patient linking", "Prakriti assessment", "Medical conditions alignment", "Diet chart generation"],
     },
     {
         audience: "Patient Portal",
         title: "Give patients access to prescribed diet documents.",
-        desc: "Patients can view their diet chart and prescriptions, then download PDFs of both for offline reference after the practitioner has approved the plan.",
+        desc: "Patients can view the diet chart and prescriptions their doctor has generated, and download PDFs of both for offline reference.",
         steps: ["Diet Chart", "Prescriptions", "Download Diet Chart PDF", "Download Prescription PDF"],
     },
 ];
@@ -335,7 +340,7 @@ const evidencePillars = [
     },
     {
         title: "Clinician-controlled output",
-        desc: "Diet plans are doctor-prescribable, versioned, and suitable for review before patients receive the final chart.",
+        desc: "Diet plans are versioned; the doctor can edit items and override warnings with a recorded rationale.",
         tag: "Review",
     },
     {
@@ -374,7 +379,7 @@ const footerGroups = [
     {
         title: "Trust",
         links: [
-            { label: `${PAPER_LABELS.dietPlanAgreement} Plan Agreement`, href: "#evidence" },
+            { label: `${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal)`, href: "#evidence" },
             { label: "HIPAA-aligned", href: "#trust" },
             { label: "Audit Trail", href: "#trust" },
         ],
@@ -382,6 +387,11 @@ const footerGroups = [
 ];
 
 export default function Home() {
+    const [liveCounts, setLiveCounts] = useState<LiveCounts>(null);
+    useEffect(() => {
+        api.getLiveCounts().then(setLiveCounts).catch(() => setLiveCounts(null));
+    }, []);
+    const stats = buildStats(liveCounts);
     const handleHomeLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
         event.preventDefault();
         window.history.pushState(null, "", "/#top");
@@ -514,7 +524,7 @@ export default function Home() {
                             animation: "heroFadeUp .55s .14s ease both",
                         }}
                     >
-                        RasaCare fuses classical Ayurvedic wisdom with modern AI — empowering practitioners with a HIPAA-aligned diet generation engine ({PAPER_LABELS.dietPlanAgreementLong}) for precise,{" "}
+                        RasaCare fuses classical Ayurvedic wisdom with modern AI — empowering practitioners with a HIPAA-aligned diet generation engine ({PAPER_LABELS.dietPlanAccuracyLong}) for precise,{" "}
                         <em className="font-serif not-italic" style={{ color: "rgba(198,90,30,.85)", fontStyle: "italic" }}>
                             Prakriti
                         </em>
@@ -571,7 +581,7 @@ export default function Home() {
                                 boxShadow: "0 8px 24px rgba(198,90,30,.22)",
                             }}
                         >
-                            {PAPER_LABELS.dietPlanAgreement} plan agreement (internal eval)
+                            {PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal eval)
                         </span>
                         <span
                             className="inline-flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[11px] font-mono uppercase"
@@ -608,10 +618,10 @@ export default function Home() {
                         style={{ background: "rgba(198,90,30,.1)", border: "1px solid rgba(198,90,30,.22)", color: "#E07B39" }}
                     >
                         <Triskelion size={12}/>
-                        Validated Signals
+                        Key figures
                     </div>
                 </div>
-                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+                <div className="max-w-[1320px] mx-auto px-6 sm:px-10 xl:px-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
                     {stats.map(({ val, label }, i) => (
                         <div
                             key={label}
@@ -1052,7 +1062,7 @@ export default function Home() {
                                 Doctor-prescribable Ayurvedic clinical diet intelligence for Prakriti-aware nutrition, condition-sensitive plans, and patient follow-up.
                             </p>
                             <div className="flex flex-wrap gap-2 mt-5">
-                                {[`${PAPER_LABELS.dietPlanAgreement} plan agreement`, `${PAPER_LABELS.constraintHandlers} handlers`, "HIPAA-aligned", "v1"].map((item) => (
+                                {[`${PAPER_LABELS.dietPlanAccuracy} diet-plan accuracy (internal)`, "HIPAA-aligned", "v1"].map((item) => (
                                     <span
                                         key={item}
                                         className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em]"

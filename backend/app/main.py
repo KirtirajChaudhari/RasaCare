@@ -15,6 +15,7 @@ from app.routers import (
     ml,
     patients,
     recipes,
+    stats,
     surgical_history,
     users,
 )
@@ -53,6 +54,7 @@ app.include_router(patients.router, prefix=f"{settings.API_V1_STR}/patients", ta
 app.include_router(foods.router, prefix=f"{settings.API_V1_STR}/foods", tags=["foods"])
 app.include_router(herbs.router, prefix=f"{settings.API_V1_STR}/herbs", tags=["herbs"])
 app.include_router(recipes.router, prefix=f"{settings.API_V1_STR}/recipes", tags=["recipes"])
+app.include_router(stats.router, prefix=f"{settings.API_V1_STR}/stats", tags=["stats"])
 app.include_router(diet.router, prefix=f"{settings.API_V1_STR}/diet", tags=["diet"])
 app.include_router(ml.router, prefix=f"{settings.API_V1_STR}/ml", tags=["ml"])
 app.include_router(kg.router, prefix=f"{settings.API_V1_STR}/kg", tags=["kg"])
