@@ -7,6 +7,8 @@ import { ArrowLeft, Edit, Check } from "lucide-react";
 import { PrakritiQuestionnaire } from "@/components/PrakritiQuestionnaire";
 import { QuestionnaireSelection } from "@/utils/doshaScoring";
 import MedicalConditionsStep from "@/components/features/MedicalConditionsStep";
+import { MedicalHistoryPanel } from "@/components/features/MedicalHistoryPanel";
+import { SurgicalHistoryPanel } from "@/components/features/SurgicalHistoryPanel";
 import { TALLY_LABEL, decisionSourceText, headlineMeasure, modelProbabilities } from "@/lib/prakritiDisplay";
 
 type PatientProfileView = "profile" | "prakriti";
@@ -587,6 +589,21 @@ export function PatientProfile({ id, view = "profile" }: { id: string; view?: Pa
                             </p>
                         </div>
                     )}
+
+                    {/* Structured medical and surgical history (AUDIT.md E2) */}
+                    <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-2">
+                        <h2 className="text-lg font-semibold text-gray-900">Medical history</h2>
+                        <p className="text-xs text-gray-500">
+                            Medical codes that map to a Pathya–Apathya protocol are applied by the planner. The
+                            clinical-constraint engine (protein, carbohydrate and fat caps) is not yet part of plan
+                            generation, so these records do not set nutrient caps.
+                        </p>
+                        <MedicalHistoryPanel patientId={patient.id} />
+                    </div>
+                    <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-2">
+                        <h2 className="text-lg font-semibold text-gray-900">Surgical history</h2>
+                        <SurgicalHistoryPanel patientId={patient.id} />
+                    </div>
                 </>
             )}
         </div>
