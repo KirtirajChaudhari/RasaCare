@@ -80,13 +80,7 @@ textarea::placeholder {
   background: rgba(34, 77, 57, 0.4);
 }
 
-/* ── Landing hero visual keyframes ── */
-@keyframes heroOrbit    { to { transform: rotate(360deg); } }
-@keyframes heroOrbitRv  { to { transform: rotate(-360deg); } }
-@keyframes heroSpin     { to { transform: rotate(360deg); } }
-@keyframes heroFloat    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-@keyframes heroPulse    { 0%,100%{opacity:.45;transform:scale(1)} 50%{opacity:1;transform:scale(1.07)} }
-@keyframes heroShimmer  { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+/* ── Landing CTA fade animation ── */
 @keyframes heroFadeUp   { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 
 @media print {
