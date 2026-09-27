@@ -16,6 +16,7 @@ interface AuthContextType {
     logout: () => Promise<void>;
     login: (email: string, password: string, expectedRole?: AuthRole) => Promise<{ error: any }>;
     signInWithGoogle: (role: AuthRole) => Promise<{ error: any }>;
+    signInWithGitHub: (role: AuthRole) => Promise<{ error: any }>;
     register: (
         email: string,
         password: string,
@@ -38,6 +39,7 @@ const AuthContext = createContext<AuthContextType>({
     logout: async () => { },
     login: async () => ({ error: null }),
     signInWithGoogle: async () => ({ error: null }),
+    signInWithGitHub: async () => ({ error: null }),
     register: async () => ({ error: null, data: null }),
     updateProfile: async () => ({ user: null, error: null }),
     reauthenticateBackend: async () => ({ error: null }),
@@ -318,6 +320,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         return { error };
     };
 
+    const signInWithGitHub = async (role: AuthRole) => {
+        const siteUrl =
+            process.env.NEXT_PUBLIC_SITE_URL ||
+            (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
+
+        // Store role in localStorage before OAuth
+        if (typeof window !== "undefined") {
+            window.localStorage.setItem("rcGoogleOAuthRole", role);
+        }
+
+        const { error } = await supabase.auth.signInWithOAuth({
+            provider: "github",
+            options: {
+                redirectTo: `${siteUrl}/auth/callback`,
+            },
+        });
+        return { error };
+    };
+
     const register = async (
         email: string,
         password: string,
@@ -492,6 +513,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 logout,
                 login,
                 signInWithGoogle,
+                signInWithGitHub,
                 register,
                 updateProfile,
                 reauthenticateBackend,
