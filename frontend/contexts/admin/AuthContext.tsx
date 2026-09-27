@@ -11,6 +11,7 @@ interface AuthContextType {
   loading: boolean;
   isAdmin: boolean;
   login: (email: string, password: string) => Promise<{ error?: any }>;
+  signInWithGitHub: () => Promise<{ error?: any }>;
   logout: () => Promise<void>;
 }
 
@@ -20,6 +21,7 @@ const AuthContext = createContext<AuthContextType>({
   loading: true,
   isAdmin: false,
   login: async () => ({ error: null }),
+  signInWithGitHub: async () => ({ error: null }),
   logout: async () => {},
 });
 
@@ -91,6 +93,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const signInWithGitHub = async () => {
+    try {
+      const siteUrl =
+        process.env.NEXT_PUBLIC_SITE_URL ||
+        (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000');
+
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'github',
+        options: {
+          redirectTo: `${siteUrl}/admin/login`,
+        },
+      });
+      return { error };
+    } catch (error) {
+      return { error };
+    }
+  };
+
   const logout = async () => {
     await supabase.auth.signOut();
     clearAuthToken();
@@ -107,6 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loading,
         isAdmin,
         login,
+        signInWithGitHub,
         logout,
       }}
     >
