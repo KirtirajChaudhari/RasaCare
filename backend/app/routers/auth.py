@@ -139,24 +139,3 @@ def login_with_supabase(
         "profile_needs_update": profile_needs_update,
     }
 
-
-class SetPasswordRequest(BaseModel):
-    password: str
-
-
-@router.post("/set-password")
-def set_password(
-    payload: SetPasswordRequest,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(deps.get_current_active_user),
-) -> Any:
-    """Allow OAuth users to set a password for email/password login."""
-    if not payload.password or len(payload.password) < 6:
-        raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
-
-    current_user.hashed_password = security.get_password_hash(payload.password)
-    db.add(current_user)
-    db.commit()
-
-    return {"message": "Password set successfully"}
-
