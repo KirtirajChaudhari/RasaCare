@@ -300,10 +300,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             process.env.NEXT_PUBLIC_SITE_URL ||
             (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
 
+        // Store role in localStorage before OAuth (query params may be lost)
+        if (typeof window !== "undefined") {
+            window.localStorage.setItem("rcGoogleOAuthRole", role);
+        }
+
         const { error } = await supabase.auth.signInWithOAuth({
             provider: "google",
             options: {
-                redirectTo: `${siteUrl}/auth/callback?role=${role}`,
+                redirectTo: `${siteUrl}/auth/callback`,
                 queryParams: {
                     // Ask Google to always show the account picker
                     prompt: "select_account",

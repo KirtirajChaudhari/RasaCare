@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId } from "react";
+import React from "react";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // RasaCare Brand Identity System
@@ -24,95 +24,22 @@ export interface RasaSutraMarkProps {
 export function RasaSutraMark({
   size = 36,
   onDark = true,
-  monochrome = false,
   className = "",
   style = {},
 }: RasaSutraMarkProps) {
-  const uid = useId().replace(/:/g, "");
-  const leafGradId = `rsLeafGrad_${uid}`;
-
-  // Colors based on brand guidelines
-  const primaryGreen = "#123825";
-  const leafGradEnd = "#2D6A4F";
-  const warmAccent = monochrome ? (onDark ? "#FFFFFF" : "#141210") : "#E8703A";
-  const softGreen = monochrome
-    ? (onDark ? "#FFFFFF" : "#141210")
-    : onDark
-    ? "#85C292"
-    : "#4C8A52";
-
-  const mainFill = onDark ? "#FFFFFF" : primaryGreen;
-  const leafFill = onDark
-    ? "#FFFFFF"
-    : monochrome
-    ? primaryGreen
-    : `url(#${leafGradId})`;
-  const flangeFill = onDark
-    ? "rgba(255, 255, 255, 0.95)"
-    : monochrome
-    ? primaryGreen
-    : primaryGreen;
-
+  // Aspect ratio of source art (496x512)
+  const height = Math.round((size * 512) / 496);
   return (
-    <svg
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={onDark ? "/rasacare-mark-white.png" : "/rasacare-mark.png"}
+      alt=""
       width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      height={height}
       className={className}
-      style={{ flexShrink: 0, display: "inline-block", ...style }}
+      style={{ flexShrink: 0, display: "inline-block", objectFit: "contain", ...style }}
       aria-hidden="true"
-    >
-      <defs>
-        <linearGradient
-          id={leafGradId}
-          x1="20%"
-          y1="100%"
-          x2="80%"
-          y2="0%"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor={primaryGreen} />
-          <stop offset="100%" stopColor={leafGradEnd} />
-        </linearGradient>
-      </defs>
-
-      <g>
-        {/* 1. Rising Botanical Leaf (Top-Right) */}
-        <path
-          d="M 50 40 C 53 27, 62 16, 76 9 C 73 21, 74 32, 62 43 C 56 41, 52 40, 50 40 Z"
-          fill={leafFill}
-        />
-
-        {/* 2. Middle-Right Botanical Flange / Outer Leaf */}
-        <path
-          d="M 64 42 C 73 48, 80 59, 76 72 C 73 65, 71 56, 62 51 Z"
-          fill={flangeFill}
-        />
-
-        {/* 3. Main 'र' Body — Shirorekha & Upper Loop */}
-        <path
-          d="M 18 34 L 50 34 C 60 34, 67 40, 67 49 C 67 57, 59 62, 50 62 C 42 62, 38 56, 42 49 C 45 44, 53 44, 55 48 C 56 51, 54 54, 51 54 C 49 54, 48 52, 49 50 C 50 48, 52 48, 52 49 C 52 50, 51 51, 50 51 C 47 51, 46 47, 49 44 C 53 41, 59 42, 59 47 C 59 53, 53 56, 47 56 C 39 56, 35 49, 40 41 C 44 37, 50 37, 50 37 L 22 37 L 18 34 Z"
-          fill={mainFill}
-        />
-
-        {/* 3b. Main 'र' Body — Lower Leg & Sweeping Tail Flourish */}
-        <path
-          d="M 44 59 C 37 65, 30 72, 31 79 C 32 86, 42 91, 55 90 C 68 89, 78 81, 85 72 C 82 76, 73 83, 60 84 C 48 85, 39 81, 38 75 C 37 70, 42 65, 48 59 Z"
-          fill={mainFill}
-        />
-
-        {/* 4. Central Warm Accent Dot (Bindu) */}
-        <circle cx="51" cy="45" r="4.6" fill={warmAccent} />
-
-        {/* 5. Lower Leaf Droplet (Soft Green Accent inside bottom cradle) */}
-        <path
-          d="M 47 73 C 52 69, 58 71, 58 76 C 57 81, 50 82, 47 73 Z"
-          fill={softGreen}
-        />
-      </g>
-    </svg>
+    />
   );
 }
 
