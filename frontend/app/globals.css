@@ -1,26 +1,24 @@
-/* Google Fonts — Geist (headings), system-ui (body), JetBrains Mono (data) */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Professional monospace typography */
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #fafafa;
-  --foreground: #0f0f0f;
+  --background: #ffffff;
+  --foreground: #000000;
 
-  /* RasaCare 2025 Design Tokens */
-  --rc-brand:         #0D7B5A;
-  --rc-brand-light:   #E8F3F0;
-  --rc-brand-hover:   #0a5f47;
-  --rc-accent:        #D97706;
-  --rc-accent-light:  #FEF3E2;
-  --rc-accent-hover:  #b85e00;
-  --rc-surface:       #FAFAFA;
-  --rc-surface-dark:  #F3F1EE;
-  --rc-border:        #E5E0D8;
-  --rc-ink:           #0F0F0F;
-  --rc-muted:         #78716C;
+  /* RasaCare Professional Design System */
+  --rc-primary:       #1B4965;
+  --rc-secondary:     #2A6E7A;
+  --rc-accent:        #C85A54;
+  --rc-success:       #2D5016;
+  --rc-surface:       #FFFFFF;
+  --rc-surface-alt:   #F5F5F5;
+  --rc-border:        #CCCCCC;
+  --rc-ink:           #000000;
+  --rc-muted:         #666666;
 }
 
 @media (prefers-color-scheme: dark) {
