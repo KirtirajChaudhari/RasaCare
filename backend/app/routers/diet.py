@@ -171,6 +171,7 @@ def _run_diet_generation(job_id: str, patient_id: str, doctor_id: str) -> None:
 
         log_action(db, user_id=uuid.UUID(doctor_id), action="diet_plan_generated", details={
             "patient_id": patient_id,
+            "patient_code": patient.patient_code,
             "diet_plan_id": str(diet_plan.id),
         })
     except Exception as exc:
