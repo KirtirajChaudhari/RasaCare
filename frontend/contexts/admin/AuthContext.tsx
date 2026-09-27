@@ -2,8 +2,8 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
-import { supabase, ADMIN_EMAIL } from '@/lib/supabase';
-import { setAuthToken, clearAuthToken } from '@/lib/api';
+import { supabase, ADMIN_EMAIL } from '@/lib/admin/supabase';
+import { setAuthToken, clearAuthToken } from '@/lib/admin/api';
 
 interface AuthContextType {
   user: User | null;
