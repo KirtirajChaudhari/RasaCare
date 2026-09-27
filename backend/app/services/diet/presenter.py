@@ -52,6 +52,7 @@ from app.services.diet.rules import KGRuleEngine, ViruddhaEngine, Warning
 from app.services.diet.scorer import PlanScore
 from app.services.diet.optimizer import _dry_cooked_factor
 from app.services.diet.nutrition_checks import annotate_atwater
+from app.services.recommendation.EXPLAINABILITY_ENGINE import RECOMMENDATION_DISCLAIMER
 
 
 # The rendered warning lists and the summary counters both filter with these,
@@ -464,6 +465,8 @@ def build_plan_response(
 
     return {
         "patient_name": patient.name,
+        # Stored with every version, so the patient portal and the PDF show the same text.
+        "disclaimer": RECOMMENDATION_DISCLAIMER,
         "prakriti": prakriti,
         "dominant_doshas": dominant_doshas,
         "meals": {

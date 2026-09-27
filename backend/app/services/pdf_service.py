@@ -34,8 +34,10 @@ COLOR_WHITE     = colors.HexColor("#FFFFFF")
 COLOR_BORDER    = colors.HexColor("#D1D5DB")
 COLOR_ROW_ALT   = colors.HexColor("#F9FAFB")
 
+from app.services.recommendation.EXPLAINABILITY_ENGINE import RECOMMENDATION_DISCLAIMER
+
 AYUSH_PROJECT = "Ministry of Ayush | Project PS-25024"
-CLINICAL_DISCLAIMER = "Follow this diet plan as directed by your physician."
+FOOTER_NOTE = "Follow this diet plan as directed by your physician."
 
 PAGE_W, PAGE_H = A4
 MARGIN = 2 * cm
@@ -88,7 +90,7 @@ class _NumberedCanvas(rl_canvas.Canvas):
         self.line(MARGIN, y + 10, PAGE_W - MARGIN, y + 10)
         self.setFont("Helvetica", 7)
         self.setFillColor(COLOR_TEXT_MED)
-        self.drawString(MARGIN, y, CLINICAL_DISCLAIMER)
+        self.drawString(MARGIN, y, FOOTER_NOTE)
         self.drawCentredString(PAGE_W / 2, y, "rasacare.app")
         self.drawRightString(PAGE_W - MARGIN, y, f"Page {self._pageNumber} of {total}")
         self.restoreState()
@@ -568,6 +570,10 @@ class PdfService:
             story.append(_section_band("DAILY NUTRITION SUMMARY"))
             story.append(Spacer(1, 4))
             story.append(_nutrition_summary(ns))
+
+        # ── Disclaimer (every recommendation carries one) ─────────────────────
+        story.append(Spacer(1, 8))
+        story.append(_p(f"<b>Disclaimer:</b> {RECOMMENDATION_DISCLAIMER}", S["note"]))
 
         # ── Viruddha warnings (page 2 only if present) ────────────────────────
         warnings = diet_plan.get("viruddha_warnings") or []

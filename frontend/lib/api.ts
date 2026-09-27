@@ -127,6 +127,7 @@ export interface PatientDietItem {
     created_at: string;
     status: string;
     meal_plan: any;
+    disclaimer?: string;
 }
 
 export interface Herb {
