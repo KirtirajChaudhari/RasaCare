@@ -43,9 +43,9 @@ const stepsData = {
     doctor: {
         label: "How it works — Doctor",
         steps: [
-            { no: "01", title: "Admin onboards your account", desc: "Your clinic administrator registers you and issues your login credentials." },
+            { no: "01", title: "Create your doctor account", desc: "Register with your own details. There is no admin approval step." },
             { no: "02", title: "Link patient records", desc: "Enter a patient's RC code to connect their health profile to your portal." },
-            { no: "03", title: "Prescribe & monitor", desc: "Build dosha-aligned diet plans, prescribe, and track patient adherence in real time." },
+            { no: "03", title: "Prescribe & monitor", desc: "Generate dosha-aligned diet plans, prescribe, and review patients' adherence logs." },
         ],
     },
     patient: {
@@ -315,7 +315,7 @@ export default function LoginPage() {
                         }
                         <div className="text-[12px] text-gray-500 leading-relaxed">
                             {activeRole === "doctor" ? (
-                                "Doctors are onboarded by the clinic admin. Use your issued credentials to sign in."
+                                "Doctors register their own account; there is no admin approval step. Sign in with the email and password you registered."
                             ) : (
                                 <>
                                     New patient? Create your secure profile and receive a patient code.{" "}

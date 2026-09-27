@@ -61,9 +61,9 @@ const stepsData = {
     doctor: {
         label: "How it works — Doctor",
         steps: [
-            { no: "01", title: "Admin onboards your account", desc: "Your clinic administrator registers you and issues your login credentials." },
+            { no: "01", title: "Create your doctor account", desc: "Register with your own details. There is no admin approval step." },
             { no: "02", title: "Link patient records", desc: "Enter a patient's RC code to connect their health profile to your portal." },
-            { no: "03", title: "Prescribe & monitor", desc: "Build dosha-aligned diet plans, prescribe, and track patient adherence in real time." },
+            { no: "03", title: "Prescribe & monitor", desc: "Generate dosha-aligned diet plans, prescribe, and review patients' adherence logs." },
         ],
     },
     patient: {
@@ -442,7 +442,7 @@ export default function RegisterPage() {
                                 }}
                             >
                                 <Stethoscope size={14} className="flex-shrink-0"/>
-                                Clinic admins may review new doctor accounts before granting patient access.
+                                Doctor accounts are self-registered. There is no admin approval step.
                             </div>
                         )}
 
@@ -587,7 +587,7 @@ export default function RegisterPage() {
                                 style={{ background: "#eff6ff", border: "1.5px solid #bfdbfe", color: "#1d4ed8" }}
                             >
                                 <User2 size={14} className="flex-shrink-0"/>
-                                Doctor accounts can sign in immediately after registering.
+                                Sign in once registration completes (confirm your email first if this deployment requires it).
                             </div>
                         )}
 
