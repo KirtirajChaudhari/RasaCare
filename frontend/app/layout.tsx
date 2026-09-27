@@ -3,8 +3,13 @@ import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 
 export const metadata: Metadata = {
-    title: "RasaCare",
-    description: "Ayurvedic Diet & Nutrition Portal",
+    title: "RasaCare — Clinical Ayurvedic Intelligence",
+    description: "Ayurvedic Clinical Decision Support System combining Prakriti-aware reasoning and explainable recommendations.",
+    icons: {
+        icon: "/favicon.svg",
+        shortcut: "/favicon.svg",
+        apple: "/app-icon.svg",
+    },
 };
 
 export default function RootLayout({
@@ -18,7 +23,7 @@ export default function RootLayout({
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 <link
-                    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500&family=Cormorant+Garamond:ital,wght@1,700&family=DM+Sans:wght@400;500&display=swap"
+                    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap"
                     rel="stylesheet"
                 />
             </head>
