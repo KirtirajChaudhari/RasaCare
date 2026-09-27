@@ -1,259 +1,411 @@
-# Paper ↔ UI Reconciliation Audit
+# Paper ↔ UI Reconciliation Audit (conference-talk pass)
 
-Branch: `fix/paper-ui-reconciliation` · Date: 2026-09-26
+Branch: `fix/paper-ui-reconciliation` · Audit date: 2026-09-27
 
-The research paper is the source of truth for every claim shown to users. The code is the
-source of truth for what the system actually does. This document records, per issue, what the
-code does, the root cause of each discrepancy, and the fix (or why no fix was made).
+- **Paper (source of truth for claims):** "RasaCare: A Neuro-Symbolic Clinical Decision-Support
+  System for Constitution-Aware Ayurvedic Diet Recommendation", IEEE ICCCMLA 2026 camera-ready.
+  `docs/talk-audit/` did not exist; the accepted PDF was copied from
+  `PAPERS (Review & Research)/…/FINALLYYYYYYY ACCEPTED AND SUBMITTED/RasaCare_IEEE-ICCCMLA-2026.pdf`
+  to `docs/talk-audit/paper.pdf`.
+- **Screenshots PDF:** not found anywhere on disk. Every issue below was traced from its
+  description in the brief plus the code, not from the images.
+- **Code (source of truth for behaviour):** live frontend is `frontend/` (has `vercel.json`).
+  The repo-root `app/ components/ lib/` tree is a stale May-2026 duplicate that still says
+  `25k+` and `20 MCQs`; it is not deployed and was not edited (Decision D-1).
+
+Earlier commits on this branch (`070a842`, `beaf389`, `79b400d`) used ad-hoc IDs (#1, #3).
+This document supersedes that version and uses the brief's IDs. Their changes are mapped below.
+
+## Environment limits (affect every "live" item)
+
+| Resource | State on 2026-09-27 | Effect |
+|---|---|---|
+| Supabase project `RasaCare` (`ldndwwxvosazvejqiufw`) | `INACTIVE` (paused); SQL returns connection timeout | No live food/herb/recipe/patient queries, no seed run, no local end-to-end run |
+| Neo4j Aura `3e7eba3f.databases.neo4j.io` | DNS does not resolve (instance paused or deleted) | No Cypher counts; KG breakdown not verified live |
+
+Restoring either is an outward-facing action on the owner's cloud accounts; it was not done.
+Everything that needs them is written so it runs as soon as they are back (see "How to finish").
+
+## Phase 0 — code map
+
+| Area | Files |
+|---|---|
+| Landing page | `frontend/app/page.tsx`, facts `frontend/lib/paperFacts.ts` |
+| Auth screens | `frontend/app/(auth)/login/page.tsx`, `frontend/app/(auth)/register/page.tsx`, `frontend/contexts/AuthContext.tsx`, `backend/app/routers/auth.py` |
+| Prakriti flow | UI `frontend/components/features/PatientProfile.tsx`, `frontend/components/PrakritiQuestionnaire.tsx`, `frontend/utils/doshaScoring.ts`; API `POST /ml/prakriti-predict-questionnaire` → `backend/app/services/prakriti_service.py` → `backend/app/ml/questionnaire.py`, `backend/app/ml/inference.py` |
+| Conditions step | `frontend/components/features/MedicalConditionsStep.tsx` ← `GET /clinical/conditions` ← `backend/app/data/conditions_registry.py` |
+| Diet planner | `frontend/components/features/DietGenerator.tsx`, `frontend/lib/warnings.ts`; API `POST /diet/generate/{id}` → job → `GET /diet/jobs/{id}` (`backend/app/routers/diet.py`) |
+| Diet engine | `backend/app/services/diet/{generator,repository,rules,scorer,optimizer,presenter}.py` |
+| 22+6 constraint engine | `backend/app/services/diet/clinical_constraints.py`, `backend/app/services/recommendation/{CLINICAL_CONSTRAINT_ENGINE,RECOMMENDATION_PIPELINE}.py` |
+| PDF | `backend/app/services/pdf_service.py`, `POST /diet/utils/generate-pdf` |
+| Patient portal | `frontend/components/patient/{DietChartPage,MyPrescriptions}.tsx` |
+| Herbs & recipes | `frontend/components/features/HerbsExplorer.tsx`, `backend/app/models/{herb,recipe}.py`, `backend/scripts/{load_herbs,seed_recipes}.py` |
+| Audit logs | `frontend/app/doctor/audit/page.tsx`, `backend/app/services/audit_service.py` |
+| Patients list | `frontend/components/features/PatientList.tsx`, `backend/app/routers/patients.py` |
+| Response schema | `backend/app/services/diet/presenter.py` (`build_plan_response`) + `disclaimer`, ids added in `routers/diet.py::_run_diet_generation` |
+
+### Grep for stale claims
+
+Terms: `89.1 | clinical accuracy | 700 | 25k | triples | "10" near condition | 20 MCQ | End-to-end | fully based on | Your practitioner`.
+
+| Hit | File | Disposition |
+|---|---|---|
+| `89.1%`, `Overall Clinical Accuracy`, `700`, `741`, `10 Clinical Conditions`, `25k+` | `frontend/app/page.tsx` | Removed in `beaf389`; relabelled again in A1 |
+| `End-to-end encrypted` | `frontend/app/(auth)/login/page.tsx:183`, `register/page.tsx:276` | A2 |
+| `fully based on stored patient prakriti and KG clinical rules` | `DietGenerator.tsx:569` | A4 |
+| `Prakriti Assessment (20 MCQs)`, `All 20 questions answered.` | `PatientProfile.tsx:171`, `PrakritiQuestionnaire.tsx:94` | B1 — true to code, kept; logged |
+| `Your practitioner` | `frontend/components/patient/DietChartPage.tsx:111,287` | F2 (line 287 is an empty-state sentence, not a name slot — kept) |
+| `25k+`, `20 MCQs` | repo-root `app/page.tsx`, `components/…` | stale duplicate, D-1 |
+| `triples` | `backend/scripts/load_ayurkosh_neo4j.py` variable names | not UI |
+| `700` | `clinical_constraints.py:616` phosphorus cap (mg); Tailwind `-700` classes | not statistics |
+| `End-to-end` | `e2e_test.py`, `backend/test_diet_api.py` docstrings | not UI |
+
+### Knowledge graph counts
+
+Live Cypher could not run (Aura unreachable). The read-only script is committed as
+`backend/scripts/kg_label_counts.py` (READ session, counts per label and per relationship type,
+and the label-sum vs total check). Offline evidence for the 699-node gap:
+
+- Paper breakdown 10,483 + 12,543 + 13 + 9 + 6 + 3 = **23,057**; paper total 23,756; gap **699**.
+- The herb library (`herb-database-main/herb.json`) has 704 rows and **699 unique names**, i.e. the
+  Postgres `herbs` table the Herbs tab lists.
+- `backend/kg/term_loader.py` reads that `herbs` table and emits `subject_type="Herb"` triples
+  (`source_document="DB:herbs.pacify"/"DB:herbs.aggravate"`), which `backend/kg/neo4j_writer.py`
+  writes as `Entity` nodes. The 12,543 "herbs" come from the AyurKosh loader
+  (`backend/scripts/load_ayurkosh_neo4j.py`).
+- **Most likely:** the 699 library herbs exist as a second herb population that the paper's
+  breakdown omits. **Not confirmed** — run `kg_label_counts.py` when Aura is back.
+- The paper's "9 condition-specific templates" are `DietTemplate` nodes built from
+  `backend/data/dosha_diet_templates.csv`: 9 rows = 3 doshas × 3 meals (`HAS_TEMPLATE` from
+  `Dosha`, `backend/scripts/sync_dosha_rules.py`). They are dosha-meal templates, not condition
+  templates (erratum E-6).
 
 ---
 
-## Phase 0 — Recon
+## A. Claims and copy
 
-### Repository map
+### A1 — Landing page statistics
+- **Code before:** hardcoded `89.1% Overall Clinical Accuracy`, `700`, `741`, `10`, `25k+`.
+  `beaf389` moved figures into `lib/paperFacts.ts` but its labels still drifted: "12,543 Herbs in
+  Corpus" (that is the KG herb-node count, not the library), "plan agreement" (the paper says
+  accuracy), and "screened by 22 medical + 6 surgical constraint handlers" (false in the live
+  path, see E2). "12,543-herb knowledge base … generates the personalised plan" is also false —
+  the planner scores foods, not herbs.
+- **Root cause:** no rule for where a number may come from; copy was edited by hand.
+- **Fix:** `paperFacts.ts` holds paper figures and the only formatted labels. Live counts
+  (herbs, recipes) come from new public `GET /stats/counts` and show "—" until loaded — no
+  fallback number. Labels follow the brief. The constraint-handler count is **not** shown as a
+  landing claim while the engine is not in `/diet/generate` (Decision D-4). Below-the-fold
+  sections checked: Signals, Platform, Stack, Capabilities, Process (`#workflow`), Portals,
+  Evidence, Trust. "15-minute inactivity timeout" verified (`AuthContext.tsx`: 14 min + 1 min
+  warning). "after the practitioner has approved the plan" and "suitable for review before
+  patients receive the final chart" are false (D-6) and were reworded to what the code does.
+- **Test:** `frontend/tests/paperFacts.test.ts` scans `app/ components/ lib/` for banned strings and
+  for any numeric statistic outside `paperFacts.ts`.
 
-| Area | Location | Notes |
-|---|---|---|
-| Frontend (live) | `frontend/` (Next.js 16) | Has `vercel.json`; all recent commits land here. |
-| Frontend (stale duplicate) | repo root `app/`, `components/`, `lib/` | Older copy of the frontend. Not touched by recent commits. Still contains `25k+` and `20 MCQ` copy. See Decisions needed. |
-| Landing page | `frontend/app/page.tsx` | All five hardcoded stats. |
-| Prakriti questionnaire | `backend/app/ml/questionnaire.py` (`QUESTIONNAIRE_SPEC`), UI `frontend/components/PrakritiQuestionnaire.tsx`, `frontend/components/features/PatientProfile.tsx` | |
-| Prakriti model | `backend/models/prakriti_xgb.pkl`, `backend/app/ml/preprocessing.py`, metrics `backend/models/prakriti_metrics.json` | |
-| Diet planner UI | `frontend/components/features/DietGenerator.tsx` | |
-| Diet API | `POST /diet/generate/{patient_id}` → background job → `GET /diet/jobs/{id}` (`backend/app/routers/diet.py`) | Result = presenter output + ids. |
-| Diet engine | `backend/app/services/diet/` — `generator.py` → `repository.py` → `rules.py` → `scorer.py` → `optimizer.py` → `presenter.py` | |
-| Clinical Constraint Engine (22+6) | `backend/app/services/diet/clinical_constraints.py`, wrapper `backend/app/services/recommendation/CLINICAL_CONSTRAINT_ENGINE.py` | See Issue 6: **not called** by the live generation path. |
-| Food / nutrient data | Postgres `foods` table (Supabase). Seeds: `backend/data/foods_enriched.csv`, `backend/data/ifct2017_foods.csv`, `backend/data/INDB.csv`, `backend/data/usda_food.csv`, and `Dataset/ayurvedic_food_dishes_dataset_large.csv` (loaded by `backend/scripts/load_large_food_dataset.py`). | |
-| Conditions screen | `frontend/components/features/MedicalConditionsStep.tsx` ← `GET /clinical/conditions` ← `backend/app/data/conditions_registry.py` | Joshi Pathya–Apathya protocol list. |
-| Safety tests (23) | `backend/app/services/recommendation/SAFETY_TEST_SUITE.py` | Baseline: 23 passed. |
+### A2 — Auth screens
+- **Code:** both portals print "End-to-end encrypted". Transport is TLS (HTTPS REST, Bolt+s);
+  there is no end-to-end encryption. hCaptcha: `register/page.tsx` renders `<HCaptcha>` and
+  passes `captcha_token` to `supabase.auth.signUp`. `login/page.tsx` calls
+  `signInWithPassword` with **no captcha token** and renders no widget. The paper says hCaptcha
+  gates "registration and login".
+- **Fix:** "Encrypted in transit (TLS) · HIPAA-aligned" on both. "Supabase RLS" removed from the
+  register footer (not verifiable while the DB is paused — D-3). Login captcha **not added**
+  (D-2). Whether Supabase enforces the register token server-side is a dashboard setting that
+  could not be checked.
+- **Test:** banned-string scan includes `End-to-end encrypted`.
 
-### Environment limits found during recon
+### A3 — Doctor registration copy
+- **Real behaviour:** doctors self-register on `/register` (Supabase `signUp` with
+  `role: "doctor"` in user metadata). `POST /auth/login/supabase` upserts the user with the role
+  taken from the request body or token metadata. There is **no approval state** anywhere
+  (`User` has no status/approved column; no admin route). Sign-in works as soon as Supabase
+  returns a session.
+- **Security note (D-5):** the role is client-asserted, so any registrant can obtain a DOCTOR
+  token. Reported, not changed.
+- **Fix:** every doctor message — login hint, both "How it works — Doctor" panels, register
+  hints — now says doctors register themselves and there is no admin approval step.
+- **Test:** `frontend/tests/authCopy.test.ts` bans "onboarded by the clinic admin",
+  "Admin onboards", "may review new doctor accounts".
 
-- **Supabase project `RasaCare` is paused (status `INACTIVE`).** The pooler returns
-  `tenant/user … not found`. No live query of the `foods` table, herb count, or patients was
-  possible. Restoring the project is an external action and was not done without approval.
-- Because of this, the app could not be run end-to-end, so no plan could be generated for a
-  demo patient.
+### A4 — Diet-planner pipeline sentence
+- **Fix:** "Generation runs from the stored Prakriti: Pathya–Apathya pre-filter → dosha,
+  Viruddha, Pathya and KG rule engines → 7-signal composite score (ML 48%) → meal assembly."
+  The sentence names the Pathya–Apathya filter, not the 22+6 engine, because that is what the
+  live path runs (E2).
 
-### Paper cross-check
+### A5 — Conditions step
+- **What the 9 are:** `conditions_registry.py` has 13 codes (paper's "13 conditions"):
+  GENERAL, VATA, PITTA, KAPHA, PRAMEHA, AMAVATA, VATAVYADHI, ARTAVADOSHA, TVCHAROGA,
+  KESHAVYADHI, ARSHA, SHWASAROGA, PEDIATRIC. The step hides GENERAL (auto-applied) and the
+  `prakriti` category, leaving **9**: the 8 Joshi disease protocols + PEDIATRIC. They are
+  Pathya–Apathya protocol codes, not the 33 medical codes, and not the KG's 9 templates.
+- **Fix:** titled "Pathya–Apathya protocols" with a note saying so.
 
-The research paper that the pinned facts come from is **not in the repo**. The only paper
-document found is `Ref for review/paper/Review data.docx` (a review paper,
-"RasaCare: A Review of AI-Driven Ayurvedic Diet Management Systems"). Its RasaCare section
-contradicts several pinned facts:
+### A6 — Herbs Library
+- `herbs` table (`backend/app/models/herb.py`) has **no category field** (name, rasa, guna, virya,
+  vipaka, pacify, aggravate, tridosha, prabhav). Recipes have `recipe_type`, herbs do not.
+- **Fix:** no category invented. Tab renamed "Herbs & Formulations" with a note that entries are
+  not categorised in the source data. Nothing deleted.
 
-| Pinned fact | Review paper says | Code says |
-|---|---|---|
-| Prakriti 85.6% holdout, 86.74% 5-fold CV | "87.9% accuracy (CV mean: 86.7%)" | `prakriti_metrics.json`: accuracy 0.856, CV mean 0.8674 — **matches pinned** |
-| 25-item questionnaire | "20-question clinical questionnaire" (rule-based scorer); 25 categorical model features | 20 questions in `QUESTIONNAIRE_SPEC`; model takes 25 raw features |
-| 7 signals: ML 0.48, Dosha 0.12, KG 0.10, Taste 0.08, Nutrient 0.08, Pathya 0.08, Viruddha 0.06 | 6 signals: Dosha 0.25, Taste 0.12, KG 0.22, Nutrient 0.18, Viruddha 0.10, Pathya 0.13 (no ML) | `scorer._DEFAULT_WEIGHTS` and `config.py` defaults — **match pinned** |
-| KG: 6 relation types, 4,882 relationships | "four relation types — aggravates, pacifies, increases, and reduces" | not checked live (Neo4j/Aura not queried) |
+## B. Prakriti flow
 
-The paper was not edited.
+### B1 — 20 vs 25 questions
+- `QUESTIONNAIRE_SPEC` defines **20** questions; the UI asks 20.
+- The endpoint receives 20 answers. `questionnaire_to_model_features` maps them onto the model's
+  **25** raw features: answers set 17 features; the other **8** are filled with **fixed
+  constants**, not missing values — `nails="Pinkish"`, `size_and_color_of_the_teeth=
+  "Medium,Yellowish"`, `pace_of_performing_work="Medium"`, `memory="Good Memory"`,
+  `mood="Changes Slowly"`, `nature="Forgiving,Grateful"`, `dreams="Water"`,
+  `social_relations="Ambivert"` (and `color_of_hair="Brown"` when Q5 does not set it). The
+  pipeline also has a `SimpleImputer(most_frequent)`. So XGBoost never sees NaN for these.
+- **Decision:** copy left at 20 (it is true). Logged (D-7, erratum E-2).
 
-### Repo-wide grep for stale statistics
+### B2 — Live tally vs model output
+- The VATA/PITTA/KAPHA SCORE boxes are `computeDoshaScores` in `utils/doshaScoring.ts`: a
+  frontend count of answers per dosha. **Heuristic, not model output.**
+- Submission does call XGBoost (`inference.predict_prakriti`, calibrated `predict_proba`,
+  secondary class when p₂ ≥ 0.30 and gap ≤ 0.20). **But** `prakriti_service._reconcile`
+  overrides the model whenever one dosha has ≥ 55% of the tally votes, and then returns the
+  **tally share** as `confidence_score`. The results step printed that as "confidence N%".
+- The API does return `probabilities` (calibrated, per class) and `ml_raw_prediction`.
+- **Fix (display only):** tally relabelled "Questionnaire tally (not model output)". Results step
+  shows the model's calibrated probability per dosha, the model's own top class, the secondary
+  (Dvandvaja) class when returned, which source decided, and labels the headline number as
+  "tally share" when the rule tally decided. The override itself is clinical/model logic — not
+  changed (D-8).
+- **Test:** `frontend/tests/prakritiDisplay.test.ts`.
 
-Search terms: `89.1`, `clinical accuracy`, `700`, `25k`, `25,000`, `10 clinical`, `20 MCQ`,
-`20 questions`, plus other statistics in UI copy.
+## C. Diet planner consistency
 
-| Hit | File | Status |
-|---|---|---|
-| `89.1%` ×6, `Overall Clinical Accuracy`, `700` herbs ×3, `741` recipes ×3, `10` conditions ×3, `25k+` KG triples | `frontend/app/page.tsx` | Fixed (Issue 1) |
-| `Prakriti Assessment (20 MCQs)` | `frontend/components/features/PatientProfile.tsx:237` | Left as is — matches code (Issue 2) |
-| `All 20 questions answered.` | `frontend/components/PrakritiQuestionnaire.tsx:94` | Left as is — matches code (Issue 2) |
-| `25k+` and `20 MCQs` | root `app/page.tsx`, root `components/…` (stale duplicate) | Not touched — Decisions needed |
-| `700.0` | `clinical_constraints.py:616`, `CONTRAINDICATION_ENGINE.py:484` | Phosphorus caps (mg), not a UI statistic |
-| `700` | CSS `font-weight: 700`, `width: 700` | Not statistics |
+### C1 — Viruddha counters
+- **Root cause (fixed in `79b400d`):** list used 3 warning types, counter used 1.
+- **Remaining here:** the virya-conflict message did not name the foods
+  ("Meal contains foods with opposing potency (Hot + Cold virya)"). Now names them:
+  "… Hot: A, B; Cold: C". Severity: no blocking/advisory concept exists in the engine (nothing
+  blocks a plan), so the counter shows real severities ("0 high · 1 medium").
+- "Viruddha Safety 100%" is a pair-penalty score, relabelled "Viruddha pair safety" with a
+  tooltip (`79b400d`).
+- **Test:** `backend/tests/test_plan_warnings.py::test_virya_conflict_names_foods`.
+
+### C2 — Empty "Jeera Rice —" KG warning
+- **Root cause (fixed in `79b400d`):** UI read `relation/dosha/explanation`, which the presenter
+  never sends; `message` was dropped.
+- **Remaining here:** info items (`kg_info`, "pacifies") were still rendered in an orange
+  warning box with an override checkbox, and repeated under "Clinical Observations". Now:
+  conflicts (with override + rationale), info (neutral, no override) and "KG unavailable" are
+  separate; Clinical Observations lists only types not rendered elsewhere.
+- **Provenance:** the text comes from Neo4j (`KGService.explain_food_dosha`); "source:
+  dosha_food_rules_v2" is the edge's `source` property — the edge was loaded into Neo4j from
+  `backend/data/dosha_food_rules_v2.csv`. It is KG at runtime, CSV by provenance. UI now reads
+  "KG edge · source: dosha_food_rules_v2".
+- **Test:** `frontend/tests/warnings.test.ts` (routing), backend empty-message test (`79b400d`).
+
+### C3 — Diet Confidence 79% vs Composite Avg 47%
+- **Implemented Diet Confidence** (`scorer.compute_plan_confidence`):
+  `0.35·(composite_avg+1)/2 + 0.25·(kg_avg+1)/2 + 0.15·viruddha_safety + 0.15·calorie_adequacy
+  + 0.10·balance`, clamped 0–1, capped 0.49 if the calorie gate fails, and scaled in the UI by
+  remaining/generated items.
+- **Paper Eq. 4:** `C(meal) = (1/|M|) Σ S(f)·α(age)·β(month)`.
+- **Mismatch:** there is no per-meal confidence; α and β are not multipliers. Age and season
+  enter only inside the taste–dosha signal (`_taste_dosha_score`) as 0.3/0.2 sub-weights for
+  the phase/season dosha when it is not already dominant. The numeric 1.5/1.2/1.3 weights in
+  `_AGE_DOSHA_PHASE` / `_SEASON_DOSHA` are **never read**. For a 47-year-old in June: age phase
+  Pitta (30–60), season Grishma → Pitta; if Pitta is already dominant, both contribute 0.
+- **Decision:** no formula changed (D-9, erratum E-3). Tooltips carry both definitions.
+
+### C4 — "KG Score 5%"
+- It is `kg_avg`: the mean KG signal value of the selected foods, raw −1…+1
+  (`kg_component = clamp((kg_score + aggravation_penalty)/3)`), shown ×100 as a percentage.
+  When the KG is down every value is 0 → the old UI showed "50%" bar / "0%".
+- **Fix:** "KG signal mean (raw −1…+1)" and "unavailable — signal skipped" when
+  `warning_summary.kg_unavailable` is true.
+
+### C5 — Seven-signal decomposition
+- API returns all 7 raw signals per food (`dosha_rule_component`, `taste_dosha_score`,
+  `kg_component`, `nutrient_alignment_score`, `viruddha_risk_penalty`, `pathya_component`,
+  `ml_component`) but **not** the weights, the metadata-completeness factor, or `pathya_boost`.
+- The code's composite is `(Σ wᵢSᵢ) × max(0.75, metadata_factor) + pathya_boost`; the displayed
+  per-food "score" additionally adds `template_bonus + pairwise_viruddha_penalty`. Paper Eq. 3
+  has only Σ wᵢSᵢ, with α/β afterwards.
+- A breakdown that sums to the displayed score needs terms the paper does not have. Per rule 2,
+  **no decomposition view was built** (D-10). The 5-item block is renamed "Plan checks".
+
+## D. Nutrient data
+
+### D1 — Root cause
+| Suspected cause | Result |
+|---|---|
+| per-100 g × grams applied twice | No. `presenter._build_item_score_dict`: `per100g × serving_g/100 × dry_factor × quantity_scale`, once |
+| raw vs cooked | Not the cause for these rows — they are dish-level rows, not raw grain |
+| composite dish rows by name | **Yes, but the rows themselves are fake.** `Dataset/ayurvedic_food_dishes_dataset_large.csv` (loaded by `backend/scripts/load_large_food_dataset.py`) has 2,000 rows for 271 names with unrelated values per repeat: Beetroot 327/394/74/268 kcal with 4–34 g protein; Rice 152 kcal with 32 g protein and 27 g fat; Naan "Tikta, Shita". 120 g × 327 = 392 kcal, P 40.5 reproduces the screen |
+| condiment portioned like a staple | Black Cardamom is portioned 10 g (condiment size); the issue is it being picked as a meal item (optimizer selection — out of scope) and its row (331 kcal, 25 g protein vs IFCT 270.6 / 6.69) |
+| kJ stored as kcal | No — loaders read `energy_kcal` |
+| **substring name matching** | **Yes, a code bug.** `get_serving_grams` / `_dry_cooked_factor` matched substrings: "Classic club sandwich" → `lassi` 200 g, "Cucumber raita (Kheere ka raita)" → `kheer`, "Wheatgrass Juice" → wheat dry factor 0.35, "Cornflakes" → corn 0.40 |
+- **Fix:** whole-word matching (`optimizer._lookup_by_name`). Data rows: see DATA_CORRECTIONS.md
+  (DB paused, nothing written).
+- **Test:** `backend/tests/test_serving_lookup.py`.
+
+### D2 — Totals
+- Aggregation is correct: meal `effective_calories` = Σ item `effective_calories`; day =
+  Σ meals (`presenter._format_meal`, `_nutritional_summary`). The Atwater gap (503 vs ≈562,
+  1,838 vs ≈2,247) comes from **item rows whose kcal disagrees with their own macros** (D1).
+  Fibre 11 g/day: the synthetic dataset has no fibre column → `fiber` is NULL for those rows.
+- **Fix:** none to aggregation (it is right). Each item and total now carries an Atwater check
+  in the response (`atwater_kcal`, `atwater_ok`) and the planner flags rows outside ±15% —
+  display only. **Test:** `backend/tests/test_food_plausibility.py::test_meal_totals_sum_items`.
+
+### D3 — Plausibility test
+- `backend/tests/test_food_plausibility.py`: Atwater ±15%, per-category kcal/100 g bounds,
+  protein ≤ 100 g/100 g, condiments ≤ 15 g portion. Runs on every seed file that feeds `foods`
+  (IFCT 2017, INDB, `foods_enriched.csv`, the synthetic dataset); live `foods` table when
+  reachable. Failing rows: `docs/talk-audit/food_plausibility_failures.csv` (regenerate with
+  `python backend/scripts/food_plausibility_report.py`).
+
+## E. Clinical workflow
+
+### E1 — Onboarding (two paths)
+1. **Patient self-registers** (`/register`, patient role) → gets an RC code → doctor links it
+   (`CreatePatientModal.tsx` "Link patient via RC code", button label "Add Patient").
+2. There is **no doctor-side "register a new patient" form**: "Add Patient" opens the RC-code
+   link modal. `POST /patients` exists but requires a `user_id` (an existing account).
+- The paper's "a physician registers a patient" does not match (erratum E-4).
+
+### E2 — Clinical-constraint inputs (most important finding)
+- **The live `/diet/generate` path never runs the 22+6 engine.** `DietGenerator.generate_plan`
+  uses `CLINICAL_CONSTRAINT_ENGINE` only for `get_patient_conditions`, `is_food_apathya` (Joshi
+  Pathya–Apathya CSV) and `get_pathya_boost`. `ClinicalConstraintEngine.apply()` (CKD protein
+  cap, HbA1c carb cap, cholecystectomy fat cap, alias-aware allergy, pregnancy → review) is only
+  reached through `RecommendationPipeline`, which no endpoint the UI calls uses. The 23 safety
+  tests test that pipeline, not the UI path.
+- Live allergy handling: `f.name in allergy_set` (exact, case-sensitive, no aliases), and the
+  tier-3 fallback returns all foods "allergies overridden".
+- **UI inputs:** `allergies`, `ckd_stage`, `pregnancy_status`, `is_lactating`,
+  `medications`, `food_restrictions` columns exist on `patients` but **no UI writes them**. HbA1c
+  is entered on the conditions step. `MedicalHistoryPanel` (33 medical codes + labs incl. eGFR)
+  and `SurgicalHistoryPanel` (surgical states) exist but were **imported nowhere**.
+- **Fix:** both panels mounted on the patient profile (they post to existing
+  `/patients/{id}/medical-history` and `/surgical-history` routes). Medical-history codes do feed
+  the live Pathya–Apathya mapping; they do not reach the 22+6 handlers until D-4 is decided.
+  Allergy/CKD/pregnancy form: **not built** — without the engine wired it would collect inputs
+  nothing reads (D-4).
+
+### E3 — Override rationale
+- **Before:** checkbox sent `reason: "Doctor override"` (fixed string). `WarningOverrideItem.reason`
+  optional; audit log recorded counts only.
+- **Fix:** each override reveals a required rationale field; Save/Prescribe are disabled while
+  any override lacks one. Backend rejects `overridden=true` without a non-blank reason (422).
+  `diet_plan_edited` audit details now include each override's warning text and rationale.
+- **Test:** `backend/tests/test_override_rationale.py`.
+
+### E4 — Disclaimer
+- Backend `CLINICAL_DISCLAIMER` (= `RECOMMENDATION_DISCLAIMER`) is in every job result and
+  save response, but the planner never rendered it, the patient Diet Chart had none, and the
+  PDF printed a different sentence ("Follow this diet plan as directed by your physician.").
+- **Fix:** planner renders `result.disclaimer`; Diet Chart renders the stored plan's
+  `disclaimer`; PDF footer prints `RECOMMENDATION_DISCLAIMER`. **Test:**
+  `backend/tests/test_pdf_fields.py::test_pdf_has_disclaimer`.
+
+### E5 — Demo patient with CKD + milk allergy
+- The live engine cannot show a CKD protein cap or ghee-as-dairy exclusion (E2). Seeding the
+  patient would show neither. The response carries no per-food exclusion reasons (only
+  counts `apathya_blocked_by_filter`, `kg_vetoed`).
+- **Done:** `backend/scripts/seed_demo_patients.py` seeds the CKD-5 + milk-allergy demo
+  patient (G1). The planner shows an "Excluded by clinical constraints" panel when a response
+  contains `excluded_foods` — it will stay hidden until the engine emits them (D-4).
+  `backend/tests/test_demo_ckd_patient.py` proves the **engine itself** caps protein and
+  excludes ghee for that patient.
+
+## F. PDF, patient portal, formatting
+
+### F1 — PDF
+- Gender "—": `routers/diet.py::generate_pdf` built `patient_info` without `gender`.
+- Conditions raw: joined raw codes. Now mapped through `CONDITION_MAP` →
+  "Hair & Scalp Disorders (Keshavyadhi)".
+- "Dr. Dummy / MH-2019-12345": these are values typed into the doctor profile form; the
+  registration number is the form's own placeholder (`DoctorProfileForm.tsx:384`). PDF now
+  stamps "DEMO — not a real registration" when the registration number equals that placeholder
+  or the doctor's email is on the seed domain `demo.rasacare.invalid`.
+- **Test:** `backend/tests/test_pdf_fields.py`.
+
+### F2 — "Prescribed by Your practitioner"
+- `GET /patients/me/prescriptions` did not send the doctor's name. Now includes
+  `doctor_name` from `DoctorProfile.name` (fallback `User.email` local part is **not** used — no
+  guessing); the Diet Chart shows it, or "Prescribing doctor not on record".
+
+### F3 — Dates
+- Three formats (`toLocaleString()`, `en-IN` variants, raw ISO in Patients list). Backend
+  `DateTime` columns are naive UTC; JS parses a zone-less ISO string as **local** time.
+- **Fix:** `frontend/lib/formatDate.ts` — one formatter, `Asia/Kolkata`, treats zone-less
+  strings as UTC. Used in Patients list, profile, prescriptions, version history, audit logs,
+  Diet Chart.
+- **27 May vs 21 Jun:** both screens read the same column `patients.last_visit`. It is bumped by
+  **any** profile PATCH (`patients.py:136`, e.g. saving vikriti or conditions) and by plan
+  generation (`diet.py:145`). The list is fetched once on mount and shows the raw value, the
+  profile re-fetches after each edit — a list opened before an edit shows the older value. Label
+  changed to "Last updated" (it is not a visit date).
+
+### F4 — Audit log details
+- **Fix:** Details column shows patient code/ID, plan ID, version, override counts; raw JSON
+  behind a "raw" expander.
+
+## G. Demo data
+### G1
+- `backend/scripts/seed_demo_patients.py`: 3 fictional patients (names prefixed "Demo",
+  phones `+91 90000 0000X`, emails `@demo.rasacare.invalid`), prescriptions generated through
+  `DietGenerator.generate_plan`. Insert-only, idempotent on `patient_code`; never updates or
+  deletes. **Not run** (DB paused).
+
+## H. Report only
+### H1 — Kapha plan vs its guidance
+Offline evidence (DB rows may differ; re-run `backend/scripts/explain_plan_foods.py <plan_id>`
+when the DB is back):
+
+| Food | `dosha_food_rules_v2.csv` (Kapha) | Pathya–Apathya | `ayurvedic_properties.csv` | Note |
+|---|---|---|---|---|
+| Naan | **Disputed** (also Disputed for Vata, Pitta) | no rule | Tikta (bitter), Shita (cold) | rasa/virya come from the synthetic dataset; naan is not bitter |
+| Dal Bati Churma | **Disputed** (all three) | no rule | Madhura, Shita | ghee + sugar dish |
+| Jeera Rice | Pacifies (Kapha, "Grain"); Aggravates Vata/Pitta ("Dish") | no rule | "Salty, Earthy", Cooling | two categories for one food |
+
+- Why they score high: with rule = Disputed and no Pathya rule, the dosha and Pathya signals
+  are ~0; the composite is dominated by the ML signal (0.48), which the paper itself says echoes
+  the rule base (Model B labels are synthesised). Rationale lines like "Naan: pacifies Kapha"
+  come from `_item_explanation` templates, not from a rule entry.
+- The guidance panel text (`presenter._DIETARY_GUIDANCE["Kapha"]`) is static and is never used
+  to filter or score.
+
+### H2 — Biomedical-condition recipes
+`seed_recipes.py::load_ayurgenixai_recipes` creates one `Formulation` per row of
+`Dataset/AyurGenixAI_Dataset/AyurGenixAI_Dataset_2_csv.csv` (446 diseases, e.g. Acute Kidney
+Injury, Acromegaly, Addison's disease, Adrenal insufficiency). Full list:
+`docs/talk-audit/recipes_for_clinician_review.csv`. Label "For clinician reference only" added to
+recipes with `source == "AyurGenixAI"` or a non-empty `disease_context`. Nothing edited or
+deleted.
+
+### H3 — Paper errata
+See PAPER_ERRATA.md.
 
 ---
 
-## Issue 1 — Landing page contradicts the paper
+## Decisions needed
 
-**Code:** `frontend/app/page.tsx` hardcoded `89.1% Overall Clinical Accuracy`, `700 Herbs`,
-`741 Ayurvedic Recipes`, `10 Clinical Conditions`, `25k+ Knowledge Graph Triples`, and repeated
-them in four body-copy strings.
+| ID | Decision |
+|---|---|
+| D-1 | Delete or archive the stale repo-root frontend copy (`app/`, `components/`, `lib/`)? |
+| D-2 | Add hCaptcha to login (paper says it is there; code has it on register only)? |
+| D-3 | "Supabase RLS" was claimed on the register page; confirm RLS policies exist before restoring the claim. |
+| D-4 | Wire `ClinicalConstraintEngine.apply()` into `/diet/generate` (and return per-food exclusion reasons)? Until then: no 22+6 claim on the landing page, no allergy/CKD/pregnancy form, E5 panel stays empty. Changes constraint behaviour → needs clinical sign-off. |
+| D-5 | Role is client-asserted at `/auth/login/supabase`; anyone can register as DOCTOR. Add approval or server-side role assignment? |
+| D-6 | Plans are saved as `PRESCRIBED` at generation, before the doctor reviews them; the paper describes review then release. Save as DRAFT until "Prescribe"? |
+| D-7 | Questionnaire has 20 items, paper says 25. Change the paper, or add 5 questions (and remove the 8 constant defaults)? |
+| D-8 | The rule tally overrides XGBoost at ≥55% dominance; the paper describes an XGBoost assessment. Keep, remove, or state in the paper? |
+| D-9 | Diet Confidence ≠ Eq. 4. Change code or paper? α/β weights defined but unused. |
+| D-10 | Composite has metadata factor + pathya_boost (+ template bonus, pairwise penalty in the shown score) beyond Eq. 3. Build the per-signal view showing those extra terms, or change the scorer? |
+| D-11 | Quarantine `Dataset/ayurvedic_food_dishes_dataset_large.csv` rows in `foods` (and the dosha/properties/pathya CSVs derived from it)? It is synthetic. |
+| D-12 | Restore Supabase and Aura to run live counts, seeds and the end-to-end check. |
 
-**Fix:** new module `frontend/lib/paperFacts.ts` holds the pinned facts and the formatted
-labels. The landing page imports from it. The claims now read:
-"87.88% diet-plan agreement (internal evaluation)", "12,543 herbs",
-"22 medical + 6 surgical constraint handlers", "4,882 knowledge-graph relationships".
-The "741 recipes" claim is not a paper fact, so it was removed rather than kept as a hardcoded
-number. The phrase "clinical accuracy" no longer appears.
-
-**Live-count comparison:** not possible — Supabase is paused and Neo4j was not reachable from
-this session. Logged under Decisions needed.
-
-**Test:** `frontend/tests/paperFacts.test.ts` — pins the constant values and scans
-`frontend/app`, `frontend/components`, `frontend/lib` for the banned strings.
-
-## Issue 2 — "20 MCQs" vs paper's 25 items
-
-**Code facts:**
-- `QUESTIONNAIRE_SPEC` defines **20** questions.
-- The model (`prakriti_xgb.pkl`) takes **25** raw categorical features (`MODEL_FEATURES`),
-  + 4 engineered = **29**, one-hot → **79** transformed features. So `25 → 29 → 79` is correct.
-- The 20 questions set only 17 of the 25 model features via `feature_overrides`. The other 8
-  (`dreams`, `memory`, `mood`, `nails`, `nature`, `pace_of_performing_work`,
-  `size_and_color_of_the_teeth`, `social_relations`) are imputed.
-
-**Decision:** code has 20, so no copy or code was changed. "25 items" in the paper can only be
-true of the model's feature count, not of the questionnaire the user answers. Logged.
-
-## Issue 3 — Diet-planner screen contradicts itself
-
-### 3a — Viruddha warning shown, but "violations 0" and "Viruddha Safety 100%"
-
-**Root cause:** `presenter.py` builds the rendered list `viruddha_warnings` from three warning
-types (`viruddha_pair`, `virya_conflict`, `honey_heat`), but the counter
-`warning_summary.viruddha_violations` counted only `viruddha_pair`. A Hot+Cold virya conflict
-(`virya_conflict`, severity `medium`) was therefore rendered but not counted.
-
-`Viruddha Safety` is a different quantity: a Diet Confidence factor computed only from
-incompatible-pair penalties (`intrinsic_risk_penalty` + `pairwise_viruddha_penalty`). Virya
-conflicts never enter it. It is a score, not a count, and it is not changed.
-
-**Fix:** one constant, `VIRUDDHA_WARNING_TYPES`, now drives both the rendered list and the
-counter. The summary also reports the count per severity, and the UI shows
-e.g. "0 high · 1 medium" instead of a flat 0. "Viruddha Safety" is relabelled
-"Viruddha pair safety" with a tooltip saying it scores incompatible pairs only.
-
-### 3b — KG warning renders "Jeera Rice —" with empty body while "KG conflicts 0"
-
-**Root cause (two parts):**
-1. Field mismatch. The UI rendered `{w.food} — {w.relation} {w.dosha}` and `{w.explanation}`.
-   The presenter's warning dict has only `type, severity, message, food, is_overrideable`, so
-   `relation`, `dosha` and `explanation` were always `undefined`. The backend message
-   (`"'Jeera Rice' pacifies Vata (source: …)"`) was never displayed. The severity icon also
-   compared against `"CRITICAL"`/`"WARNING"`, but severities are lowercase `high/medium/low`.
-2. Counter mismatch. `kg_warnings` contains both `kg_conflict` (aggravates/increases) and
-   `kg_info` (pacifies/reduces). The counter counted only `kg_conflict`, so informational KG
-   items rendered as warnings while the summary said 0.
-
-KG soft-fail was silent: when Neo4j is unreachable, `KGRuleEngine.get_warnings` returned `[]`
-and the KG signal contributed 0 with no indication.
-
-**Fix:** the UI renders `message` (always set at source). The summary reports
-`kg_conflicts` and `kg_info` from the same filter as the list. `KGRuleEngine.get_warnings`
-now returns one `kg_unavailable` warning ("KG unavailable — signal skipped") when the KG is down
-or the query fails. `_warning_to_dict` guarantees a non-empty message.
-
-### 3c — Diet Confidence 79% vs Composite Avg 47%
-
-These measure different things. Neither number was changed.
-
-**Per-food composite** (`scorer.FoodScorer.score`), range ≈ −1…+1 plus boost:
-
-```
-composite = ( 0.12·dosha_rule + 0.08·taste_dosha + 0.10·kg + 0.08·nutrient
-            + 0.06·viruddha   + 0.08·pathya      + 0.48·ml )
-            × max(0.75, metadata_penalty_factor)
-            + pathya_boost
-```
-
-**Composite Avg** (`compute_plan_confidence`): arithmetic mean of `composite` over the
-selected foods, raw (not normalised). The UI multiplied it by 100 and printed "47%", which
-made a raw score look like a percentage.
-
-**Diet Confidence** (`compute_plan_confidence`):
-
-```
-confidence = clamp( 0.35·(composite_avg + 1)/2
-                  + 0.25·(kg_avg + 1)/2
-                  + 0.15·viruddha_safety
-                  + 0.15·calorie_adequacy
-                  + 0.10·balance , 0, 1 )
-```
-
-then capped at 0.49 if the calorie gate fails (`generator.py`). The UI additionally scales it
-by (current items / generated items) after the doctor removes items (`liveConfidence`).
-
-So Composite Avg 0.47 contributes 0.35 × 0.735 = 0.257; the other four factors supply the rest.
-
-**Fix:** labels and tooltips only. Composite Avg is shown as a raw score ("0.47 on −1…+1"),
-Diet Confidence keeps its %, and each has a one-line definition tooltip.
-
-## Issue 4 — Implausible nutrient values
-
-**Root cause: bad source data, not a scaling bug.** The three examples are rows loaded from
-`Dataset/ayurvedic_food_dishes_dataset_large.csv` by `backend/scripts/load_large_food_dataset.py`:
-
-| Screen | Source row (per 100 g) | Serving | Reproduces |
-|---|---|---|---|
-| Beetroot 120 g → 392 kcal, 40.5 g protein | `Beetroot,327,33.73,78.83,18.64` | VEGETABLE 120 g | 327×1.2 = 392.4; 33.73×1.2 = 40.5 ✓ |
-| Jeera Rice 150 g → 469 kcal | `Jeera Rice,313,9.36,27.77,21.92` | `"rice"` 150 g | 313×1.5 = 469.5 ✓ |
-
-That CSV is not a real food composition table: 2,000 rows for only 271 distinct names, the
-same food repeated with unrelated values (Beetroot appears as 327, 394, 74 and 268 kcal, and
-with 30–34 g protein), random rasa/virya per row, and **1,581 of 2,000 rows (79%) fail the
-Atwater ±15% check**. It also fed `dosha_food_rules.csv`, `ayurvedic_properties.csv` and
-`pathya_apathya_rules.csv`.
-
-Checks against the other suspected causes:
-- Portion scaling applied twice: no. `effective = per100g × serving_g/100 × dry_factor × quantity_scale`, applied once in `presenter._build_item_score_dict`.
-- kJ stored as kcal: no — INDB loader reads `energy_kcal`.
-- Raw vs cooked: the rice row is dish-level synthetic data, not a raw-grain row.
-- **Spice/garnish scaled like staples: yes, a real bug, separate from the three examples.**
-  `get_serving_grams` and `_dry_cooked_factor` used raw substring matching, so
-  `"Classic club sandwich"` matched `lassi` (200 g), `"Cucumber raita (Kheere ka raita)"`
-  matched `kheer`, `"Wheatgrass Juice"` got wheat's 0.35 dry factor, `"Cornflakes"` got corn's
-  0.40, `"Eggplant"` matched `egg`.
-
-**Fix:** word-boundary matching (optional plural `s`/`es`) in both lookups. Data rows were **not**
-changed in the DB — the DB is paused. Proposed corrections with IFCT 2017 citations are in
-`DATA_CORRECTIONS.md`; the rest need a decision.
-
-**Tests:** `backend/tests/test_food_plausibility.py` — Atwater ±15%, per-category kcal/100 g
-bounds, protein ≤ 100 g/100 g. Runs over the live `foods` table when the DB is reachable
-(skipped while paused), and over the seed CSV offline (strict `xfail` that prints every failing
-row). Plus tests for the serving-size collision fix.
-
-## Issue 5 — Per-signal explanation
-
-**Code:** the presenter already returns the raw value of all 7 signals per food
-(`dosha_rule_component`, `taste_dosha_score`, `kg_component`, `nutrient_alignment_score`,
-`viruddha_risk_penalty`, `pathya_component`, `ml_component`) and `base_composite_score`.
-It does not return the weights.
-
-**Contradiction with the paper (stopped here):** the paper says composite = the 7 weighted
-signals, with age and season modulation applied afterwards. The code differs in three ways:
-1. After the weighted sum, the code multiplies by a metadata-completeness factor
-   (`max(0.75, 1 − 0.05/0.08/0.15)`) that is not in Table II.
-2. It then adds `pathya_boost` (0–0.3) from the clinical Pathya engine, not in Table II.
-3. Age and season modulation are not applied afterwards. They are applied **inside** the
-   taste–dosha signal (`_taste_dosha_score`, 30% age / 20% season sub-weights).
-
-So a breakdown whose 7 contributions sum to the displayed composite cannot be built without
-either hiding these terms or showing terms the paper does not describe. Per the rules, no
-breakdown was built. Logged under Decisions needed.
-
-**Fix done:** the five-item summary is renamed "Plan checks (Diet Confidence factors)" so it
-cannot be read as Table II.
-
-## Issue 6 — Clinical-constraint engine not visible
-
-**Code:**
-- Handler counts match the paper: 22 medical handlers (`_h_*`) mapped from 33 condition codes,
-  6 surgical handlers (`_s_*`) mapped from 8 surgery codes (`clinical_constraints.py`).
-- **The live generation path does not run this engine.** `DietGenerator.generate_plan` uses
-  the wrapper only for `get_patient_conditions`, `is_food_apathya` (Joshi CSV rules) and
-  `get_pathya_boost`. `ClinicalConstraintEngine.apply()` / legacy `evaluate()` — which applies
-  the CKD protein cap, allergen and restriction exclusions — is only called inside
-  `RecommendationPipeline`, which the `/diet/generate` endpoint does not use. The 23 safety
-  tests exercise `RecommendationPipeline`, not the path the UI calls.
-- Allergy exclusion in the live path is `f.name in allergy_set`: exact, case-sensitive,
-  no aliases. An allergy entered as "peanut" does not exclude "Peanut" or "Peanut Oil".
-  Tier-3 fallback can return all foods with "allergies overridden".
-- The response reports only counts (`apathya_blocked_by_filter`, `kg_vetoed`), not which foods
-  were excluded or why.
-
-This contradicts the paper fact "the Clinical Constraint Engine is a pre-filter that runs before
-scoring". Per the rules, no engine wiring was added. Logged under Decisions needed.
-
-**Fix done:** Conditions screen relabelled "Pathya–Apathya protocols" with a note that these are
-the Joshi protocol conditions, not the medical constraint engine's condition codes.
-
-**Not built:** "Excluded by clinical constraints" panel (the response carries no per-food
-reasons). Demo patient fixture with CKD + allergy added at
-`backend/tests/fixtures/demo_patient_ckd_peanut.json` and used in a test that shows the engine
-itself excludes and caps correctly when called — but it cannot be shown in the UI until the
-engine is wired into `/diet/generate`.
+## How to finish once Supabase and Aura are back
+1. `python backend/scripts/kg_label_counts.py` → fill the KG table above.
+2. `python backend/scripts/seed_demo_patients.py` → G1/E5.
+3. `pytest backend/tests -k live` → plausibility over the live `foods` table.
+4. Run the app, generate for "Demo Patient — CKD", walk the verification list.
