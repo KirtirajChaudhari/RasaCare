@@ -436,6 +436,10 @@ const typeColor: Record<string, string> = {
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
+// Disease-specific formulations (AyurGenixAI) and anything tagged with a disease are for clinician review, not patient self-use (AUDIT.md H2).
+const isClinicianReference = (r: { source?: string | null; disease_context?: string[] }) =>
+    r.source === "AyurGenixAI" || (r.disease_context ?? []).length > 0;
+
 export function HerbsExplorer() {
     const [activeTab, setActiveTab] = useState<"herbs" | "recipes">("herbs");
 
@@ -793,6 +797,7 @@ export function HerbsExplorer() {
                                             {recipe.recipe_type ?? "Other"}
                                         </span>
                                     </div>
+                                    {isClinicianReference(recipe) && <div className="mb-2"><span className="inline-block rounded bg-red-50 border border-red-200 px-1.5 py-0.5 text-[10px] font-semibold text-red-700">For clinician reference only</span></div>}
                                     <p className="text-xs text-gray-500 mb-3 line-clamp-2">{recipe.benefits}</p>
                                     <div className="flex flex-wrap gap-1 mb-3">
                                         {recipe.dosha_indicated.map((d) => (
@@ -818,6 +823,7 @@ export function HerbsExplorer() {
                                 <div className="flex items-start justify-between gap-4">
                                     <div>
                                         <h2 className="text-xl font-bold text-gray-900">{selectedRecipe.name}</h2>
+                                        {isClinicianReference(selectedRecipe) && <div className="mt-1"><span className="inline-block rounded bg-red-50 border border-red-200 px-1.5 py-0.5 text-[10px] font-semibold text-red-700">For clinician reference only</span></div>}
                                         <div className="flex flex-wrap gap-1.5 mt-2">
                                             <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${typeColor[selectedRecipe.recipe_type ?? ""] ?? "bg-gray-100 text-gray-700"}`}>
                                                 {selectedRecipe.recipe_type ?? "Other"}

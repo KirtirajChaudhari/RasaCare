@@ -13,3 +13,8 @@ test("A6: herbs tab is not labelled as a pure herb library", () => {
     assert.match(explorer, /Herbs &amp; Formulations/);
     assert.match(explorer, /no category field/);
 });
+
+test("H2: disease-specific recipes carry 'For clinician reference only'; nothing removed", () => {
+    assert.equal((explorer.match(/For clinician reference only/g) ?? []).length, 2, "card + detail");
+    assert.match(explorer, /r\.source === "AyurGenixAI" \|\| \(r\.disease_context \?\? \[\]\)\.length > 0/);
+});
