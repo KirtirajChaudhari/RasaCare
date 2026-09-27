@@ -51,11 +51,11 @@ function AuthCallbackContent() {
                 return;
             }
 
-            // Redirect to password setup for first-time OAuth users
+            // Redirect to profile completion for OAuth users
             if (typeof window !== "undefined") {
                 window.localStorage.setItem("rcOAuthComplete", "true");
             }
-            router.replace("/auth/set-password");
+            router.replace("/auth/complete-profile");
         };
 
         finish();
