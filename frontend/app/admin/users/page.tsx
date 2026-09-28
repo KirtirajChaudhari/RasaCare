@@ -227,7 +227,7 @@ export default function UsersPage() {
                       {isDoctor ? (
                         <td className="px-6 py-4 text-sm text-gray-600">
                           <span className="badge badge-info capitalize">
-                            {item.role}
+                            {(item as any).role}
                           </span>
                         </td>
                       ) : (
