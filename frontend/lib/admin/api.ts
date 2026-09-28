@@ -18,7 +18,7 @@ interface FetchOptions extends RequestInit {
 async function apiFetch(endpoint: string, options: FetchOptions = {}) {
   const url = endpoint.startsWith('http') ? endpoint : `${API_V1}${endpoint}`;
 
-  const headers = {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...options.headers,
   };
@@ -47,6 +47,29 @@ async function apiFetch(endpoint: string, options: FetchOptions = {}) {
 
   if (response.status === 204) return null;
   return response.json();
+}
+
+// Auth API
+export async function exchangeSupabaseToken(accessToken: string, role?: string): Promise<string> {
+  const response = await fetch(`${API_V1}/auth/login/supabase`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ access_token: accessToken, role: role ?? null }),
+  });
+
+  if (!response.ok) {
+    let message = 'Unable to obtain backend token';
+    try {
+      const body = await response.json();
+      message = body?.detail || body?.message || message;
+    } catch {
+      // ignore
+    }
+    throw new Error(message);
+  }
+
+  const data = await response.json();
+  return data.access_token;
 }
 
 // Users API
