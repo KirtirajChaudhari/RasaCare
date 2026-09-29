@@ -1,6 +1,11 @@
 import { MOCK_PATIENTS, MOCK_DIETS } from "./mockData";
 
-const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://rasacare.onrender.com").replace(/\/$/, "") + (process.env.NEXT_PUBLIC_API_BASE_URL ? "" : "/api/v1");
+// Env may hold the bare origin or the origin plus /api/v1; normalise so /api/v1 appears exactly once.
+export const API_ORIGIN = (process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://rasacare.onrender.com")
+    .trim()
+    .replace(/\/+$/, "")
+    .replace(/\/api\/v1$/, "");
+const API_BASE_URL = `${API_ORIGIN}/api/v1`;
 const API_BEARER_TOKEN = process.env.NEXT_PUBLIC_API_BEARER_TOKEN || null;
 export const hasStaticBackendToken = Boolean(API_BEARER_TOKEN);
 let runtimeBearerToken: string | null = null;
@@ -593,7 +598,19 @@ export const api = {
         const q = encodeURIComponent(query);
         return request(`/herbs/search?q=${q}`);
     },
-    getLiveCounts: async (): Promise<{ herbs: number; recipes: number }> => request("/stats/counts"),
+    getLiveCounts: async (): Promise<{ herbs: number; recipes: number }> => {
+        // Render free tier cold-starts for ~30s; retry with backoff instead of giving up after one try.
+        let lastError: unknown;
+        for (let attempt = 0; attempt < 4; attempt++) {
+            try {
+                return await request("/stats/counts");
+            } catch (err) {
+                lastError = err;
+                await new Promise((resolve) => setTimeout(resolve, 2000 * (attempt + 1)));
+            }
+        }
+        throw lastError;
+    },
     getHerb: async (id: string): Promise<Herb> => {
         if (getIsDemo()) {
             throw new Error("Herb details unavailable in demo mode");
@@ -735,6 +752,21 @@ export const backendAuth = {
         }
 
         return response.json() as Promise<{ access_token: string; role?: string; patient_code?: string | null; profile_needs_update?: boolean }>;
+    },
+    /** Sign-in methods registered for this email (e.g. ["google"]); [] if unknown or lookup fails. */
+    async checkProvider(email: string): Promise<string[]> {
+        try {
+            const response = await fetch(buildUrl("/auth/check-provider"), {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ email }),
+            });
+            if (!response.ok) return [];
+            const body = await response.json();
+            return Array.isArray(body?.providers) ? body.providers : [];
+        } catch {
+            return [];
+        }
     },
     async loginWithSupabase(accessToken: string, role?: string) {
         const response = await fetch(buildUrl("/auth/login/supabase"), {

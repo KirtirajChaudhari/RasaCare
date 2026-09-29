@@ -20,13 +20,21 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Match the main site: white surfaces, #E5E7EB borders, RasaCare green, Courier Prime headings */
+.rc-admin h1,
+.rc-admin h2,
+.rc-admin h3 {
+  font-family: 'Courier Prime', monospace;
+  color: #000000;
+}
+
 @layer components {
   .card {
-    @apply rounded-2xl border border-[#e1e7e2] bg-white shadow-[0_4px_20px_-2px_rgba(18,56,37,0.06),0_2px_6px_-1px_rgba(18,56,37,0.03)] transition-all duration-200;
+    @apply rounded-lg border border-[#E5E7EB] bg-white shadow-sm transition-all duration-200;
   }
 
   .card-header {
-    @apply border-b border-[#edf3ee] px-6 py-4 bg-[#fbfdfb]/80 rounded-t-2xl flex items-center justify-between;
+    @apply border-b border-[#E5E7EB] px-6 py-4 bg-[#F9FAFB] rounded-t-lg flex items-center justify-between;
   }
 
   .card-body {
@@ -34,19 +42,19 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-150 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded font-medium text-sm transition-colors duration-150;
   }
 
   .btn-primary {
-    @apply btn bg-[#224d39] text-white hover:bg-[#1b3c2c] shadow-sm shadow-[#224d39]/20 hover:shadow-md hover:shadow-[#224d39]/30;
+    @apply btn bg-[#1B7D3A] text-white hover:bg-[#166a30];
   }
 
   .btn-secondary {
-    @apply btn bg-white border border-[#d2ddd5] text-[#1b3c2c] hover:bg-[#f2f6f3] hover:border-[#224d39]/50 shadow-sm font-medium;
+    @apply btn bg-white border border-[#E5E7EB] text-black hover:bg-[#F0FDF4] hover:border-[#1B7D3A];
   }
 
   .btn-danger {
-    @apply btn bg-rose-600 text-white hover:bg-rose-700 shadow-sm shadow-rose-600/20;
+    @apply btn bg-rose-600 text-white hover:bg-rose-700;
   }
 
   .badge {
@@ -54,18 +62,18 @@ body {
   }
 
   .badge-success {
-    @apply badge bg-emerald-100 text-emerald-900 border border-emerald-300;
+    @apply badge bg-[#F0FDF4] text-[#1B7D3A] border border-[#86EFAC];
   }
 
   .badge-danger {
-    @apply badge bg-rose-100 text-rose-900 border border-rose-300;
+    @apply badge bg-[#FEF2F2] text-[#DC2626] border border-[#FCA5A5];
   }
 
   .badge-warning {
-    @apply badge bg-amber-100 text-amber-900 border border-amber-300;
+    @apply badge bg-amber-50 text-amber-800 border border-amber-300;
   }
 
   .badge-info {
-    @apply badge bg-sky-100 text-sky-900 border border-sky-300;
+    @apply badge bg-[#F9FAFB] text-[#4B5563] border border-[#E5E7EB];
   }
 }

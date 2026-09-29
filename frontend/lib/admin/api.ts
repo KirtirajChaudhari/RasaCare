@@ -1,5 +1,6 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://rasacare-api.onrender.com';
-const API_V1 = `${API_BASE_URL}/api/v1`;
+import { API_ORIGIN } from '@/lib/api';
+
+const API_V1 = `${API_ORIGIN}/api/v1`;
 
 let authToken: string | null = null;
 
@@ -9,6 +10,20 @@ export function setAuthToken(token: string) {
 
 export function clearAuthToken() {
   authToken = null;
+}
+
+/** Exchange a Supabase access token for a RasaCare backend JWT (backend upserts the ADMIN user). */
+export async function exchangeSupabaseToken(supabaseToken: string, role: string): Promise<string> {
+  const response = await fetch(`${API_V1}/auth/login/supabase`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ access_token: supabaseToken, role }),
+  });
+  if (!response.ok) {
+    throw new Error(`Token exchange failed: ${response.status} - ${await response.text()}`);
+  }
+  const body = await response.json();
+  return body.access_token;
 }
 
 interface FetchOptions extends RequestInit {
@@ -25,14 +40,7 @@ async function apiFetch(endpoint: string, options: FetchOptions = {}) {
 
   if (authToken) {
     headers['Authorization'] = `Bearer ${authToken}`;
-  } else {
-    console.warn(`[API] No auth token for ${endpoint}`);
   }
-
-  console.log(`[API] ${options.method || 'GET'} ${endpoint}`, {
-    hasToken: !!authToken,
-    tokenPreview: authToken ? `${authToken.substring(0, 20)}...` : 'none',
-  });
 
   const response = await fetch(url, {
     ...options,
@@ -41,7 +49,6 @@ async function apiFetch(endpoint: string, options: FetchOptions = {}) {
 
   if (!response.ok) {
     const error = await response.text();
-    console.error(`[API] ${response.status} - ${endpoint}`, error);
     throw new Error(`API error: ${response.status} - ${error}`);
   }
 
@@ -108,18 +115,9 @@ export async function getLiveStats() {
   return apiFetch('/stats/counts');
 }
 
-// Health check
-export async function checkHealth() {
-  try {
-    return await apiFetch('/health');
-  } catch (error) {
-    throw error;
-  }
-}
-
-// System status
+// Health check — /health is mounted at the origin root, not under /api/v1
 export async function getSystemStatus() {
-  const response = await fetch(`${API_BASE_URL}/health`);
+  const response = await fetch(`${API_ORIGIN}/health`);
   if (!response.ok) {
     throw new Error('System health check failed');
   }

@@ -128,10 +128,10 @@ export default function DashboardPage() {
 
   const healthColor =
     systemHealth === 'healthy'
-      ? 'bg-green-50 border-green-200 text-green-700'
+      ? 'bg-[#F0FDF4] border-[#86EFAC] text-[#1B7D3A]'
       : systemHealth === 'degraded'
       ? 'bg-yellow-50 border-yellow-200 text-yellow-700'
-      : 'bg-red-50 border-red-200 text-red-700';
+      : 'bg-[#FEF2F2] border-[#FCA5A5] text-[#DC2626]';
 
   const healthIcon =
     systemHealth === 'healthy' ? (
@@ -154,13 +154,13 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-          <p className="text-gray-600 mt-1">Welcome back, {user?.email}</p>
+          <h1 className="text-3xl font-bold text-black">Dashboard</h1>
+          <p className="text-[#4B5563] mt-1">Welcome back, {user?.email}</p>
         </div>
         <button
           onClick={() => loadDashboardData()}
           disabled={loading}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm text-white bg-[#224d39] hover:bg-[#1b3c2c] disabled:opacity-50 transition-all shadow-sm"
+          className="flex items-center gap-2 px-4 py-2 rounded font-medium text-sm text-white bg-[#1B7D3A] hover:bg-[#166a30] disabled:opacity-50 transition-colors"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           Refresh
@@ -180,8 +180,8 @@ export default function DashboardPage() {
 
       {/* Error Alert */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm">
-          ⚠️ {error}
+        <div className="bg-[#FEF2F2] border border-[#FCA5A5] rounded-lg p-4 text-[#DC2626] text-sm">
+          {error}
         </div>
       )}
 
@@ -191,18 +191,18 @@ export default function DashboardPage() {
           ? Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="card card-body">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-lg bg-gray-200 animate-pulse" />
-                  <div className="w-16 h-6 bg-gray-200 animate-pulse rounded" />
+                  <div className="w-12 h-12 rounded-lg bg-[#F3F4F6] animate-pulse" />
+                  <div className="w-16 h-6 bg-[#F3F4F6] animate-pulse rounded" />
                 </div>
-                <div className="mt-4 h-4 w-24 bg-gray-200 animate-pulse rounded" />
+                <div className="mt-4 h-4 w-24 bg-[#F3F4F6] animate-pulse rounded" />
               </div>
             ))
           : metrics.map((metric, idx) => {
               const colorClass = {
-                green: 'text-green-600 bg-green-50',
-                blue: 'text-blue-600 bg-blue-50',
-                purple: 'text-purple-600 bg-purple-50',
-                orange: 'text-orange-600 bg-orange-50',
+                green: 'text-[#1B7D3A] bg-[#F0FDF4]',
+                blue: 'text-[#224d39] bg-[#F0FDF4]',
+                purple: 'text-[#3A7D44] bg-[#F0FDF4]',
+                orange: 'text-amber-700 bg-amber-50',
               }[metric.color];
 
               return (
@@ -212,15 +212,15 @@ export default function DashboardPage() {
                       {metric.icon}
                     </div>
                     {metric.trend && (
-                      <div className="flex items-center gap-1 text-green-600 text-sm font-medium">
+                      <div className="flex items-center gap-1 text-[#1B7D3A] text-sm font-medium">
                         <TrendingUp className="w-4 h-4" />
                         {metric.trend}
                       </div>
                     )}
                   </div>
                   <div className="mt-4">
-                    <p className="text-3xl font-bold text-gray-900">{metric.value}</p>
-                    <p className="text-sm text-gray-600 mt-1">{metric.label}</p>
+                    <p className="text-3xl font-bold text-black">{metric.value}</p>
+                    <p className="text-sm text-[#4B5563] mt-1">{metric.label}</p>
                   </div>
                 </div>
               );
@@ -236,19 +236,19 @@ export default function DashboardPage() {
           <div className="card-body space-y-2">
             <Link
               href="/admin/users"
-              className="block px-4 py-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm font-medium text-gray-700"
+              className="block px-4 py-3 rounded-lg bg-[#F9FAFB] hover:bg-[#F0FDF4] transition text-sm font-medium text-black"
             >
               → Manage Users
             </Link>
             <Link
               href="/admin/audit"
-              className="block px-4 py-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm font-medium text-gray-700"
+              className="block px-4 py-3 rounded-lg bg-[#F9FAFB] hover:bg-[#F0FDF4] transition text-sm font-medium text-black"
             >
               → View Audit Logs
             </Link>
             <Link
               href="/admin/settings"
-              className="block px-4 py-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm font-medium text-gray-700"
+              className="block px-4 py-3 rounded-lg bg-[#F9FAFB] hover:bg-[#F0FDF4] transition text-sm font-medium text-black"
             >
               → System Settings
             </Link>
@@ -261,12 +261,12 @@ export default function DashboardPage() {
           </div>
           <div className="card-body space-y-3 text-sm">
             <div>
-              <p className="text-gray-600">Admin Email</p>
-              <p className="font-mono text-gray-900">{user?.email}</p>
+              <p className="text-[#4B5563]">Admin Email</p>
+              <p className="font-mono text-black">{user?.email}</p>
             </div>
             <div>
-              <p className="text-gray-600">Last Updated</p>
-              <p className="font-mono text-gray-900">
+              <p className="text-[#4B5563]">Last Updated</p>
+              <p className="font-mono text-black">
                 {new Date().toLocaleString()}
               </p>
             </div>

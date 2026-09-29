@@ -74,6 +74,18 @@ app.include_router(clinical_router, prefix=f"{settings.API_V1_STR}/clinical", ta
 
 @app.on_event("startup")
 def on_startup() -> None:
+    # Idempotent column add (no alembic step on deploy). Rows that predate email/password
+    # sign-up were all created by Google sign-in, hence the 'google' default.
+    try:
+        from sqlalchemy import text
+        from app.database import engine
+        with engine.begin() as conn:
+            conn.execute(text(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS auth_providers VARCHAR NOT NULL DEFAULT 'google'"
+            ))
+    except Exception as exc:
+        logger.error("Could not ensure users.auth_providers column: %s", exc)
+
     weights = resolve_weights()
     logger.info("Diet ranking active normalized weights: %s", weights)
 

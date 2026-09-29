@@ -97,27 +97,27 @@ export default function UsersPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
-          <Users className="w-8 h-8 text-brand-green" />
+        <h1 className="text-3xl font-bold text-black flex items-center gap-2">
+          <Users className="w-8 h-8 text-[#1B7D3A]" />
           User Management
         </h1>
-        <p className="text-gray-600 mt-1">Manage doctors and patients</p>
+        <p className="text-[#4B5563] mt-1">Manage doctors and patients</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-gray-200">
+      <div className="flex gap-2 border-b border-[#E5E7EB]">
         {(['doctors', 'patients'] as const).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={`px-4 py-3 font-medium text-sm border-b-2 transition ${
               tab === t
-                ? 'border-brand-green text-brand-green'
-                : 'border-transparent text-gray-600 hover:text-gray-900'
+                ? 'border-[#1B7D3A] text-[#1B7D3A]'
+                : 'border-transparent text-[#4B5563] hover:text-black'
             }`}
           >
             {t === 'doctors' ? 'Doctors' : 'Patients'}
-            <span className="ml-2 text-xs bg-gray-100 px-2 py-1 rounded-full">
+            <span className="ml-2 text-xs bg-[#F3F4F6] px-2 py-1 rounded-full">
               {currentList.length}
             </span>
           </button>
@@ -138,7 +138,7 @@ export default function UsersPage() {
                 ? 'Search doctors by email...'
                 : 'Search patients by name or code...'
             }
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green"
+            className="w-full pl-10 pr-4 py-2 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1B7D3A]"
           />
         </div>
         <button
@@ -163,7 +163,7 @@ export default function UsersPage() {
 
       {/* Error Alert */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex gap-3">
+        <div className="bg-[#FEF2F2] border border-[#FCA5A5] rounded-lg p-4 flex gap-3">
           <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
           <div className="text-sm text-red-700">{error}</div>
         </div>
@@ -174,7 +174,7 @@ export default function UsersPage() {
         {loading ? (
           <div className="card-body py-12 flex items-center justify-center">
             <Loader className="w-6 h-6 text-gray-400 animate-spin" />
-            <p className="text-gray-600 ml-2">Loading...</p>
+            <p className="text-[#4B5563] ml-2">Loading...</p>
           </div>
         ) : currentList.length === 0 ? (
           <div className="card-body py-12 text-center">
@@ -185,29 +185,29 @@ export default function UsersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="border-b border-gray-200 bg-gray-50">
+              <thead className="border-b border-[#E5E7EB] bg-[#F9FAFB]">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-[#4B5563] uppercase tracking-wider">
                     {tab === 'doctors' ? 'Email' : 'Name'}
                   </th>
                   {tab === 'doctors' ? (
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-[#4B5563] uppercase tracking-wider">
                       Role
                     </th>
                   ) : (
                     <>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-[#4B5563] uppercase tracking-wider">
                         Patient Code
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-[#4B5563] uppercase tracking-wider">
                         Email
                       </th>
                     </>
                   )}
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-[#4B5563] uppercase tracking-wider">
                     Joined
                   </th>
-                  <th className="px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-right text-xs font-semibold text-[#4B5563] uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
@@ -220,31 +220,31 @@ export default function UsersPage() {
                   ).toLocaleDateString();
 
                   return (
-                    <tr key={item.id} className="hover:bg-gray-50 transition">
-                      <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                    <tr key={item.id} className="hover:bg-[#F0FDF4] transition">
+                      <td className="px-6 py-4 text-sm font-medium text-black">
                         {isDoctor ? item.email : (item as any).name}
                       </td>
                       {isDoctor ? (
-                        <td className="px-6 py-4 text-sm text-gray-600">
+                        <td className="px-6 py-4 text-sm text-[#4B5563]">
                           <span className="badge badge-info capitalize">
                             {(item as any).role}
                           </span>
                         </td>
                       ) : (
                         <>
-                          <td className="px-6 py-4 text-sm text-gray-600">
-                            <code className="bg-gray-100 px-2 py-1 rounded text-xs font-mono">
+                          <td className="px-6 py-4 text-sm text-[#4B5563]">
+                            <code className="bg-[#F3F4F6] px-2 py-1 rounded text-xs font-mono">
                               {(item as any).patient_code}
                             </code>
                           </td>
-                          <td className="px-6 py-4 text-sm text-gray-600">
+                          <td className="px-6 py-4 text-sm text-[#4B5563]">
                             {item.email}
                           </td>
                         </>
                       )}
-                      <td className="px-6 py-4 text-sm text-gray-600">{dateStr}</td>
+                      <td className="px-6 py-4 text-sm text-[#4B5563]">{dateStr}</td>
                       <td className="px-6 py-4 text-right">
-                        <button className="text-brand-green hover:text-brand-green/80 transition">
+                        <button className="text-[#1B7D3A] hover:text-[#1B7D3A]/80 transition">
                           <ChevronRight className="w-4 h-4" />
                         </button>
                       </td>
@@ -258,7 +258,7 @@ export default function UsersPage() {
       </div>
 
       {/* Pagination Info */}
-      <p className="text-sm text-gray-600 text-center">
+      <p className="text-sm text-[#4B5563] text-center">
         Showing {currentList.length} {tab} user{currentList.length !== 1 ? 's' : ''}
       </p>
     </div>

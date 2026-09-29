@@ -3,6 +3,7 @@ from typing import Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from app.api import deps
 from app.core import security
@@ -22,6 +23,25 @@ router = APIRouter()
 class SupabaseLoginRequest(BaseModel):
     access_token: str
     role: Optional[str] = None
+
+
+class CheckProviderRequest(BaseModel):
+    email: str
+
+
+def _split_providers(value: Optional[str]) -> set[str]:
+    return {p for p in (value or "").split(",") if p}
+
+
+@router.post("/check-provider")
+def check_provider(payload: CheckProviderRequest, db: Session = Depends(get_db)) -> Any:
+    """
+    Which sign-in methods does this email use? The login form calls it only after a
+    password login fails, to tell Google-registered users to use Google instead.
+    Trade-off: reveals whether an email is registered (deliberate, requested UX).
+    """
+    user = db.query(UserModel).filter(func.lower(UserModel.email) == payload.email.strip().lower()).first()
+    return {"providers": sorted(_split_providers(user.auth_providers)) if user else []}
 
 @router.post("/login/access-token", response_model=Token)
 def login_access_token(
@@ -97,19 +117,38 @@ def login_with_supabase(
         user_role = UserRole(raw_role)
     except ValueError:
         user_role = UserRole.PATIENT
+    # Role is client-supplied: never let a caller self-assign ADMIN.
+    if user_role == UserRole.ADMIN and email.lower() != settings.ADMIN_EMAIL.lower():
+        user_role = UserRole.PATIENT
+
+    # Sign-in methods Supabase reports for this account ("email", "google", ...)
+    app_meta = claims.get("app_metadata") or {}
+    token_providers = set(app_meta.get("providers") or [app_meta.get("provider") or "email"])
 
     # Upsert: find existing user or create one (OAuth users have no password)
-    user = db.query(UserModel).filter(UserModel.email == email).first()
+    user = db.query(UserModel).filter(func.lower(UserModel.email) == email.lower()).first()
     if not user:
         import secrets as _secrets
         user = UserModel(
             email=email,
             hashed_password=security.get_password_hash(_secrets.token_hex(32)),
             role=user_role,
+            auth_providers=",".join(sorted(token_providers)),
         )
         db.add(user)
         db.commit()
         db.refresh(user)
+    else:
+        # An existing row keeps its role, so an admin who first signed in as a normal user
+        # would stay non-admin: promote when the verified email is the configured admin.
+        if user_role == UserRole.ADMIN and user.role != UserRole.ADMIN:
+            user.role = UserRole.ADMIN
+            db.commit()
+        # Union, never shrink: same email may sign in by password and by Google (case 1b).
+        merged = _split_providers(user.auth_providers) | token_providers
+        if merged != _split_providers(user.auth_providers):
+            user.auth_providers = ",".join(sorted(merged))
+            db.commit()
 
     patient_code = None
     if user.role == UserRole.PATIENT:

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/admin/AuthContext';
 import { getSystemStatus } from '@/lib/admin/api';
+import { API_ORIGIN } from '@/lib/api';
 import {
   Settings,
   Server,
@@ -66,7 +67,7 @@ export default function SettingsPage() {
   }
 
   const envVars = {
-    API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'https://rasacare-api.onrender.com',
+    API_BASE_URL: API_ORIGIN,
     SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || 'Not configured',
     ADMIN_EMAIL: process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'introvertkirtiraj@gmail.com',
   };
@@ -75,16 +76,16 @@ export default function SettingsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
-          <Settings className="w-8 h-8 text-brand-green" />
+        <h1 className="text-3xl font-bold text-black flex items-center gap-2">
+          <Settings className="w-8 h-8 text-[#1B7D3A]" />
           System Settings
         </h1>
-        <p className="text-gray-600 mt-1">Configuration and system information</p>
+        <p className="text-[#4B5563] mt-1">Configuration and system information</p>
       </div>
 
       {/* Error Alert */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex gap-3">
+        <div className="bg-[#FEF2F2] border border-[#FCA5A5] rounded-lg p-4 flex gap-3">
           <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
           <div className="text-sm text-red-700">{error}</div>
         </div>
@@ -111,13 +112,13 @@ export default function SettingsPage() {
           {loading ? (
             <div className="py-8 flex items-center justify-center">
               <Loader className="w-6 h-6 text-gray-400 animate-spin" />
-              <p className="text-gray-600 ml-2">Loading system info...</p>
+              <p className="text-[#4B5563] ml-2">Loading system info...</p>
             </div>
           ) : systemInfo ? (
             <dl className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <dt className="text-sm font-medium text-gray-600">Status</dt>
+                  <dt className="text-sm font-medium text-[#4B5563]">Status</dt>
                   <dd className="mt-1">
                     <span
                       className={`badge ${
@@ -131,7 +132,7 @@ export default function SettingsPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-medium text-gray-600">Service</dt>
+                  <dt className="text-sm font-medium text-[#4B5563]">Service</dt>
                   <dd className="mt-1 font-mono text-sm">
                     {systemInfo.service}
                   </dd>
@@ -139,23 +140,23 @@ export default function SettingsPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <dt className="text-sm font-medium text-gray-600">Version</dt>
+                  <dt className="text-sm font-medium text-[#4B5563]">Version</dt>
                   <dd className="mt-1 font-mono text-sm">
                     {systemInfo.version}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-medium text-gray-600">
+                  <dt className="text-sm font-medium text-[#4B5563]">
                     Last Check
                   </dt>
-                  <dd className="mt-1 text-sm text-gray-600">
+                  <dd className="mt-1 text-sm text-[#4B5563]">
                     {new Date().toLocaleTimeString()}
                   </dd>
                 </div>
               </div>
             </dl>
           ) : (
-            <p className="text-gray-600">Unable to load system information</p>
+            <p className="text-[#4B5563]">Unable to load system information</p>
           )}
         </div>
       </div>
@@ -170,12 +171,12 @@ export default function SettingsPage() {
         </div>
         <div className="card-body space-y-4">
           {Object.entries(envVars).map(([key, value]) => (
-            <div key={key} className="border border-gray-200 rounded-lg p-4">
+            <div key={key} className="border border-[#E5E7EB] rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-sm font-medium text-gray-700">{key}</p>
+                <p className="text-sm font-medium text-black">{key}</p>
                 <button
                   onClick={() => copyToClipboard(value)}
-                  className="text-xs text-gray-600 hover:text-gray-900 transition flex items-center gap-1"
+                  className="text-xs text-[#4B5563] hover:text-black transition flex items-center gap-1"
                 >
                   {copied && key === 'API_BASE_URL' ? (
                     <>
@@ -190,7 +191,7 @@ export default function SettingsPage() {
                   )}
                 </button>
               </div>
-              <p className="font-mono text-sm text-gray-600 break-all">
+              <p className="font-mono text-sm text-[#4B5563] break-all">
                 {value}
               </p>
             </div>
@@ -208,7 +209,7 @@ export default function SettingsPage() {
             href="https://rasacare.onrender.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm text-gray-700"
+            className="flex items-center gap-2 p-3 rounded-lg bg-[#F9FAFB] hover:bg-[#F3F4F6] transition text-sm text-black"
           >
             <ExternalLink className="w-4 h-4" />
             Main Application (rasacare.onrender.com)
@@ -217,7 +218,7 @@ export default function SettingsPage() {
             href={`${envVars.API_BASE_URL}/docs`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm text-gray-700"
+            className="flex items-center gap-2 p-3 rounded-lg bg-[#F9FAFB] hover:bg-[#F3F4F6] transition text-sm text-black"
           >
             <ExternalLink className="w-4 h-4" />
             API Documentation (Swagger)
@@ -226,7 +227,7 @@ export default function SettingsPage() {
             href={`${envVars.API_BASE_URL}/redoc`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition text-sm text-gray-700"
+            className="flex items-center gap-2 p-3 rounded-lg bg-[#F9FAFB] hover:bg-[#F3F4F6] transition text-sm text-black"
           >
             <ExternalLink className="w-4 h-4" />
             API ReDoc
@@ -256,14 +257,14 @@ export default function SettingsPage() {
       </div>
 
       {/* Deployment Info */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-900 font-medium">Deployment Information</p>
-        <p className="text-sm text-blue-800 mt-2">
-          This admin portal is deployed at <code className="bg-blue-100 px-1 py-0.5 rounded">admin.rasacare.app</code>
+      <div className="bg-[#F0FDF4] border border-[#86EFAC] rounded-lg p-4">
+        <p className="text-sm text-[#1B7D3A] font-medium">Deployment Information</p>
+        <p className="text-sm text-[#4B5563] mt-2">
+          This admin portal is deployed at <code className="bg-white px-1 py-0.5 rounded">admin.rasacare.app</code>
         </p>
-        <p className="text-sm text-blue-800 mt-2">
+        <p className="text-sm text-[#4B5563] mt-2">
           Main application is at{' '}
-          <code className="bg-blue-100 px-1 py-0.5 rounded">rasacare.onrender.com</code>
+          <code className="bg-white px-1 py-0.5 rounded">rasacare.onrender.com</code>
         </p>
       </div>
     </div>

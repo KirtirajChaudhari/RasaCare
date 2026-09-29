@@ -4,13 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-import { Users, FileText, ClipboardList, Activity, LogOut, User, Menu, X } from "lucide-react";
+import { Users, FileText, ClipboardList, LogOut, User, Menu, X } from "lucide-react";
 import { clsx } from "clsx";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
 
 const mainNavItems = [
     { name: "Patients",       href: "/doctor/dashboard",      icon: Users },
-    { name: "Diet Generator", href: "/doctor/diet-generator",  icon: Activity },
     { name: "Herbs & Recipes",href: "/doctor/herbs",           icon: FileText },
     { name: "Prescriptions",  href: "/doctor/prescriptions",   icon: ClipboardList },
 ];
