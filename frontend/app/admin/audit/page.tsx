@@ -79,17 +79,17 @@ export default function AuditPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
-          <Activity className="w-8 h-8 text-brand-green" />
+        <h1 className="text-3xl font-bold text-black flex items-center gap-2">
+          <Activity className="w-8 h-8 text-[#1B7D3A]" />
           Audit Logs
         </h1>
-        <p className="text-gray-600 mt-1">System activity and user actions</p>
+        <p className="text-[#4B5563] mt-1">System activity and user actions</p>
       </div>
 
       {/* Filters */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-black mb-1">
             <Filter className="inline w-4 h-4 mr-1" />
             Action Filter
           </label>
@@ -99,7 +99,7 @@ export default function AuditPage() {
               setActionFilter(e.target.value);
               setOffset(0);
             }}
-            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green"
+            className="w-full px-4 py-2 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1B7D3A]"
           >
             <option value="">All Actions</option>
             <option value="login">Login</option>
@@ -113,7 +113,7 @@ export default function AuditPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-black mb-1">
             <Search className="inline w-4 h-4 mr-1" />
             Search
           </label>
@@ -122,7 +122,7 @@ export default function AuditPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by user ID or action..."
-            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green"
+            className="w-full px-4 py-2 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1B7D3A]"
           />
         </div>
 
@@ -152,7 +152,7 @@ export default function AuditPage() {
 
       {/* Error Alert */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex gap-3">
+        <div className="bg-[#FEF2F2] border border-[#FCA5A5] rounded-lg p-4 flex gap-3">
           <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
           <div className="text-sm text-red-700">{error}</div>
         </div>
@@ -163,7 +163,7 @@ export default function AuditPage() {
         {loading ? (
           <div className="card-body py-12 flex items-center justify-center">
             <Loader className="w-6 h-6 text-gray-400 animate-spin" />
-            <p className="text-gray-600 ml-2">Loading audit logs...</p>
+            <p className="text-[#4B5563] ml-2">Loading audit logs...</p>
           </div>
         ) : filteredLogs.length === 0 ? (
           <div className="card-body py-12 text-center">
@@ -178,7 +178,7 @@ export default function AuditPage() {
               return (
                 <div
                   key={log.id}
-                  className="px-6 py-4 hover:bg-gray-50 transition"
+                  className="px-6 py-4 hover:bg-[#F0FDF4] transition"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -186,17 +186,17 @@ export default function AuditPage() {
                         <span className={`badge ${badgeClass} uppercase text-xs`}>
                           {log.action}
                         </span>
-                        <span className="text-sm font-medium text-gray-900">
+                        <span className="text-sm font-medium text-black">
                           {log.user_id || 'System'}
                         </span>
                       </div>
 
-                      <div className="mt-2 text-sm text-gray-600">
+                      <div className="mt-2 text-sm text-[#4B5563]">
                         {timestamp.toLocaleString()}
                       </div>
 
                       {log.details && Object.keys(log.details).length > 0 && (
-                        <div className="mt-3 bg-gray-50 rounded p-2 text-xs text-gray-600 font-mono overflow-x-auto">
+                        <div className="mt-3 bg-[#F9FAFB] rounded p-2 text-xs text-[#4B5563] font-mono overflow-x-auto">
                           <pre>{JSON.stringify(log.details, null, 2)}</pre>
                         </div>
                       )}
@@ -211,7 +211,7 @@ export default function AuditPage() {
 
       {/* Pagination */}
       <div className="flex justify-between items-center">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-[#4B5563]">
           Showing {filteredLogs.length} of {logs.length} logs
         </p>
         <div className="flex gap-2">

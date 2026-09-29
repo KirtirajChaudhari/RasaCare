@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
+import { EmailAuthForm } from "@/components/shared/EmailAuthForm";
 
 function GoogleIcon() {
     return (
@@ -25,12 +26,12 @@ const roleOptions = [
 
 const stepsData = {
     doctor: [
-        { label: "Register", desc: "Sign in with Google" },
+        { label: "Register", desc: "Email or Google" },
         { label: "Complete Profile", desc: "Add clinic details" },
         { label: "Start Prescribing", desc: "Link patients & generate" },
     ],
     patient: [
-        { label: "Register", desc: "Sign in with Google" },
+        { label: "Register", desc: "Email or Google" },
         { label: "Complete Profile", desc: "Enter health details" },
         { label: "Get RC Code", desc: "Share with your doctor" },
     ],
@@ -44,11 +45,14 @@ export default function RegisterPage() {
     const router = useRouter();
     const { user, signInWithGoogle, role } = useAuth();
 
+    // While an email sign-up is in flight the form sends the user to /auth/complete-profile itself.
+    const [registering, setRegistering] = useState(false);
+
     useEffect(() => {
-        if (user && role) {
+        if (user && role && !registering) {
             router.push(role === "doctor" ? "/doctor/dashboard" : "/patient/dashboard");
         }
-    }, [user, role, router]);
+    }, [user, role, registering, router]);
 
     const handleGoogleRegister = async () => {
         setError("");
@@ -149,6 +153,10 @@ export default function RegisterPage() {
                             {error}
                         </div>
                     )}
+
+                    <div className="mb-4">
+                        <EmailAuthForm mode="register" role={selectedRole} onPending={setRegistering} />
+                    </div>
 
                     {/* Google Sign-Up */}
                     <button

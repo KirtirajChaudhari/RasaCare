@@ -70,6 +70,9 @@ class Settings(BaseSettings):
     SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
     SUPABASE_JWT_AUD: str = os.getenv("SUPABASE_JWT_AUD", "authenticated")
 
+    # Only this email may be granted the ADMIN role through /auth/login/supabase
+    ADMIN_EMAIL: str = os.getenv("ADMIN_EMAIL") or os.getenv("NEXT_PUBLIC_ADMIN_EMAIL", "")
+
     # Internal webhook secret — shared with Supabase Database Webhook
     INTERNAL_WEBHOOK_SECRET: str = os.getenv("INTERNAL_WEBHOOK_SECRET", "")
 

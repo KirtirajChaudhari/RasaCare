@@ -14,7 +14,7 @@ interface AuthContextType {
     loading: boolean;
     hasBackendToken: boolean;
     logout: () => Promise<void>;
-    login: (email: string, password: string, expectedRole?: AuthRole) => Promise<{ error: any }>;
+    login: (email: string, password: string, expectedRole?: AuthRole, captchaToken?: string) => Promise<{ error: any }>;
     signInWithGoogle: (role: AuthRole) => Promise<{ error: any }>;
     signInWithGitHub: (role: AuthRole) => Promise<{ error: any }>;
     register: (
@@ -248,13 +248,29 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         };
     }, []);
 
-    const login = async (email: string, password: string, expectedRole?: AuthRole) => {
+    const login = async (email: string, password: string, expectedRole?: AuthRole, captchaToken?: string) => {
         const { data: signInData, error } = await supabase.auth.signInWithPassword({
             email,
             password,
+            ...(captchaToken ? { options: { captchaToken } } : {}),
         });
 
-        if (!error && expectedRole) {
+        if (error) {
+            // A Google-registered account has no password, so Supabase just says "invalid credentials".
+            if (/invalid login credentials/i.test(error.message)) {
+                const providers = await backendAuth.checkProvider(email);
+                if (providers.includes("google") && !providers.includes("email")) {
+                    return {
+                        error: new Error(
+                            "This email is registered with Google. Please use “Sign in with Google” to log in."
+                        ),
+                    };
+                }
+            }
+            return { error };
+        }
+
+        if (expectedRole) {
             const { data: userData } = await supabase.auth.getUser();
             const userRole = userData.user?.user_metadata?.role;
             if (userRole && userRole !== expectedRole) {
@@ -266,7 +282,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             }
         }
 
-        if (!error && signInData.session?.access_token) {
+        if (signInData.session?.access_token) {
             try {
                 const tokenResponse = await backendAuth.loginWithSupabase(
                     signInData.session.access_token,
@@ -294,7 +310,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             }
         }
 
-        return { error };
+        return { error: null };
     };
 
     const signInWithGoogle = async (role: AuthRole) => {
@@ -358,6 +374,23 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 },
             },
         });
+
+        // Supabase hides duplicate emails: an existing account comes back as a user with no identities.
+        // (With email confirmation off, Supabase returns an explicit "User already registered" error instead.)
+        const isDuplicate = error
+            ? /already registered/i.test(error.message)
+            : Boolean(data.user) && (data.user?.identities?.length ?? 1) === 0;
+        if (isDuplicate) {
+            const providers = await backendAuth.checkProvider(email);
+            return {
+                data,
+                error: new Error(
+                    providers.includes("google") && !providers.includes("email")
+                        ? "This email is already registered with Google. Please use “Sign in with Google” instead."
+                        : "An account with this email already exists. Please sign in."
+                ),
+            };
+        }
 
         // Only attempt backend sync if Supabase returned a session (i.e. email confirmation is disabled).
         // If email confirmation is required, data.session is null — user gets a backend token on first login.

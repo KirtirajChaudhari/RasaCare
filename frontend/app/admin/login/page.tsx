@@ -68,8 +68,8 @@ export default function LoginPage() {
   // Loading skeleton — matches brand background
   if (!mounted) {
     return (
-      <div className="flex items-center justify-center min-h-screen" style={{ background: '#0b2c1e' }}>
-        <Loader className="w-8 h-8 animate-spin" style={{ color: 'rgba(255,255,255,.3)' }} />
+      <div className="flex items-center justify-center min-h-screen" style={{ background: '#FFFFFF' }}>
+        <Loader className="w-8 h-8 animate-spin" style={{ color: '#1B7D3A' }} />
       </div>
     );
   }
@@ -77,53 +77,35 @@ export default function LoginPage() {
   return (
     <div
       className="relative flex items-center justify-center min-h-screen px-4 overflow-hidden"
-      style={{ background: '#0b2c1e' }}
+      style={{ background: '#FFFFFF' }}
     >
-      {/* Ambient glow orbs — matches main app auth pages */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-[320px] h-[320px] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(251,191,36,.14) 0%, transparent 60%)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-20 -left-16 w-[260px] h-[260px] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(45,140,82,.18) 0%, transparent 60%)' }}
-      />
-
       <div className="relative z-10 w-full max-w-md">
 
         {/* ── Brand header ── */}
         <div className="text-center mb-8">
           <div
-            className="w-[60px] h-[60px] rounded-2xl mx-auto mb-4 flex items-center justify-center text-[22px] font-bold text-white"
-            style={{
-              background: 'linear-gradient(135deg, #224d39, #3A7D44)',
-              boxShadow: '0 8px 24px rgba(34,77,57,.38)',
-            }}
+            className="w-[60px] h-[60px] rounded-lg mx-auto mb-4 flex items-center justify-center text-[22px] font-bold text-white"
+            style={{ background: '#1B7D3A' }}
           >
             RC
           </div>
-          <h1 className="text-[28px] font-bold leading-tight mb-1" style={{ color: '#fff8ef' }}>
+          <h1 className="text-[28px] font-bold leading-tight mb-1" style={{ color: '#000000', fontFamily: "'Courier Prime', monospace" }}>
             RasaCare Admin
           </h1>
-          <p className="text-[13px]" style={{ color: 'rgba(216,240,224,.50)' }}>
+          <p className="text-[13px]" style={{ color: '#4B5563' }}>
             Clinical Administration Portal
           </p>
         </div>
 
         {/* ── Security notice ── */}
         <div
-          className="rounded-xl p-4 mb-5 flex gap-3"
-          style={{
-            background: 'rgba(251,191,36,.09)',
-            border: '1px solid rgba(251,191,36,.24)',
-          }}
+          className="rounded-lg p-4 mb-5 flex gap-3"
+          style={{ background: '#F0FDF4', border: '1px solid #86EFAC' }}
         >
-          <ShieldAlert className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#FBBF24' }} />
+          <ShieldAlert className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#1B7D3A' }} />
           <div>
-            <p className="text-[13px] font-semibold" style={{ color: '#FDE68A' }}>Admin Access Only</p>
-            <p className="text-[12px] mt-0.5 leading-relaxed" style={{ color: 'rgba(253,230,138,.60)' }}>
+            <p className="text-[13px] font-semibold" style={{ color: '#1B7D3A' }}>Admin Access Only</p>
+            <p className="text-[12px] mt-0.5 leading-relaxed" style={{ color: '#4B5563' }}>
               Only the authorized administrator can access this portal.
             </p>
           </div>
@@ -131,15 +113,12 @@ export default function LoginPage() {
 
         {/* ── Login card ── */}
         <div
-          className="rounded-2xl p-7 space-y-4"
-          style={{
-            background: '#ffffff',
-            boxShadow: '0 32px 80px rgba(14,45,30,.28), 0 8px 24px rgba(14,45,30,.14)',
-          }}
+          className="rounded-lg p-7 space-y-4 border"
+          style={{ background: '#ffffff', borderColor: '#E5E7EB' }}
         >
           {/* Error */}
           {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700">
+            <div className="rounded border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700">
               {error}
             </div>
           )}
@@ -159,7 +138,7 @@ export default function LoginPage() {
                   placeholder="admin@rasacare.app"
                   required
                   disabled={loading}
-                  className="h-11 w-full rounded-xl border-[1.5px] border-gray-200 bg-gray-50 pl-[38px] pr-4 text-[13.5px] text-gray-800 outline-none transition-all placeholder:text-gray-300 focus:border-[#224d39] focus:bg-white focus:shadow-[0_0_0_3px_rgba(34,77,57,.08)]"
+                  className="h-11 w-full rounded border-[1.5px] border-gray-200 bg-gray-50 pl-[38px] pr-4 text-[13.5px] text-gray-800 outline-none transition-all placeholder:text-gray-300 focus:border-[#1B7D3A] focus:bg-white focus:shadow-[0_0_0_3px_rgba(27,125,58,.10)]"
                 />
               </div>
             </div>
@@ -178,7 +157,7 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   required
                   disabled={loading}
-                  className="h-11 w-full rounded-xl border-[1.5px] border-gray-200 bg-gray-50 pl-[38px] pr-10 text-[13.5px] text-gray-800 outline-none transition-all placeholder:text-gray-300 focus:border-[#224d39] focus:bg-white focus:shadow-[0_0_0_3px_rgba(34,77,57,.08)]"
+                  className="h-11 w-full rounded border-[1.5px] border-gray-200 bg-gray-50 pl-[38px] pr-10 text-[13.5px] text-gray-800 outline-none transition-all placeholder:text-gray-300 focus:border-[#1B7D3A] focus:bg-white focus:shadow-[0_0_0_3px_rgba(27,125,58,.10)]"
                 />
                 <button
                   type="button"
@@ -196,11 +175,8 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || !email || !password}
-              className="mt-1 h-12 w-full rounded-xl border-0 text-white text-[14px] font-bold flex items-center justify-center gap-2 transition-all hover:-translate-y-px hover:shadow-[0_6px_18px_rgba(34,77,57,.32)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
-              style={{
-                background: '#224d39',
-                boxShadow: '0 4px 12px rgba(34,77,57,.26)',
-              }}
+              className="mt-1 h-12 w-full rounded border-0 text-white text-[14px] font-bold flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+              style={{ background: '#1B7D3A' }}
             >
               {loading ? (
                 <>
@@ -228,7 +204,7 @@ export default function LoginPage() {
             type="button"
             onClick={handleGitHubLogin}
             disabled={gitHubLoading}
-            className="h-11 w-full rounded-xl border-[1.5px] border-gray-200 bg-white text-[13px] font-medium text-gray-700 flex items-center justify-center gap-2.5 transition-all hover:border-gray-300 hover:bg-gray-50 hover:shadow-[0_1px_6px_rgba(0,0,0,.06)] disabled:opacity-60 disabled:cursor-not-allowed"
+            className="h-11 w-full rounded border-[1.5px] border-gray-200 bg-white text-[13px] font-medium text-gray-700 flex items-center justify-center gap-2.5 transition-all hover:border-gray-300 hover:bg-gray-50 hover:shadow-[0_1px_6px_rgba(0,0,0,.06)] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <GitHubIcon />
             {gitHubLoading ? 'Redirecting…' : 'Sign in with GitHub'}
@@ -236,7 +212,7 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <p className="mt-6 text-center text-[11px]" style={{ color: 'rgba(216,240,224,.28)' }}>
+        <p className="mt-6 text-center text-[11px]" style={{ color: '#4B5563' }}>
           Unauthorized access is prohibited. All activities are logged.
         </p>
       </div>

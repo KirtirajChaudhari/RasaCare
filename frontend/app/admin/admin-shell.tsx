@@ -12,24 +12,24 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f7f5] text-[#141210] flex flex-col font-sans antialiased selection:bg-[#224d39]/20 selection:text-[#0e2d1e]">
+    <div className="rc-admin min-h-screen bg-white text-black flex flex-col font-sans antialiased selection:bg-[#1B7D3A]/20">
       <Navigation />
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {children}
       </main>
-      <footer className="border-t border-[#e2e8e3] py-5 text-center text-xs text-[#526458] bg-white/70 backdrop-blur-sm mt-auto">
+      <footer className="border-t border-[#E5E7EB] py-5 text-center text-xs text-[#4B5563] bg-white mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-[#1c2c22]">RasaCare Clinical Intelligence</span>
-            <span className="text-[#a0b0a5]">•</span>
-            <span className="text-[#526458]">Administrative Console</span>
+            <span className="font-semibold text-black">RasaCare Clinical Intelligence</span>
+            <span className="text-[#9CA3AF]">•</span>
+            <span className="text-[#4B5563]">Administrative Console</span>
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-[#526458]">
-            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-800">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+          <div className="flex items-center gap-3 text-[11px] text-[#4B5563]">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#1B7D3A]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1B7D3A] animate-pulse" />
               PHI & HIPAA Secure
             </span>
-            <span className="text-[#a0b0a5]">•</span>
+            <span className="text-[#9CA3AF]">•</span>
             <span>RasaCare Engine v1.2</span>
           </div>
         </div>

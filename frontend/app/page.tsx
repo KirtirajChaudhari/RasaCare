@@ -168,7 +168,18 @@ function Button({ href, label, variant = "primary", icon: Icon }:
 export default function Home() {
     const [liveCounts, setLiveCounts] = useState<LiveCounts>(null);
     useEffect(() => {
-        api.getLiveCounts().then(setLiveCounts).catch(() => setLiveCounts(null));
+        // Show the last known counts instantly, then refresh from the API.
+        try {
+            const cached = window.localStorage.getItem("rcLiveCounts");
+            if (cached) setLiveCounts(JSON.parse(cached));
+        } catch { /* storage unavailable or corrupt: ignore */ }
+
+        api.getLiveCounts()
+            .then((counts) => {
+                setLiveCounts(counts);
+                try { window.localStorage.setItem("rcLiveCounts", JSON.stringify(counts)); } catch { /* ignore */ }
+            })
+            .catch(() => { /* keep cached value, if any */ });
     }, []);
     const stats = buildStats(liveCounts);
 

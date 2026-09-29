@@ -6,9 +6,13 @@ export const metadata: Metadata = {
     title: "RasaCare — Clinical Ayurvedic Intelligence",
     description: "Ayurvedic Clinical Decision Support System combining Prakriti-aware reasoning and explainable recommendations.",
     icons: {
-        icon: "/favicon.svg",
-        shortcut: "/favicon.svg",
-        apple: "/app-icon.svg",
+        icon: [
+            { url: "/favicon.png", type: "image/png" },
+            { url: "/rasacare-logo-stacked-white.png", type: "image/png" },
+            { url: "/favicon.ico", type: "image/x-icon" },
+        ],
+        shortcut: "/favicon.png",
+        apple: "/apple-icon.png",
     },
 };
 
@@ -20,6 +24,9 @@ export default function RootLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <head>
+                <link rel="icon" href="/favicon.png" type="image/png" />
+                <link rel="icon" href="/favicon.ico" sizes="any" />
+                <link rel="apple-touch-icon" href="/apple-icon.png" />
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 <link

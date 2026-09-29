@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { ArrowRight } from "lucide-react";
 import { RasaCareLogo } from "@/components/shared/RasaCareLogo";
+import { EmailAuthForm } from "@/components/shared/EmailAuthForm";
 
 function GoogleIcon() {
     return (
@@ -141,6 +142,8 @@ export default function LoginPage() {
                                 {error}
                             </div>
                         )}
+
+                        <EmailAuthForm mode="login" role={activeRole} />
 
                         {/* Google Sign-In */}
                         <button

@@ -18,6 +18,8 @@ class User(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=False)
     role = Column(Enum(UserRole), default=UserRole.PATIENT, nullable=False)
+    # Comma-separated sign-in methods seen for this email, e.g. "google", "email", "email,google"
+    auth_providers = Column(String, nullable=False, default="email", server_default="google")
     created_at = Column(DateTime, default=datetime.utcnow)
 
     # Relationships
