@@ -13,11 +13,11 @@ export function clearAuthToken() {
 }
 
 /** Exchange a Supabase access token for a RasaCare backend JWT (backend upserts the ADMIN user). */
-export async function exchangeSupabaseToken(supabaseToken: string, role: string): Promise<string> {
+export async function exchangeSupabaseToken(supabaseToken: string, role?: string): Promise<string> {
   const response = await fetch(`${API_V1}/auth/login/supabase`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ access_token: supabaseToken, role }),
+    body: JSON.stringify({ access_token: supabaseToken, role: role ?? null }),
   });
   if (!response.ok) {
     throw new Error(`Token exchange failed: ${response.status} - ${await response.text()}`);
@@ -54,29 +54,6 @@ async function apiFetch(endpoint: string, options: FetchOptions = {}) {
 
   if (response.status === 204) return null;
   return response.json();
-}
-
-// Auth API
-export async function exchangeSupabaseToken(accessToken: string, role?: string): Promise<string> {
-  const response = await fetch(`${API_V1}/auth/login/supabase`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ access_token: accessToken, role: role ?? null }),
-  });
-
-  if (!response.ok) {
-    let message = 'Unable to obtain backend token';
-    try {
-      const body = await response.json();
-      message = body?.detail || body?.message || message;
-    } catch {
-      // ignore
-    }
-    throw new Error(message);
-  }
-
-  const data = await response.json();
-  return data.access_token;
 }
 
 // Users API
