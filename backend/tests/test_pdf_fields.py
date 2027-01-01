@@ -13,9 +13,9 @@ PLAN = {
 }
 
 
-def _pdf_text(doctor_info=None, patient_info=None) -> str:
+def _pdf_text(doctor_info=None, patient_info=None, plan=PLAN) -> str:
     service = PdfService.__new__(PdfService)  # no Supabase client needed to render
-    pdf = service.generate_diet_pdf(PLAN, doctor_info=doctor_info or {}, patient_info=patient_info or {})
+    pdf = service.generate_diet_pdf(plan, doctor_info=doctor_info or {}, patient_info=patient_info or {})
     text = " ".join(page.extract_text() for page in PdfReader(io.BytesIO(pdf)).pages)
     return " ".join(text.split())
 
@@ -59,3 +59,32 @@ def test_pdf_route_passes_gender():
     src = inspect.getsource(diet.generate_pdf)
     assert '"gender": patient.gender' in src
     assert "condition_display_name" in src
+
+
+def test_summary_prints_the_macros_the_plan_holds():
+    text = _pdf_text()
+    assert "12 g" in text and "25 g" in text and "6 g" in text
+    assert "unavailable" not in text
+
+
+def test_summary_without_macros_says_unavailable_not_zero():
+    for summary in ({"total_daily_calories": 210}, {}):
+        text = _pdf_text(plan={**PLAN, "nutritional_summary": summary})
+        assert "unavailable" in text
+        assert "0 g" not in text.replace("100 g", "")
+
+
+def test_scores_are_matched_to_foods_by_name():
+    # "Rice" removed, "Carrot, red" added, item_scores not yet recomputed.
+    scores = [{"name": "Rice", "effective_calories": 535}, {"name": "Ghee", "effective_calories": 90}]
+    meals = {"lunch": {"items": ["Ghee", "Carrot, red"], "item_scores": scores, "effective_calories": 625}}
+    text = _pdf_text(plan={**PLAN, "meals": meals})
+    assert "535" not in text              # the removed item's calories must not move to another food
+    assert "— 90" in text                 # Ghee keeps its own (no portion stored)
+    assert "Carrot, red" in text
+
+
+def test_pdf_says_when_totals_are_incomplete():
+    summary = {**PLAN["nutritional_summary"], "incomplete_items": ["Mystery <laddoo>"]}
+    assert "No nutrition data for: Mystery <laddoo>" in _pdf_text(plan={**PLAN, "nutritional_summary": summary})
+    assert "incomplete" not in _pdf_text()

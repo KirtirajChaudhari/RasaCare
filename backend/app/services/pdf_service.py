@@ -1,6 +1,7 @@
 import io
 import os
 from datetime import datetime
+from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
@@ -393,17 +394,23 @@ def _meal_table(meal_name: str, items: list[str],
 
     rows = [[hdr_left, "", "", hdr_right], col_row]
 
+    # Match by name, not position: a saved edit replaces `items` but keeps the old `item_scores`.
+    by_name = {s["name"]: s for s in item_scores or [] if s and s.get("name")}
+
     for i, food_name in enumerate(items):
-        score = (item_scores[i] if item_scores and i < len(item_scores) else {}) or {}
+        score = by_name.get(food_name)
+        if score is None:
+            at_i = (item_scores[i] if item_scores and i < len(item_scores) else {}) or {}
+            score = {} if at_i.get("name") else at_i  # unnamed scores can only be positional
         notes = (score.get("explanation") or
                  score.get("dosha_effect") or
                  f"Based on {prakriti} dosha")
         sg   = score.get("serving_grams")
-        qty  = f"{int(sg)} g" if sg else "100 g"
+        qty  = f"{int(sg)} g" if sg else "—"
         kcal = score.get("effective_calories")
-        kcal_str = str(int(kcal)) if kcal else "—"
+        kcal_str = str(int(kcal)) if kcal is not None else "—"
         rows.append([
-            _p(food_name, S["food"]),
+            _p(escape(food_name), S["food"]),
             _p(notes, S["note"]),
             _p(qty, S["qty"]),
             _p(kcal_str, S["kcal"]),
@@ -446,18 +453,15 @@ def _meal_table(meal_name: str, items: list[str],
 
 def _nutrition_summary(ns: dict) -> Table:
     """4-box daily nutrition summary bar."""
-    cal   = ns.get("total_daily_calories") or ns.get("effective_calories") or 0
-    prot  = ns.get("total_protein")  or ns.get("protein")  or 0
-    carbs = ns.get("total_carbs")    or ns.get("carbs")    or 0
-    fats  = ns.get("total_fats")     or ns.get("fats")     or 0
+    macros = ns.get("total_macros") or {}
+    cal = ns.get("total_daily_calories")
 
     box_colors = [COLOR_PRIMARY, COLOR_BREAKFAST, COLOR_LUNCH, COLOR_DINNER]
     labels = ["Total Calories", "Protein", "Carbohydrates", "Fats"]
     values = [
-        f"{int(cal)} kcal",
-        f"{int(prot)} g",
-        f"{int(carbs)} g",
-        f"{int(fats)} g",
+        f"{int(v)} {unit}" if v is not None else "unavailable"
+        for v, unit in ((cal, "kcal"), (macros.get("protein"), "g"),
+                        (macros.get("carbs"), "g"), (macros.get("fats"), "g"))
     ]
     bw = USABLE_W / 4
 
@@ -579,11 +583,14 @@ class PdfService:
             story.append(KeepTogether([tbl, Spacer(1, 6)]))
 
         # ── Daily nutrition summary ───────────────────────────────────────────
-        if ns:
-            story.append(Spacer(1, 6))
-            story.append(_section_band("DAILY NUTRITION SUMMARY"))
+        story.append(Spacer(1, 6))
+        story.append(_section_band("DAILY NUTRITION SUMMARY"))
+        story.append(Spacer(1, 4))
+        story.append(_nutrition_summary(ns))
+        if ns.get("incomplete_items"):
             story.append(Spacer(1, 4))
-            story.append(_nutrition_summary(ns))
+            story.append(_p("Totals are incomplete. No nutrition data for: "
+                            f"{escape(', '.join(ns['incomplete_items']))}.", S["note"]))
 
         # ── Disclaimer (every recommendation carries one) ─────────────────────
         story.append(Spacer(1, 8))
