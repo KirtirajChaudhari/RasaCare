@@ -1,0 +1,583 @@
+name,nutrient_basis,cooked_factor,evidence
+Chicken (Cooked),cooked,,stated in the food name
+"Egg (Chicken, boiled)",cooked,,stated in the food name
+Fish,,,
+Mutton (Cooked),cooked,,stated in the food name
+alcohol,,,
+black tea,,,
+coffee,,,
+cold drinks,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Green Tea (Brewed),cooked,,stated in the food name
+sweetened drinks,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Rice,cooked,,"USDA SR 20045 RICE,WHITE,LONG-GRAIN,REG,CKD (same kcal)"
+Salt (Table),,,
+butter,,,
+cheese,,,
+cottage cheese,,,
+cream,,,
+Milk,,,
+paneer,,,
+yogurt,,,
+Khichdi (Mixed),,,
+Sambar (Lentil Stew),,,
+Artichoke,raw,,"USDA ARTICHOKES,(GLOBE OR FRENCH),RAW"
+Beef,raw,,"USDA BEEF,GRASS-FED,STRIP STEAKS,LN,RAW"
+Bhindi Masala,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Blueberry,,,
+Bok Choy,,,
+Chana Dal,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Cilantro,,,
+Endive,raw,,"USDA ENDIVE,RAW"
+Farro,raw,,"assumption: same kcal as USDA SR 20140 SPELT,UNCKD, a related wheat; no farro entry in the repo"
+Feta,,,
+Gajar ka Halwa,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Giloy,,,
+Gulab Jamun,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Idli,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Jackfruit,raw,,"USDA JACKFRUIT,RAW"
+Jowar Roti,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Kheer,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Kidney Beans,cooked,,"USDA SR 16028 BEANS,KIDNEY,ALL TYPES,MATURE SEEDS,CKD,BLD,WO/SALT (same kcal)"
+Kiwi,,,
+Lamb,raw,,"USDA LAMB,DOM,COMP OF RTL CUTS,LN&FAT,1/4""FAT,CHOIC,RAW"
+Lassi,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Litchi,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Maple Syrup,,,
+Masala Dosa,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Mutton Curry,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Mysore Pak,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Nectarine,raw,,"USDA NECTARINES,RAW"
+Nutmeg,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Palak Dal,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Papad,,,
+Persimmon,raw,,"USDA PERSIMMONS,JAPANESE,RAW"
+Pickle,,,
+Pongal,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Puran Poli,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Puri Bhaji,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Rasam,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Rasgulla,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Rosemary,raw,,"USDA ROSEMARY,DRIED"
+Samosa Chaat,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Shahi Tukda,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Shrimp,raw,,"USDA SHRIMP,MIXED SPECIES,RAW"
+Sunflower Oil,,,
+Tamarind,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Tofu,,,
+White Chocolate,,,
+Ghee,,,
+apple,raw,,"USDA SR 9003 APPLES,RAW,WITH SKIN (same kcal)"
+avocado,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+banana,raw,,"USDA SR 9040 BANANAS,RAW (same kcal)"
+berries,raw,,"USDA MULBERRIES,RAW"
+citrus,,,
+coconut,,,
+dates,,,
+grapes,raw,,"USDA SR 9132 GRAPES,RED OR GRN (EURO TYPE,SUCH AS THOMPSON SEEDLESS),RAW (same kcal)"
+Guava,raw,,"USDA SR 9139 GUAVAS,COMMON,RAW (same kcal)"
+Lemon,,,
+Lychee,,,
+mango,raw,,"USDA SR 9176 MANGOS,RAW (same kcal)"
+melon,,,
+Orange,raw,,"USDA SR 9200 ORANGES,RAW,ALL COMM VAR (same kcal)"
+Papaya,raw,,"USDA SR 9226 PAPAYAS,RAW (same kcal)"
+pear,,,
+pomegranate,raw,,"USDA SR 9286 POMEGRANATES,RAW (same kcal)"
+Strawberry,,,
+Amla (Indian Gooseberry),,,
+barley,cooked,,"USDA SR 20006 BARLEY,PEARLED,COOKED (same kcal)"
+basmati rice,raw,0.36,"inference: 348 kcal is near raw milled rice (IFCT A015, 356), not cooked (USDA SR 20045, 130); factor: USDA SR 20045/20044, 130/365 kcal"
+buckwheat,raw,0.27,"USDA SR 20008 BUCKWHEAT (same kcal); factor: USDA SR 20010/20009, 92/346 kcal; note: the USDA pair is for roasted groats"
+corn,raw,,"USDA SR 20014 CORN,YELLOW (same kcal)"
+millet,raw,0.31,"inference: 336 kcal is far above cooked millet (USDA SR 20032, 119); factor: USDA SR 20032/20031, 119/378 kcal; assumption: USDA has one generic millet entry, applied to this millet"
+oats,raw,,USDA SR 20038 OATS (same kcal)
+pasta,raw,0.35,"USDA PASTA,CORN,DRY; factor: USDA SR 20092/20091, 126/357 kcal"
+quinoa,cooked,,"USDA SR 20137 QUINOA,CKD (same kcal)"
+rye,raw,,USDA SR 20062 RYE (same kcal)
+wheat,raw,,"USDA SR 20072 WHEAT,HARD RED WINTER (same kcal)"
+Amaranth (Rajgira),raw,0.27,"scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV); factor: USDA SR 20002/20001, 102/371 kcal"
+Bajra (Pearl Millet),raw,,scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV)
+Barnyard Millet (Sanwa),raw,0.31,"scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV); factor: USDA SR 20032/20031, 119/378 kcal; assumption: USDA has one generic millet entry, applied to this millet"
+Buckwheat (Kuttu),raw,0.27,"scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV); factor: USDA SR 20010/20009, 92/346 kcal; note: the USDA pair is for roasted groats"
+Foxtail Millet (Kangni),raw,0.31,"scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV); factor: USDA SR 20032/20031, 119/378 kcal; assumption: USDA has one generic millet entry, applied to this millet"
+Proso Millet (Barri),raw,0.31,"scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV); factor: USDA SR 20032/20031, 119/378 kcal"
+Ragi (Finger Millet),raw,,scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV)
+Samai (Little Millet),raw,0.31,"scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV); factor: USDA SR 20032/20031, 119/378 kcal; assumption: USDA has one generic millet entry, applied to this millet"
+Varagu (Kodo Millet),raw,0.31,"scripts/seed_millets.py: per 100 g raw/dry (IFCT2017/ABBREV); factor: USDA SR 20032/20031, 119/378 kcal; assumption: USDA has one generic millet entry, applied to this millet"
+Ashwagandha (Root),,,
+Brahmi (Bacopa),,,
+Neem (Leaves),,,
+Triphala (Powder),,,
+Jowar (Sorghum),raw,,"scripts/seed_millets.py lists this food as raw/dry (334 kcal there, 329 in the snapshot)"
+Agave Nectar,,,
+Arugula,raw,,"USDA ARUGULA,RAW"
+Avial,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Baingan Bharta,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Black Salt,,,
+Chaas,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Cheddar,,,
+Cherry,,,
+Chhole Bhature,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Chole Kulche,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Cod,raw,,"USDA COD,ATLANTIC,RAW"
+Crab,,,
+Dal Makhani,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Dal Tadka,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Dhokla,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Fig,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Green Chilli,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Hazelnut,,,
+Lobster,raw,,"USDA LOBSTER,NORTHERN,RAW"
+Macadamia,raw,,"USDA MACADAMIA NUTS,RAW"
+Malai Kofta,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Peach,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Peanut Oil,,,
+Pork,cooked,,"USDA PORK,FRSH,ENHANCED,COMP OF FAT,CKD"
+Rajma Chawal,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Rasmalai,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Rock Salt,,,
+Sesame Seeds,raw,,"USDA SESAME SEEDS,WHOLE,DRIED"
+Star Fruit,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Tempeh,,,
+Thepla,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Tuna,,,
+Turnip,raw,,"USDA TURNIPS,RAW"
+Uttapam,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Vada,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Vegetable Korma,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Vindaloo,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Yam,raw,,"USDA YAM,RAW"
+Almond (Soaked),,,
+Groundnut (Peanut),raw,,"USDA SR 16087 PEANUTS,ALL TYPES,RAW (same kcal)"
+Pistachio,,,
+Walnut,,,
+almond oil,,,
+avocado oil,,,
+Mustard Oil,,,
+olive oil,,,
+sesame oil,,,
+Chana (Chickpea),raw,0.45,"USDA SR 16056 CHICKPEAS (GARBANZO BNS,BENGAL GM),MATURE SEEDS,RAW (same kcal); factor: USDA SR 16057/16056, 164/364 kcal"
+Green Gram (Whole),raw,0.30,"USDA SR 16080 MUNG BNS,MATURE SEEDS,RAW (same kcal); factor: USDA SR 16081/16080, 105/347 kcal"
+Horsegram (Kulthi),,,
+Lentils (Mixed),cooked,,"USDA SR 16070 LENTILS,MATURE SEEDS,CKD,BLD,WO/SALT (same kcal)"
+Masoor Dal,raw,0.33,"inference: 358 kcal is far above cooked lentils (USDA SR 16070, 116); factor: USDA SR 16070/16069, 116/353 kcal"
+Moong Dal (Split),cooked,,"USDA SR 16081 MUNG BNS,MATURE SEEDS,CKD,BLD,WO/SALT (same kcal)"
+Rajma (Kidney Bean),raw,0.38,"USDA SR 16032 BEANS,KIDNEY,RED,MATURE SEEDS,RAW (same kcal); factor: USDA SR 16033/16032, 127/337 kcal"
+Soybean (Cooked),cooked,,stated in the food name
+Sprouted Moong,,,
+Toor Dal (Arhar),raw,0.35,"inference: 360 kcal is far above cooked pigeon peas (USDA SR 16102, 121); factor: USDA SR 16102/16101, 121/343 kcal"
+Urad Dal,raw,0.31,"USDA SR 16083 MUNGO BNS,MATURE SEEDS,RAW (same kcal); factor: USDA SR 16084/16083, 105/341 kcal"
+Sattu (Roasted Gram Flour),,,
+Guggulu (Commiphora),,,
+Chia Seeds,,,
+Flax Seeds,,,
+Aloe Vera Juice,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Aloo Gobi,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Amla Juice,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Basil,,,
+Besan Ladoo,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Bhel Puri,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Biryani,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Brazil Nut,,,
+Chutney,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Curry Leaves,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Dahi Puri,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Fafda,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Fenugreek Seeds,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Kale,raw,,"USDA SR 11233 KALE,RAW (same kcal)"
+Karela Juice,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Misal Pav,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Mozzarella,,,
+Oregano,,,
+Pakora,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Pani Puri,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Parsley,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Pav Bhaji,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Plum,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Poppy Seeds,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Ragi,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Saffron,,,
+Salmon,,,
+Sapota,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Sev Puri,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Soybeans,raw,,"USDA SOYBEANS,GREEN,RAW"
+Star Anise,,,
+Sugarcane Juice,,,
+Sunflower Seeds,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Thali,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Thyme,,,
+Upma,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Asafoetida (Hing),,,
+black pepper,,,
+cardamom,,,
+chili,,,
+cinnamon,,,
+Clove,,,
+coriander,raw,,"USDA SR 11165 CORIANDER (CILANTRO) LEAVES,RAW (same kcal)"
+cumin,,,
+fennel,raw,,"USDA FENNEL,BULB,RAW"
+Fenugreek (Methi),,,
+ginger,raw,,"USDA SR 11216 GINGER ROOT,RAW (same kcal)"
+Methi Seeds (Fenugreek),,,
+mint,,,
+mustard,,,
+mustard seeds,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+turmeric,,,
+Honey,,,
+Jaggery (Gur),,,
+Sugar (Refined),,,
+asparagus,raw,,"USDA ASPARAGUS,RAW"
+Beet Greens,raw,,"USDA SR 11086 BEET GREENS,RAW (same kcal)"
+beets,raw,,"USDA SR 11080 BEETS,RAW (same kcal)"
+Bitter Gourd,raw,,"USDA SR 11024 BALSAM-PEAR (BITTER GOURD),PODS,RAW (same kcal)"
+Bottle Gourd (Lauki),raw,,"USDA SR 11218 GOURD,WHITE-FLOWERED (CALABASH),RAW (same kcal)"
+broccoli,raw,,"USDA SR 11090 BROCCOLI,RAW (same kcal)"
+brussels sprouts,,,
+cabbage,raw,,"USDA SR 11109 CABBAGE,RAW (same kcal)"
+carrot,raw,,"USDA SR 11124 CARROTS,RAW (same kcal)"
+cauliflower,raw,,"USDA SR 11135 CAULIFLOWER,RAW (same kcal)"
+celery,raw,,"USDA CELERY,RAW"
+cucumber,,,
+Eggplant (Brinjal),,,
+garlic,raw,,"USDA SR 11215 GARLIC,RAW (same kcal)"
+green beans,,,
+Green Peas,raw,,"USDA SR 11304 PEAS,GREEN,RAW (same kcal)"
+leafy greens,,,
+leeks,raw,,"USDA LEEKS,(BULB&LOWER LEAF-PORTION),RAW"
+mushroom,raw,,"USDA MUSHROOMS,SHIITAKE,RAW"
+Okra (Bhindi),,,
+onion,raw,,"USDA SR 11282 ONIONS,RAW (same kcal)"
+pepper,,,
+pumpkin,raw,,"USDA PUMPKIN,RAW"
+radish,raw,,"USDA RADISHES,RAW"
+Spinach,raw,,"USDA SR 11457 SPINACH,RAW (same kcal)"
+sweet potato,,,
+tomato,raw,,"USDA SR 11529 TOMATOES,RED,RIPE,RAW,YEAR RND AVERAGE (same kcal)"
+white potato,raw,,"USDA SR 11352 POTATO,FLESH & SKN,RAW (same kcal)"
+zucchini,,,
+Appam,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Apricot,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Bajra,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Bay Leaf,,,
+Black-eyed Peas,cooked,,"USDA SR 16063 COWPEAS,COMMON (BLKEYES,CRWDR,STHRN),MTURE,CKD,BLD,WO/SALT (same kcal)"
+Cashew,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Chicken Tikka Masala,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Chickpeas,raw,0.45,"food_name_map.csv maps this food to USDA CHICKPEAS ... MATURE SEEDS,RAW; factor: USDA SR 16057/16056, 164/364 kcal"
+Couscous,raw,0.30,"USDA COUSCOUS,DRY; factor: USDA SR 20029/20028, 112/376 kcal"
+Cranberry,raw,,"USDA CRANBERRY,LO BUSH OR LINGENBERRY,RAW (ALASKA NATIVE)"
+Dal Bati Churma,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Dark Chocolate,,,
+Dum Aloo,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Edamame,,,
+Eggs,raw,,"USDA EGG,WHL,RAW,FRSH"
+Handvo,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Jalebi,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Kashmiri Pulao,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Mace,raw,,IFCT 2017 value (data/ifct2017_foods.csv); IFCT analyses raw foods
+Naan,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Passion Fruit,,,
+Poha,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Raita,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Raj Kachori,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Rogan Josh,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Sooji ka Halwa,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Soya Chunks,,,
+Tandoori Chicken,cooked,,"prepared dish, scripts/enrich_missing_nutrition.py"
+Chili Pepper,raw,,"USDA SR 11670 PEPPERS,HOT CHILI,GRN,RAW (same kcal)"
+"Amaranth seed, black",raw,0.27,"IFCT 2017 (data/ifct2017_foods.csv, A001); IFCT analyses raw foods; factor: USDA SR 20002/20001, 102/371 kcal"
+Jowar,raw,,"IFCT 2017 (data/ifct2017_foods.csv, A005); IFCT analyses raw foods"
+"Maize, dry",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A006); IFCT analyses raw foods"
+"Maize, tender, local",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A007); IFCT analyses raw foods"
+"Maize, tender, sweet",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A008); IFCT analyses raw foods"
+Rice flakes,raw,,"IFCT 2017 (data/ifct2017_foods.csv, A011); IFCT analyses raw foods"
+Rice puffed,raw,,"IFCT 2017 (data/ifct2017_foods.csv, A012); IFCT analyses raw foods"
+"Rice, raw, brown",raw,0.30,"IFCT 2017 (data/ifct2017_foods.csv, A013); IFCT analyses raw foods; factor: USDA SR 20037/20036, 111/370 kcal"
+"Rice, parboiled, milled",raw,0.33,"IFCT 2017 (data/ifct2017_foods.csv, A014); IFCT analyses raw foods; factor: USDA SR 20047/20046, 123/374 kcal"
+"Rice, raw, milled",raw,0.36,"IFCT 2017 (data/ifct2017_foods.csv, A015); IFCT analyses raw foods; factor: USDA SR 20045/20044, 130/365 kcal"
+Samai,raw,0.31,"IFCT 2017 (data/ifct2017_foods.csv, A016); IFCT analyses raw foods; factor: USDA SR 20032/20031, 119/378 kcal; assumption: USDA has one generic millet entry, applied to this millet"
+Varagu,raw,0.31,"IFCT 2017 (data/ifct2017_foods.csv, A017); IFCT analyses raw foods; factor: USDA SR 20032/20031, 119/378 kcal; assumption: USDA has one generic millet entry, applied to this millet"
+"Wheat flour, refined",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A018); IFCT analyses raw foods"
+"Wheat flour, atta",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A019); IFCT analyses raw foods"
+"Wheat, whole",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A020); IFCT analyses raw foods"
+"Wheat, bulgur",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A021); IFCT analyses raw foods"
+"Wheat, semolina",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A022); IFCT analyses raw foods"
+"Wheat, vermicelli",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A023); IFCT analyses raw foods"
+"Wheat, vermicelli, roasted",raw,,"IFCT 2017 (data/ifct2017_foods.csv, A024); IFCT analyses raw foods"
+"Bengal gram, dal",raw,0.45,"IFCT 2017 (data/ifct2017_foods.csv, B001); IFCT analyses raw foods; factor: USDA SR 16057/16056, 164/364 kcal"
+"Bengal gram, whole",raw,0.45,"IFCT 2017 (data/ifct2017_foods.csv, B002); IFCT analyses raw foods; factor: USDA SR 16057/16056, 164/364 kcal"
+"Black gram, dal",raw,0.31,"IFCT 2017 (data/ifct2017_foods.csv, B003); IFCT analyses raw foods; factor: USDA SR 16084/16083, 105/341 kcal"
+"Black gram, whole",raw,0.31,"IFCT 2017 (data/ifct2017_foods.csv, B004); IFCT analyses raw foods; factor: USDA SR 16084/16083, 105/341 kcal"
+"Cowpea, brown",raw,0.35,"IFCT 2017 (data/ifct2017_foods.csv, B005); IFCT analyses raw foods; factor: USDA SR 16063/16062, 116/336 kcal"
+"Cowpea, white",raw,0.35,"IFCT 2017 (data/ifct2017_foods.csv, B006); IFCT analyses raw foods; factor: USDA SR 16063/16062, 116/336 kcal"
+"Field bean, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, B007); IFCT analyses raw foods"
+"Field bean, brown",raw,,"IFCT 2017 (data/ifct2017_foods.csv, B008); IFCT analyses raw foods"
+"Field bean, white",raw,,"IFCT 2017 (data/ifct2017_foods.csv, B009); IFCT analyses raw foods"
+"Green gram, dal",raw,0.30,"IFCT 2017 (data/ifct2017_foods.csv, B010); IFCT analyses raw foods; factor: USDA SR 16081/16080, 105/347 kcal"
+"Green gram, whole",raw,0.30,"IFCT 2017 (data/ifct2017_foods.csv, B011); IFCT analyses raw foods; factor: USDA SR 16081/16080, 105/347 kcal"
+"Horse gram, whole",raw,,"IFCT 2017 (data/ifct2017_foods.csv, B012); IFCT analyses raw foods"
+Lentil dal,raw,0.33,"IFCT 2017 (data/ifct2017_foods.csv, B013); IFCT analyses raw foods; factor: USDA SR 16070/16069, 116/353 kcal"
+"Lentil whole, brown",raw,0.33,"IFCT 2017 (data/ifct2017_foods.csv, B014); IFCT analyses raw foods; factor: USDA SR 16070/16069, 116/353 kcal"
+"Lentil whole, yellowish",raw,0.33,"IFCT 2017 (data/ifct2017_foods.csv, B015); IFCT analyses raw foods; factor: USDA SR 16070/16069, 116/353 kcal"
+Moth bean,raw,,"IFCT 2017 (data/ifct2017_foods.csv, B016); IFCT analyses raw foods"
+"Peas, dry",raw,0.35,"IFCT 2017 (data/ifct2017_foods.csv, B017); IFCT analyses raw foods; factor: USDA SR 16086/16085, 118/341 kcal"
+"Rajmah, black",raw,0.38,"IFCT 2017 (data/ifct2017_foods.csv, B018); IFCT analyses raw foods; factor: USDA SR 16033/16032, 127/337 kcal"
+"Rajmah, brown",raw,0.38,"IFCT 2017 (data/ifct2017_foods.csv, B019); IFCT analyses raw foods; factor: USDA SR 16033/16032, 127/337 kcal"
+"Rajmah, red",raw,0.38,"IFCT 2017 (data/ifct2017_foods.csv, B020); IFCT analyses raw foods; factor: USDA SR 16033/16032, 127/337 kcal"
+"Red gram, dal",raw,0.35,"IFCT 2017 (data/ifct2017_foods.csv, B021); IFCT analyses raw foods; factor: USDA SR 16102/16101, 121/343 kcal"
+"Red gram, whole",raw,0.35,"IFCT 2017 (data/ifct2017_foods.csv, B022); IFCT analyses raw foods; factor: USDA SR 16102/16101, 121/343 kcal"
+Ricebean,raw,,"IFCT 2017 (data/ifct2017_foods.csv, B023); IFCT analyses raw foods"
+"Soybean, brown",raw,0.39,"IFCT 2017 (data/ifct2017_foods.csv, B024); IFCT analyses raw foods; factor: USDA SR 16109/16108, 173/446 kcal"
+"Soybean, white",raw,0.39,"IFCT 2017 (data/ifct2017_foods.csv, B025); IFCT analyses raw foods; factor: USDA SR 16109/16108, 173/446 kcal"
+Agathi leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C001); IFCT analyses raw foods"
+"Amaranth leaves, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C002); IFCT analyses raw foods"
+"Amaranth leaves, red",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C003); IFCT analyses raw foods"
+Basella leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C007); IFCT analyses raw foods"
+Bathua leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C008); IFCT analyses raw foods"
+"Betel leaves, big",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C010); IFCT analyses raw foods"
+"Betel leaves, small",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C011); IFCT analyses raw foods"
+"Cabbage, Chinese",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C013); IFCT analyses raw foods"
+"Colocasia leaves, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C018); IFCT analyses raw foods"
+Drumstick leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C019); IFCT analyses raw foods"
+Fenugreek leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C020); IFCT analyses raw foods"
+Garden cress,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C021); IFCT analyses raw foods"
+"Gogu leaves, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C022); IFCT analyses raw foods"
+"Gogu leaves, red",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C023); IFCT analyses raw foods"
+Lettuce,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C025); IFCT analyses raw foods"
+Mustard leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C026); IFCT analyses raw foods"
+Pak Choi leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C027); IFCT analyses raw foods"
+Ponnaganni,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C029); IFCT analyses raw foods"
+"Pumpkin leaves, tender",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C030); IFCT analyses raw foods"
+Radish leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C031); IFCT analyses raw foods"
+Rumex leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, C032); IFCT analyses raw foods"
+"Tamarind leaves, tender",raw,,"IFCT 2017 (data/ifct2017_foods.csv, C034); IFCT analyses raw foods"
+Ash gourd,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D001); IFCT analyses raw foods"
+"Bamboo shoot, tender",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D002); IFCT analyses raw foods"
+"Bean scarlet, tender",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D003); IFCT analyses raw foods"
+Brinjal-1,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D010); IFCT analyses raw foods"
+Brinjal-2,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D011); IFCT analyses raw foods"
+Brinjal-3,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D012); IFCT analyses raw foods"
+Brinjal-4,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D013); IFCT analyses raw foods"
+Brinjal-5,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D014); IFCT analyses raw foods"
+Brinjal-6,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D015); IFCT analyses raw foods"
+Brinjal-7,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D016); IFCT analyses raw foods"
+Brinjal-8,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D017); IFCT analyses raw foods"
+Brinjal-9,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D018); IFCT analyses raw foods"
+Brinjal-10,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D019); IFCT analyses raw foods"
+Brinjal-11,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D020); IFCT analyses raw foods"
+Brinjal-12,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D021); IFCT analyses raw foods"
+Brinjal-13,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D022); IFCT analyses raw foods"
+Brinjal-14,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D023); IFCT analyses raw foods"
+Brinjal-15,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D024); IFCT analyses raw foods"
+Brinjal-16,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D025); IFCT analyses raw foods"
+Brinjal-17,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D026); IFCT analyses raw foods"
+Brinjal-18,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D027); IFCT analyses raw foods"
+Brinjal-19,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D028); IFCT analyses raw foods"
+Brinjal-20,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D029); IFCT analyses raw foods"
+Brinjal-21,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D030); IFCT analyses raw foods"
+Brinjal - all varieties,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D031); IFCT analyses raw foods"
+Broad beans,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D032); IFCT analyses raw foods"
+"Capsicum, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D033); IFCT analyses raw foods"
+"Capsicum, red",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D034); IFCT analyses raw foods"
+"Capsicum, yellow",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D035); IFCT analyses raw foods"
+Celery stalk,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D037); IFCT analyses raw foods"
+Cho-cho-marrow,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D038); IFCT analyses raw foods"
+Cluster beans,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D039); IFCT analyses raw foods"
+"Colocasia, stem, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D040); IFCT analyses raw foods"
+"Colocasia, stem, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D041); IFCT analyses raw foods"
+"Corn, baby",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D042); IFCT analyses raw foods"
+"Cucumber, green, elongate",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D043); IFCT analyses raw foods"
+"Cucumber, green, short",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D044); IFCT analyses raw foods"
+"Cucumber, orange, round",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D045); IFCT analyses raw foods"
+Drumstick,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D046); IFCT analyses raw foods"
+"Field beans, tender, broad",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D047); IFCT analyses raw foods"
+"Field beans, tender, lean",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D048); IFCT analyses raw foods"
+"French beans, country",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D049); IFCT analyses raw foods"
+"French beans, hybrid",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D050); IFCT analyses raw foods"
+"Jack fruit, raw",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D051); IFCT analyses raw foods"
+Knol - Khol,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D053); IFCT analyses raw foods"
+"Kovai, big",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D054); IFCT analyses raw foods"
+"Kovai, small",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D055); IFCT analyses raw foods"
+Ladies finger,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D056); IFCT analyses raw foods"
+"Mango, green, raw",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D057); IFCT analyses raw foods"
+"Onion, stalk",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D058); IFCT analyses raw foods"
+"Papaya, raw",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D059); IFCT analyses raw foods"
+Parwar,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D060); IFCT analyses raw foods"
+"Peas, fresh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D061); IFCT analyses raw foods"
+"Plantain, flower",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D062); IFCT analyses raw foods"
+"Plantain, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D063); IFCT analyses raw foods"
+"Plantain, stem",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D064); IFCT analyses raw foods"
+"Pumpkin, green, cylindrical",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D065); IFCT analyses raw foods"
+"Pumpkin, orange, round",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D066); IFCT analyses raw foods"
+"Red gram, tender, fresh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D067); IFCT analyses raw foods"
+Ridge gourd,raw,,"IFCT 2017 (data/ifct2017_foods.csv, D068); IFCT analyses raw foods"
+"Ridge gourd, smooth skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D069); IFCT analyses raw foods"
+"Snake gourd, short",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D072); IFCT analyses raw foods"
+"Tinda, tender",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D073); IFCT analyses raw foods"
+"Tomato, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D074); IFCT analyses raw foods"
+"Tomato, ripe, hybrid",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D075); IFCT analyses raw foods"
+"Tomato, ripe, local",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D076); IFCT analyses raw foods"
+"Zucchini, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D077); IFCT analyses raw foods"
+"Zucchini, yellow",raw,,"IFCT 2017 (data/ifct2017_foods.csv, D078); IFCT analyses raw foods"
+"Apple, big",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E001); IFCT analyses raw foods"
+"Apple, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E002); IFCT analyses raw foods"
+"Apple, small",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E003); IFCT analyses raw foods"
+"Apple, small, Kashmir",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E004); IFCT analyses raw foods"
+"Apricot, dried",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E005); IFCT analyses raw foods"
+"Apricot, processed",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E006); IFCT analyses raw foods"
+Avocado fruit,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E007); IFCT analyses raw foods"
+Bael fruit,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E008); IFCT analyses raw foods"
+"Banana, ripe, montham",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E009); IFCT analyses raw foods"
+"Banana, ripe, poovam",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E010); IFCT analyses raw foods"
+"Banana, ripe, red",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E011); IFCT analyses raw foods"
+"Banana, ripe, robusta",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E012); IFCT analyses raw foods"
+Black berry,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E013); IFCT analyses raw foods"
+"Cherries, red",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E014); IFCT analyses raw foods"
+"Currants, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E015); IFCT analyses raw foods"
+Custard apple,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E016); IFCT analyses raw foods"
+"Dates, dry, pale brown",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E017); IFCT analyses raw foods"
+"Dates, dry, dark brown",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E018); IFCT analyses raw foods"
+"Dates, processed",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E019); IFCT analyses raw foods"
+Gooseberry,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E021); IFCT analyses raw foods"
+"Grapes, seeded, round, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E022); IFCT analyses raw foods"
+"Grapes, seeded, round, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E023); IFCT analyses raw foods"
+"Grapes, seeded, round, red",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E024); IFCT analyses raw foods"
+"Grapes, seedless, oval, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E025); IFCT analyses raw foods"
+"Grapes, seedless, round, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E026); IFCT analyses raw foods"
+"Grapes, seedless, round, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E027); IFCT analyses raw foods"
+"Guava, white flesh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E028); IFCT analyses raw foods"
+"Guava, pink flesh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E029); IFCT analyses raw foods"
+"Jack fruit, ripe",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E030); IFCT analyses raw foods"
+"Jambu fruit, ripe",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E031); IFCT analyses raw foods"
+Karonda fruit,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E032); IFCT analyses raw foods"
+"Lime, sweet,pulp",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E034); IFCT analyses raw foods"
+"Mango, ripe, banganapalli",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E036); IFCT analyses raw foods"
+"Mango, ripe, gulabkhas",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E037); IFCT analyses raw foods"
+"Mango, ripe, himsagar",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E038); IFCT analyses raw foods"
+"Mango, ripe, kesar",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E039); IFCT analyses raw foods"
+"Mango, ripe, neelam",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E040); IFCT analyses raw foods"
+"Mango, ripe, paheri",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E041); IFCT analyses raw foods"
+"Mango, ripe, totapari",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E042); IFCT analyses raw foods"
+Mangosteen,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E043); IFCT analyses raw foods"
+Manila tamarind,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E044); IFCT analyses raw foods"
+"Musk melon, orange flesh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E045); IFCT analyses raw foods"
+"Musk melon, yellow flesh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E046); IFCT analyses raw foods"
+"Orange, pulp",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E047); IFCT analyses raw foods"
+"Palm fruit, tender",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E048); IFCT analyses raw foods"
+"Papaya, ripe",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E049); IFCT analyses raw foods"
+Phalsa,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E052); IFCT analyses raw foods"
+Pineapple,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E053); IFCT analyses raw foods"
+"Pomegranate, maroon seeds",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E055); IFCT analyses raw foods"
+Pummelo,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E056); IFCT analyses raw foods"
+"Raisins, dried, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E057); IFCT analyses raw foods"
+"Raisins, dried, golden",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E058); IFCT analyses raw foods"
+Rambutan,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E059); IFCT analyses raw foods"
+Soursop,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E061); IFCT analyses raw foods"
+"Tamarind, pulp",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E064); IFCT analyses raw foods"
+"Water melon, pale green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, E066); IFCT analyses raw foods"
+Wood Apple,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E067); IFCT analyses raw foods"
+Zizyphus,raw,,"IFCT 2017 (data/ifct2017_foods.csv, E068); IFCT analyses raw foods"
+Beet root,raw,,"IFCT 2017 (data/ifct2017_foods.csv, F001); IFCT analyses raw foods"
+"Carrot, orange",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F002); IFCT analyses raw foods"
+"Carrot, red",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F003); IFCT analyses raw foods"
+Colocasia,raw,,"IFCT 2017 (data/ifct2017_foods.csv, F004); IFCT analyses raw foods"
+Lotus root,raw,,"IFCT 2017 (data/ifct2017_foods.csv, F005); IFCT analyses raw foods"
+"Potato, brown skin, big",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F006); IFCT analyses raw foods"
+"Potato, brown skin, small",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F007); IFCT analyses raw foods"
+"Potato, red skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F008); IFCT analyses raw foods"
+"Radish, elongate, red skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F009); IFCT analyses raw foods"
+"Radish, elongate, white skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F010); IFCT analyses raw foods"
+"Radish, round, red skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F011); IFCT analyses raw foods"
+"Radish, round, white skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F012); IFCT analyses raw foods"
+"Sweet potato, brown skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F013); IFCT analyses raw foods"
+"Sweet potato, pink skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F014); IFCT analyses raw foods"
+Tapioca,raw,,"IFCT 2017 (data/ifct2017_foods.csv, F015); IFCT analyses raw foods"
+Water Chestnut,raw,,"IFCT 2017 (data/ifct2017_foods.csv, F016); IFCT analyses raw foods"
+"Yam, elephant",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F017); IFCT analyses raw foods"
+"Yam, ordinary",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F018); IFCT analyses raw foods"
+"Yam, wild",raw,,"IFCT 2017 (data/ifct2017_foods.csv, F019); IFCT analyses raw foods"
+"Chillies, green-1",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G001); IFCT analyses raw foods"
+"Chillies, green-2",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G002); IFCT analyses raw foods"
+"Chillies, green-3",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G003); IFCT analyses raw foods"
+"Chillies, green-4",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G004); IFCT analyses raw foods"
+"Chillies, green-5",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G005); IFCT analyses raw foods"
+"Chillies, green-6",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G006); IFCT analyses raw foods"
+"Chillies, green-7",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G007); IFCT analyses raw foods"
+"Chillies, green - all varieties",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G008); IFCT analyses raw foods"
+Coriander leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G009); IFCT analyses raw foods"
+"Garlic, big clove",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G011); IFCT analyses raw foods"
+"Garlic, small clove",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G012); IFCT analyses raw foods"
+"Garlic, single clove, Kashmir",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G013); IFCT analyses raw foods"
+"Ginger, fresh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G014); IFCT analyses raw foods"
+Mango ginger,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G015); IFCT analyses raw foods"
+Mint leaves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G016); IFCT analyses raw foods"
+"Onion, big",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G017); IFCT analyses raw foods"
+"Onion, small",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G018); IFCT analyses raw foods"
+Asafoetida,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G019); IFCT analyses raw foods"
+"Cardamom, green",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G020); IFCT analyses raw foods"
+"Cardamom, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G021); IFCT analyses raw foods"
+"Chillies, red",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G022); IFCT analyses raw foods"
+Cloves,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G023); IFCT analyses raw foods"
+Coriander seeds,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G024); IFCT analyses raw foods"
+Cumin seeds,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G025); IFCT analyses raw foods"
+Omum,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G029); IFCT analyses raw foods"
+Pippali,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G030); IFCT analyses raw foods"
+"Pepper, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, G031); IFCT analyses raw foods"
+Turmeric powder,raw,,"IFCT 2017 (data/ifct2017_foods.csv, G033); IFCT analyses raw foods"
+Almond,raw,,"IFCT 2017 (data/ifct2017_foods.csv, H001); IFCT analyses raw foods"
+"Arecanut, dried, brown",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H002); IFCT analyses raw foods"
+"Arecanut, dried, red color",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H003); IFCT analyses raw foods"
+"Arecanut, fresh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H004); IFCT analyses raw foods"
+Cashew nut,raw,,"IFCT 2017 (data/ifct2017_foods.csv, H005); IFCT analyses raw foods"
+"Coconut, kernel, dry",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H006); IFCT analyses raw foods"
+"Coconut, kernel, fresh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H007); IFCT analyses raw foods"
+"Garden cress, seeds",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H008); IFCT analyses raw foods"
+"Gingelly seeds, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H009); IFCT analyses raw foods"
+"Gingelly seeds, brown",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H010); IFCT analyses raw foods"
+"Gingelly seeds, white",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H011); IFCT analyses raw foods"
+Ground nut,raw,,"IFCT 2017 (data/ifct2017_foods.csv, H012); IFCT analyses raw foods"
+Linseeds,raw,,"IFCT 2017 (data/ifct2017_foods.csv, H014); IFCT analyses raw foods"
+"Niger seeds, black",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H015); IFCT analyses raw foods"
+"Niger seeds, gray",raw,,"IFCT 2017 (data/ifct2017_foods.csv, H016); IFCT analyses raw foods"
+Pine seed,raw,,"IFCT 2017 (data/ifct2017_foods.csv, H017); IFCT analyses raw foods"
+Pistachio nuts,raw,,"IFCT 2017 (data/ifct2017_foods.csv, H018); IFCT analyses raw foods"
+Safflower seeds,raw,,"IFCT 2017 (data/ifct2017_foods.csv, H019); IFCT analyses raw foods"
+"Sugarcane, juice",raw,,"IFCT 2017 (data/ifct2017_foods.csv, I002); IFCT analyses raw foods"
+"Button mushroom, fresh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, J001); IFCT analyses raw foods"
+"Chicken mushroom, fresh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, J002); IFCT analyses raw foods"
+"Shiitake mushroom, fresh",raw,,"IFCT 2017 (data/ifct2017_foods.csv, J003); IFCT analyses raw foods"
+"Oyster mushroom, dried",raw,,"IFCT 2017 (data/ifct2017_foods.csv, J004); IFCT analyses raw foods"
+"Egg, poultry, whole, boiled",raw,,"IFCT 2017 (data/ifct2017_foods.csv, M004); IFCT analyses raw foods"
+"Egg, country hen, whole, raw",raw,,"IFCT 2017 (data/ifct2017_foods.csv, M008); IFCT analyses raw foods"
+"Egg, country hen, omlet",raw,,"IFCT 2017 (data/ifct2017_foods.csv, M010); IFCT analyses raw foods"
+"Chicken, poultry, leg, skinless",raw,,"IFCT 2017 (data/ifct2017_foods.csv, N001); IFCT analyses raw foods"
+"Country hen, leg, with skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, N007); IFCT analyses raw foods"
+"Country hen, breast, with skin",raw,,"IFCT 2017 (data/ifct2017_foods.csv, N009); IFCT analyses raw foods"
+"Jaggery, cane",raw,,"IFCT 2017 (data/ifct2017_foods.csv, I001); IFCT analyses raw foods"
+Khoa,raw,,"IFCT 2017 (data/ifct2017_foods.csv, L004); IFCT analyses raw foods"
+"Sheep, shoulder",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O014); IFCT analyses raw foods"
+"Goat, lungs",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O006); IFCT analyses raw foods"
+"Goat, liver",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O008); IFCT analyses raw foods"
+"Goat, spleen",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O010); IFCT analyses raw foods"
+"Goat, kidneys",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O011); IFCT analyses raw foods"
+"Sheep, lungs",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O019); IFCT analyses raw foods"
+"Sheep, liver",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O021); IFCT analyses raw foods"
+"Sheep, spleen",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O023); IFCT analyses raw foods"
+"Sheep, kidneys",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O024); IFCT analyses raw foods"
+"Beef, lungs",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O030); IFCT analyses raw foods"
+"Beef, liver",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O032); IFCT analyses raw foods"
+"Beef, spleen",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O034); IFCT analyses raw foods"
+"Calf, liver",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O042); IFCT analyses raw foods"
+"Calf, spleen",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O043); IFCT analyses raw foods"
+"Calf, kidneys",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O044); IFCT analyses raw foods"
+"Pork, heart",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O052); IFCT analyses raw foods"
+"Pork, liver",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O053); IFCT analyses raw foods"
+"Pork, spleen",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O055); IFCT analyses raw foods"
+"Pork, kidneys",raw,,"IFCT 2017 (data/ifct2017_foods.csv, O056); IFCT analyses raw foods"
+Black snapper,raw,,"IFCT 2017 (data/ifct2017_foods.csv, P006); IFCT analyses raw foods"
+Bommuralu,raw,,"IFCT 2017 (data/ifct2017_foods.csv, P008); IFCT analyses raw foods"
+Parcus,raw,,"IFCT 2017 (data/ifct2017_foods.csv, P050); IFCT analyses raw foods"
+Sankata paarai,raw,,"IFCT 2017 (data/ifct2017_foods.csv, P070); IFCT analyses raw foods"
+Xiphinis,raw,,"IFCT 2017 (data/ifct2017_foods.csv, P091); IFCT analyses raw foods"
+Octopus,raw,,"IFCT 2017 (data/ifct2017_foods.csv, R003); IFCT analyses raw foods"
+Catla,raw,,"IFCT 2017 (data/ifct2017_foods.csv, S002); IFCT analyses raw foods"
+"Prawns, small",raw,,"IFCT 2017 (data/ifct2017_foods.csv, S009); IFCT analyses raw foods"

@@ -17,10 +17,12 @@ Key design choices:
 
 from __future__ import annotations
 
+import csv
 import logging
 import math
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from app.models.food import Food
@@ -127,8 +129,8 @@ def get_category_group(category: str | None, food_name: str | None = None) -> st
 # ---------------------------------------------------------------------------
 
 # NOTE: All servings are **cooked / ready-to-eat** weights.
-# If the nutrient DB stores per-100g values for the RAW/DRY state,
-# we compensate via _DRY_TO_COOKED_FACTOR so effective calories are realistic.
+# Foods whose stored per-100g values are for the RAW/DRY state (data/food_basis.csv)
+# are compensated via _DRY_TO_COOKED_FACTOR so effective calories are realistic.
 _FOOD_SERVING_GRAMS: dict[str, float] = {
     # ── Indian breads ──
     "jowar roti": 60, "roti": 60, "chapati": 60, "naan": 80,
@@ -205,7 +207,8 @@ _FOOD_SERVING_GRAMS: dict[str, float] = {
     "honey": 15, "maple syrup": 15, "agave nectar": 15, "giloy": 10,
 }
 
-# Foods whose nutrient DB values are for RAW/DRY state.
+# Applied only to foods that data/food_basis.csv marks raw. A cooked_factor on the
+# food's own row wins; these name keywords cover the grains that have none.
 # For these, effective_calories = cal_per_100g * serving_g / 100 * factor
 # factor < 1 compensates for water absorption during cooking.
 _DRY_TO_COOKED_FACTOR: dict[str, float] = {
@@ -241,10 +244,25 @@ def _lookup_by_name(table: dict[str, float], food_name: str) -> float | None:
     return None
 
 
+def _load_raw_foods() -> dict[str, float | None]:
+    """Raw/dry foods and their own cooked_factor, if any. A blank basis in the file means unknown."""
+    path = Path(__file__).resolve().parents[3] / "data" / "food_basis.csv"
+    with path.open(encoding="utf-8", newline="") as f:
+        return {
+            r["name"].strip().casefold(): float(r["cooked_factor"]) if r["cooked_factor"] else None
+            for r in csv.DictReader(f) if r["nutrient_basis"] == "raw"
+        }
+
+
+_RAW_FOODS = _load_raw_foods()
+
+
 def _dry_cooked_factor(food_name: str) -> float:
     """Return calorie correction factor for dry-state nutrient data."""
-    factor = _lookup_by_name(_DRY_TO_COOKED_FACTOR, food_name)
-    return 1.0 if factor is None else factor  # default: data is already cooked-state
+    key = food_name.strip().casefold()
+    if key not in _RAW_FOODS:
+        return 1.0  # cooked or unknown: never scale
+    return _RAW_FOODS[key] or _lookup_by_name(_DRY_TO_COOKED_FACTOR, food_name) or 1.0
 
 
 _GROUP_SERVING_GRAMS: dict[str, float] = {
