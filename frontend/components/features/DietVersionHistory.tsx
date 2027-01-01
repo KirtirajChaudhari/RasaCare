@@ -77,6 +77,7 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
             if (url) window.open(url, "_blank");
         } catch (err) {
             console.error("PDF generation failed", err);
+            alert("PDF generation failed.");
         } finally {
             setPdfLoading(null);
         }

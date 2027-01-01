@@ -328,7 +328,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             return;
         }
         try {
-            const response = await api.generateDietPDF(generatedDiet._original) as any;
+            const response = await api.generateDietPDF({ ...generatedDiet._original, patient_id: patientId }) as any;
             const url = response.pdf_url || response.url;
             if (url) {
                 const a = document.createElement("a");
