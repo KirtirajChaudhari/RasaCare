@@ -15,7 +15,10 @@ import { SEVERITY_ICON, VIRUDDHA_WARNING_TYPES, missingOverrideRationale, otherO
 
 type SavedDietVersion = {
     version_number?: string | number;
+    meal_plan?: Record<string, any>;
 };
+
+const MEAL_KEYS = ["breakfast", "lunch", "dinner"] as const;
 
 /* ── Helpers ─────────────────────────────────────────────────────────── */
 
@@ -275,6 +278,40 @@ export function DietGenerator({ patientId }: { patientId: string }) {
 
     const missingRationale = missingOverrideRationale(overriddenKgWarnings, overriddenViruddhaWarnings, overrideReasons);
 
+    // Show what was saved: the server recomputes items and totals after an edit.
+    const applySaved = (saved: SavedDietVersion) => {
+        const plan = saved.meal_plan || {};
+        setPdfUrl(null);
+        setGeneratedDiet((prev: any) => ({
+            ...prev,
+            savedVersion: saved,
+            _saved: { ...prev._original, ...plan },
+            nutritionalSummary: plan.nutritional_summary || {},
+            meals: prev.meals.map((meal: any, i: number) => {
+                const m = plan.meals?.[MEAL_KEYS[i]] || {};
+                return {
+                    ...meal,
+                    items: m.items || [],
+                    itemScores: m.item_scores || [],
+                    extraItems: [],
+                    calories: 0,
+                    effectiveCalories: m.effective_calories || 0,
+                    macros: {},
+                    effectiveMacros: m.effective_macros || {},
+                    groupComposition: m.group_composition || {},
+                    _atwaterOk: m.atwater_ok,
+                    _atwaterKcal: m.atwater_kcal,
+                };
+            }),
+        }));
+    };
+
+    const hasUnsavedEdits = () => {
+        const source = generatedDiet?._saved ?? generatedDiet?._original;
+        return MEAL_KEYS.some((key, i) =>
+            JSON.stringify(generatedDiet?.meals?.[i]?.items || []) !== JSON.stringify(source?.meals?.[key]?.items || []));
+    };
+
     const handlePrescribe = async () => {
         if (missingRationale) {
             alert("Every override needs a clinical rationale.");
@@ -293,7 +330,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             const payload = buildSavePayload();
             if (!payload) return;
             const saved = await api.saveEditedDietPlan(payload as any) as SavedDietVersion;
-            setGeneratedDiet((prev: any) => ({ ...prev, savedVersion: saved }));
+            applySaved(saved);
             setSuccess(true);
         } catch (error) {
             console.error(error);
@@ -314,7 +351,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             const payload = buildSavePayload();
             if (!payload) return;
             const saved = await api.saveEditedDietPlan(payload as any) as SavedDietVersion;
-            setGeneratedDiet((prev: any) => ({ ...prev, savedVersion: saved }));
+            applySaved(saved);
             alert(`Draft saved as ${saved.version_number ?? "new version"}`);
         } catch (error) {
             console.error(error);
@@ -327,8 +364,12 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             alert("No diet plan data to export.");
             return;
         }
+        if (hasUnsavedEdits()) {
+            alert("Save the draft first, so the PDF matches your edits.");
+            return;
+        }
         try {
-            const response = await api.generateDietPDF({ ...generatedDiet._original, patient_id: patientId }) as any;
+            const response = await api.generateDietPDF({ ...(generatedDiet._saved ?? generatedDiet._original), patient_id: patientId }) as any;
             const url = response.pdf_url || response.url;
             if (url) {
                 const a = document.createElement("a");
@@ -552,7 +593,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             : 0;
         if (!origCount) return base;
         const currentScored = generatedDiet.meals.reduce(
-            (s: number, m: any) => s + (m.itemScores?.length || 0), 0
+            (s: number, m: any) => s + (m.itemScores?.filter((x: any) => x.total_score !== undefined).length || 0), 0
         );
         return Math.max(0, Math.min(base * (currentScored / origCount), 1));
     }, [generatedDiet]);
@@ -697,6 +738,12 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                     <div className="text-center">
                                         <div className="text-3xl font-bold text-gray-900">{Math.round(liveNutrition?.calories || ns.total_daily_calories || 0)}</div>
                                         <div className="text-xs text-gray-500">Total kcal</div>
+                                        {hasUnsavedEdits() && (
+                                            <div className="text-xs text-amber-700">Estimate. Save the draft to recalculate.</div>
+                                        )}
+                                        {ns.incomplete_items?.length > 0 && (
+                                            <div className="text-xs text-amber-700">Incomplete: no nutrition data for {ns.incomplete_items.join(", ")}.</div>
+                                        )}
                                         {ns.atwater_ok === false && (
                                             <div className="mt-1 text-[11px] text-red-700" title={ATWATER_NOTE}>
                                                 Macros imply ≈{Math.round(ns.atwater_kcal)} kcal — see flagged items
@@ -947,10 +994,12 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                             {score.category}
                                                                         </span>
                                                                         {/* Dosha effect badge */}
-                                                                        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium ${effect.bg} ${effect.text}`}>
-                                                                            <EffectIcon size={10} />
-                                                                            {score.dosha_rule_effect}
-                                                                        </span>
+                                                                        {score.dosha_rule_effect && (
+                                                                            <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium ${effect.bg} ${effect.text}`}>
+                                                                                <EffectIcon size={10} />
+                                                                                {score.dosha_rule_effect}
+                                                                            </span>
+                                                                        )}
                                                                         {/* Pathya badge */}
                                                                         {score.pathya_class && (
                                                                             <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${score.pathya_class === "Pathya" ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
@@ -967,7 +1016,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                         <p className="text-[11px] text-green-600 mt-0.5 italic">{score.pathya_reason}</p>
                                                                     )}
                                                                     {/* Quick stats row */}
-                                                                    <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                                                                    {score.effective_calories !== undefined && <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
                                                                         <span className="flex items-center gap-1"><Apple size={11} />{score.serving_grams}g</span>
                                                                         <span className="flex items-center gap-1"><Flame size={11} />{Math.round(score.effective_calories)} kcal</span>
                                                                         <AtwaterFlag ok={score.atwater_ok} atwater={score.atwater_kcal} />
@@ -978,24 +1027,24 @@ export function DietGenerator({ patientId }: { patientId: string }) {
                                                                                 <span>F: {score.effective_macros.fats?.toFixed(1)}g</span>
                                                                             </>
                                                                         )}
-                                                                    </div>
+                                                                    </div>}
                                                                 </div>
 
                                                                 {/* Score + actions */}
                                                                 <div className="flex flex-col items-end gap-1 shrink-0">
-                                                                    <div className="text-right">
-                                                                        <div className="text-lg font-bold text-gray-900">{(score.total_score ?? 0).toFixed(2)}</div>
+                                                                    {score.total_score !== undefined && <div className="text-right">
+                                                                        <div className="text-lg font-bold text-gray-900">{score.total_score.toFixed(2)}</div>
                                                                         <div className="text-[10px] text-gray-400" title="Composite score plus template bonus and pairwise Viruddha penalty">total score</div>
-                                                                    </div>
+                                                                    </div>}
                                                                     <div className="flex gap-1">
-                                                                        <button
+                                                                        {score.total_score !== undefined && <button
                                                                             type="button"
                                                                             onClick={() => toggleScoreExpand(scoreKey)}
                                                                             className="p-1 text-gray-400 hover:text-gray-600 rounded"
                                                                             title="Score details"
                                                                         >
                                                                             {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                                                                        </button>
+                                                                        </button>}
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => removeMealItem(mealIdx, i)}
