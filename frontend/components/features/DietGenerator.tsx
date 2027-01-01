@@ -14,6 +14,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { SEVERITY_ICON, VIRUDDHA_WARNING_TYPES, missingOverrideRationale, otherObservations, routeKgWarnings, severitySummary, splitKgSource } from "@/lib/warnings";
 
 type SavedDietVersion = {
+    version_id: string;
     version_number?: string | number;
     meal_plan?: Record<string, any>;
 };
@@ -255,6 +256,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
         return {
             patient_id: patientId,
             original_plan_id: generatedDiet.dietPlanId,
+            source_version_id: generatedDiet.versionId,
             meals: {
                 breakfast: generatedDiet.meals?.[0]?.items || [],
                 lunch: generatedDiet.meals?.[1]?.items || [],
@@ -282,9 +284,17 @@ export function DietGenerator({ patientId }: { patientId: string }) {
     const applySaved = (saved: SavedDietVersion) => {
         const plan = saved.meal_plan || {};
         setPdfUrl(null);
+        // Override ticks are keyed by position, and the saved lists no longer hold the overridden ones.
+        setOverriddenKgWarnings({});
+        setOverriddenViruddhaWarnings({});
+        setOverrideReasons({});
         setGeneratedDiet((prev: any) => ({
             ...prev,
             savedVersion: saved,
+            versionId: saved.version_id,
+            warnings: plan.viruddha_warnings || [],
+            kgWarnings: plan.kg_warnings || [],
+            structuredWarnings: plan.structured_warnings || [],
             _saved: { ...prev._original, ...plan },
             nutritionalSummary: plan.nutritional_summary || {},
             meals: prev.meals.map((meal: any, i: number) => {
@@ -334,7 +344,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             setSuccess(true);
         } catch (error) {
             console.error(error);
-            alert("Failed to save edited clinical plan.");
+            alert(error instanceof Error ? error.message : "Failed to save edited clinical plan.");
         }
     };
 
@@ -355,7 +365,7 @@ export function DietGenerator({ patientId }: { patientId: string }) {
             alert(`Draft saved as ${saved.version_number ?? "new version"}`);
         } catch (error) {
             console.error(error);
-            alert("Failed to save draft.");
+            alert(error instanceof Error ? error.message : "Failed to save draft.");
         }
     };
 

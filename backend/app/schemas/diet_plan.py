@@ -71,6 +71,8 @@ class DietOverridesPayload(BaseModel):
 class SaveEditedDietPlanRequest(BaseModel):
     patient_id: UUID
     original_plan_id: UUID
+    # The version whose warning lists the override indexes point into.
+    source_version_id: UUID
     meals: DietEditedMeals
     overrides: DietOverridesPayload
     doctor_notes: Optional[str] = None
