@@ -8,6 +8,7 @@ from app.services.diet.optimizer import (
     _FOOD_SERVING_GRAMS,
     _GROUP_SERVING_GRAMS,
     _dry_cooked_factor,
+    _lookup_by_name,
     get_category_group,
     get_serving_grams,
 )
@@ -26,6 +27,6 @@ def test_whole_words_and_plurals_still_match():
     assert get_serving_grams("Lassi", "PROTEIN") == _FOOD_SERVING_GRAMS["lassi"]
     assert get_serving_grams("Sweet Lassi", "PROTEIN") == _FOOD_SERVING_GRAMS["lassi"]
     if "wheat" in _DRY_TO_COOKED_FACTOR:
-        assert _dry_cooked_factor("Whole Wheat") == _DRY_TO_COOKED_FACTOR["wheat"]
+        assert _lookup_by_name(_DRY_TO_COOKED_FACTOR, "Whole Wheat") == _DRY_TO_COOKED_FACTOR["wheat"]
     assert get_category_group(DISH, "Boiled Eggs") == "PROTEIN"
     assert get_category_group(DISH, "Jeera Rice") == "PRIMARY"
