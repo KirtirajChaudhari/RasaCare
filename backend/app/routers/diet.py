@@ -97,8 +97,8 @@ def _override_audit(payload: SaveEditedDietPlanRequest, kg_warnings: list, virud
     return out
 
 
-def _assert_plan_access(db: Session, current_user: User, diet_plan: DietPlan) -> None:
-    patient = db.query(Patient).filter(Patient.id == diet_plan.patient_id).first()
+def _assert_patient_access(db: Session, current_user: User, patient_id) -> Patient:
+    patient = db.query(Patient).filter(Patient.id == patient_id).first()
     if not patient:
         raise HTTPException(status_code=404, detail="Patient not found")
 
@@ -107,6 +107,12 @@ def _assert_plan_access(db: Session, current_user: User, diet_plan: DietPlan) ->
     is_self = current_user.role == UserRole.PATIENT and str(patient.user_id) == str(current_user.id)
     if not (is_admin or is_doctor or is_self):
         raise HTTPException(status_code=403, detail="Not enough permissions")
+    return patient
+
+
+def _assert_plan_access(db: Session, current_user: User, diet_plan: DietPlan) -> None:
+    _assert_patient_access(db, current_user, diet_plan.patient_id)
+
 
 def _run_diet_generation(job_id: str, patient_id: str, doctor_id: str) -> None:
     """Background task: run generation, persist result, update job status."""
@@ -520,6 +526,11 @@ def generate_pdf(
     Generate a clinical PDF from a diet plan and upload it to Supabase Storage.
     Returns a signed URL valid for 1 hour.
     """
+    # The PDF prints the patient's record, so check access before the try below
+    # (its broad except would turn a 403 into a 500).
+    patient_id = str(diet_plan.get("patient_id") or "")
+    patient = _assert_patient_access(db, current_user, patient_id) if patient_id else None
+
     pdf_service = PdfService()
     try:
         # Fetch the prescribing doctor's profile for the PDF header
@@ -541,41 +552,38 @@ def generate_pdf(
                 "email": current_user.email,
             }
 
-        patient_id = str(diet_plan.get("patient_id") or "")
         prescription_id = str(uuid.uuid4())
 
         patient_info: dict = {}
-        if patient_id:
-            patient = db.query(Patient).filter(Patient.id == patient_id).first()
-            if patient:
-                age = "—"
-                if patient.dob:
-                    today = date.today()
-                    computed = (
-                        today.year - patient.dob.year
-                        - ((today.month, today.day) < (patient.dob.month, patient.dob.day))
-                    )
-                    age = str(computed) if computed > 0 else "—"
-                elif patient.age:
-                    age = str(patient.age)
-
-                # medical_conditions is ARRAY(Text); conditions is JSON — use whichever has data
-                mc = [c for c in (patient.medical_conditions or []) if c]
-                cj = patient.conditions if isinstance(patient.conditions, list) else []
-                conditions_list = mc if mc else cj
-                conditions = (
-                    ", ".join(condition_display_name(str(c)) for c in conditions_list) if conditions_list else "—"
+        if patient:
+            age = "—"
+            if patient.dob:
+                today = date.today()
+                computed = (
+                    today.year - patient.dob.year
+                    - ((today.month, today.day) < (patient.dob.month, patient.dob.day))
                 )
+                age = str(computed) if computed > 0 else "—"
+            elif patient.age:
+                age = str(patient.age)
 
-                patient_info = {
-                    "name": patient.name or "—",
-                    "patient_code": patient.patient_code or "—",
-                    "age": age,
-                    "gender": patient.gender or "—",
-                    "conditions": conditions,
-                    "vikriti": patient.vikriti or "—",
-                    "prakriti": patient.prakriti or "—",
-                }
+            # medical_conditions is ARRAY(Text); conditions is JSON — use whichever has data
+            mc = [c for c in (patient.medical_conditions or []) if c]
+            cj = patient.conditions if isinstance(patient.conditions, list) else []
+            conditions_list = mc if mc else cj
+            conditions = (
+                ", ".join(condition_display_name(str(c)) for c in conditions_list) if conditions_list else "—"
+            )
+
+            patient_info = {
+                "name": patient.name or "—",
+                "patient_code": patient.patient_code or "—",
+                "age": age,
+                "gender": patient.gender or "—",
+                "conditions": conditions,
+                "vikriti": patient.vikriti or "—",
+                "prakriti": patient.prakriti or "—",
+            }
 
         pdf_bytes = pdf_service.generate_diet_pdf(
             diet_plan,

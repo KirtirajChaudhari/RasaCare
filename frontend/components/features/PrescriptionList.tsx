@@ -28,7 +28,7 @@ export function PrescriptionList() {
     const handlePdf = async (p: DoctorPrescriptionItem) => {
         try {
             setPdfLoading(p.diet_plan_id);
-            const res = await api.generateDietPDF(p.meal_plan);
+            const res = await api.generateDietPDF({ ...p.meal_plan, patient_id: p.patient_id });
             if (res?.url) window.open(res.url, "_blank");
         } catch (e: any) {
             alert("PDF generation failed: " + (e.message || "Unknown error"));
