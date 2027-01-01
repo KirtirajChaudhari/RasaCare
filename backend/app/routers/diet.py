@@ -10,6 +10,8 @@ from app.models.diet_plan import DietPlan, DietPlanVersion, DietPlanStatus, Diet
 from app.models.doctor_profile import DoctorProfile
 from app.database import get_db, SessionLocal
 from app.services.diet import DietGenerator
+from app.services.diet.presenter import recompute_plan
+from app.services.diet.repository import FoodRepository
 from app.services.pdf_service import PdfService
 from app.services.audit_service import log_action
 from app.data.conditions_registry import condition_display_name
@@ -95,6 +97,10 @@ def _override_audit(payload: SaveEditedDietPlanRequest, kg_warnings: list, virud
                 warning = _text(source[o.index]) if 0 <= o.index < len(source) else ""
                 out.append({"kind": kind, "index": o.index, "warning": warning, "rationale": o.reason})
     return out
+
+
+def _foods_by_name(db: Session) -> dict:
+    return {f.name.strip().lower(): f for f in FoodRepository(db).get_all()}
 
 
 def _assert_patient_access(db: Session, current_user: User, patient_id) -> Patient:
@@ -348,6 +354,7 @@ def save_edited_diet_plan(
         "kg_warnings": active_kg_warnings,
         "viruddha_warnings": active_viruddha_warnings,
     }
+    edited_meal_plan = recompute_plan(edited_meal_plan, lambda: _foods_by_name(db))
 
     existing_versions = db.query(DietPlanVersion).filter(DietPlanVersion.diet_plan_id == diet_plan.id).all()
     version_number = _next_version_number(existing_versions)
@@ -364,7 +371,7 @@ def save_edited_diet_plan(
         diet_plan_id=diet_plan.id,
         version_number=version_number,
         meal_plan=edited_meal_plan,
-        nutritional_summary=latest_version.nutritional_summary,
+        nutritional_summary=edited_meal_plan.get("nutritional_summary"),
         ayurvedic_analysis={
             **(latest_version.ayurvedic_analysis or {}),
             "clinical_edit_audit": audit_payload,
@@ -585,8 +592,9 @@ def generate_pdf(
                 "prakriti": patient.prakriti or "—",
             }
 
+        # Versions saved before edits were recomputed still carry stale numbers.
         pdf_bytes = pdf_service.generate_diet_pdf(
-            diet_plan,
+            recompute_plan(diet_plan, lambda: _foods_by_name(db)),
             doctor_info=doctor_info,
             patient_info=patient_info,
             patient_id=patient_id,
