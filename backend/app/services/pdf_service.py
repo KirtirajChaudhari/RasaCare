@@ -622,25 +622,21 @@ class PdfService:
         return buf.getvalue()
 
     def upload_pdf(self, pdf_bytes: bytes, path: str) -> tuple[str, int]:
-        """Upload PDF to Supabase Storage. Returns (signed_url, expires_in_seconds)."""
-        if not self.supabase:
-            return f"http://localhost:8000/mock-url/{path}", 3600
+        """Upload PDF to Supabase Storage. Returns (signed_url, expires_in_seconds).
 
-        bucket_name = "prescriptions"
-        try:
-            self.supabase.storage.from_(bucket_name).upload(
-                path=path,
-                file=pdf_bytes,
-                file_options={"content-type": "application/pdf", "upsert": "true"},
-            )
-            result = self.supabase.storage.from_(bucket_name).create_signed_url(path, 3600)
-            signed_url = (
-                result.get("signedURL")
-                or result.get("signedUrl")
-                or result.get("signed_url")
-                or ""
-            )
-            return signed_url, 3600
-        except Exception as e:
-            print(f"Upload failed: {e}")
-            return "", 0
+        Raises on any failure: an empty or placeholder link looks like success to the UI.
+        """
+        if not self.supabase:
+            raise RuntimeError("PDF storage is not configured")
+
+        bucket = self.supabase.storage.from_("prescriptions")
+        bucket.upload(
+            path=path,
+            file=pdf_bytes,
+            file_options={"content-type": "application/pdf", "upsert": "true"},
+        )
+        result = bucket.create_signed_url(path, 3600)
+        signed_url = result.get("signedURL") or result.get("signedUrl") or result.get("signed_url")
+        if not signed_url:
+            raise RuntimeError("PDF storage returned no download link")
+        return signed_url, 3600
