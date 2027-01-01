@@ -487,6 +487,7 @@ export const api = {
     saveEditedDietPlan: async (payload: {
         patient_id: string;
         original_plan_id: string;
+        source_version_id: string;
         meals: { breakfast: string[]; lunch: string[]; dinner: string[] };
         overrides: {
             kg: Array<{ index: number; overridden: boolean; reason?: string }>;

@@ -10,7 +10,7 @@ from app.models.diet_plan import DietPlan, DietPlanVersion, DietPlanStatus, Diet
 from app.models.doctor_profile import DoctorProfile
 from app.database import get_db, SessionLocal
 from app.services.diet import DietGenerator
-from app.services.diet.presenter import recompute_plan
+from app.services.diet.presenter import VIRUDDHA_WARNING_TYPES, recompute_plan
 from app.services.diet.repository import FoodRepository
 from app.services.pdf_service import PdfService
 from app.services.audit_service import log_action
@@ -318,6 +318,13 @@ def save_edited_diet_plan(
     )
     if not latest_version:
         raise HTTPException(status_code=404, detail="No existing diet plan version found")
+    if str(latest_version.id) != str(payload.source_version_id):
+        # Saving removes overridden warnings, so old indexes would silence different ones.
+        raise HTTPException(
+            status_code=409,
+            detail="This plan was saved again after these warnings were loaded, so nothing was changed. "
+                   "Generate a new plan to continue.",
+        )
 
     previous_plan = latest_version.meal_plan or {}
     previous_kg_warnings = previous_plan.get("kg_warnings", [])
@@ -354,6 +361,12 @@ def save_edited_diet_plan(
         "kg_warnings": active_kg_warnings,
         "viruddha_warnings": active_viruddha_warnings,
     }
+    # The UI pairs viruddha_warnings with these entries by position, so drop the same ones.
+    structured = previous_plan.get("structured_warnings") or []
+    positions = [i for i, w in enumerate(structured) if w.get("type") in VIRUDDHA_WARNING_TYPES]
+    dropped = {positions[o.index] for o in payload.overrides.viruddha if o.overridden and 0 <= o.index < len(positions)}
+    if dropped:
+        edited_meal_plan["structured_warnings"] = [w for i, w in enumerate(structured) if i not in dropped]
     edited_meal_plan = recompute_plan(edited_meal_plan, lambda: _foods_by_name(db))
 
     existing_versions = db.query(DietPlanVersion).filter(DietPlanVersion.diet_plan_id == diet_plan.id).all()

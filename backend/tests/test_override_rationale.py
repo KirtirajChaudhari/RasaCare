@@ -22,6 +22,7 @@ def test_rationale_is_written_to_the_audit_details():
     payload = SaveEditedDietPlanRequest(
         patient_id=uuid.uuid4(),
         original_plan_id=uuid.uuid4(),
+        source_version_id=uuid.uuid4(),
         meals={"breakfast": [], "lunch": [], "dinner": []},
         overrides={
             "kg": [{"index": 0, "overridden": True, "reason": "  Patient tolerates curd in small amounts  "}],
