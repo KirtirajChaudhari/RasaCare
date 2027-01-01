@@ -246,6 +246,22 @@ def _get_dietary_guidance(clinical_label: str) -> dict[str, str]:
     }
 
 
+def portion_nutrition(food, category_group: str, quantity_scale: float = 1.0) -> dict:
+    """One serving of a food: grams, kcal and macros from its per-100 g row."""
+    grams = get_serving_grams(food.name, category_group) * quantity_scale
+    mult = grams / 100.0 * _dry_cooked_factor(food.name)  # compensate raw/dry nutrient data
+    return {
+        "serving_grams": round(grams, 1),
+        "effective_calories": round((food.calories or 0) * mult, 1),
+        "effective_macros": {
+            "protein": round((food.protein or 0) * mult, 1),
+            "carbs":   round((food.carbs   or 0) * mult, 1),
+            "fats":    round((food.fats    or 0) * mult, 1),
+            "fiber":   round((food.fiber   or 0) * mult, 1),
+        },
+    }
+
+
 def _build_item_score_dict(
     entry: ScoredEntry,
     prakriti: str,
@@ -255,18 +271,8 @@ def _build_item_score_dict(
 ) -> dict:
     food = entry.food
     cg = get_category_group(food.category, food.name)
-    sg = get_serving_grams(food.name, cg)
-    dcf = _dry_cooked_factor(food.name)  # compensate raw/dry nutrient data
     # Fix C: apply portion scale when calorie enforcement expanded the serving size
-    qscale = getattr(entry, 'quantity_scale', 1.0)
-    sg_scaled = sg * qscale
-    mult = sg_scaled / 100.0 * dcf
-
-    eff_cal  = round((food.calories or 0) * mult, 1)
-    eff_prot = round((food.protein  or 0) * mult, 1)
-    eff_carb = round((food.carbs    or 0) * mult, 1)
-    eff_fat  = round((food.fats     or 0) * mult, 1)
-    eff_fib  = round((food.fiber    or 0) * mult, 1)
+    portion = portion_nutrition(food, cg, getattr(entry, 'quantity_scale', 1.0))
 
     explanation = _item_explanation(
         food.name,
@@ -281,14 +287,7 @@ def _build_item_score_dict(
         "category": food.category,
         "category_group": cg,
         # Serving intelligence (scaled up if Fix C calorie enforcement applied)
-        "serving_grams": round(sg_scaled, 1),
-        "effective_calories": eff_cal,
-        "effective_macros": {
-            "protein": eff_prot,
-            "carbs": eff_carb,
-            "fats": eff_fat,
-            "fiber": eff_fib,
-        },
+        **portion,
         # Scoring transparency
         "total_score": round(
             entry.composite_score + entry.pairwise_viruddha_penalty + entry.template_bonus_val, 4
@@ -377,6 +376,71 @@ def _nutritional_summary(meal_dicts: list[dict]) -> dict:
             "fiber":   round(total_fib, 1),
         },
     }, "total_daily_calories", "total_macros")
+
+
+def _added_item(name: str, food) -> dict:
+    """An item the generator did not score. No food row or no kcal means no numbers, never 0."""
+    if food is None or food.calories is None:
+        return {"name": name, "explanation": "Added by the doctor. No nutrition data."}
+    cg = get_category_group(food.category, food.name)
+    return annotate_atwater({
+        "name": name,
+        "category": food.category,
+        "category_group": cg,
+        **portion_nutrition(food, cg),
+        "explanation": "Added by the doctor.",
+    }, "effective_calories", "effective_macros")
+
+
+def recompute_plan(meal_plan: dict, load_foods) -> dict:
+    """Make item scores and totals match `items` after a doctor's edit.
+
+    Foods that stayed keep their generated score (portion scaling included); others are
+    computed from the food table. `load_foods()` returns rows keyed by lowercase name.
+    Plans that never had item scores are returned unchanged.
+    """
+    meals = meal_plan.get("meals") or {}
+    if not any("item_scores" in (m or {}) for m in meals.values()):
+        return meal_plan
+
+    foods_by_name = load_foods()
+    new_meals, numeric, missing, n_items = {}, [], [], 0
+    for key, meal in meals.items():
+        meal = dict(meal or {})
+        kept = {s["name"]: s for s in meal.get("item_scores") or []
+                if s.get("name") and s.get("effective_calories") is not None}
+        names = meal.get("items") or []
+        scores = [kept.get(n) or _added_item(n, foods_by_name.get(n.strip().lower())) for n in names]
+        known = [s for s in scores if s.get("effective_calories") is not None]
+        unknown = [s["name"] for s in scores if s.get("effective_calories") is None]
+        totals = {
+            "effective_calories": round(sum(s["effective_calories"] for s in known), 1),
+            "effective_macros": {
+                k: round(sum(s["effective_macros"].get(k, 0) for s in known), 1)
+                for k in ("protein", "carbs", "fats", "fiber")
+            },
+        }
+        numeric.append(totals)
+        n_items += len(names)
+        missing += unknown
+
+        # Per-100 g sums and checks from before the edit no longer describe the meal.
+        for stale in ("calories", "macros", "effective_calories", "effective_macros", "atwater_kcal", "atwater_ok"):
+            meal.pop(stale, None)
+        meal["item_scores"] = scores
+        meal["incomplete_items"] = unknown
+        meal["group_composition"] = {}
+        for s in known:
+            if s.get("category_group"):
+                meal["group_composition"][s["category_group"]] = meal["group_composition"].get(s["category_group"], 0) + 1
+        if known or not names:
+            meal.update(annotate_atwater(totals.copy(), "effective_calories", "effective_macros"))
+        new_meals[key] = meal
+
+    summary = _nutritional_summary(numeric) if len(missing) < n_items or not n_items else {}
+    if missing:
+        summary["incomplete_items"] = missing
+    return {**meal_plan, "meals": new_meals, "nutritional_summary": summary}
 
 
 def _ayurvedic_analysis(

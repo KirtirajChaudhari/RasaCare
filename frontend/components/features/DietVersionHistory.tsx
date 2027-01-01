@@ -67,7 +67,7 @@ export function DietVersionHistory({ patientId }: { patientId: string }) {
                 return;
             }
             const plan = plans.find((p) => p.diet_plan_id === selectedPlanId);
-            const mealPlan = plan?.meal_plan || {};
+            const mealPlan = version?.meal_plan || plan?.meal_plan || {};
             const response = await api.generateDietPDF({
                 ...mealPlan,
                 patient_id: patientId,
