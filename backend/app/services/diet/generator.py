@@ -305,16 +305,18 @@ class DietGenerator:
                         "Serving sizes scaled up; snack added. Consider warm sesame ladoo or dates with ghee."
                     ),
                 ))
-            elif total_eff_cal < cal_floor:
-                all_warnings.append(Warning(
-                    type="calorie_shortfall",
-                    severity="medium",
-                    message=(
-                        f"Plan delivers ~{round(total_eff_cal)} kcal — below the "
-                        f"{round(cal_floor)} kcal daily target for {prakriti} constitution. "
-                        "Increase serving sizes of Pathya foods (ghee, soaked almonds, dates)."
-                    ),
-                ))
+
+        # Every plan under the daily target says so, including one that needed no scaling.
+        if cal_floor * 0.80 <= total_eff_cal < cal_floor:
+            all_warnings.append(Warning(
+                type="calorie_shortfall",
+                severity="medium",
+                message=(
+                    f"Plan delivers ~{round(total_eff_cal)} kcal — below the "
+                    f"{round(cal_floor)} kcal daily target for {prakriti} constitution. "
+                    "Increase serving sizes of Pathya foods (ghee, soaked almonds, dates)."
+                ),
+            ))
 
         # --- 9. Format output (presenter) ---
         return build_plan_response(
