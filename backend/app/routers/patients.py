@@ -240,7 +240,14 @@ def sync_patient_self(
     if current_user.role != UserRole.PATIENT:
         raise HTTPException(status_code=403, detail="Only patients can sync their own profile")
 
-    code = payload.patient_code.strip().upper()
+    patient = db.query(Patient).filter(Patient.user_id == current_user.id).first()
+
+    # A code is given once. Signing in again must not replace it.
+    requested = (payload.patient_code or "").strip().upper()
+    current = (patient.patient_code or "").upper() if patient else ""
+    if current and requested and requested != current:
+        raise HTTPException(status_code=409, detail="Patient code cannot be reassigned")
+    code = current or requested or generate_unique_patient_code(db)
 
     phone_conflict = (
         db.query(Patient)
@@ -258,9 +265,8 @@ def sync_patient_self(
     if code_conflict:
         raise HTTPException(status_code=409, detail="Patient code already in use")
 
-    patient = db.query(Patient).filter(Patient.user_id == current_user.id).first()
-
-    payload_data = payload.model_dump()
+    # An absent value never erases a recorded one.
+    payload_data = payload.model_dump(exclude_none=True)
     payload_data["patient_code"] = code
 
     if not patient:

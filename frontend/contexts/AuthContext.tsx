@@ -132,8 +132,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             return null;
         }
 
-        const tokenRole = decodeJwtPayload(storedToken)?.role;
+        const tokenRole = String(decodeJwtPayload(storedToken)?.role ?? "").toLowerCase();
         return isAuthRole(tokenRole) ? tokenRole : null;
+    };
+
+    const getStoredPatientCode = (): string | null => {
+        if (typeof window === "undefined") return null;
+        const token = window.localStorage.getItem(BACKEND_TOKEN_KEY);
+        return (token && decodeJwtPayload(token)?.patient_code) || null;
     };
 
     const persistBackendToken = (token: string | null) => {
@@ -176,18 +182,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
         const metadataRole = nextUser.user_metadata?.role;
         const backendRole = getStoredBackendRole();
-        if (isAuthRole(metadataRole)) {
-            setRole(metadataRole);
-        } else if (backendRole) {
+        // The API's token wins. Account metadata is editable by the user and can be stale.
+        if (backendRole) {
             setRole(backendRole);
+        } else if (isAuthRole(metadataRole)) {
+            setRole(metadataRole);
         } else if (nextUser.email?.includes("doc")) {
             setRole("doctor");
         } else {
             setRole(null);
         }
 
-        const code = nextUser.user_metadata?.patient_code;
-        setPatientCode(code ?? null);
+        setPatientCode(getStoredPatientCode() ?? nextUser.user_metadata?.patient_code ?? null);
     };
 
     useEffect(() => {
@@ -296,10 +302,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                         window.localStorage.removeItem("rcDoctorProfileIncomplete");
                     }
                 }
-                if (isAuthRole(tokenResponse.role)) {
-                    setRole(tokenResponse.role);
+                const activeRole = tokenResponse.role?.toLowerCase();
+                if (isAuthRole(activeRole)) {
+                    setRole(activeRole);
                     setPatientCode(tokenResponse.patient_code ?? null);
-                    persistSupabaseRole(tokenResponse.role).catch((metadataError) => {
+                    persistSupabaseRole(activeRole).catch((metadataError) => {
                         console.warn("Unable to persist Supabase role metadata", metadataError);
                     });
                 }
@@ -508,7 +515,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         const metadata = user.user_metadata ?? {};
         const phone = metadata.phone;
         const code = metadata.patient_code;
-        if (!phone || !code) {
+        // A token with a patient code means the record exists. Never write metadata over it.
+        if (!phone || !code || getStoredPatientCode()) {
             return;
         }
 

@@ -9,7 +9,7 @@ import { Copy, Check, ArrowRight } from "lucide-react";
 
 export default function CompleteProfilePage() {
     const router = useRouter();
-    const { user, role, patientCode } = useAuth();
+    const { user, role, patientCode, loading: checkingAccount } = useAuth();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [copied, setCopied] = useState(false);
@@ -29,7 +29,16 @@ export default function CompleteProfilePage() {
     const [pgDegree, setPgDegree] = useState("");
     const [registrationNumber, setRegistrationNumber] = useState("");
 
+    // An account that already has a record has nothing to fill in.
     useEffect(() => {
+        if (role !== "patient") return;
+        api.getMyProfile()
+            .then(profile => { if (profile?.patient_code) router.replace("/patient/dashboard"); })
+            .catch(() => undefined);
+    }, [role, router]);
+
+    useEffect(() => {
+        if (checkingAccount) return;
         if (!user) {
             router.push("/login");
             return;
@@ -38,7 +47,7 @@ export default function CompleteProfilePage() {
             router.push("/");
             return;
         }
-    }, [user, role, router]);
+    }, [checkingAccount, user, role, router]);
 
     // Calculate completion % based on role
     useEffect(() => {
