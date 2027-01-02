@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { backendAuth, persistBackendToken } from "@/lib/api";
+import { afterSignIn } from "@/lib/afterSignIn";
 
 const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
 
@@ -64,12 +65,16 @@ function AuthCallbackContent() {
 
             // Proceed with normal flow
             // Exchange the Supabase access token for a RasaCare backend JWT.
+            let next: string;
             try {
                 const tokenResponse = await backendAuth.loginWithSupabase(
                     session.access_token,
                     role,
                 );
                 persistBackendToken(tokenResponse.access_token);
+                if (tokenResponse.profile_needs_update) window.localStorage.setItem("rcDoctorProfileIncomplete", "1");
+                else window.localStorage.removeItem("rcDoctorProfileIncomplete");
+                next = afterSignIn(tokenResponse);
             } catch (err: any) {
                 await supabase.auth.signOut();
                 setErrorMsg(err.message || "Failed to complete authentication. Please try again.");
@@ -77,11 +82,8 @@ function AuthCallbackContent() {
                 return;
             }
 
-            // Redirect to profile completion for OAuth users
-            if (typeof window !== "undefined") {
-                window.localStorage.setItem("rcOAuthComplete", "true");
-            }
-            router.replace("/auth/complete-profile");
+            // Full load, so the auth context starts from the new token.
+            window.location.replace(next);
         };
 
         finish();

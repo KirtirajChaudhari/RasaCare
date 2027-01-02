@@ -65,6 +65,9 @@ export function MyPrescriptions() {
                                         <Calendar size={16} className="text-green-600" />
                                         <span>{formatDateTime(p.created_at)}</span>
                                     </div>
+                                    <p className="mt-1 text-sm text-gray-600">
+                                        {p.doctor_name ? <>Prescribed by <strong>{p.doctor_name}</strong></> : "Prescribing doctor not on record"}
+                                    </p>
                                     {p.status && p.status.toLowerCase() !== "prescribed" && (
                                         <div className="mt-2 inline-flex rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium capitalize text-gray-600">
                                             {p.status}

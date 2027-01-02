@@ -288,7 +288,7 @@ export function DietChartPage() {
                 <div>
                     <h1 className="text-[18px] font-medium text-gray-900">My Diet Chart</h1>
                     <p className="mt-1 text-[13px] text-gray-500">
-                        {doctorName ? `Prescribed by ${doctorName}` : "Prescribing doctor not on record"} &middot; {prescriptionDate}
+                        {doctorName ? <>Prescribed by <strong className="text-gray-900">{doctorName}</strong></> : "Prescribing doctor not on record"} &middot; {prescriptionDate}
                     </p>
                 </div>
                 <button
@@ -436,6 +436,7 @@ function PrintLayout({
                     </div>
                     <div>
                         <p><strong>Prescription Date:</strong> {formatDate(prescription.created_at)}</p>
+                        <p><strong>Prescribed by:</strong> {prescription.doctor_name || "Not on record"}</p>
                         {prakriti && <p><strong>Prakriti:</strong> {prakriti}</p>}
                         {calories && <p><strong>Calories/day:</strong> {calories} kcal</p>}
                     </div>

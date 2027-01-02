@@ -1,5 +1,6 @@
 "use client";
 
+import { PasswordField } from "./PasswordField";
 import { useRef, useState } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { useRouter } from "next/navigation";
@@ -119,9 +120,8 @@ export function EmailAuthForm({ mode, role, onPending }: Props) {
 
             <div>
                 <label className="block text-sm font-medium mb-1" style={labelStyle} htmlFor="rc-password">Password</label>
-                <input
+                <PasswordField
                     id="rc-password"
-                    type="password"
                     autoComplete={isRegister ? "new-password" : "current-password"}
                     required
                     minLength={isRegister ? 8 : undefined}
@@ -135,9 +135,8 @@ export function EmailAuthForm({ mode, role, onPending }: Props) {
             {isRegister && (
                 <div>
                     <label className="block text-sm font-medium mb-1" style={labelStyle} htmlFor="rc-confirm">Confirm password</label>
-                    <input
+                    <PasswordField
                         id="rc-confirm"
-                        type="password"
                         autoComplete="new-password"
                         required
                         value={confirm}
